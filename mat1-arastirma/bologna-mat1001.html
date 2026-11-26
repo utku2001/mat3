@@ -1,0 +1,449 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+        "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="tr" lang="tr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="language" content="tr"/>
+
+    <!-- blueprint CSS framework -->
+    <link rel="stylesheet" type="text/css" href="/css/screen.css"
+          media="screen, projection"/>
+    <link rel="stylesheet" type="text/css" href="/css/print.css"
+          media="print"/>
+    <!--[if lt IE 8]>
+	<link rel="stylesheet" type="text/css" href="/css/ie.css" media="screen, projection" />
+	<![endif]-->
+
+    <link rel="stylesheet" type="text/css" href="/css/main.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/form.css"/>
+    <link rel="stylesheet" type="text/css" href="/css/btn.css"/>
+
+
+    <link rel="stylesheet" type="text/css" href="css/detailview.css" />
+<link rel="stylesheet" type="text/css" href="/assets/bb84dd44/detailview/styles.css" />
+<script type="text/javascript" src="/assets/4e8402f2/jquery.min.js"></script>
+<script type="text/javascript" src="/assets/4e8402f2/jquery.yii.js"></script>
+<script type="text/javascript">
+/*<![CDATA[*/
+
+function IsNumeric(input)
+{
+   return (input - 0) == input && input.length > 0;
+}    
+
+
+
+function CalculatePercentage()
+{
+    var pers = $('#evaluation tr');
+    var total = 0;
+
+    $.each(pers, function(index, val) {
+
+        var row = $(val).find('td').eq(2);
+        var per = row.html();
+
+        if(IsNumeric( per ) && row.attr('id') != 'per-12' )
+               total +=per*1;         
+     }); 
+
+    $('#percentage').html(total);
+    $('#final').html( $('#per-12').html() );
+
+}
+
+    
+function roundToHalf(value) {
+   var converted = parseFloat(value); // Make sure we have a number
+   var decimal = (converted - parseInt(converted, 10));
+   decimal = Math.round(decimal * 10);
+   if (decimal == 5) { return (parseInt(converted, 10)+0.5); }
+   if ( (decimal < 3) || (decimal > 7) ) {
+      return Math.round(converted);
+   } else {
+      return (parseInt(converted, 10)+0.5);
+   }
+} 
+function CalculateWorkLoad()
+{
+    var trs = $('#ects tr');
+    var total = 0;
+
+    $.each(trs, function(index, val) {
+        var num = $(val).find('td').eq(1).html();
+        var hour = $(val).find('td').eq(2).html();     
+        
+        if(IsNumeric(num) && IsNumeric(hour))
+          $(val).find('td').eq(3).html(num * hour);  
+     }); 
+}
+
+function CalculateTotalWorkload()
+{  
+    var pers = $('#ects tr');
+    var total = 0;
+    $.each(pers, function(index, val) {
+    var workload = $(val).find('td').eq(3).html();
+        if(IsNumeric( workload ) )
+           total +=workload*1;         
+    }); 
+   
+   $('#total_workload').html(total);
+   $('#brut_ects').html((total/30).toFixed(2));
+   var net_ects;
+    net_ects =Math.round(total/30);
+ 
+   $('#net_ects').html(net_ects);
+   
+   
+}
+
+function calculateECTSworkload()
+{
+    CalculateWorkLoad();
+    CalculateTotalWorkload();
+}
+
+
+/*]]>*/
+</script>
+<title>YTU - Bologna Information System - View Course</title>
+    <script>
+        (function (i, s, o, g, r, a, m) {
+            i['GoogleAnalyticsObject'] = r;
+            i[r] = i[r] || function () {
+                (i[r].q = i[r].q || []).push(arguments)
+            }, i[r].l = 1 * new Date();
+            a = s.createElement(o),
+                m = s.getElementsByTagName(o)[0];
+            a.async = 1;
+            a.src = g;
+            m.parentNode.insertBefore(a, m)
+        })(window, document, 'script', '//www.google-analytics.com/analytics.js', 'ga');
+
+        ga('create', 'UA-32348550-4', 'auto');
+        ga('send', 'pageview');
+
+    </script>
+</head>
+
+<body>
+
+<div id="top_header" class="top-header-off">
+    <div id="top-header-container">
+        <ul id="nav-top-header">
+<li class="first"><a href="/index.php?r=site/statistics">İstatistikler</a></li>
+</ul>
+            </div>
+</div>
+
+<div style="text-align: center;" id="header">
+
+    <div id="logo">
+
+        <div id="logo-ytu">
+            <img src="images/designV2/logo_ytu.png" alt="" />        </div>
+
+        <h2 id="text-ytu">
+            YILDIZ TEKNİK ÜNİVERSİTESİ        </h2>
+
+        <h2 id="text-bologna">
+            <a href="/index.php">Bologna Bilgi Sistemi (Yeni)</a>        </h2>
+        <h2 id="text-slogan">
+                    </h2>
+
+                <ul id="nav-header">
+            <li class="nav-header-contact">
+                <a href="http://www.bologna2018.yildiz.edu.tr">Bologna 2018</a>            </li>
+            <li class="nav-header-contact">
+                <a href="http://www.bologna2013.yildiz.edu.tr">Bologna 2013</a>            </li>
+            <li class="nav-header-contact">
+                <i>
+                    <img src="images/designV2/icon_contact.png" alt="" />                </i>
+                <a href="/index.php?r=site/contact">İletişim</a>            </li>
+            <li class="nav-header-login nav-header-first">
+                <i>
+                    <img src="images/designV2/icon_login.png" alt="" />                </i>
+
+                <a href="/index.php?r=site/login">Oturum Aç</a>            </li>
+            <li class="nav-header-lang">
+                <form id="yw2" action="/index.php?aid=11&amp;id=1047&amp;pid=9&amp;r=course%2Fview" method="post"><div>
+<select name="_lang" id="_lang">
+<option value="tr" selected="selected">Türkçe</option>
+<option value="en_us">English</option>
+</select></div></form>            </li>
+        </ul>
+
+        <div id="logo-bologna">
+            <img src="images/designV2/bologna-icon_web.jpg" alt="" />        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="container" id="page"> <!-- page -->
+    <div id="inner_wrapper">
+        <div class="breadcrumbs">
+<a href="/index.php">Anasayfa</a> &raquo; <a href="/index.php?r=academicunit/index">Akademik Birimler</a> &raquo; <a href="/index.php?r=academicunit/view&amp;id=7">Fen-Edebiyat Fakültesi</a> &raquo; <a href="/index.php?r=academicunit/view&amp;id=11">İstatistik Bölümü</a> &raquo; <a href="/index.php?r=course/courselist&amp;aid=11">Dersler</a> &raquo; <span>Matematik 1</span></div><!-- breadcrumbs -->
+
+        
+
+        <div class="container"> <!-- container -->
+
+    <div class="span-6_5 last"><!-- span-6_5 last -->
+		<div id="sidebar"><!-- sidebar -->
+            <div class="card">
+                <div class="card-header">
+                    Hakkımızda                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><a href="/index.php?r=institution/name_address">İsim ve Adres</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/authorities">Akademik Yönetim</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/academic_calendar">Akademik Takvim</a></li>
+
+                    <li class="list-group-item"><a href="/index.php?r=academicunit/index">Akademik Birimler</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/prior_learning">Önceki Öğrenmenin Tanınması</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/admission">Genel Kabul Koşulları</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/registration">Genel Kayıt Prosedürü</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/credit_allocation">AKTS Kredi Dağılımı</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/grading">Notlandırma</a></li>
+                    <li class="list-group-item"><a href="/index.php?r=institution/academic_guidance">Akademik Danışmanlık</a></li>
+<!--                    <li class="list-group-item">--><!--</li>-->
+                    <li class="list-group-item"><a href="/index.php?r=institution/bolognacalendar">Bologna Güncelleme Takvimi</a></li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    Programlar Hakkında Bilgi                </div>
+                <ul class="list-group list-group-flush">
+
+                                        <li class="list-group-item"><a href="/index.php?r=program/bachelor">Lisans</a>                    <li class="list-group-item"><a href="/index.php?r=program/master">Yüksek Lisans</a>                    <li class="list-group-item"><a href="/index.php?r=program/doctorate">Doktora</a>
+                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    Öğrenciler için Genel Bilgi                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/costofliving">Yaşam Masrafları</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/accommodation">Konaklama</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/meals">Yemek</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/medical">Sağlık Hizmetleri</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/forspecialneeds">Engelli Öğrenci Hizmetleri</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/insurance">Sigorta</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/financialsupport">Öğrenciler için Finansal Destek</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/studentaffairs">Öğrenci İşleri Daire Başkanlığı</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/learning">Öğrenim Hizmetleri</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/internationalprogrammes">Uluslarası Programlar</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/mobilestudents">Değişim Öğrencileri için Pratik Bilgiler</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/languagecourses">Dil Dersleri</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/internships">Stajlar</a>
+                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/sportsleisure">Spor ve Sosyal Yaşam</a>                    <li class="list-group-item"><a href="/index.php?r=infoforstudents/studentassociations">Öğrenci Kulüpleri</a>                </ul>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <a href="/index.php?r=ds/index">Diploma Eki</a>                </div>
+            </div>
+
+		</div><!-- sidebar -->
+	</div><!-- span-6_5 last -->
+    
+
+	<div class="span-18"><!-- span-18 -->
+        <input onclick="js:history.go(-1);returnFalse;" class="btn btn-primary" style="font-size: 14px;font-weight: bold; margin-top:7px; margin-left:4px;" name="yt0" type="button" value="Geri" />
+                        <div class="span-18 operations-container">
+                    <div id="operations-header">
+                        <img src="images/designV2/bg_operations_header.png" />
+                    </div>
+                    <div id="operations_menu">
+                    <ul class="actions" id="yw0">
+<li><a target="_blank" style="background-image:  url(&#039;https://bologna.yildiz.edu.tr/images/icons/pdf-export.png&#039;); background-repeat: no-repeat; background-position: right; padding-right:35px;" href="/index.php?r=course/export_to_pdf&amp;id=1047&amp;aid=11">PDF Olarak Dışarı Aktar</a></li>
+</ul>                    <div class="clearfix"></div>
+                                        </div>
+                </div>
+                <div style="clear:both;"> </div>
+                         
+		<div id="content"><!-- content -->
+                    
+			
+
+
+<table id="course"><tr id="courseshortinfo_heading"><th class="title_heading" style="text-align: left !important;">Ders Adı</th><th class="title_heading">Kodu</th> 
+     <th class="title_heading">Yerel Kredi</th><th class="title_heading">AKTS</th>
+     <th class="title_heading">Ders (saat/hafta)</th><th class="title_heading">Uygulama (saat/hafta)</th><th class="title_heading">Laboratuar (saat/hafta)</th></tr><tr id="courseshortinfo"><td style="text-align: left !important;"><strong>Matematik 1</strong></td><td>MAT1001</td><td>3</td><td>5</td><td>2</td><td>2</td><td>0</td></tr></table><table class="detail-view" id="course_requisites"><tr class="odd"><th>Önkoşullar</th><td>Yok</td></tr>
+</table><table class="detail-view" id="course_requisites"><tr class="odd"><th>Yarıyıl</th><td>Güz</td></tr>
+</table><table class="detail-view" id="coursegrid"><tr class="odd"><th>Dersin Dili</th><td>İngilizce, Türkçe</td></tr>
+<tr class="even"><th>Dersin Seviyesi</th><td>Lisans</td></tr>
+<tr class="odd"><th>Dersin Türü</th><td>Zorunlu @ <a href="/index.php?r=program/view&amp;id=9&amp;aid=11">İstatistik Lisans Programı (%30 İngilizce)</a><br /></td></tr>
+<tr class="even"><th>Ders Kategorisi</th><td>Temel Meslek Dersleri</td></tr>
+<tr class="odd"><th>Dersin Veriliş Şekli</th><td>Yüz yüze</td></tr>
+</table><table class="detail-view" id="coursegrid"><tr class="odd"><th>Dersi Sunan Akademik Birim</th><td>Matematik Bölümü</td></tr>
+<tr class="even"><th>Dersin Koordinatörü</th><td><a href="/index.php?r=user/view&amp;id=1305&amp;aid=13">Erdal  Gül</a></td></tr>
+<tr class="odd"><th>Dersi  Veren(ler)</th><td><a href="/index.php?r=user/view&amp;id=1305&amp;aid=13">Erdal  Gül</a>, <a href="/index.php?r=user/view&amp;id=1323&amp;aid=13">Pınar Albayrak</a></td></tr>
+<tr class="even"><th>Asistan(lar)ı</th><td></td></tr>
+</table><table class="detail-view" id="coursegrid"><tr class="textcontent odd"><th>Dersin Amacı</th><td>Temel Matematik bilgisini vermek,analitik düşünme ve değerlendirme özelliğini sağlamak.</td></tr>
+<tr class="textcontent even"><th>Dersin İçeriği</th><td>Reel sayılar, Kompleks sayılar, Reel sayılarda diziler, 								Fonksiyonlar: Tanım Kümesi, Fonksiyonlar ve Grafikleri, Çift-tek Fonksiyonlar, Simetri, Fonksiyonlarda İşlemler (Toplamı, Farkı, Çarpımı, Bölümü ve Katları), Bileşke Fonksiyonlar, Parçalı Fonksiyonlar, Polinomlar ve Rasyonel Fonksiyonlar, Trigonometrik Fonksiyonlar, Limit ve Süreklilik: Bir Fonksiyonun Limiti ve Limit Kuralları, Sandviç (Sıkıştırma) Teoremi, Limitin Kesin Tanımı, Tek Taraflı Limitler, Sonsuzluğu İçeren Limitler, Sonsuz limitler, Süreklilik: Bir noktada süreklilik, Sürekli Fonksiyonlar, Ara Değer Teoremi, Süreksizlik Çeşitleri. Türev: Teğet ve Normal Doğrular, Bir Noktada Türev, Bir Fonksiyon Olarak Türev, Tek Taraflı Türevler, Bir Aralık Üzerinde Türev, Türev Kuralları, Yüksek Mertebeden Türevler, Trigonometrik Fonksiyonların Türevleri, Zincir Kuralı, Kapalı Fonksiyonlarda Türev, Lineerleştirme ve Diferansiyeller, Artan-Azalan fonksiyonlar, Transandant fonksiyonlar: Ters Fonksiyonlar ve Türevleri, Üstel ve Logaritmik Fonksiyonların Özellikleri ve Türevleri, Logaritmik Türev Alma, Ters Trigonometrik Fonksiyonlar ve Türevleri, Hiperbolik ve Ters Hiperbolik Fonksiyonlar ve Türevleri, Belirsizlikler ve L’Hopital Kuralı, Fonksiyonların ekstremum değerleri, Kritik noktalar,Rolle Teoremi, Ortalama Değer Teoremi, Yerel Ekstremumlar için Birinci Türev Testi, Konkavlık, Konkavlık için İkinci Türev Testi, Büküm Noktaları, Yerel Ekstremum için İkinci Türev Testi, Grafiklerin Asimptotları, Eğri çizimi </td></tr>
+<tr class="textcontent odd"><th>Ders Kitabı / Malzemesi / Önerilen Kaynaklar</th><td><ul style="margin:0;"><li style="padding:0px;">Thomas Kalkülüs (cilt 1), G.B. Thomas, M. D. Weir, J. Hass, F.R. Giordano: Çev. Editörü Mustafa Bayram, 2011, Ankara.</li><li style="padding:0px;">Calculus: A Complete Course, Robert A. Adams,C Essex 9th Edition, Addison Wesley Longman Toronto 2018</li><li style="padding:0px;">Salih Çelik ve Sultan Çelik, Matematik Analiz 1, 3. Baskı, Birsen Yayınevi, 2010</li></ul></td></tr>
+<tr class="textcontent even"><th>Opsiyonel Program Bileşenleri</th><td>Yok</td></tr>
+</table>
+
+<div id="learningoutcomes" class="divcontainer"> 
+<h2 class="collapsableDiv">Ders Öğrenim Çıktıları</h2>
+
+<ol><li id="item43284">Limit alma ve türev almayı öğrenme</li><li id="item43285">Fonksiyon grafiği çizimini öğrenme</li><li id="item43286">Analizin temel teoremlerini uygulama ve öğrenme</li><li id="item43287">Logaritmik fonksiyonları öğrenmek</li><li id="item43288">Hiperbolik fonksiyonları ve terslerini öğrenmek</li></ol></div>
+
+
+<div id="learningoutcomes" class="divcontainer">
+    <h2 class="collapsableDiv">Ders Öğrenim Çıktısı & Program Çıktısı Matrisi</h2>
+    <table><tr class='thhead' ><th></th><td style='width:40px;text-align:center'><span class='tip' title='Limit alma ve türev almayı öğrenme'><strong>DÖÇ-1</strong></span></td><td style='width:40px;text-align:center'><span class='tip' title='Fonksiyon grafiği çizimini öğrenme'><strong>DÖÇ-2</strong></span></td><td style='width:40px;text-align:center'><span class='tip' title='Analizin temel teoremlerini uygulama ve öğrenme'><strong>DÖÇ-3</strong></span></td><td style='width:40px;text-align:center'><span class='tip' title='Logaritmik fonksiyonları öğrenmek'><strong>DÖÇ-4</strong></span></td><td style='width:40px;text-align:center'><span class='tip' title='Hiperbolik fonksiyonları ve terslerini öğrenmek'><strong>DÖÇ-5</strong></span></td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-1) İstatistik biliminin temelini oluşturan teorik ve uygulamalı alanlardaki bilgilerini, alanla ilgili problemleri tanımlama, modelleme ve çözüm üretmede kullanabileceklerdir.'><strong>PÇ-1</strong></span></td><td style="text-align: center;">4</td><td style="text-align: center;">4</td><td style="text-align: center;">4</td><td style="text-align: center;">4</td><td style="text-align: center;">4</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-2) İstatistiksel problemlerin belirlenmesi, uygun veri toplama yöntemlerinin seçilmesi, verinin düzenlenmesi ve yorumlanması süreçlerinde yeterlilik gösterecek ve bu problemlerin çözümünde gerekli analiz ve modelleme yöntemlerini seçip uygulayabileceklerdir.
+'><strong>PÇ-2</strong></span></td><td style="text-align: center;">4</td><td style="text-align: center;">4</td><td style="text-align: center;">4</td><td style="text-align: center;">4</td><td style="text-align: center;">4</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-3) Herhangi bir olgu, süreç ya da ürünü istatistiksel bakış açısıyla analiz edip yorumlayabilecek ve karşılaştıkları sorunlara uygun modern istatistiksel yöntemlerle çözüm geliştirebileceklerdir.'><strong>PÇ-3</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-4) Disiplinlerarası bir yaklaşımla, farklı alanlarda edinmiş oldukları bilgileri sentezleyebileceklerdir.'><strong>PÇ-4</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-5) İstatistik alanında edindikleri bilgi birikimlerini ve istatistiksel düşünme becerilerini, teorik istatistik, veri bilimi, finansal istatistik, sağlık bilimlerinde istatistik gibi disiplin-içi ve disiplinlerarası uzmanlık alanlarında geliştirebileceklerdir.'><strong>PÇ-5</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-6) İstatistik alanında yaygın olarak kullanılan en az bir programlama dili ile bilgisayar ve yapay zekâ teknolojilerini, problemleri çözmek, veri analizi yapmak ve simülasyonlar gerçekleştirmek için kullanabileceklerdir.'><strong>PÇ-6</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-7) İstatistik ve ilgili alanlardaki bilimsel ve teknolojik gelişmeleri izleyebilecek, kariyer fırsatlarını değerlendirerek kişisel ve mesleki gelişim hedeflerini belirleyebilecek ve bu hedeflere ulaşmak için hayat boyu öğrenme stratejilerini kullanabileceklerdir.'><strong>PÇ-7</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-8) Bilimsel araştırmalarını ve mesleki faaliyetlerini yürütürken doğabilecek hukuksal sonuçları ve toplumsal etkileri dikkate alarak mesleki etik ilkeler, kalite standartları ile evrensel değerler doğrultusunda ve sosyal sorumluluk bilinci ve adalet duygusuyla hareket edebileceklerdir.'><strong>PÇ-8</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-9) Bireysel olarak ya da takımlarda etkin biçimde çalışabileceklerdir.'><strong>PÇ-9</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-10) İstatistik alanında güvenilir bilgi kaynaklarına ulaşarak literatür taraması yapabilecek ve akademik araştırma tasarlayıp yürütebileceklerdir.'><strong>PÇ-10</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr><tr><td style='width:40px;'><span class='tip' title='PÇ-11) İstatistiksel konuları, teorileri, ispatları, araştırmaları ve problem çözümlerini, istatistiksel terminoloji kullanarak tüm paydaşlara Türkçe ve İngilizcede sözlü ve yazılı olarak etkili biçimde aktarabileceklerdir.'><strong>PÇ-11</strong></span></td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td><td style="text-align: center;">-</td></tr></table></div>
+
+<div class="divcontainer"><h2 class="collapsableDiv">Haftalık Konular ve İlgili Ön Hazırlık Çalışmaları</h2>
+<table id="weekly_subjects"><tr><th style="text-align:left; width: 5%;">Hafta</th><th style="text-align:left; width: 55%;">Konular</th><th style="text-align:left;">Ön Hazırlık</th></tr><tr>
+<td style="text-align:center;">1</td><td id="subject-1-tr"   class="edit" style="text-align:left;">Reel sayılar, Kompleks sayılar</td><td id="prep-1-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 1)</td></tr>
+<tr>
+<td style="text-align:center;">2</td><td id="subject-2-tr"   class="edit" style="text-align:left;">Reel sayılarda diziler</td><td id="prep-2-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 9)</td></tr>
+<tr>
+<td style="text-align:center;">3</td><td id="subject-3-tr"   class="edit" style="text-align:left;">Reel sayılarda diziler</td><td id="prep-3-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 9)</td></tr>
+<tr>
+<td style="text-align:center;">4</td><td id="subject-4-tr"   class="edit" style="text-align:left;">Fonksiyonlar: Tanım Kümesi, Fonksiyonlar ve Grafikleri, Çift-tek Fonksiyonlar, Simetri, Fonksiyonlarda İşlemler (Toplamı, Farkı, Çarpımı, Bölümü ve Katları), Bileşke Fonksiyonlar, Parçalı Fonksiyonlar, Polinomlar ve Rasyonel Fonksiyonlar, Trigonometrik Fonksiyonlar.	</td><td id="prep-4-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 1)</td></tr>
+<tr>
+<td style="text-align:center;">5</td><td id="subject-5-tr"   class="edit" style="text-align:left;">Limit ve Süreklilik: Bir Fonksiyonun Limiti ve Limit Kuralları, Sandviç (Sıkıştırma) Teoremi, Limitin Kesin Tanımı, Tek Taraflı Limitler, Sonsuzluğu İçeren Limitler, Sonsuz limitler</td><td id="prep-5-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 2)</td></tr>
+<tr>
+<td style="text-align:center;">6</td><td id="subject-6-tr"   class="edit" style="text-align:left;">Süreklilik: Bir noktada süreklilik, Sürekli Fonksiyonlar, Ara Değer Teoremi, Süreksizlik Çeşitleri. Türev: Teğet ve Normal Doğrular, Bir Noktada Türev, Bir Fonksiyon Olarak Türev, Tek Taraflı Türevler	</td><td id="prep-6-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 3)</td></tr>
+<tr>
+<td style="text-align:center;">7</td><td id="subject-7-tr"   class="edit" style="text-align:left;">Bir Aralık Üzerinde Türev, Türev Kuralları, Yüksek Mertebeden Türevler, Trigonometrik Fonksiyonların Türevleri, Zincir Kuralı, Kapalı Fonksiyonlarda Türev, Lineerleştirme ve Diferansiyeller, Artan-Azalan fonksiyonlar	</td><td id="prep-7-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 3)</td></tr>
+<tr>
+<td style="text-align:center;">8</td><td id="subject-8-tr"   class="edit" style="text-align:left;">Ara Sınav 1</td><td id="prep-8-tr" class="edit" style="text-align:left;"></td></tr>
+<tr>
+<td style="text-align:center;">9</td><td id="subject-9-tr"   class="edit" style="text-align:left;">Transandant fonksiyonlar: Ters Fonksiyonlar ve Türevleri, Üstel ve Logaritmik Fonksiyonların Özellikleri ve Türevleri, Logaritmik Türev Alma</td><td id="prep-9-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 7)</td></tr>
+<tr>
+<td style="text-align:center;">10</td><td id="subject-10-tr"   class="edit" style="text-align:left;"> Ters Trigonometrik Fonksiyonlar ve Türevleri, Hiperbolik ve Ters Hiperbolik Fonksiyonlar ve Türevleri		</td><td id="prep-10-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 7)</td></tr>
+<tr>
+<td style="text-align:center;">11</td><td id="subject-11-tr"   class="edit" style="text-align:left;">Belirsizlikler ve L’Hopital Kuralı, Fonksiyonların ekstremum değerleri, Kritik noktalar,</td><td id="prep-11-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 7)</td></tr>
+<tr>
+<td style="text-align:center;">12</td><td id="subject-12-tr"   class="edit" style="text-align:left;">Ara Sınav 2,Rolle Teoremi, Ortalama Değer Teoremi</td><td id="prep-12-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 4)</td></tr>
+<tr>
+<td style="text-align:center;">13</td><td id="subject-13-tr"   class="edit" style="text-align:left;">Yerel Ekstremumlar için Birinci Türev Testi, Konkavlık, Konkavlık için İkinci Türev Testi, Büküm Noktaları, Yerel Ekstremum için İkinci Türev Testi  </td><td id="prep-13-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 4)</td></tr>
+<tr>
+<td style="text-align:center;">14</td><td id="subject-14-tr"   class="edit" style="text-align:left;">Grafiklerin Asimptotları, Eğri çizimi</td><td id="prep-14-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 4)</td></tr>
+<tr>
+<td style="text-align:center;">15</td><td id="subject-15-tr"   class="edit" style="text-align:left;">Eğri çizimi</td><td id="prep-15-tr" class="edit" style="text-align:left;">Ders Kitabı 1 (Bölüm 4)</td></tr>
+<tr>
+<td style="text-align:center;">16</td><td id="subject-16-tr"   class="edit" style="text-align:left;">Final</td><td id="prep-16-tr" class="edit" style="text-align:left;"></td></tr>
+</table></div>
+
+
+
+
+<div class="divcontainer"><h2 class="collapsableDiv">Değerlendirme Sistemi</h2>
+<table id="evaluation"><tr><th style="text-align:left; width: 62%;">Etkinlikler</th><th style="text-align:center;">Sayı</th><th style="text-align:center;">Katkı Payı</th></tr><tr>
+<td>Devam/Katılım</td><td id="num-1" class="edit" style="text-align:center;"></td><td id="per-1" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Laboratuar</td><td id="num-2" class="edit" style="text-align:center;"></td><td id="per-2" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Uygulama</td><td id="num-3" class="edit" style="text-align:center;"></td><td id="per-3" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Arazi Çalışması</td><td id="num-4" class="edit" style="text-align:center;"></td><td id="per-4" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Derse Özgü Staj</td><td id="num-5" class="edit" style="text-align:center;"></td><td id="per-5" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Küçük Sınavlar/Stüdyo Kritiği</td><td id="num-6" class="edit" style="text-align:center;"></td><td id="per-6" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Ödev</td><td id="num-7" class="edit" style="text-align:center;"></td><td id="per-7" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Sunum/Jüri</td><td id="num-8" class="edit" style="text-align:center;"></td><td id="per-8" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Projeler</td><td id="num-9" class="edit" style="text-align:center;"></td><td id="per-9" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Seminer/Workshop</td><td id="num-10" class="edit" style="text-align:center;"></td><td id="per-10" class="edit" style="text-align:center;"></td></tr>
+<tr>
+<td>Ara Sınavlar</td><td id="num-11" class="edit" style="text-align:center;">2</td><td id="per-11" class="edit" style="text-align:center;">60</td></tr>
+<tr>
+<td>Final</td><td id="num-12" class="edit" style="text-align:center;">1</td><td id="per-12" class="edit" style="text-align:center;">40</td></tr>
+<tr><td colspan="2" style="text-align:right; font-weight: bold;">Dönem İçi Çalışmaların Başarı Notuna Katkısı</td><td id="percentage" style="text-align:center;"></td></tr><tr><td colspan="2" style="text-align:right; font-weight: bold;">Final Sınavının Başarı Notuna Katkısı</td><td id="final" style="text-align:center;"></td></tr><tr><td colspan="2" style="text-align:right; font-weight: bold;">TOPLAM</td><td style="text-align:center;">100</td></tr></table></div>
+
+
+
+
+
+<div class="divcontainer"><h2 class="collapsableDiv">AKTS İşyükü Tablosu</h2>
+<table id="ects"><tr><th style="text-align:left;">Etkinlikler</th><th style="text-align:center">Sayı</th><th style="text-align:center;">Süresi (Saat)</th><th style="text-align:center;">Toplam İşyükü</th></tr><tr>
+<td>Ders Saati</td><td id="num-1" class="edit" style="text-align:center">14</td><td id="hou-1" class="edit" style="text-align:center">2</td><td id="total-1" style="text-align:center"></td></tr>
+<tr>
+<td>Laboratuar</td><td id="num-2" class="edit" style="text-align:center"></td><td id="hou-2" class="edit" style="text-align:center"></td><td id="total-2" style="text-align:center"></td></tr>
+<tr>
+<td>Uygulama</td><td id="num-3" class="edit" style="text-align:center">14</td><td id="hou-3" class="edit" style="text-align:center">2</td><td id="total-3" style="text-align:center"></td></tr>
+<tr>
+<td>Arazi Çalışması</td><td id="num-4" class="edit" style="text-align:center"></td><td id="hou-4" class="edit" style="text-align:center"></td><td id="total-4" style="text-align:center"></td></tr>
+<tr>
+<td>Sınıf Dışı Ders Çalışması</td><td id="num-5" class="edit" style="text-align:center">14</td><td id="hou-5" class="edit" style="text-align:center">3</td><td id="total-5" style="text-align:center"></td></tr>
+<tr>
+<td>Derse Özgü Staj</td><td id="num-6" class="edit" style="text-align:center"></td><td id="hou-6" class="edit" style="text-align:center"></td><td id="total-6" style="text-align:center"></td></tr>
+<tr>
+<td>Ödev</td><td id="num-7" class="edit" style="text-align:center"></td><td id="hou-7" class="edit" style="text-align:center"></td><td id="total-7" style="text-align:center"></td></tr>
+<tr>
+<td>Küçük Sınavlar/Stüdyo Kritiği</td><td id="num-8" class="edit" style="text-align:center"></td><td id="hou-8" class="edit" style="text-align:center"></td><td id="total-8" style="text-align:center"></td></tr>
+<tr>
+<td>Projeler</td><td id="num-9" class="edit" style="text-align:center"></td><td id="hou-9" class="edit" style="text-align:center"></td><td id="total-9" style="text-align:center"></td></tr>
+<tr>
+<td>Sunum / Seminer</td><td id="num-10" class="edit" style="text-align:center"></td><td id="hou-10" class="edit" style="text-align:center"></td><td id="total-10" style="text-align:center"></td></tr>
+<tr>
+<td>Ara Sınavlar (Sınav Süresi + Sınav Hazırlık Süresi)</td><td id="num-11" class="edit" style="text-align:center">2</td><td id="hou-11" class="edit" style="text-align:center">15</td><td id="total-11" style="text-align:center"></td></tr>
+<tr>
+<td>Final (Sınav Süresi + Sınav Hazırlık Süresi)</td><td id="num-12" class="edit" style="text-align:center">1</td><td id="hou-12" class="edit" style="text-align:center">15</td><td id="total-12" style="text-align:center"></td></tr>
+<tr><td colspan="3" style="text-align:right; font-weight: bold;">Toplam İşyükü :</td><td id="total_workload" style="text-align:center"></td></tr><tr><td colspan="3" style="text-align:right; font-weight: bold;">Toplam İşyükü / 30(s) :</td><td id="brut_ects" style="text-align:center"></td></tr><tr><td colspan="3" style="text-align:right; font-weight: bold;">AKTS Kredisi :</td><td id="net_ects" style="text-align:center;"></td></tr></table></div>
+
+<table class="detail-view" id="coursegrid"><tr class="textcontent odd"><th>Diğer Notlar</th><td>Yok</td></tr>
+</table>		</div><!-- content -->
+	</div><!-- span-18 -->
+</div> <!-- container -->
+
+
+    </div><!-- inner_wrapper -->
+
+</div><!-- page -->
+
+<div id="footer">
+    <div id="footer-wrapper">
+
+        <div id="logo-ytu-footer">
+            <img src="images/designV2/logo_ytu_footer.png" alt="" />        </div>
+
+        <div id="footertext">
+            Copyright &copy; 2026 by <a href="http://www.enfo.yildiz.edu.tr/"
+                                                            target="_blank">Enformatik Bölümü</a>,
+            <a href="http://www.yildiz.edu.tr/"
+               target="_blank">Yıldız Teknik Üniversitesi </a>
+            <br/>
+            Tüm Hakları Saklıdır.<br/>
+        </div>
+
+        <div id="logo-bologna-footer">
+            <img src="images/designV2/logo_bologna_footer.png" alt="" />        </div>
+    </div>
+</div><!-- footer -->
+<script type="text/javascript">
+/*<![CDATA[*/
+jQuery(function($) {
+CalculatePercentage();
+
+calculateECTSworkload();
+
+jQuery('body').delegate('#_lang','change',function(){jQuery.yii.submitForm(this,'',{});return false;});
+
+$(".collapsableDiv").click(function (){
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    if (content.style.display !== "none") {
+        content.style.display = "none";
+    } else {
+        content.removeAttribute('style');
+    }
+});
+
+$(".collapsableDiv").each(function (){
+    this.classList.toggle("active");
+    var content = this.nextElementSibling;
+    this.innerHTML += '<img style="width:25px; margin-left:10px; margin-bottom: -5px;" src="images/designV2/arrow-down.png" alt="">';
+    content.style.display = "none";
+});
+});
+/*]]>*/
+</script>
+</body>
+</html>
+
+
+

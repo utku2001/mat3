@@ -1,0 +1,221 @@
+(() => {
+  const R = String.raw;
+  window.MAT1_CRITICAL_FIRST = [
+    {
+      id: 'numbers',
+      takeaway: 'Aralık uçlarını eşitlik koşuluyla, kompleks sayının açısını bulunduğu bölgeyle belirle.',
+      points: [
+        {
+          title: 'Aralık ve işaret',
+          body: 'Eşitsizlikte sınır değerini yerine koy. Koşulu sağlıyorsa kapalı uç kullan. İşareti bilinmeyen bir ifadeyle çarpmadan önce işaretini incele. Negatif sayıyla çarpmak eşitsizliğin yönünü ters çevirir.',
+          formula: R`a\le x<b\iff x\in[a,b)`,
+          section: 0
+        },
+        {
+          title: 'Mutlak değeri uzaklık olarak oku',
+          body: 'Pozitif r için küçük olma koşulu a’nın çevresinde bir aralık, büyük olma koşulu iki dış aralık verir. Eşitliğe izin veren eşitsizlikte sınır noktalarını da al.',
+          formula: R`\begin{gathered}|x-a|<r\iff a-r<x<a+r\\ |x-a|>r\iff x<a-r\ \text{veya}\ x>a+r\end{gathered}`,
+          section: 1
+        },
+        {
+          title: 'Kompleks bölmede eşlenik kullan',
+          body: 'Çarpımı açarken i² yerine −1 yaz. Bölmede payı ve paydayı paydanın eşleniğiyle çarp. Oluşan reel paydayı hem reel hem sanal terime böl.',
+          formula: R`i^2=-1,\quad \overline{a+bi}=a-bi,\quad z\bar z=|z|^2`,
+          section: 2
+        },
+        {
+          title: 'Kutupsal biçimde bölgeyi kontrol et',
+          body: 'Modülü orijine uzaklıktan bul. Açıyı seçerken reel ve sanal kısımların işaretlerini birlikte kullan. Sonucu kosinüs ve sinüs bileşenlerine dönerek doğrula.',
+          formula: R`z=r(\cos\theta+i\sin\theta),\quad r=\sqrt{a^2+b^2}`,
+          section: 3
+        }
+      ],
+      trap: 'Karekökten kareyi çıkarırken √(x²)=|x| yaz. Kompleks düzlemde z=0 için bir argüman seçme.'
+    },
+    {
+      id: 'sequences',
+      takeaway: 'Yakınsaklık için dizinin sonlu bir sayıya yaklaştığını göster. Özyinelemeli dizide limit denklemini yakınsaklığı kurduktan sonra yaz.',
+      points: [
+        {
+          title: 'Yakınsaklığın ε–N ölçütü',
+          body: 'Her pozitif hata payı ε için öyle bir N seç ki N’den sonraki bütün terimler L’ye ε’dan daha yakın olsun. Kanıtta |aₙ−L|<ε eşitsizliğini sağlayacak bir indis eşiği bul.',
+          formula: R`\begin{gathered}a_n\to L\iff \forall\varepsilon>0\ \exists N\in\mathbb N\\ n>N\ \Rightarrow\ |a_n-L|<\varepsilon\end{gathered}`,
+          section: 2
+        },
+        {
+          title: 'Monotonluğu ve sınırı ayrı incele',
+          body: 'Ardışık terimlerin farkına bak. Terimler pozitifse oranı 1 ile de kıyaslayabilirsin. Azalmayan dizide üst sınır, artmayan dizide alt sınır aramak yakınsaklık kanıtı için yeterlidir.',
+          formula: R`a_{n+1}-a_n\ge0\ \Rightarrow\ (a_n)\text{ azalmayan}`,
+          section: 1
+        },
+        {
+          title: 'Limitte baskın terim ve sıkıştırma',
+          body: 'Rasyonel dizide pay ve paydayı paydanın en büyük n kuvvetine böl. Sinüs gibi sınırlı bir çarpanı sıfıra giden bir terimle çarparken mutlak değere bir üst sınır bul.',
+          formula: R`|b_n|\le M,\quad a_n\to0\ \Rightarrow\ |a_nb_n|\le M|a_n|\to0`,
+          section: 3
+        },
+        {
+          title: 'Özyinelemeli dizinin limitini seç',
+          body: 'Önce monotonluk ve uygun sınırla yakınsaklığı kanıtla. Geçiş fonksiyonu limit noktasında sürekliyse bağıntıda limite geç. Birden çok aday çıkarsa dizinin sınırlarını kullan.',
+          formula: R`a_{n+1}=F(a_n),\quad a_n\to L\quad\Longrightarrow\quad L=F(L)\quad(F\text{, }L\text{’de sürekli})`,
+          section: 3
+        }
+      ],
+      trap: '(−1)ⁿ sınırlıdır ama tek ve çift indislerde farklı değerlere gider. Sınırlılığın yanında yakınsaklık için bir gerekçe daha gerekir.'
+    },
+    {
+      id: 'functions',
+      takeaway: 'Önce hangi girdilerin izinli olduğunu belirle. İşlem yaptığında başlangıçtaki kısıtları da taşı.',
+      points: [
+        {
+          title: 'Tanım kümesini kısıtların kesişiminden bul',
+          body: 'Paydaların sıfır olduğu değerleri çıkar. Çift dereceli kökün içini sıfır veya pozitif al. Kök paydadaysa içi pozitif olmalı. Görüntü kümesi için fonksiyonun gerçekten alabildiği çıktılara bak.',
+          formula: R`D_{\sqrt{u}/v}=\{x\in D_u\cap D_v:\ u(x)\ge0,\ v(x)\ne0\}`,
+          section: 0
+        },
+        {
+          title: 'Bileşkede iç fonksiyondan başla',
+          body: 'Önce g’nin izin verdiği x değerlerini bul. Ardından g(x) çıktısının f’nin tanım kümesine girdiğini kontrol et. Toplam ve çarpım için ortak tanım kümesini kullan. Bölümde ikinci fonksiyonun sıfırlarını da çıkar.',
+          formula: R`(f\circ g)(x)=f(g(x)),\quad D_{f\circ g}=\{x\in D_g:\ g(x)\in D_f\}`,
+          section: 1
+        },
+        {
+          title: 'Simetri ve kaydırma',
+          body: 'Tek veya çift oluşu incelemeden önce tanım kümesinin sıfıra göre simetrik olduğunu kontrol et. Çift fonksiyonda y ekseni, tek fonksiyonda orijin simetrisi vardır. f(x−h)+k grafiği h birim yatay ve k birim düşey öteler.',
+          formula: R`f(-x)=f(x)\ \text{çift},\qquad f(-x)=-f(x)\ \text{tek}`,
+          section: 2
+        },
+        {
+          title: 'Parçalı ve trigonometrik grafiği oku',
+          body: 'Her formülü yalnız kendi aralığında çiz. Eşitliği içeren uçta dolu nokta kullan. Trigonometrik grafikte katsayı büyüdükçe yatay periyot kısalır. Tanjantın periyodu sinüs ve kosinüsün yarısıdır.',
+          formula: R`T_{\sin(bx)}=T_{\cos(bx)}=\frac{2\pi}{|b|},\quad T_{\tan(bx)}=\frac{\pi}{|b|}\quad(b\ne0)`,
+          section: 3
+        }
+      ],
+      trap: 'Sadeleşen bir çarpanın sıfır olduğu x değerini tanım kümesine geri ekleme. Örneğin (x²−1)/(x−1) için x=1 dışarıda kalır.'
+    },
+    {
+      id: 'limits',
+      takeaway: 'Limitte önce yaklaşım yönünü ve ifadenin biçimini belirle. Bunlar hangi yöntemin işe yarayacağını gösterir.',
+      points: [
+        {
+          title: 'İki taraflı limitte iki yönü kontrol et',
+          body: 'Parçalı ifadede her tarafta o aralığa ait formülü kullan. Mutlak değerin içinin işaretini sağda ve solda ayrı belirle. Sonlu iki taraflı limit için iki tek taraflı limit aynı değerde buluşur.',
+          formula: R`\lim_{x\to a}f(x)=L\iff \lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=L`,
+          section: 0
+        },
+        {
+          title: '0/0 görünümünde yöntemi seç',
+          body: 'Polinomları çarpanlarına ayır. Köklü farkta eşlenikle genişlet. Trigonometrik ifadede açıyı radyan alıp sin u/u biçimini ara. Salınan kısmı sıfıra giden iki sınır arasında tutabiliyorsan sıkıştırmayı kullan.',
+          formula: R`\begin{gathered}\lim_{u\to0}\frac{\sin u}{u}=1\\ g(x)\le f(x)\le h(x),\quad g(x),h(x)\to L\ \Rightarrow\ f(x)\to L\end{gathered}`,
+          section: 1
+        },
+        {
+          title: 'Sonsuzda büyüklük ve işaret',
+          body: 'Sonsuzda rasyonel ifadede payın derecesi küçükse limit 0, eşitse baş katsayıların oranıdır. Payın derecesi büyükse mutlak değer sınırsız büyür. İşareti baş terimlerden ve yaklaşım yönünden bul. Sonlu bir noktada payda sıfıra giderken pay sıfırdan uzak kalıyorsa sağ ve sol işaretleri ayrı izle.',
+          formula: R`\sqrt{x^2}=|x|=\begin{cases}x&x\ge0\\-x&x<0\end{cases}`,
+          section: 4
+        },
+        {
+          title: 'ε–δ kanıtında sınırı kur',
+          body: 'İstenen çıktı hatasını |f(x)−L| ile yaz. Girdi hatası |x−a| çarpanını ayır. Kalan çarpanı a’nın yakınında sabit bir üst sınırla tut ve δ’yı her iki koşulu sağlayacak kadar küçük seç.',
+          formula: R`\begin{gathered}|f(x)-L|\le M|x-a|\quad(|x-a|<r,\ r,M>0)\\ \delta=\min\{r,\varepsilon/M\}\end{gathered}`,
+          section: 3
+        }
+      ],
+      trap: 'x→−∞ iken √(x²) yerine −x yaz. Payda 0’a giderken işaretini görmeden +∞ veya −∞ seçme.'
+    },
+    {
+      id: 'continuity',
+      takeaway: 'İç noktada önce fonksiyon değerini bul, sonra iki tek taraflı limiti karşılaştır.',
+      points: [
+        {
+          title: 'Süreklilik denklemi',
+          body: 'Nokta değeri tanımlı olmalı. İç noktada sağ ve sol limitler sonlu ve eşit olmalı, ardından ortak limit nokta değerine eşit olmalı. Kapalı aralığın uçlarında aralığın içinden yaklaş.',
+          formula: R`\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=f(a)`,
+          section: 0
+        },
+        {
+          title: 'Süreksizliğin türünü seç',
+          body: 'İki tarafta ortak sonlu limit varken nokta değeri eksik veya farklıysa süreksizlik giderilebilirdir. Sonlu tek taraflı limitler farklıysa sıçrama vardır. Taraflardan biri sınırsız büyüyorsa sonsuz süreksizlik görülür.',
+          section: 1
+        },
+        {
+          title: 'Parçalı fonksiyonda önce değer, sonra eğim',
+          body: 'Parametreli bir birleşimde önce iki dalı aynı noktada buluştur. Soru türevlenebilirlik de istiyorsa bu kez iki tek taraflı fark oranını karşılaştır. Eğimlerin eşit ve sonlu olması gerekir.',
+          formula: R`\begin{gathered}\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)=f(a)\\ f'_-(a)=f'_+(a)\end{gathered}`,
+          section: 4
+        },
+        {
+          title: 'Ara Değer Teoremi ile kökü aralıkta tut',
+          body: 'Fonksiyon kapalı aralıkta sürekli ve uç değerleri zıt işaretliyse açık aralıkta en az bir kök vardır. Kökün tekliği istenirse kesin monotonluk gibi ek bir gerekçe göster.',
+          formula: R`\begin{gathered}f\text{, }[a,b]\text{ üzerinde sürekli},\quad f(a)f(b)<0\\ \Longrightarrow\quad \exists\,c\in(a,b)\ \text{ile}\ f(c)=0\end{gathered}`,
+          section: 3
+        }
+      ],
+      trap: 'İşaret değişimi gördüğünde önce aralığın tamamında sürekliliği kontrol et. Arada tanımsız bir nokta varsa Ara Değer Teoremini doğrudan uygulama.'
+    },
+    {
+      id: 'derivative-basics',
+      takeaway: 'Türev, fark oranının limitidir. Bir noktadaki eğimi teğet, normal ve doğrusal yaklaşım için kullan.',
+      points: [
+        {
+          title: 'Fark oranını kur',
+          body: 'Başlangıç noktası a için f(a+h)−f(a) farkını aç. h sıfırdan farklıyken sadeleştir, sonra h’yi sıfıra yaklaştır. Elde edilen sonlu limit teğetin eğimidir.',
+          formula: R`f'(a)=\lim_{h\to0}\frac{f(a+h)-f(a)}h`,
+          section: 0
+        },
+        {
+          title: 'Köşede tek taraflı türevleri karşılaştır',
+          body: 'Bir iç noktada sağ ve sol fark oranları aynı sonlu değere yaklaşırsa türev vardır. Türevlenebilirlik sürekliliği de sağlar. |x| grafiğinde sıfırdaki iki farklı eğim bu ayrımı gösterir.',
+          formula: R`(|x|)'_-(0)=-1,\qquad (|x|)'_+(0)=1`,
+          section: 1
+        },
+        {
+          title: 'Teğet ve normal denklemleri',
+          body: 'İki doğru da (a,f(a)) noktasından geçer. Teğetin eğimi m=f′(a) ise normalin eğimi −1/m olur. m=0 durumunda teğet yatay, normal x=a doğrusu boyunca düşeydir.',
+          formula: R`\begin{gathered}y-f(a)=m(x-a)\\ y-f(a)=-\frac{x-a}{m}\quad(m\ne0)\end{gathered}`,
+          section: 2
+        },
+        {
+          title: 'Yakın değeri lineerleştir',
+          body: 'Hedefe yakın ve hesabı kolay bir a seç. Başlangıç değerine, türev ile girdi değişiminin çarpımını ekle. Diferansiyel dy çıktıdaki değişimin birinci mertebeden yaklaşımıdır.',
+          formula: R`f(a+\Delta x)\approx f(a)+f'(a)\Delta x,\quad dy=f'(a)\,dx`,
+          section: 3
+        }
+      ],
+      trap: 'Türev tanımında payı ve paydayı sadeleştirmeden h=0 yazma. Normalde −1/m kullanmadan önce m’nin sıfır olup olmadığına bak.'
+    },
+    {
+      id: 'derivative-rules',
+      takeaway: 'İfadenin dış yapısı kuralı seçtirir. İç fonksiyonların ve kapalı denklemde y’nin türevini ayrıca hesaba kat.',
+      points: [
+        {
+          title: 'Kuvvet kuralı ve yüksek mertebe',
+          body: 'Toplamı terimlerine ayır, sabit katsayıyı dışarı al ve sabit terimi sıfırla. İkinci ve daha yüksek mertebeler için elde ettiğin türevi yeniden türevle.',
+          formula: R`(x^n)'=nx^{n-1}\quad(n=1,2,\ldots),\qquad f''=(f')'`,
+          section: 0
+        },
+        {
+          title: 'Çarpım ve bölümde her iki terimi taşı',
+          body: 'Çarpımda her terimde yalnız bir çarpanı türevle ve iki katkıyı topla. Bölümde payın türeviyle başla, paydanın türeviyle gelen terimi çıkar. Son paydada ilk paydanın karesi bulunur.',
+          formula: R`\begin{gathered}(uv)'=u'v+uv'\\ (u/v)'=\frac{u'v-uv'}{v^2}\quad(v\ne0)\end{gathered}`,
+          section: 1
+        },
+        {
+          title: 'Trigonometrik zinciri dıştan içe aç',
+          body: 'Dış fonksiyonu türevlerken iç ifadeyi yerinde tut. Ardından iç ifadeyi türevleyip çarp. Birden çok katman varsa aynı adımı her katmana uygula.',
+          formula: R`\begin{gathered}(\sin u)'=\cos u\,u',\quad(\cos u)'=-\sin u\,u'\\(\tan u)'=\sec^2u\,u'\end{gathered}`,
+          section: 2
+        },
+        {
+          title: 'Kapalı denklemde y’yi fonksiyon olarak ele al',
+          body: 'Her iki tarafı x’e göre türevle. y içeren terimlerde zincir kuralıyla y′ gelir. y′ terimlerini topla ve katsayısı sıfır değilse böl. İkinci türev için sonucu yeniden türevlerken y bağımlılığını sürdür.',
+          formula: R`x^2+y^2=c\ \Rightarrow\ 2x+2yy'=0\ \Rightarrow\ y'=-x/y\quad(y\ne0)`,
+          section: 4
+        }
+      ],
+      trap: 'y²’yi x’e göre türevlerken 2yy′ yaz. Örneğin xy’nin türevi için de çarpım kuralından y+xy′ gelir.'
+    }
+  ];
+})();

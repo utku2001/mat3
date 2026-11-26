@@ -1,0 +1,286 @@
+{
+  "createdOn": "2026-11-09",
+  "course": "MAT1001",
+  "planningModel": "gemini-4-argon-medium",
+  "reviewedBy": "Codex",
+  "scheduleType": "Relative sessions; exact exam dates unknown",
+  "sessionsPerWeek": 5,
+  "regularSessionMinutes": {
+    "min": 60,
+    "max": 90
+  },
+  "mockExamMinutes": {
+    "min": 90,
+    "max": 120
+  },
+  "scopeNote": "Sınav kapsam eşleştirmesi çalışma önerisidir. 12. hafta Rolle/ODT kapsamı belirsiz; güncel şube duyurusu esastır.",
+  "phases": [
+    {
+      "title": "1. vize — 15 oturum",
+      "sessions": [
+        {
+          "session": 1,
+          "objective": "Reel sayılar, aralıklar, mutlak değer; kompleks dört işlem ve eşlenik",
+          "sources": "K1 + ders kitabı",
+          "practiceTarget": "12–15 kısa soru"
+        },
+        {
+          "session": 2,
+          "objective": "Dizinin genel terimi, monotonluk ve sınırlılık",
+          "sources": "K2",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 3,
+          "objective": "Dizi limiti, yakınsaklık, sıkıştırma; ders notundaki düzeye göre özyineleme",
+          "sources": "K2",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 4,
+          "objective": "Fonksiyonun tanım/görüntü kümesi, tek-çiftlik",
+          "sources": "K3",
+          "practiceTarget": "12–15 soru"
+        },
+        {
+          "session": 5,
+          "objective": "Bileşke, parçalı grafik, trigonometri tekrarı",
+          "sources": "K3 + ders kitabı",
+          "practiceTarget": "10 soru + 3 grafik"
+        },
+        {
+          "session": 6,
+          "objective": "Cebirsel ve trigonometrik limit; çarpanlara ayırma ve eşlenik",
+          "sources": "K4",
+          "practiceTarget": "15–20 kısa soru"
+        },
+        {
+          "session": 7,
+          "objective": "Sağ-sol limit, sonsuzda limit, sıkıştırma ve epsilon-delta tanımı",
+          "sources": "K4",
+          "practiceTarget": "8 hesap + 2 gerekçelendirme"
+        },
+        {
+          "session": 8,
+          "objective": "Süreklilik, süreksizlik türleri, parametre belirleme ve Ara Değer Teoremi",
+          "sources": "K5",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 9,
+          "objective": "Tanımdan türev, sağ-sol türev; teğet ve normal",
+          "sources": "K6, K7",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 10,
+          "objective": "Çarpım, bölüm, trigonometrik türev ve zincir kuralı",
+          "sources": "K6",
+          "practiceTarget": "15–20 kısa soru"
+        },
+        {
+          "session": 11,
+          "objective": "Kapalı türev ve yüksek mertebeden türev",
+          "sources": "K6",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 12,
+          "objective": "Lineerleştirme, diferansiyel ve artan-azalan aralıklar",
+          "sources": "K7",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 13,
+          "objective": "Önceki yanlışları çözüme bakmadan yeniden çöz; zayıf iki konuyu onar",
+          "sources": "Hata günlüğü",
+          "practiceTarget": "12–20 seçilmiş soru"
+        },
+        {
+          "session": 14,
+          "objective": "İlk süreli deneme; farklı konu başlıklarından seçki",
+          "sources": "K1–K7, K11",
+          "practiceTarget": "6–7 klasik soru"
+        },
+        {
+          "session": 15,
+          "objective": "Deneme yanlışlarını düzelt; kısa ikinci deneme ve tanım tekrarı",
+          "sources": "Hata günlüğü",
+          "practiceTarget": "4–6 soru + analiz"
+        }
+      ]
+    },
+    {
+      "title": "2. vize — 12 oturum",
+      "sessions": [
+        {
+          "session": 1,
+          "objective": "Ters fonksiyon koşulları ve ters fonksiyonun türevi",
+          "sources": "K6 + ders kitabı",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 2,
+          "objective": "Üstel/logaritmik fonksiyonlar, özellikleri ve türevleri",
+          "sources": "K6 + ders kitabı",
+          "practiceTarget": "12–18 soru"
+        },
+        {
+          "session": 3,
+          "objective": "Logaritmik türev; değişken taban/üs ve tanım koşulları",
+          "sources": "K6",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 4,
+          "objective": "Ters trigonometrik fonksiyonlar ve türevler",
+          "sources": "K6 + ders kitabı",
+          "practiceTarget": "12–18 soru"
+        },
+        {
+          "session": 5,
+          "objective": "Hiperbolik/ters hiperbolik fonksiyonlar ve türevler",
+          "sources": "K8 + ders kitabı",
+          "practiceTarget": "12–18 soru"
+        },
+        {
+          "session": 6,
+          "objective": "L’Hôpital koşulları; 0/0 ve sonsuz/sonsuz belirsizlikleri",
+          "sources": "K7",
+          "practiceTarget": "12–20 soru"
+        },
+        {
+          "session": 7,
+          "objective": "Diğer belirsizlikleri uygun biçime dönüştür; üstel limitte logaritma",
+          "sources": "K7",
+          "practiceTarget": "10–18 soru"
+        },
+        {
+          "session": 8,
+          "objective": "Kritik noktalar ve kapalı aralıkta mutlak ekstremum; uç noktaları kontrol et",
+          "sources": "K7, K10",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 9,
+          "objective": "Rolle ve Ortalama Değer Teoremi; önce varsayımları kontrol et",
+          "sources": "K9",
+          "practiceTarget": "8–12 soru; kapsamı koşullu"
+        },
+        {
+          "session": 10,
+          "objective": "İlk vizeyle bağlantılı karma türev/limit; hata günlüğü",
+          "sources": "K4, K6, K7",
+          "practiceTarget": "12–18 soru"
+        },
+        {
+          "session": 11,
+          "objective": "Süreli deneme; işlenen konulardan dengeli seçki",
+          "sources": "K6–K11",
+          "practiceTarget": "6–7 klasik soru"
+        },
+        {
+          "session": 12,
+          "objective": "Yanlış analizi, kısa ikinci deneme, işaret ve tanım koşulu kontrolü",
+          "sources": "Hata günlüğü",
+          "practiceTarget": "4–6 soru + analiz"
+        }
+      ]
+    },
+    {
+      "title": "Final — 15 oturum",
+      "sessions": [
+        {
+          "session": 1,
+          "objective": "Rolle ve ODT'yi tekrar et; varsayım ve geometrik anlamı yaz",
+          "sources": "K9",
+          "practiceTarget": "8–12 soru"
+        },
+        {
+          "session": 2,
+          "objective": "Birinci türev testi, kritik noktalar ve yerel ekstremum",
+          "sources": "K10, K7",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 3,
+          "objective": "İkinci türev, konkavlık ve büküm; işaret değişimini kontrol et",
+          "sources": "K10",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 4,
+          "objective": "Düşey, yatay ve eğik asimptotlar; sağ-sol ve iki sonsuz yönünü ayır",
+          "sources": "K7 + ders kitabı",
+          "practiceTarget": "12–18 soru"
+        },
+        {
+          "session": 5,
+          "objective": "Polinom/rasyonel fonksiyonlarda tam grafik analizi",
+          "sources": "K7, K10",
+          "practiceTarget": "3–5 tam grafik"
+        },
+        {
+          "session": 6,
+          "objective": "Köklü/üstel/logaritmik fonksiyonlarda tam grafik analizi",
+          "sources": "K7, K10",
+          "practiceTarget": "3–5 tam grafik"
+        },
+        {
+          "session": 7,
+          "objective": "Türev grafiğinden fonksiyon davranışı; verilen koşula uygun taslak",
+          "sources": "K10",
+          "practiceTarget": "8–12 soru"
+        },
+        {
+          "session": 8,
+          "objective": "İlk vize eksikleri: kompleks, diziler, fonksiyon, limit-süreklilik",
+          "sources": "K1–K5",
+          "practiceTarget": "12–20 seçilmiş soru"
+        },
+        {
+          "session": 9,
+          "objective": "İlk vize eksikleri: zincir/kapalı türev, teğet ve lineer yaklaşım",
+          "sources": "K6, K7",
+          "practiceTarget": "12–18 soru"
+        },
+        {
+          "session": 10,
+          "objective": "İkinci vize eksikleri: transandant türevler ve L’Hôpital",
+          "sources": "K6–K8",
+          "practiceTarget": "12–20 soru"
+        },
+        {
+          "session": 11,
+          "objective": "Konular arası karma uygulama ve gerekçeli çözüm",
+          "sources": "K1–K11",
+          "practiceTarget": "10–15 soru"
+        },
+        {
+          "session": 12,
+          "objective": "İlk süreli final denemesi",
+          "sources": "Uygun kaynak seçkisi",
+          "practiceTarget": "7–8 klasik soru"
+        },
+        {
+          "session": 13,
+          "objective": "Deneme yanlışlarının analizi; eksik adımı yeniden yaz",
+          "sources": "Hata günlüğü",
+          "practiceTarget": "8–12 hedefli soru"
+        },
+        {
+          "session": 14,
+          "objective": "İkinci süreli deneme",
+          "sources": "Uygun kaynak seçkisi",
+          "practiceTarget": "7–8 klasik soru"
+        },
+        {
+          "session": 15,
+          "objective": "Son yanlışları düzelt; tanım/formül ve grafik şablonunu kapalı kitap yaz",
+          "sources": "Kısa notlar + günlük",
+          "practiceTarget": "4–6 kontrol sorusu"
+        }
+      ]
+    }
+  ]
+}

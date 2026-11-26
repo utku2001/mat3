@@ -1,0 +1,1907 @@
+/* MAT1001 haftalık ders planına göre sıralanmış YouTube bağlantıları. */
+window.MAT1_YOUTUBE_GUIDE = {
+  "checkedAt": "11 Kasım 2026",
+  "title": "MAT1 YouTube çalışma sırası",
+  "note": "Listedeki 115 videonun başlık ve kanal bilgileri kontrol edildi. Haftalar Bologna ders planına dayanır. Kesin sınav kapsamı için hocanın duyurusunu takip et.",
+  "studyMethod": "Bir konu grubunda anlatım videolarını sırayla izle. Soru çözümünden önce videoyu durdurup kendin dene. Grubun sonundaki görevle konuyu tamamla.",
+  "phases": [
+    {
+      "id": "vize1",
+      "title": "1. vize",
+      "description": "1–7. haftaların konularını sayı kümelerinden tek değişkenli türeve doğru çalış.",
+      "groups": [
+        {
+          "id": "baslangic",
+          "title": "Reel sayılar, aralıklar ve mutlak değer",
+          "moduleId": "numbers",
+          "task": "−2 ≤ x < 3 ve |x−1| < 2 eşitsizliklerini aralık gösterimiyle yaz.",
+          "note": "",
+          "videos": [
+            {
+              "id": "jDZAAWzEH4k",
+              "title": "Calculus öncesi gereken lise bilgileri",
+              "sourceTitle": "▶ Calculus Dersinde Lise Yıllarından Bilinmesi Gereken Konular YouTube · BUders ▶ video İzle",
+              "url": "https://youtu.be/jDZAAWzEH4k",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculusa_giris.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": true,
+              "checkKey": "yt-jDZAAWzEH4k",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Calculus Dersinde Lise Yıllarından Bilinmesi Gereken Konular (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "oUzcDg8VKBs",
+              "title": "Reel sayılar ve sayı kümeleri",
+              "sourceTitle": "Reel sayılar ve sayı kümeleri",
+              "url": "https://www.youtube.com/watch?v=oUzcDg8VKBs",
+              "sourceUrl": "https://www.youtube.com/watch?v=oUzcDg8VKBs",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-oUzcDg8VKBs",
+              "channel": "Yaşar Hoca MathMan",
+              "youtubeTitle": "Sayı Kümeleri I YKS 2027 Sıfırmatik TYT Matematik Kampı I 1. Gün",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "KQYbiT_ZUJI",
+              "title": "Aralık gösterimi",
+              "sourceTitle": "Aralık gösterimi",
+              "url": "https://www.youtube.com/watch?v=KQYbiT_ZUJI",
+              "sourceUrl": "https://www.buders.com/altsayfa/kumeler.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-KQYbiT_ZUJI",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Kümeler : Aralık Kavramı Nedir?",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "piOrV491NAg",
+              "title": "Mutlak değer ve uzaklık",
+              "sourceTitle": "Mutlak değer ve uzaklık",
+              "url": "https://www.youtube.com/watch?v=piOrV491NAg",
+              "sourceUrl": "https://www.buders.com/altsayfa/mutlak_deger.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-piOrV491NAg",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Mutlak Değer : Mutlak Değer ile Uzaklık İlişkisi",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "yZ32AAYhQvw",
+              "title": "Mutlak değerli eşitsizlikler",
+              "sourceTitle": "Mutlak değerli eşitsizlikler",
+              "url": "https://www.youtube.com/watch?v=yZ32AAYhQvw",
+              "sourceUrl": "https://www.buders.com/altsayfa/mutlak_deger.html",
+              "kind": "anlatım",
+              "optional": true,
+              "checkKey": "yt-yZ32AAYhQvw",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Mutlak Değer : Mutlak Değerli Eşitsizlikler",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            1
+          ]
+        },
+        {
+          "id": "kompleks",
+          "title": "Kompleks sayılar",
+          "moduleId": "numbers",
+          "task": "(3+2i)/(1−i) işlemini yap; eşleniği ve modülü bul. Sonra modüldeki soruları çöz.",
+          "note": "Kutupsal gösterim ve De Moivre videoları isteğe bağlı. Hocanın işlediği düzeye göre çalış.",
+          "videos": [
+            {
+              "id": "GYDEJ3j0twY",
+              "title": "Kompleks sayının tanımı",
+              "sourceTitle": "01 Karmaşık Sayı Nedir?Tanım · i² = −1 · ℂ kümesi ▶ İzle",
+              "url": "https://youtu.be/GYDEJ3j0twY",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-GYDEJ3j0twY",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Karmaşık Sayılar : Karmaşık Sayı Nedir?",
+              "metadataVerified": true
+            },
+            {
+              "id": "B2PaEXEyWcI",
+              "title": "i sayısının kuvvetleri",
+              "sourceTitle": "04 i Sanal Biriminin Üsleriiⁿ döngüsü · i¹=i, i²=−1, i³=−i, i⁴=1 ▶ İzle",
+              "url": "https://youtu.be/B2PaEXEyWcI",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-B2PaEXEyWcI",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Karmaşık Sayılar : i Sanal Biriminin Üsleri",
+              "metadataVerified": true
+            },
+            {
+              "id": "-OSxFGH_ikg",
+              "title": "Reel/sanal kısım ve eşlenik",
+              "sourceTitle": "06 Temel Bilgiler — Reel/Sanal Kısım, EşlenikRe(z) · Im(z) · z̄ = a − bi ▶ İzle",
+              "url": "https://youtu.be/-OSxFGH_ikg",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt--OSxFGH_ikg",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Karmaşık Sayılar : Karmaşık Sayılarda Temel Bilgiler (Reel-Sanal Kısım, Eşlenik)",
+              "metadataVerified": true
+            },
+            {
+              "id": "zkhRRo1j9kY",
+              "title": "Kompleks toplama ve çıkarma",
+              "sourceTitle": "Kompleks toplama ve çıkarma",
+              "url": "https://www.youtube.com/watch?v=zkhRRo1j9kY",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-zkhRRo1j9kY",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Karmaşık Sayılar : Karmaşık Sayılarda Toplama ve Çıkarma",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "t7unC_fE5_Y",
+              "title": "Kompleks çarpma",
+              "sourceTitle": "08 Çarpma(a+bi)(c+di) — i² = −1 kullanımı ▶ İzle",
+              "url": "https://youtu.be/t7unC_fE5_Y",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-t7unC_fE5_Y",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Karmaşık Sayılar : Karmaşık Sayılarda Çarpma",
+              "metadataVerified": true
+            },
+            {
+              "id": "K0Q_SoPLiHM",
+              "title": "Eşlenikle bölme",
+              "sourceTitle": "10 BölmeEşlenik ile çarparak payda reel yapma ▶ İzle",
+              "url": "https://youtu.be/K0Q_SoPLiHM",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-K0Q_SoPLiHM",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Karmaşık Sayılar : Karmaşık Sayılarda Bölme",
+              "metadataVerified": true
+            },
+            {
+              "id": "jed_yGRiMbI",
+              "title": "Kompleks sayının modülü",
+              "sourceTitle": "13 Modül (Mutlak Değer)|z| = √(a²+b²) · Modulus / Absolute Value ▶ İzle",
+              "url": "https://youtu.be/jed_yGRiMbI",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-jed_yGRiMbI",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Kompleks Analiz : Karmaşık Sayıların Modülü (Mutlak Değer) (Modulus or Absolute Value)",
+              "metadataVerified": true
+            },
+            {
+              "id": "BXQZoDwt7SA",
+              "title": "Kompleks sayının kutupsal gösterimi",
+              "sourceTitle": "Kompleks sayının kutupsal gösterimi",
+              "url": "https://www.youtube.com/watch?v=BXQZoDwt7SA",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "kind": "anlatım",
+              "optional": true,
+              "checkKey": "yt-BXQZoDwt7SA",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Kompleks Analiz : Karmaşık Sayıların Kutupsal Gösterimi (Polar Form)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "ZmKdc1yBWHQ",
+              "title": "De Moivre ile kuvvet hesabı",
+              "sourceTitle": "De Moivre ile kuvvet hesabı",
+              "url": "https://www.youtube.com/watch?v=ZmKdc1yBWHQ",
+              "sourceUrl": "https://www.buders.com/altsayfa/karmasik_sayilarin_cebri.html",
+              "kind": "anlatım",
+              "optional": true,
+              "checkKey": "yt-ZmKdc1yBWHQ",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Kompleks Analiz : Kutupsal Gösterimde Özellikler",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            1
+          ]
+        },
+        {
+          "id": "diziler",
+          "title": "Dizi tanımı, limit ve yakınsaklık",
+          "weeks": [
+            2
+          ],
+          "moduleId": "sequences",
+          "task": "Bir rasyonel dizinin limitini hesapla. (−1)ⁿ dizisinin yakınsak olup olmadığını gerekçelendir.",
+          "note": "Bologna 2. ve 3. haftaları aynı başlıkla verir. Bu iki grubun sırası çalışma önerisidir.",
+          "videos": [
+            {
+              "id": "z7UBx7_QIVU",
+              "title": "Dizi nedir?",
+              "sourceTitle": "01 Dizi (Sequence) Nedir? ▶ İzle",
+              "url": "https://youtu.be/z7UBx7_QIVU",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-z7UBx7_QIVU",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Dizi (Sequence) Nedir?",
+              "metadataVerified": true
+            },
+            {
+              "id": "sk3WLFTRswc",
+              "title": "Dizi limitini hesaplama",
+              "sourceTitle": "02 Dizilerin Limitini Bulma ▶ İzle",
+              "url": "https://youtu.be/sk3WLFTRswc",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-sk3WLFTRswc",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Dizilerin Limitini Bulma",
+              "metadataVerified": true
+            },
+            {
+              "id": "ZckR-hez4Fc",
+              "title": "Yakınsak ve ıraksak diziler",
+              "sourceTitle": "03 Dizilerin Yakınsak veya Iraksak Olup Olmadığını Belirleme ▶ İzle",
+              "url": "https://youtu.be/ZckR-hez4Fc",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-ZckR-hez4Fc",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Dizilerin Yakınsak veya Iraksak Olup Olmadığını Belirleme",
+              "metadataVerified": true
+            }
+          ]
+        },
+        {
+          "id": "diziler-monoton",
+          "title": "Monotonluk, sınırlılık ve özyineleme",
+          "weeks": [
+            3
+          ],
+          "moduleId": "sequences",
+          "task": "Bir dizinin monotonluğunu ve sınırlılığını göster. Özyinelemeli örnekte limit denklemini kurmadan önce yakınsaklığı gerekçelendir.",
+          "note": "",
+          "videos": [
+            {
+              "id": "XPBnZEhmErM",
+              "title": "Monotonluk",
+              "sourceTitle": "04 Artan, Azalan ve Monoton DizilerIncreasing, Decreasing and Monotonic Sequences ▶ İzle",
+              "url": "https://youtu.be/XPBnZEhmErM",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-XPBnZEhmErM",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Artan, Azalan ve Monoton Diziler (Increasing, Decreasing and Monotonic Sequences)",
+              "metadataVerified": true
+            },
+            {
+              "id": "Ll_8aPqUeco",
+              "title": "Sınırlılık",
+              "sourceTitle": "06 Sınırlı Diziler ve EBAS-EKÜSBounded Sequences and Supremum-Infimum ▶ İzle",
+              "url": "https://youtu.be/Ll_8aPqUeco",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-Ll_8aPqUeco",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Sınırlı Diziler ve EBAS-EKÜS (Bounded Sequences and Supremum-Infimum)",
+              "metadataVerified": true
+            },
+            {
+              "id": "7An-Md1oHME",
+              "title": "Monoton yakınsaklık",
+              "sourceTitle": "07 Monoton Yakınsak TeoremiMonotone Sequence Theorem ▶ İzle",
+              "url": "https://youtu.be/7An-Md1oHME",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-7An-Md1oHME",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Monoton Yakınsak Teoremi (Monotone Sequence Theorem)",
+              "metadataVerified": true
+            },
+            {
+              "id": "3HCbFQdpZrk",
+              "title": "Özyinelemeli dizi uygulaması",
+              "sourceTitle": "R1 Özyineli Dizilerin Limitini Bulma — Soru 1Limits of Recursive Sequences ▶ İzle",
+              "url": "https://youtu.be/3HCbFQdpZrk",
+              "sourceUrl": "https://buders.com/altsayfa/diziler_ve_seriler.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "yt-3HCbFQdpZrk",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-II : Özyineli Dizilerin Limitini Bulma Örnek Soru-1 (Limits of Recursive Sequences)",
+              "metadataVerified": true
+            }
+          ]
+        },
+        {
+          "id": "fonksiyonlar",
+          "title": "Fonksiyonlarda tanım, görüntü ve işlemler",
+          "weeks": [
+            4
+          ],
+          "moduleId": "functions",
+          "task": "İki fonksiyonun bölümünde paydanın sıfır olduğu noktaları çıkar. Bir bileşkenin tanım kümesini bul.",
+          "note": "",
+          "videos": [
+            {
+              "id": "0sP8iFGWR0Q",
+              "title": "Tanım kümesi",
+              "sourceTitle": "01 Fonksiyonlarda Tanım Kümesi Bulma Domain of a Function ▶ İzle",
+              "url": "https://youtu.be/0sP8iFGWR0Q",
+              "sourceUrl": "https://www.buders.com/altsayfa/tanim_ve_goruntu_kumesi_bulma.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "3-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Fonksiyonlarda Tanım Kümesi Bulma (Domain) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "1WhbC3aOMTw",
+              "title": "Görüntü kümesi",
+              "sourceTitle": "02 Fonksiyonlarda Görüntü Kümesi Bulma Range of a Function ▶ İzle",
+              "url": "https://youtu.be/1WhbC3aOMTw",
+              "sourceUrl": "https://www.buders.com/altsayfa/tanim_ve_goruntu_kumesi_bulma.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "3-1",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Fonksiyonlarda Görüntü Kümesi Bulma (Range) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "Bu3iAxEMo80",
+              "title": "Fonksiyonlarda toplama, çıkarma, çarpma ve bölme",
+              "sourceTitle": "Fonksiyonlarda toplama, çıkarma, çarpma ve bölme",
+              "url": "https://www.youtube.com/watch?v=Bu3iAxEMo80",
+              "sourceUrl": "https://www.buders.com/altsayfa/fonksiyonlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-Bu3iAxEMo80",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Fonksiyonlarda Dört İşlem",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "KwhbSDwJtZQ",
+              "title": "Bileşke fonksiyonun kurulması",
+              "sourceTitle": "Bileşke fonksiyonun kurulması",
+              "url": "https://www.youtube.com/watch?v=KwhbSDwJtZQ",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_fonksiyonlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-KwhbSDwJtZQ",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Bileşke Fonksiyon (Composition of Functions)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "Xzb3eqgjZbc",
+              "title": "Bileşkede tanım ve görüntü",
+              "sourceTitle": "10 Bileşke Fonksiyonlarda Tanım (Domain) ve Görüntü (Range) Kümesi ▶ İzle",
+              "url": "https://youtu.be/Xzb3eqgjZbc",
+              "sourceUrl": "https://www.buders.com/altsayfa/tanim_ve_goruntu_kumesi_bulma.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "3-9",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Bileşke Fonksiyonlarda Tanım (Domain) ve Görüntü (Range) Kümesi",
+              "metadataVerified": true
+            }
+          ]
+        },
+        {
+          "id": "fonksiyon-grafik",
+          "title": "Tek ve çift fonksiyonlar, simetri ve grafikler",
+          "weeks": [
+            4
+          ],
+          "moduleId": "functions",
+          "task": "Bir fonksiyonun tek veya çift olduğunu göster. Parçalı grafiğin uçlarını ve bir trigonometrik grafiğin periyodunu işaretle.",
+          "note": "",
+          "videos": [
+            {
+              "id": "A-3KwRnQ2EA",
+              "title": "Çift fonksiyon ve y ekseni simetrisi",
+              "sourceTitle": "Çift fonksiyon ve y ekseni simetrisi",
+              "url": "https://www.youtube.com/watch?v=A-3KwRnQ2EA",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_fonksiyonlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-A-3KwRnQ2EA",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Çift Fonksiyon (Even Function)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "xML8MVOGWNI",
+              "title": "Tek fonksiyon ve orijin simetrisi",
+              "sourceTitle": "Tek fonksiyon ve orijin simetrisi",
+              "url": "https://www.youtube.com/watch?v=xML8MVOGWNI",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_fonksiyonlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-xML8MVOGWNI",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Tek Fonksiyon (Odd Function)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "9kzsP4G7bU4",
+              "title": "Grafikte yatay ve düşey öteleme",
+              "sourceTitle": "Grafikte yatay ve düşey öteleme",
+              "url": "https://www.youtube.com/watch?v=9kzsP4G7bU4",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_fonksiyonlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-9kzsP4G7bU4",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Fonksiyonlarda Öteleme",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "aJqqnng3gE4",
+              "title": "Parçalı fonksiyon grafiği",
+              "sourceTitle": "01 Parçalı Fonksiyonların Grafiğini Çizme Graph of Piecewise Function ▶ İzle",
+              "url": "https://youtu.be/aJqqnng3gE4",
+              "sourceUrl": "https://www.buders.com/altsayfa/parcali_fonksiyon_grafigi_cizme.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "4-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Parçalı Fonksiyonların Grafiğini Çizme (Graph of Piecewise Function)",
+              "metadataVerified": true
+            },
+            {
+              "id": "LG9qIMcn6jE",
+              "title": "Polinom fonksiyonlarına giriş",
+              "sourceTitle": "Polinom fonksiyonlarına giriş",
+              "url": "https://www.youtube.com/watch?v=LG9qIMcn6jE",
+              "sourceUrl": "https://www.buders.com/altsayfa/polinomlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-LG9qIMcn6jE",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Polinomlar : Polinom Nedir?",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "Dnk41qUO6UI",
+              "title": "Rasyonel fonksiyonun tanım ve görüntüsü",
+              "sourceTitle": "03 Kesirli Fonksiyonların Tanım ve Görüntü Kümesini Bulma Rational Functions — Domain & Range ▶ İzle",
+              "url": "https://youtu.be/Dnk41qUO6UI",
+              "sourceUrl": "https://www.buders.com/altsayfa/tanim_ve_goruntu_kumesi_bulma.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "3-2",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Kesirli Fonksiyonların Tanım ve Görüntü Kümesini Bulma",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "hHclZ3TttRU",
+              "title": "Trigonometrik fonksiyon grafikleri",
+              "sourceTitle": "Trigonometrik fonksiyon grafikleri",
+              "url": "https://www.youtube.com/watch?v=hHclZ3TttRU",
+              "sourceUrl": "https://www.buders.com/altsayfa/trigonometri_3.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-hHclZ3TttRU",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Trigonometri-3 : Trigonometrik Fonksiyonların Grafiğini Çizme",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ]
+        },
+        {
+          "id": "limit",
+          "title": "Limit tanımı ve iki yönlü limit",
+          "weeks": [
+            5
+          ],
+          "moduleId": "limits",
+          "task": "Bir parçalı fonksiyonun sağ ve sol limitlerini ayrı yaz. Basit bir doğrusal fonksiyon için delta seç.",
+          "note": "",
+          "videos": [
+            {
+              "id": "x5gre8Pf-ZY",
+              "title": "Limit fikri",
+              "sourceTitle": "01 Limit Nedir?Introduction to Limits ▶ İzle",
+              "url": "https://youtu.be/x5gre8Pf-ZY",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Limit Nedir? (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "dsr-1Z268fA",
+              "title": "Limitin var olma koşulu",
+              "sourceTitle": "02 Bir Noktada Limit Olma ŞartıExistence of a Limit ▶ İzle",
+              "url": "https://youtu.be/dsr-1Z268fA",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-1",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Bir Noktada Limit Olma Şartı (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "44cEV1Nwvkk",
+              "title": "Sağdan ve soldan limit",
+              "sourceTitle": "Sağdan ve soldan limit",
+              "url": "https://www.youtube.com/watch?v=44cEV1Nwvkk",
+              "sourceUrl": "https://avesis.yildiz.edu.tr/mgucen/dokumanlar",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-44cEV1Nwvkk",
+              "channel": "GÜCENAİLESİ",
+              "youtubeTitle": "SAĞDAN LİMİT SOLDAN LİMİT",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "XYrnu3mAjfk",
+              "title": "Parçalı fonksiyonda limit",
+              "sourceTitle": "03 Parçalı Fonksiyonlarda LimitLimits of Piecewise Functions ▶ İzle",
+              "url": "https://youtu.be/XYrnu3mAjfk",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-2",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Parçalı Fonksiyonlarda Limit (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "IraZI_IgQyo",
+              "title": "Epsilon–delta tanımı",
+              "sourceTitle": "13 Limitin Epsilon–Delta Tanımıε–δ Definition of a Limit ▶ İzle",
+              "url": "https://youtu.be/IraZI_IgQyo",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-12",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Limitin Epsilon Delta Tanımı",
+              "metadataVerified": true
+            },
+            {
+              "id": "WnDq6RsH-vs",
+              "title": "Epsilon–delta uygulaması",
+              "sourceTitle": "14 Epsilon–Delta Tanımı — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/WnDq6RsH-vs",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "5-13",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Limitin Epsilon Delta Tanımı Örnek Soru-1",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ]
+        },
+        {
+          "id": "limit-yontemleri",
+          "title": "Limit hesaplama ve sıkıştırma",
+          "weeks": [
+            5
+          ],
+          "moduleId": "limits",
+          "task": "Bir limiti çarpanlara ayırarak, birini eşlenikle çöz. x bir sayıya yaklaşırken paydanın işaretini sağ ve sol için ayrı kontrol et.",
+          "note": "",
+          "videos": [
+            {
+              "id": "v_vYqDchk7M",
+              "title": "Çarpanlara ayırma",
+              "sourceTitle": "20 Çarpanlara Ayırma ile Çözülebilen Belirsizlikler ▶ İzle",
+              "url": "https://youtu.be/v_vYqDchk7M",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-19",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Çarpanlara Ayırma Yardımıyla Çözülebilen Belirsizlikler (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "FL0tjCiO3nA",
+              "title": "Eşlenik yöntemi",
+              "sourceTitle": "21 Eşlenik Çarpımı ile Çözülebilen Belirsizlikler ▶ İzle",
+              "url": "https://youtu.be/FL0tjCiO3nA",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-20",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Eşlenik Çarpımı Yardımıyla Çözülebilen Belirsizlikler (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "dPL3nBb7EPI",
+              "title": "Trigonometrik limitler",
+              "sourceTitle": "22 Trigonometrik Kurallar ile Çözülebilen Belirsizlikler ▶ İzle",
+              "url": "https://youtu.be/dPL3nBb7EPI",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-21",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Trigonometrik Kurallar Yardımıyla Çözülebilen Belirsizlikler (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "3tvtw-6lFAo",
+              "title": "Sıkıştırma Teoremi",
+              "sourceTitle": "36 Sıkıştırma TeoremiSqueeze / Sandwich Theorem ▶ İzle",
+              "url": "https://youtu.be/3tvtw-6lFAo",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-35",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Sıkıştırma Teoremi (Squeeze or Sandwich Theorem)(www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "RDFliZG-zbY",
+              "title": "Bir noktada sonsuz limit ve düşey asimptot",
+              "sourceTitle": "Bir noktada sonsuz limit ve düşey asimptot",
+              "url": "https://www.youtube.com/watch?v=RDFliZG-zbY",
+              "sourceUrl": "https://www.buders.com/altsayfa/asimptot_bulma.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-RDFliZG-zbY",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Düşey Asimptot (Vertical Asymptote) (www.buders.com)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "da4_2XRcL4c",
+              "title": "Sıkıştırma teoremi soru çözümü",
+              "sourceTitle": "37 Sıkıştırma Teoremi — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/da4_2XRcL4c",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "5-36",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Limit Sıkıştırma Teoremi Örnek Soru-1",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "MRmmUa7ySyM",
+              "title": "sin(x)/x temel limitinin geometrik kanıtı",
+              "sourceTitle": "41 sin(x)/x Limitinin 1 Olduğunu Geometrik Olarak İspatlamalim sin(x)/x = 1 ▶ İzle",
+              "url": "https://youtu.be/MRmmUa7ySyM",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "anlatım",
+              "optional": true,
+              "checkKey": "5-40",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : sinx/x Limitinin 1 Olduğunu Geometrik Olarak İspatlama",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ]
+        },
+        {
+          "id": "sonsuzda-limit",
+          "title": "Sonsuzda limit ve soru çözümleri",
+          "weeks": [
+            5
+          ],
+          "moduleId": "limits",
+          "sectionIndex": 5,
+          "note": "Önce rasyonel ifadelerin derecelerini karşılaştır. Kök varsa negatif sonsuzda mutlak değere dikkat et. Köklü farklar için yazılı örnekteki eşlenik adımını çalış.",
+          "task": "Bir eşit dereceli kesri, bir köklü oranı ve bir köklü farkı çöz. x→+∞ ve x→−∞ sonuçlarının ne zaman farklı çıktığını gerekçelendir.",
+          "videos": [
+            {
+              "id": "93kbvifoNrU",
+              "title": "Sonsuzda limit",
+              "sourceTitle": "28 Sonsuza Giden Limitler Neyi Hesaplar?Limits at Infinity — Giriş ▶ İzle",
+              "url": "https://youtu.be/93kbvifoNrU",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-27",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Sonsuza Giden Limitler Neyi Hesaplar? (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "L_g1oV4WN7Y",
+              "title": "Sonsuzda limit kuralları",
+              "sourceTitle": "29 Sonsuza Giden Limit KurallarıRules for Limits at Infinity ▶ İzle",
+              "url": "https://youtu.be/L_g1oV4WN7Y",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-28",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Sonsuza Giden Limit Kuralları (Limit at Infinity)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "4cUT3XTdLqU",
+              "title": "Sonsuzda kök ve mutlak değer",
+              "sourceTitle": "30 Kök ve Mutlak Değer İçeren Sonsuza Giden Limitler ▶ İzle",
+              "url": "https://youtu.be/4cUT3XTdLqU",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-29",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Kök ve Mutlak Değer İçeren Sonsuza Giden Limitler (www.buders.com)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "wgGxJfbA5XQ",
+              "title": "Sonsuzda limit için ek kurallar",
+              "sourceTitle": "31 Sonsuza Giden Limitte Ek Kurallar ▶ İzle",
+              "url": "https://youtu.be/wgGxJfbA5XQ",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "5-30",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Sonsuza Giden Limitte Ek Kurallar (Limits at Infinity)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "K9tDrI-5jpA",
+              "title": "Sonsuzda limit · soru 1",
+              "sourceTitle": "32 Sonsuza Giden Limitler — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/K9tDrI-5jpA",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "5-31",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Sonsuza Giden Limitler Örnek Soru-1",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "Qzjmz0d68cM",
+              "title": "Sonsuzda limit · soru 2",
+              "sourceTitle": "33 Sonsuza Giden Limitler — Soru 2 ▶ İzle",
+              "url": "https://youtu.be/Qzjmz0d68cM",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "5-32",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Sonsuza Giden Limitler Örnek Soru-2",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "CFTTowyTWqY",
+              "title": "Sonsuzda limit · soru 3",
+              "sourceTitle": "34 Sonsuza Giden Limitler — Soru 3 ▶ İzle",
+              "url": "https://youtu.be/CFTTowyTWqY",
+              "sourceUrl": "https://www.buders.com/altsayfa/limit.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "5-33",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Sonsuza Giden Limitler Örnek Soru-3",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ]
+        },
+        {
+          "id": "sureklilik",
+          "title": "Süreklilik ve Ara Değer",
+          "moduleId": "continuity",
+          "task": "Bir parçalı tanımın sürekli olması için parametre bul; sürekli bir fonksiyonun kök aralığını gerekçelendir.",
+          "note": "",
+          "videos": [
+            {
+              "id": "HsQV6bqmetU",
+              "title": "Süreklilik fikri",
+              "sourceTitle": "01 Süreklilik Nedir?Introduction to Continuity ▶ İzle",
+              "url": "https://youtu.be/HsQV6bqmetU",
+              "sourceUrl": "https://www.buders.com/altsayfa/sureklilik.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "6-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Süreklilik Nedir? (Continuity) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "IHSln7HviBI",
+              "title": "Noktada süreklilik koşulları",
+              "sourceTitle": "02 Bir Noktada Süreklilik Olma ŞartıConditions for Continuity at a Point ▶ İzle",
+              "url": "https://youtu.be/IHSln7HviBI",
+              "sourceUrl": "https://www.buders.com/altsayfa/sureklilik.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "6-1",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Bir Noktada Süreklilik Olma Şartı (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "-mfYnyp5j2A",
+              "title": "Süreksizlik türleri",
+              "sourceTitle": "04 Süreksizlik ÇeşitleriTypes of Discontinuities ▶ İzle",
+              "url": "https://youtu.be/-mfYnyp5j2A",
+              "sourceUrl": "https://www.buders.com/altsayfa/sureklilik.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "6-3",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Süreksizlik Çeşitleri (Type of Discontinuities)",
+              "metadataVerified": true
+            },
+            {
+              "id": "H_HyZYv59OA",
+              "title": "Süreklilik soru çözümü",
+              "sourceTitle": "03 Süreklilik Çözümlü Örnek Sorular ▶ İzle",
+              "url": "https://youtu.be/H_HyZYv59OA",
+              "sourceUrl": "https://www.buders.com/altsayfa/sureklilik.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "6-2",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Süreklilik Çözümlü Örnek Sorular (www.buders.com)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "JQyGeTrkWps",
+              "title": "Ara Değer Teoremi",
+              "sourceTitle": "01 Ara Değer Teoremi Intermediate Value Theorem ▶ İzle",
+              "url": "https://youtu.be/JQyGeTrkWps",
+              "sourceUrl": "https://www.buders.com/altsayfa/ara_deger_teoremi.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "7-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Ara Değer Teoremi (Intermediate Value Theorem)",
+              "metadataVerified": true
+            },
+            {
+              "id": "PX7K4NvCMPA",
+              "title": "Süreklilik · ileri soru",
+              "sourceTitle": "S1 Süreklilik İleri Düzey — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/PX7K4NvCMPA",
+              "sourceUrl": "https://www.buders.com/altsayfa/sureklilik.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "6-6",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Süreklilik (Continuity) Örnek Soru-1 (İleri Düzey)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "psCjvV4Yi64",
+              "title": "Ara Değer Teoremi ile kök varlığını gösterme",
+              "sourceTitle": "P1 Bir Denklemin En Az Bir Kökü Olduğunu İspatlama Existence of Root · IVT ▶ İzle",
+              "url": "https://youtu.be/psCjvV4Yi64",
+              "sourceUrl": "https://www.buders.com/altsayfa/ara_deger_teoremi.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "7-2",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Ara Değer Teoremi ile Bir Denklemin En Az Bir Kökü Olduğunu İspatlama",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            6
+          ]
+        },
+        {
+          "id": "turev-tanimi",
+          "title": "Türev tanımı, teğet ve normal",
+          "weeks": [
+            6
+          ],
+          "moduleId": "derivative-basics",
+          "task": "Bir fonksiyonun türevini fark oranından bul. x² eğrisinin x=2 noktasındaki teğetini ve normalini yaz.",
+          "note": "",
+          "videos": [
+            {
+              "id": "Qa8A0qjh27Y",
+              "title": "Türevin limit tanımı",
+              "sourceTitle": "04 Türevin Tanım KurallarıDefinition Rules ▶ İzle",
+              "url": "https://youtu.be/Qa8A0qjh27Y",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-3",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Türevin Tanım Kuralları (Definition Rules)(www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "3fEn64MDM1c",
+              "title": "Türevlenebilirlik koşulları",
+              "sourceTitle": "01 Bir Noktada Türevin Var Olma Şartları ▶ İzle",
+              "url": "https://youtu.be/3fEn64MDM1c",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Bir Noktada Türevin Var Olma Şartları (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "YxPUaharl5M",
+              "title": "Teğet doğrusu",
+              "sourceTitle": "01 Teğetin Eğimi ve DenklemiTangent Line ▶ İzle",
+              "url": "https://youtu.be/YxPUaharl5M",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Teğetin Eğimi ve Denklemi (Tangent Line) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "er4sWjNr340",
+              "title": "Normal doğrusu",
+              "sourceTitle": "02 Normalin Eğimi ve DenklemiNormal Line ▶ İzle",
+              "url": "https://youtu.be/er4sWjNr340",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-1",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Normalin Eğimi ve Denklemi (Normal Line) (www.buders.com)",
+              "metadataVerified": true
+            }
+          ]
+        },
+        {
+          "id": "temel-turev",
+          "title": "Türev kuralları ve uygulama",
+          "weeks": [
+            7
+          ],
+          "moduleId": "derivative-rules",
+          "task": "Trigonometrik bir bileşkeyi türevle, kapalı türev al ve bir fonksiyonun ikinci türevini bul.",
+          "note": "",
+          "videos": [
+            {
+              "id": "9xzVkoNEfiw",
+              "title": "Temel türev kuralları",
+              "sourceTitle": "08 Türev KurallarıRules of Derivative ▶ İzle",
+              "url": "https://youtu.be/9xzVkoNEfiw",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-7",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Türev Kuralları (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "A2HKauJpFkU",
+              "title": "Çarpım ve bölüm",
+              "sourceTitle": "09 Çarpımın ve Bölümün TüreviProduct & Quotient Rule ▶ İzle",
+              "url": "https://youtu.be/A2HKauJpFkU",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-8",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Çarpımın ve Bölümün Türevi (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "bc3SIRH51rs",
+              "title": "Zincir kuralı",
+              "sourceTitle": "16 Zincir KuralıChain Rule ▶ İzle",
+              "url": "https://youtu.be/bc3SIRH51rs",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-15",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Zincir Kuralı (Chain Rule) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "CyZRb5DRUuo",
+              "title": "Bileşke fonksiyonun türevi",
+              "sourceTitle": "17 Bileşke Fonksiyonun Türevi ▶ İzle",
+              "url": "https://youtu.be/CyZRb5DRUuo",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "8-16",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Bileşke Fonksiyonun Türevi (www.buders.com)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "xI50q5cOvsY",
+              "title": "Trigonometrik fonksiyonların türevi",
+              "sourceTitle": "Trigonometrik fonksiyonların türevi",
+              "url": "https://www.youtube.com/watch?v=xI50q5cOvsY",
+              "sourceUrl": "https://www.youtube.com/watch?v=xI50q5cOvsY",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-xI50q5cOvsY",
+              "channel": "KhanAcademyTurkce",
+              "youtubeTitle": "Trigonometrik Fonksiyonların Türevini Alma (Matematik) (Cebir) (Kalkülüs Öncesi)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "CREPsKSV5QE",
+              "title": "Kapalı türev",
+              "sourceTitle": "26 Kapalı Fonksiyonun TüreviImplicit Differentiation ▶ İzle",
+              "url": "https://youtu.be/CREPsKSV5QE",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-25",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Kapalı Fonksiyonun Türevi (Implicit Differentiation) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "rYQXk7VShBU",
+              "title": "Kapalı türev soru çözümü",
+              "sourceTitle": "28 Kapalı Türev — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/rYQXk7VShBU",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "8-27",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Kapalı Fonksiyonun Türevi Örnek Soru-1 (implicit differentiation)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "aLByz_v49No",
+              "title": "Yüksek mertebeden türev",
+              "sourceTitle": "32 Yüksek Mertebe TürevHigher Order Derivatives ▶ İzle",
+              "url": "https://youtu.be/aLByz_v49No",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-31",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Yüksek Mertebe Türev (Higher Order Derivatives)",
+              "metadataVerified": true
+            },
+            {
+              "id": "6_mIGrOMNiI",
+              "title": "Kapalı fonksiyonun ikinci türevi",
+              "sourceTitle": "27 Kapalı Fonksiyonun 2. TüreviImplicit · 2nd Derivative ▶ İzle",
+              "url": "https://youtu.be/6_mIGrOMNiI",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-26",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Kapalı Fonksiyonun 2. Türevini Bulma (Implicit Differentiation)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "nqx32-hLmew",
+              "title": "Karma türev soruları",
+              "sourceTitle": "24 Türev Alma Kuralları Örnek Sorular-1 ▶ İzle",
+              "url": "https://youtu.be/nqx32-hLmew",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "8-23",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Türev Alma Kuralları Örnek Sorular-1",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ]
+        },
+        {
+          "id": "teget",
+          "title": "Lineerleştirme, diferansiyel ve artış–azalış",
+          "weeks": [
+            7
+          ],
+          "moduleId": "derivative-basics",
+          "task": "√4,04 için lineer yaklaşım yap. dy ile Δy arasındaki farkı hesapla, ardından bir fonksiyonun artış ve azalış aralıklarını türev işaretiyle bul.",
+          "note": "Diferansiyeller için İngilizce video ekli. Türkçe açıklama ve dy ile Δy örneği için bu grubun konu anlatımı bağlantısını aç.",
+          "videos": [
+            {
+              "id": "RQzKFwOZAEI",
+              "title": "Lineer yaklaşım",
+              "sourceTitle": "06 Lineer Yaklaşım KavramıLinear Approximation ▶ İzle",
+              "url": "https://youtu.be/RQzKFwOZAEI",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-5",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Lineer Yaklaşım Kavramı (Linear Approximation)",
+              "metadataVerified": true
+            },
+            {
+              "id": "AIqbcoetB-A",
+              "title": "Lineer yaklaşım ve diferansiyeller",
+              "sourceTitle": "Lineer yaklaşım ve diferansiyeller",
+              "url": "https://www.youtube.com/watch?v=AIqbcoetB-A",
+              "sourceUrl": "https://tamara.ccny.cuny.edu/teaching.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-AIqbcoetB-A",
+              "language": "İngilizce",
+              "channel": "Tamara Kucherenko",
+              "youtubeTitle": "Linear Approximation and Differentials",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "JgpN-A2LFsw",
+              "title": "Birinci türev ve artış/azalış",
+              "sourceTitle": "24 1. Türevin Yorumuartan · azalan ▶ İzle",
+              "url": "https://youtu.be/JgpN-A2LFsw",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-23",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : 1. Türevin Yorumu (www.buders.com)",
+              "metadataVerified": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vize2",
+      "title": "2. vize",
+      "description": "Ters ve transandant fonksiyon türevleri, belirsizlikler ve kritik noktalar. İlk vizedeki limit ve zincir kuralını gerektiğinde tekrarla.",
+      "groups": [
+        {
+          "id": "ustel-log",
+          "title": "Ters, üstel ve logaritmik türev",
+          "moduleId": "transcendentals",
+          "task": "e^(x²), ln(1+x²) ve x^x türevlerini koşullarıyla yaz.",
+          "note": "",
+          "videos": [
+            {
+              "id": "-V6NhehtZrM",
+              "title": "Ters fonksiyonu bulma",
+              "sourceTitle": "Ters fonksiyonu bulma",
+              "url": "https://www.youtube.com/watch?v=-V6NhehtZrM",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_fonksiyonlar.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt--V6NhehtZrM",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Fonksiyonlar : Fonksiyonların Tersini Bulma (inverse function)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "Kwy_YRONHso",
+              "title": "Ters fonksiyonun türevi",
+              "sourceTitle": "18 Ters Fonksiyonun TüreviInverse Function Derivative ▶ İzle",
+              "url": "https://youtu.be/Kwy_YRONHso",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-17",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Ters Fonksiyonun Türevi (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "xEr8ypXhkDk",
+              "title": "Üstel fonksiyon grafikleri",
+              "sourceTitle": "Üstel fonksiyon grafikleri",
+              "url": "https://www.youtube.com/watch?v=xEr8ypXhkDk",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_logaritma.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-xEr8ypXhkDk",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Logaritma : Üstel Fonksiyonların Grafiğini Çizme",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "KgS2KStGamg",
+              "title": "Logaritmanın temel kuralları",
+              "sourceTitle": "Logaritmanın temel kuralları",
+              "url": "https://www.youtube.com/watch?v=KgS2KStGamg",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_logaritma.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-KgS2KStGamg",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Logaritma : Logaritmanın 4 Temel Kuralı",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "_A_JCCaKlps",
+              "title": "Doğal logaritma",
+              "sourceTitle": "Doğal logaritma",
+              "url": "https://www.youtube.com/watch?v=_A_JCCaKlps",
+              "sourceUrl": "https://www.buders.com/altsayfa/calculus_icin_logaritma.html",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-_A_JCCaKlps",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Logaritma : e Tabanında Logaritma (ln)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "19uc0Cg6ZZ4",
+              "title": "Üstel ve logaritmik türev",
+              "sourceTitle": "Türev - Logaritmik ve Üstel Fonksiyonların Türevi | Matematik | Hocalara Geldik",
+              "url": "https://www.youtube.com/watch?v=19uc0Cg6ZZ4",
+              "sourceUrl": "https://www.youtube.com/watch?v=19uc0Cg6ZZ4",
+              "channel": "Hocalara Geldik",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-19uc0Cg6ZZ4",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Türev - Logaritmik ve Üstel Fonksiyonların Türevi | Matematik | Hocalara Geldik",
+              "metadataVerified": true
+            },
+            {
+              "id": "OnUNEPO7oao",
+              "title": "Logaritmik türev alma",
+              "sourceTitle": "21 Logaritma Yardımıyla Türev AlmaLogarithmic Differentiation ▶ İzle",
+              "url": "https://youtu.be/OnUNEPO7oao",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "8-20",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Logaritma  Yardımıyla Türev Alma (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "eLm5q6TR2UU",
+              "title": "Logaritmik türev soru çözümü",
+              "sourceTitle": "22 Logaritma ile Türev — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/eLm5q6TR2UU",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_kurallari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "8-21",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Logaritma Yardımıyla Türev Alma Örnek Soru-1",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            9
+          ]
+        },
+        {
+          "id": "ters-trig",
+          "title": "Ters trigonometrik türev",
+          "moduleId": "transcendentals",
+          "task": "arcsin(2x) ve arctan(x²) için fonksiyon/türev alanlarını ayır ve türev al.",
+          "note": "",
+          "videos": [
+            {
+              "id": "4cYO_zCWnN0",
+              "title": "Ters trigonometrik tanım ve görüntü",
+              "sourceTitle": "12 Ters Trigonometrik Fonksiyonlarda Tanım (Domain) ve Görüntü (Range) Kümesi ▶ İzle",
+              "url": "https://youtu.be/4cYO_zCWnN0",
+              "sourceUrl": "https://www.buders.com/altsayfa/tanim_ve_goruntu_kumesi_bulma.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "3-11",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Ters Trigonometrik Fonksiyonlarda Tanım (Domain) ve Görüntü (Range) Kümesi",
+              "metadataVerified": true
+            },
+            {
+              "id": "T4geP4PQyUo",
+              "title": "Ters trigonometrik türevleri gerekçelendirme",
+              "sourceTitle": "Ters Trigonometrik Fonksiyonların Türevi (İspatlarıyla Ezbersiz) - Calculus Trigonometri & Türev",
+              "url": "https://www.youtube.com/watch?v=T4geP4PQyUo",
+              "sourceUrl": "https://www.youtube.com/watch?v=T4geP4PQyUo",
+              "channel": "Ahmet Çelen",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-T4geP4PQyUo",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Ters Trigonometrik Fonksiyonların Türevi (İspatlarıyla Ezbersiz) - Calculus Trigonometri & Türev",
+              "metadataVerified": true
+            }
+          ],
+          "weeks": [
+            10
+          ]
+        },
+        {
+          "id": "hiperbolik",
+          "title": "Hiperbolik ve ters hiperbolik",
+          "moduleId": "transcendentals",
+          "task": "sinh, cosh ve tanh tanımlarını yaz; arsinh, arcosh ve artanh türevlerinde alanları kontrol et.",
+          "note": "",
+          "videos": [
+            {
+              "id": "iHfWQ49MQis",
+              "title": "Hiperbolik fonksiyonların tanımı",
+              "sourceTitle": "01 Hiperbolik FonksiyonlarHyperbolic Functions — tanım & özellikler ▶ İzle",
+              "url": "https://youtu.be/iHfWQ49MQis",
+              "sourceUrl": "https://www.buders.com/altsayfa/hiperbolik_fonksiyonlar.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "11-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Hiperbolik Fonksiyonlar (Hyperbolic Functions)",
+              "metadataVerified": true
+            },
+            {
+              "id": "sTA74R3Tzw4",
+              "title": "Hiperbolik türevler",
+              "sourceTitle": "02 Hiperbolik Fonksiyonların Türevisinh' cosh' tanh' sech' ... ▶ İzle",
+              "url": "https://youtu.be/sTA74R3Tzw4",
+              "sourceUrl": "https://www.buders.com/altsayfa/hiperbolik_fonksiyonlar.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "11-1",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Hiperbolik Fonksiyonların Türevi (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "GQY32rAM3OI",
+              "title": "Hiperbolik ve ters hiperbolik türev",
+              "sourceTitle": "Hiperbolik ve Ters Hiperbolik Fonksiyonların Türevleri |  Örnekler | Üniversite Matematiği",
+              "url": "https://www.youtube.com/watch?v=GQY32rAM3OI",
+              "sourceUrl": "https://www.youtube.com/watch?v=GQY32rAM3OI",
+              "channel": "HASAN ÇAKAN MATEMATİK TV",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-GQY32rAM3OI",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Hiperbolik ve Ters Hiperbolik Fonksiyonların Türevleri |  Örnekler | Üniversite Matematiği",
+              "metadataVerified": true
+            }
+          ],
+          "weeks": [
+            10
+          ]
+        },
+        {
+          "id": "lhopital",
+          "title": "L’Hôpital ve belirsizlikler",
+          "moduleId": "lhopital-extrema",
+          "task": "Her soruda önce belirsizliği yaz. Bir 0/0, bir ∞/∞ ve bir kuvvet belirsizliği çöz.",
+          "note": "",
+          "videos": [
+            {
+              "id": "h1iQlw0OOjc",
+              "title": "Belirsizlik türleri ve L’Hôpital",
+              "sourceTitle": "10 Belirsizlik Çeşitleri ve L'Hôpital Kuralı ▶ İzle",
+              "url": "https://youtu.be/h1iQlw0OOjc",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-9",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I :  Belirsizlik Çeşitleri ve L'hospital Kuralı (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "0sQ8fnYR2UY",
+              "title": "0/0 belirsizliği",
+              "sourceTitle": "11 0/0 BelirsizliğiL'Hôpital · 0/0 ▶ İzle",
+              "url": "https://youtu.be/0sQ8fnYR2UY",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-10",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : 0/0 Belirsizliğinin L'hospital Kuralı ile Çözümü (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "lvr7OUbLWQs",
+              "title": "∞/∞ belirsizliği",
+              "sourceTitle": "12 ∞/∞ BelirsizliğiL'Hôpital · ∞/∞ ▶ İzle",
+              "url": "https://youtu.be/lvr7OUbLWQs",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-11",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : ∞/∞ Belirsizliğinin L'hospital Kuralı ile Çözümü (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "QQB7VaIgPM0",
+              "title": "∞−∞ belirsizliği",
+              "sourceTitle": "13 ∞ − ∞ Belirsizliği ▶ İzle",
+              "url": "https://youtu.be/QQB7VaIgPM0",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-12",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : ∞ - ∞ Belirsizliğinin L'hospital Kuralı ile Çözümü (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "4T4n0vQR9rQ",
+              "title": "0·∞ belirsizliği",
+              "sourceTitle": "14 0 · ∞ Belirsizliği ▶ İzle",
+              "url": "https://youtu.be/4T4n0vQR9rQ",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-13",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : 0 . ∞ Belirsizliğinin L'hospital Kuralı ile Çözümü (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "TqIxWhzbZ8c",
+              "title": "Kuvvet belirsizlikleri",
+              "sourceTitle": "15 1∞ · 0⁰ · ∞⁰ Belirsizlikleri ▶ İzle",
+              "url": "https://youtu.be/TqIxWhzbZ8c",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-14",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : 1^∞ , 0^0 ve  ∞^0 Belirsizliklerinin L'hospital Kuralı ile Çözümü (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "IB0BKmj-V3o",
+              "title": "L’Hôpital soru çözümü",
+              "sourceTitle": "S1 L'Hôpital — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/IB0BKmj-V3o",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "9-15",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : L'hopital Kuralı  Örnek Soru-1 (L'hospital Rule)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "aay-9bmNlmw",
+              "title": "L’Hôpital · soru 2",
+              "sourceTitle": "S2 L'Hôpital — Soru 2 ▶ İzle",
+              "url": "https://youtu.be/aay-9bmNlmw",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "9-16",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : L'hopital Kuralı Örnek Soru-2 (L'hospital Rule)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "SJ8iVXJd8E8",
+              "title": "L’Hôpital · soru 3",
+              "sourceTitle": "S3 L'Hôpital — Soru 3 ▶ İzle",
+              "url": "https://youtu.be/SJ8iVXJd8E8",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "9-17",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : L'hopital Kuralı Örnek Soru-3 (L'hospital Rule)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            11
+          ]
+        },
+        {
+          "id": "kritik",
+          "title": "Kritik noktalar ve mutlak ekstremum",
+          "moduleId": "lhopital-extrema",
+          "task": "x³−3x için [−2,2] aralığında kritik ve uç noktalardaki değerleri karşılaştır.",
+          "note": "",
+          "videos": [
+            {
+              "id": "ukH48VtJ9og",
+              "title": "Yerel ve mutlak ekstremum",
+              "sourceTitle": "26 Yerel ile Mutlak Maksimum ve Minimum ▶ İzle",
+              "url": "https://youtu.be/ukH48VtJ9og",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-25",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Yerel ile Mutlak Maksimum ve Minimum Arasındaki Fark (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "Sjh9mPrO9ok",
+              "title": "Kapalı aralıkta maksimum/minimum",
+              "sourceTitle": "27 Aralıkta Mutlak Max ve Min Bulma ▶ İzle",
+              "url": "https://youtu.be/Sjh9mPrO9ok",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-26",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Verilen Bir Aralıkta Fonksiyonun Mutlak Maksimum ve Minimum Noktalarını Bulma",
+              "metadataVerified": true
+            }
+          ],
+          "weeks": [
+            11
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final",
+      "title": "Final",
+      "description": "Rolle/ODT, türev testleri, asimptot ve tam grafik analizi. Önceki iki aşamanın eksiklerini de tekrar et.",
+      "groups": [
+        {
+          "id": "rolle-odt",
+          "title": "Rolle ve Ortalama Değer Teoremi",
+          "moduleId": "lhopital-extrema",
+          "task": "Önce süreklilik ve türevlenebilirliği denetle; sonra teoremin verdiği c değerini bul.",
+          "note": "Bu konular resmî planda 12. haftada ikinci vizeyle birlikte yer alır. Hoca ikinci vize kapsamına aldıysa bu grubu o aşamadan önce çalış.",
+          "videos": [
+            {
+              "id": "RwQAWifpimA",
+              "title": "Rolle Teoremi",
+              "sourceTitle": "01 Rolle TeoremiRolle's Theorem ▶ İzle",
+              "url": "https://youtu.be/RwQAWifpimA",
+              "sourceUrl": "https://www.buders.com/altsayfa/rolle_ve_ortalama_deger_teoremi.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "10-0",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Rolle's Teoremi (Rolle's Theorem) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "5mv4mmaXr6c",
+              "title": "Rolle Teoremi uygulaması",
+              "sourceTitle": "S1 Rolle Teoremi — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/5mv4mmaXr6c",
+              "sourceUrl": "https://www.buders.com/altsayfa/rolle_ve_ortalama_deger_teoremi.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "10-1",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Rolle's Teoremi Örnek Soru-1 (Rolle's Theorem)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "5LkxLs8MiMs",
+              "title": "Ortalama Değer Teoremi",
+              "sourceTitle": "08 Ortalama Değer TeoremiMean Value Theorem ▶ İzle",
+              "url": "https://youtu.be/5LkxLs8MiMs",
+              "sourceUrl": "https://www.buders.com/altsayfa/rolle_ve_ortalama_deger_teoremi.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "10-7",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Ortalama Değer Teoremi (Mean Value Theorem) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "56bEPXRZg2M",
+              "title": "Ortalama Değer Teoremi uygulaması",
+              "sourceTitle": "S1 Ortalama Değer Teoremi — Soru 1 ▶ İzle",
+              "url": "https://youtu.be/56bEPXRZg2M",
+              "sourceUrl": "https://www.buders.com/altsayfa/rolle_ve_ortalama_deger_teoremi.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "10-8",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Ortalama Değer Teoremi Örnek Soru-1 (Mean Value Theorem)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            12
+          ]
+        },
+        {
+          "id": "turev-testi",
+          "title": "Türev testleri ve konkavlık",
+          "moduleId": "curve-analysis",
+          "task": "x³−3x için f′ ve f″ işaret tablolarını kur; yerel ekstremum ve bükümü ayır.",
+          "note": "",
+          "videos": [
+            {
+              "id": "OKXZBHVocYs",
+              "title": "Birinci türev testi ve yerel ekstremum",
+              "sourceTitle": "Birinci türev testi ve yerel ekstremum",
+              "url": "https://www.youtube.com/watch?v=OKXZBHVocYs",
+              "sourceUrl": "https://www.youtube.com/watch?v=OKXZBHVocYs",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-OKXZBHVocYs",
+              "channel": "KhanAcademyTurkce",
+              "youtubeTitle": "Yerel Maksimum ve Minimum (Ekstremum) Noktaları Bulmak (birinci türev testi) (Matematik)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            },
+            {
+              "id": "hUXibtM7T1A",
+              "title": "Konkavlık ve büküm",
+              "sourceTitle": "32 2. Türevin Yorumukonkav · konveks · büküm ▶ İzle",
+              "url": "https://youtu.be/hUXibtM7T1A",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-31",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : 2. Türevin Yorumu (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "sJLPmw5bjfg",
+              "title": "İkinci türev testi",
+              "sourceTitle": "31 Max–Min: 2. Türev TestiSecond Derivative Test ▶ İzle",
+              "url": "https://youtu.be/sJLPmw5bjfg",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-30",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Maksimum ve Minimum Noktaları 2. Türev Testi ile Belirleme (Second Derivative Test)",
+              "metadataVerified": true
+            }
+          ],
+          "weeks": [
+            13
+          ]
+        },
+        {
+          "id": "asimptot",
+          "title": "Asimptotlar",
+          "moduleId": "curve-analysis",
+          "task": "x+1/x için sağ/sol limit, düşey ve eğik asimptotu hesapla.",
+          "note": "Düşey asimptotun anlatımı, 5. haftadaki sonsuz limit videosunda. Burada bir soru üzerinde tekrar et.",
+          "videos": [
+            {
+              "id": "bSdAts-vr9E",
+              "title": "Yatay asimptot",
+              "sourceTitle": "03 Yatay AsimptotHorizontal Asymptote · y = L ▶ İzle",
+              "url": "https://youtu.be/bSdAts-vr9E",
+              "sourceUrl": "https://www.buders.com/altsayfa/asimptot_bulma.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-bSdAts-vr9E",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Yatay Asimptot (Horizontal Asymptote) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "POxzQiTaUGA",
+              "title": "Eğik asimptot",
+              "sourceTitle": "04 Eğik ve Eğri AsimptotOblique Asymptote · y = mx + b ▶ İzle",
+              "url": "https://youtu.be/POxzQiTaUGA",
+              "sourceUrl": "https://www.buders.com/altsayfa/asimptot_bulma.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "yt-POxzQiTaUGA",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Eğik ve Eğri Asimptot (Oblique Asymptote) (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "3qhOuclx43w",
+              "title": "Asimptot soru çözümü",
+              "sourceTitle": "Asimptot soru çözümü",
+              "url": "https://www.youtube.com/watch?v=3qhOuclx43w",
+              "sourceUrl": "https://www.buders.com/altsayfa/asimptot_bulma.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "yt-3qhOuclx43w",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Asimptot Kavramı Örnek Soru-1",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            14
+          ]
+        },
+        {
+          "id": "grafik",
+          "title": "Tam eğri çizimi ve uygulama",
+          "moduleId": "curve-analysis",
+          "task": "Kaynak çözümünü açmadan önce bir rasyonel ve bir transandant fonksiyonu tam tabloyla çiz.",
+          "note": "",
+          "videos": [
+            {
+              "id": "KVvx5ufL7m8",
+              "title": "Türevle grafik çizimine geçiş",
+              "sourceTitle": "57 Türev ile Fonksiyon Grafiği ÇizmeCurve Sketching ▶ İzle",
+              "url": "https://youtu.be/KVvx5ufL7m8",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "anlatım",
+              "optional": false,
+              "checkKey": "9-56",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Türev Kullanarak Fonksiyon Grafiği Çizme (Curve Sketching)",
+              "metadataVerified": true
+            },
+            {
+              "id": "OKopyuV8UKg",
+              "title": "Grafik analizi — uygulama 1",
+              "sourceTitle": "G1 Grafik Çizme — Örnek 1 ▶ İzle",
+              "url": "https://youtu.be/OKopyuV8UKg",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "9-57",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Türev Kullanarak Fonksiyon Grafiği Çizme Örneği-1 (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "bUmV2ltrJFo",
+              "title": "Grafik analizi — uygulama 2",
+              "sourceTitle": "G2 Grafik Çizme — Örnek 2 ▶ İzle",
+              "url": "https://youtu.be/bUmV2ltrJFo",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "9-58",
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi.",
+              "youtubeTitle": "Calculus-I : Türev Kullanarak Fonksiyon Grafiği Çizme Örneği-2 (www.buders.com)",
+              "metadataVerified": true
+            },
+            {
+              "id": "p874gqpZefc",
+              "title": "Grafik analizi · uygulama 3",
+              "sourceTitle": "G3 Grafik Çizme — Örnek 3 ▶ İzle",
+              "url": "https://youtu.be/p874gqpZefc",
+              "sourceUrl": "https://www.buders.com/altsayfa/turev_uygulamalari.html",
+              "kind": "uygulama",
+              "optional": false,
+              "checkKey": "9-59",
+              "channel": "BUders Boğaziçiliden Özel Ders",
+              "youtubeTitle": "Calculus-I : Türev Kullanarak Fonksiyon Grafiği Çizme Örneği-3 (Curve Sketching)",
+              "metadataVerified": true,
+              "verification": "YouTube başlığı ve kanal bilgisi kontrol edildi."
+            }
+          ],
+          "weeks": [
+            14,
+            15
+          ]
+        }
+      ]
+    }
+  ]
+};

@@ -1,0 +1,110 @@
+{
+  "verifiedOn": "2026-11-09",
+  "courseCode": "MAT1001",
+  "title": "Matematik 1",
+  "program": "YTÜ İstatistik Lisans Programı (%30 İngilizce)",
+  "credits": 3,
+  "ects": 5,
+  "weeklyLectureHours": 2,
+  "weeklyPracticeHours": 2,
+  "sourceUrl": "https://bologna.yildiz.edu.tr/index.php?aid=11&id=1047&pid=9&r=course%2Fview",
+  "sourceEvidence": "bologna-mat1001.html",
+  "weeks": [
+    {
+      "week": 1,
+      "topic": "Reel sayılar, Kompleks sayılar",
+      "preparation": "Ders Kitabı 1 (Bölüm 1)"
+    },
+    {
+      "week": 2,
+      "topic": "Reel sayılarda diziler",
+      "preparation": "Ders Kitabı 1 (Bölüm 9)"
+    },
+    {
+      "week": 3,
+      "topic": "Reel sayılarda diziler",
+      "preparation": "Ders Kitabı 1 (Bölüm 9)"
+    },
+    {
+      "week": 4,
+      "topic": "Fonksiyonlar: Tanım Kümesi, Fonksiyonlar ve Grafikleri, Çift-tek Fonksiyonlar, Simetri, Fonksiyonlarda İşlemler (Toplamı, Farkı, Çarpımı, Bölümü ve Katları), Bileşke Fonksiyonlar, Parçalı Fonksiyonlar, Polinomlar ve Rasyonel Fonksiyonlar, Trigonometrik Fonksiyonlar.",
+      "preparation": "Ders Kitabı 1 (Bölüm 1)"
+    },
+    {
+      "week": 5,
+      "topic": "Limit ve Süreklilik: Bir Fonksiyonun Limiti ve Limit Kuralları, Sandviç (Sıkıştırma) Teoremi, Limitin Kesin Tanımı, Tek Taraflı Limitler, Sonsuzluğu İçeren Limitler, Sonsuz limitler",
+      "preparation": "Ders Kitabı 1 (Bölüm 2)"
+    },
+    {
+      "week": 6,
+      "topic": "Süreklilik: Bir noktada süreklilik, Sürekli Fonksiyonlar, Ara Değer Teoremi, Süreksizlik Çeşitleri. Türev: Teğet ve Normal Doğrular, Bir Noktada Türev, Bir Fonksiyon Olarak Türev, Tek Taraflı Türevler",
+      "preparation": "Ders Kitabı 1 (Bölüm 3)"
+    },
+    {
+      "week": 7,
+      "topic": "Bir Aralık Üzerinde Türev, Türev Kuralları, Yüksek Mertebeden Türevler, Trigonometrik Fonksiyonların Türevleri, Zincir Kuralı, Kapalı Fonksiyonlarda Türev, Lineerleştirme ve Diferansiyeller, Artan-Azalan fonksiyonlar",
+      "preparation": "Ders Kitabı 1 (Bölüm 3)"
+    },
+    {
+      "week": 8,
+      "topic": "Ara Sınav 1",
+      "preparation": ""
+    },
+    {
+      "week": 9,
+      "topic": "Transandant fonksiyonlar: Ters Fonksiyonlar ve Türevleri, Üstel ve Logaritmik Fonksiyonların Özellikleri ve Türevleri, Logaritmik Türev Alma",
+      "preparation": "Ders Kitabı 1 (Bölüm 7)"
+    },
+    {
+      "week": 10,
+      "topic": "Ters Trigonometrik Fonksiyonlar ve Türevleri, Hiperbolik ve Ters Hiperbolik Fonksiyonlar ve Türevleri",
+      "preparation": "Ders Kitabı 1 (Bölüm 7)"
+    },
+    {
+      "week": 11,
+      "topic": "Belirsizlikler ve L’Hopital Kuralı, Fonksiyonların ekstremum değerleri, Kritik noktalar,",
+      "preparation": "Ders Kitabı 1 (Bölüm 7)"
+    },
+    {
+      "week": 12,
+      "topic": "Ara Sınav 2,Rolle Teoremi, Ortalama Değer Teoremi",
+      "preparation": "Ders Kitabı 1 (Bölüm 4)"
+    },
+    {
+      "week": 13,
+      "topic": "Yerel Ekstremumlar için Birinci Türev Testi, Konkavlık, Konkavlık için İkinci Türev Testi, Büküm Noktaları, Yerel Ekstremum için İkinci Türev Testi",
+      "preparation": "Ders Kitabı 1 (Bölüm 4)"
+    },
+    {
+      "week": 14,
+      "topic": "Grafiklerin Asimptotları, Eğri çizimi",
+      "preparation": "Ders Kitabı 1 (Bölüm 4)"
+    },
+    {
+      "week": 15,
+      "topic": "Eğri çizimi",
+      "preparation": "Ders Kitabı 1 (Bölüm 4)"
+    },
+    {
+      "week": 16,
+      "topic": "Final",
+      "preparation": ""
+    }
+  ],
+  "assessment": {
+    "midtermCount": 2,
+    "midtermsCombinedPercent": 60,
+    "finalPercent": 40,
+    "individualMidtermPercent": null
+  },
+  "uncertainties": [
+    "Kesin sınav günleri ve güncel şube kapsamı doğrulanmadı.",
+    "12. hafta hem Ara Sınav 2 hem Rolle ve Ortalama Değer teoremlerini içeriyor; bu teoremlerin ikinci sınava dahil olduğu çıkarılamaz.",
+    "İki ara sınavın toplam oranı %60; ayrı ayrı %30 olduğu belirtilmiyor."
+  ],
+  "scopeExcluded": [
+    "İntegral",
+    "Sonsuz seriler",
+    "Çok değişkenli analiz"
+  ]
+}
