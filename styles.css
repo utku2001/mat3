@@ -91,3 +91,11 @@
 .prediction-group-description { max-width: 850px; line-height: 1.8; color: #526653; }
 .university-question-group[id] { scroll-margin-top: 24px; }
 @media(max-width:650px) { .university-question-group[id] { scroll-margin-top: 140px; } }
+
+/* Kolay / Orta / Zor zorluk rozetleri */
+.diff-badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 20px; border: 1px solid transparent; font-size: 10px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; white-space: nowrap; }
+.diff-kolay { background: #e8f1e4; border-color: #b8d1b5; color: #2f5b38; }
+.diff-orta { background: #fbefde; border-color: #e2c39d; color: #744c26; }
+.diff-zor { background: #fbebe3; border-color: #e0b09c; color: #8b422d; }
+.quiz-heading-meta { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.example summary .diff-badge, .teacher-problem h3 .diff-badge, .teacher-problem h2 .diff-badge, .exam-question h3 .diff-badge { margin-left: 8px; vertical-align: middle; }

@@ -1,10 +1,10 @@
 window.MAT3_YOUTUBE_GUIDE = {
   "intro": [
     {
-      "text": "Videoları aşağıdaki sırayla izle. Bağlantılı videolar BUders kanalından seçildi. Kanalda dersin adı “Calculus-II” olarak geçiyor; burada MAT2001’in konu içeriğine göre seçim yapıldı."
+      "text": "Bölümleri aşağıdaki sırayla çalış. 1–10. bölümler 1. Vize (1–7. haftalar) kapsamındaki BUders videolarından seçildi (kanalda ders “Calculus-II” adıyla geçiyor; burada MAT2001 içeriğine göre düzenlendi). 11–14. bölümler ise 2. Vize ve Final (9–15. haftalar) kapsamını OpenStax Calculus Vol. 3 ve MIT OCW 18.02SC açık kaynakları ile formüllü kontrol görevleri üzerinden işler."
     },
     {
-      "text": "Her bölümde şu yöntemi uygula: Konu anlatımını izle, örneğin çözümü başlamadan videoyu durdur, kendin dene, sonra karşılaştır. Bölüm sonundaki kontrol sorusunu çözebildiğinde ilerle."
+      "text": "Her bölümde şu yöntemi uygula: Konu anlatımını izle ya da açık kaynaktan oku, örneğin çözümü başlamadan durdurup kendin dene, sonra karşılaştır. Bölüm sonundaki kontrol sorusunu ve görevini yardımsız çözebildiğinde ilerle."
     }
   ],
   "sections": [
@@ -632,6 +632,227 @@ window.MAT3_YOUTUBE_GUIDE = {
       ]
     },
     {
+      "title": "11. İki katlı integraller — Fubini, Tip I/II ve sıra değişimi",
+      "blocks": [
+        {
+          "text": "Bu bölüm 1. vize sonrası 9. haftanın konularını (iki katlı integraller, sıra değiştirme ve düzlemsel uygulamalar) kapsar. Aşağıdaki açık kaynakları sırayla okuyup çözümlü örnekleri kendi başına kur."
+        },
+        {
+          "headers": [
+            "Sıra",
+            "Açık kaynak ve alt konu",
+            "Odaklanacağın nokta"
+          ],
+          "rows": [
+            [
+              "55",
+              "[OpenStax 5.1 · Dikdörtgen bölgelerde iki katlı integraller](https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions)",
+              "Riemann toplamından yinelenen integrale ve Fubini teoremine geçmek."
+            ],
+            [
+              "56",
+              "[OpenStax 5.2 · Genel bölgelerde iki katlı integraller](https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions)",
+              "Tip I ve Tip II sınırlarını çizimden okumak ve integrasyon sırasını değiştirmek."
+            ],
+            [
+              "57",
+              "[OpenStax 5.6 · Kütle merkezi ve eylemsizlik momenti](https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia)",
+              "İki katlı integralle düzlemsel levha kütlesi ve ağırlık merkezi kurmak."
+            ],
+            [
+              "58",
+              "[MIT OCW 18.02SC · Çok katlı integraller ders arşivi](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)",
+              "Unit 3 (Double Integrals) oturum notları ve alıştırma setleriyle pekiştirmek."
+            ]
+          ]
+        },
+        {
+          "text": "**Anlaman gereken:** Dikdörtgen \\(R=[a,b]\\times[c,d]\\) üzerinde sürekli \\(f(x,y)\\) için Fubini teoremi her iki sırayı eşit kılar; genel bir \\(D\\) bölgesinde ise dış sınırlar daima sabit, iç sınırlar dış değişkene bağlı fonksiyonlardır:"
+        },
+        {
+          "text": "\\[\n\\iint_D f(x,y)\\,dA=\\int_a^b\\!\\!\\int_{g_1(x)}^{g_2(x)}f(x,y)\\,dy\\,dx=\\int_c^d\\!\\!\\int_{h_1(y)}^{h_2(y)}f(x,y)\\,dx\\,dy.\n\\]"
+        },
+        {
+          "text": "İç integralin ilkelini doğrudan bulamıyorsan (örneğin \\(\\int e^{x^2}\\,dx\\) veya \\(\\int \\frac{\\sin y}{y}\\,dy\\)), önce eşitsizliklerden \\(D\\) bölgesini çiz; ardından kesit yönünü değiştirerek yeni sınırları oku. Alan, hacim ve yoğunluğu \\(\\delta(x,y)\\) olan düzlemsel levhanın kütlesi aynı yapının özel halleridir:"
+        },
+        {
+          "text": "\\[\nA(D)=\\iint_D 1\\,dA,\\qquad M=\\iint_D \\delta(x,y)\\,dA,\\qquad \\bar x=\\frac1M\\iint_D x\\,\\delta(x,y)\\,dA.\n\\]"
+        },
+        {
+          "text": "**Kendini kontrol et:** \\(\\int_0^1\\!\\!\\int_x^1 \\sin(y^2)\\,dy\\,dx\\) integralinde bölgeyi çiz, sırayı değiştir ve kesin değeri bul."
+        },
+        {
+          "text": "**Bölüm sonu görevi:** \\(y=x^2\\) ve \\(y=2x\\) eğrileriyle sınırlı \\(D\\) bölgesi üzerinde \\(\\iint_D (x+2y)\\,dA\\) integralini hem Tip I (\\(dy\\,dx\\)) hem Tip II (\\(dx\\,dy\\)) olarak kur; iki sonucun aynı çıktığını doğrula."
+        }
+      ]
+    },
+    {
+      "title": "12. Kutupsal iki katlı integral ve Jakobiyen dönüşümü",
+      "blocks": [
+        {
+          "text": "Bu bölüm 10. ve 11. haftaların konularını kapsar: dairesel bölgelerde kutupsal iki katlı integraller ve eğik ya da eliptik bölgelerde genel değişken dönüşümü (Jakobiyen)."
+        },
+        {
+          "headers": [
+            "Sıra",
+            "Açık kaynak ve alt konu",
+            "Odaklanacağın nokta"
+          ],
+          "rows": [
+            [
+              "59",
+              "[OpenStax 5.3 · Kutupsal koordinatlarda iki katlı integraller](https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates)",
+              "\\(dA=r\\,dr\\,d\\theta\\) alan elemanını, daire/halka ve eksen dışı çember sınırlarını kurmak."
+            ],
+            [
+              "60",
+              "[OpenStax 5.7 · Çok katlı integrallerde değişken dönüşümü](https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals)",
+              "2B Jakobiyen determinantı \\(\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|\\) ile paralelkenar ve elips dönüşümleri yapmak."
+            ],
+            [
+              "61",
+              "[MIT OCW 18.02SC · Kutupsal ve değişken dönüşümü arşivi](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)",
+              "Unit 3 (Polar Coordinates & Change of Variables) örneklerini çözmek."
+            ]
+          ]
+        },
+        {
+          "text": "**Anlaman gereken:** Bölge çember veya halka içeriyorsa ya da integrantta \\(x^2+y^2\\) görünüyorsa kutupsala geç; alan elemanı \\(dA=r\\,dr\\,d\\theta\\) olur:"
+        },
+        {
+          "text": "\\[\n\\iint_D f(x,y)\\,dA=\\int_\\alpha^\\beta\\!\\!\\int_{r_1(\\theta)}^{r_2(\\theta)}f(r\\cos\\theta,r\\sin\\theta)\\,r\\,dr\\,d\\theta.\n\\]"
+        },
+        {
+          "text": "Daha genel bir \\(x=x(u,v)\\), \\(y=y(u,v)\\) dönüşümünde sınırlar \\(S\\) bölgesinde sadeleşirken alan değişimi mutlak Jakobiyen ile ölçülür:"
+        },
+        {
+          "text": "\\[\n\\iint_R f(x,y)\\,dx\\,dy=\\iint_S f\\bigl(x(u,v),y(u,v)\\bigr)\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|du\\,dv,\\qquad \\frac{\\partial(x,y)}{\\partial(u,v)}=\\left(\\frac{\\partial(u,v)}{\\partial(x,y)}\\right)^{-1}.\n\\]"
+        },
+        {
+          "text": "Eksen dışı \\(x^2+y^2\\le 2ax\\) (\\(a>0\\)) diskinde açının \\([-\\pi/2,\\pi/2]\\) aralığında tarandığını, elips \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}\\le 1\\) için \\(x=au\\), \\(y=bv\\) dönüşümünün Jakobiyeninin \\(|ab|\\) verdiğini unutma."
+        },
+        {
+          "text": "**Kendini kontrol et:** \\(D=\\{(x,y):1\\le x^2+y^2\\le 4,\\ y\\ge 0\\}\\) üst halkası üzerinde \\(\\iint_D \\sqrt{x^2+y^2}\\,dA\\) integralini kutupsal koordinatla hesapla."
+        },
+        {
+          "text": "**Bölüm sonu görevi:** \\(x-y=0\\), \\(x-y=2\\), \\(x+2y=0\\), \\(x+2y=3\\) doğrularıyla sınırlı paralelkenarda \\(u=x-y\\), \\(v=x+2y\\) dönüşümünü kur; önce ters Jakobiyenle \\(\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|\\)’yi bulup \\(\\iint_R (x+2y)\\,dA\\) integralini hesapla."
+        }
+      ]
+    },
+    {
+      "title": "13. Üç katlı, silindirik ve küresel integraller",
+      "blocks": [
+        {
+          "text": "Bu bölüm 12. ve 13. haftaların konularını kapsar: dik koordinatta üç katlı integraller, kütle ve ağırlık merkezi, silindirik ve küresel koordinatlarda hacim hesabı."
+        },
+        {
+          "headers": [
+            "Sıra",
+            "Açık kaynak ve alt konu",
+            "Odaklanacağın nokta"
+          ],
+          "rows": [
+            [
+              "62",
+              "[OpenStax 5.4 · Üç katlı integraller](https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals)",
+              "Alt–üst yüzey \\(z\\) sınırlarını kesip \\(xy\\)-düzlemindeki \\(D\\) izdüşümünü okumak."
+            ],
+            [
+              "63",
+              "[OpenStax 5.5 · Silindirik ve küresel üç katlı integraller](https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates)",
+              "Silindirik (\\(r\\,dz\\,dr\\,d\\theta\\)) ve küresel (\\(\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\)) hacim elemanlarıyla sınır kurmak."
+            ],
+            [
+              "64",
+              "[OpenStax 5.6 · 3B kütle merkezi ve momentler](https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia)",
+              "Üç katlı integralle cismin kütlesini ve ağırlık merkezi bileşenlerini hesaplamak."
+            ],
+            [
+              "65",
+              "[MIT OCW 18.02SC · Üç katlı integraller arşivi](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)",
+              "Unit 4 (Triple Integrals in Cylindrical and Spherical Coordinates) çözümlü örneklerini incelemek."
+            ]
+          ]
+        },
+        {
+          "text": "**Anlaman gereken:** Üç katlı integralde ilk karar, cismin simetrisine göre doğru koordinat sistemini seçmektir. Düzlem sınırları için dik koordinat, silindir ve paraboloidler için silindirik, küre ve orijin tepeli koniler için küresel koordinat (Thomas konvansiyonu: \\(0\\le\\phi\\le\\pi\\), \\(0\\le\\theta\\le 2\\pi\\)) kullanılır:"
+        },
+        {
+          "text": "\\[\n\\text{Silindirik: } dV=r\\,dz\\,dr\\,d\\theta,\\qquad z=x^2+y^2\\iff z=r^2.\n\\]"
+        },
+        {
+          "text": "\\[\n\\text{Küresel: } dV=\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta,\\qquad x^2+y^2+z^2=\\rho^2,\\qquad z=\\rho\\cos\\phi.\n\\]"
+        },
+        {
+          "text": "Silindirikte üst/alt yüzeylerden \\(z\\) sınırını, kesişim çemberinden \\((r,\\theta)\\) gölgesini çıkar. Küreselde üst koni \\(z=\\sqrt{x^2+y^2}\\) sabit \\(\\phi=\\pi/4\\) açısını verir; \\(\\phi\\) açısının \\(+z\\) ekseninden ölçüldüğünü unutma."
+        },
+        {
+          "text": "**Kendini kontrol et:** Altta \\(z=x^2+y^2\\) paraboloidi ve üstte \\(z=4\\) düzlemiyle sınırlı cismin hacmini silindirik koordinatlarla hesapla."
+        },
+        {
+          "text": "**Bölüm sonu görevi:** \\(x^2+y^2+z^2\\le 9\\) küresinin içinde ve \\(z\\ge\\sqrt{x^2+y^2}\\) konisinin üzerinde kalan cismin hacmini küresel koordinatlarla kurup hesapla; sonra yoğunluk \\(\\delta=z\\) iken \\(M=\\iiint_E z\\,dV\\) kütlesini bul."
+        }
+      ]
+    },
+    {
+      "title": "14. Eğrisel integraller, konservatif alanlar ve Green teoremi",
+      "blocks": [
+        {
+          "text": "Bu bölüm 14. ve 15. haftaların konularını kapsar: skaler ve vektörel eğrisel integraller, yoldan bağımsızlık, potansiyel fonksiyon bulma ve Green teoremi. (Yüzey integrali, Stokes ve Diverjans teoremleri MAT2001 Bologna planında yer almaz.)"
+        },
+        {
+          "headers": [
+            "Sıra",
+            "Açık kaynak ve alt konu",
+            "Odaklanacağın nokta"
+          ],
+          "rows": [
+            [
+              "66",
+              "[OpenStax 6.2 · Eğrisel integraller](https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals)",
+              "Skaler (\\(ds=\\lVert\\mathbf r'(t)\\rVert\\,dt\\)) ile vektörel iş integralini (\\(d\\mathbf r=\\mathbf r'(t)\\,dt\\)) birbirinden ayırmak."
+            ],
+            [
+              "67",
+              "[OpenStax 6.3 · Konservatif vektör alanları](https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields)",
+              "2B’de \\(Q_x=P_y\\) testiyle konservatifliği kontrol edip potansiyel \\(f\\) ile \\(f(B)-f(A)\\) hesaplamak."
+            ],
+            [
+              "68",
+              "[OpenStax 6.4 · Green teoremi](https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem)",
+              "Basit kapalı pozitif yönlü eğride dolaşımı iki katlı integrale çevirmek ve yön işaretini yönetmek."
+            ],
+            [
+              "69",
+              "[MIT OCW 18.02SC · Eğrisel integraller ve Green arşivi](https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/)",
+              "Unit 3 (Line Integrals, Conservative Fields, Green’s Theorem) problemlerini çözmek."
+            ]
+          ]
+        },
+        {
+          "text": "**Anlaman gereken:** Parametreli \\(\\mathbf r(t)\\) (\\(a\\le t\\le b\\)) eğrisinde skaler ve vektörel eğrisel integrallerin diferansiyel elemanları farklıdır:"
+        },
+        {
+          "text": "\\[\n\\int_C f\\,ds=\\int_a^b f(\\mathbf r(t))\\lVert\\mathbf r'(t)\\rVert\\,dt,\\qquad \\int_C \\mathbf F\\cdot d\\mathbf r=\\int_a^b \\mathbf F(\\mathbf r(t))\\cdot\\mathbf r'(t)\\,dt.\n\\]"
+        },
+        {
+          "text": "\\(\\mathbf F=(P,Q)\\) vektör alanı basit bağlantılı bir bölgede \\(C^1\\) ise \\(\\frac{\\partial Q}{\\partial x}=\\frac{\\partial P}{\\partial y}\\) eşitliği alanın konservatif (\\(\\mathbf F=\\nabla f\\)) olduğunu garanti eder; bu durumda yolun biçimi önemsizdir ve Temel Teorem geçerlidir. Kapalı, basit, saat yönü tersi (pozitif yönlü) \\(C\\) sınırında ise Green teoremi devreye girer:"
+        },
+        {
+          "text": "\\[\n\\int_C \\nabla f\\cdot d\\mathbf r=f\\bigl(\\mathbf r(b)\\bigr)-f\\bigl(\\mathbf r(a)\\bigr),\\qquad \\oint_C (P\\,dx+Q\\,dy)=\\iint_R\\left(\\frac{\\partial Q}{\\partial x}-\\frac{\\partial P}{\\partial y}\\right)dA.\n\\]"
+        },
+        {
+          "text": "Eğri saat yönünde (CW) verildiyse Green integralinin önüne eksi koy; bölgede tekillik (örneğin orijinde tanımsızlık) varsa Green teoremini doğrudan delik içeren bölgeye uygulama."
+        },
+        {
+          "text": "**Kendini kontrol et:** \\(\\mathbf F(x,y)=(2xy+3,\\,x^2-4y)\\) alanının konservatif olduğunu \\(Q_x=P_y\\) ile göster, potansiyel \\(f(x,y)\\) fonksiyonunu bul ve \\((0,0)\\)’dan \\((2,1)\\)’e giden herhangi bir düzgün eğride \\(\\int_C\\mathbf F\\cdot d\\mathbf r\\) değerini hesapla."
+        },
+        {
+          "text": "**Bölüm sonu görevi:** Saat yönü tersi \\(x^2+y^2=4\\) çemberi boyunca \\(\\oint_C \\bigl((-y^3-2y)\\,dx+(x^3+x)\\,dy\\bigr)\\) integralini Green teoremi ve kutupsal koordinatları birlikte kullanarak hesapla."
+        }
+      ]
+    },
+    {
       "title": "Rehberi çalışma oturumlarına bölme",
       "blocks": [
         {
@@ -688,6 +909,36 @@ window.MAT3_YOUTUBE_GUIDE = {
               "9",
               "Karışık soru çözümü",
               "Konu başlığı verilmeden yöntemi seçebiliyorum."
+            ],
+            [
+              "10",
+              "İki katlı integraller ve sıra değiştirme",
+              "Bölgeyi çizip Tip I / Tip II sınırlarını kurabiliyor ve integrasyon sırasını değiştirebiliyorum."
+            ],
+            [
+              "11",
+              "Kutupsal iki katlı integral ve Jakobiyen",
+              "\\(dA=r\\,dr\\,d\\theta\\) ile eksen dışı çemberleri ve \\(\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right|\\) dönüşümlerini kurabiliyorum."
+            ],
+            [
+              "12",
+              "Üç katlı ve silindirik integraller",
+              "Alt–üst \\(z\\) yüzeylerini ayırıp \\(xy\\) gölgesi ve \\(r\\,dz\\,dr\\,d\\theta\\) ile hacim-kütle bulabiliyorum."
+            ],
+            [
+              "13",
+              "Küresel koordinatlar ve koordinat seçimi",
+              "\\(\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta\\) (\\(0\\le\\phi\\le\\pi\\)) ile küre–koni kesimi hacmi kurabiliyorum."
+            ],
+            [
+              "14",
+              "Eğrisel integraller, konservatif alan ve Green",
+              "\\(ds\\) ile \\(d\\mathbf r\\) farkını ayırıp \\(Q_x=P_y\\) testiyle potansiyel bulabiliyor ve Green’i yön kontrollü uyguluyorum."
+            ],
+            [
+              "15",
+              "2. Vize ve Final karışık tekrarı",
+              "Konu başlığı verilmeden koordinat sistemini ve integral yöntemini tek hamlede seçebiliyorum."
             ]
           ]
         },

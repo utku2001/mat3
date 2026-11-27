@@ -192,6 +192,28 @@ window.MAT1_EXAM_PREP = [
           "Kontrol etmek için $2\\cos(5\\pi/6)=-\\sqrt3$ ve $2\\sin(5\\pi/6)=1$ değerlerini kullan."
         ],
         "answer": "$2\\big(\\cos(5\\pi/6)+i\\sin(5\\pi/6)\\big)$."
+      },
+      {
+        "number": 69,
+        "title": "Çift katlı payda kökü içeren rasyonel eşitsizlik",
+        "difficulty": "orta",
+        "source": {
+          "name": "Lamar · Algebra §2.13 (Rational Inequalities)",
+          "url": "https://tutorial.math.lamar.edu/Classes/Alg/SolveRationalInequalities.aspx",
+          "number": "Example 3",
+          "kind": "Yurt dışı · Ders örneği · EN"
+        },
+        "prompt": [
+          "Reel sayılarda $\\dfrac{x^2-16}{(x-1)^2}<0$ eşitsizliğinin çözüm kümesini bul."
+        ],
+        "steps": [
+          "Önce tanım kümesini ayır: payda $x=1$’de sıfır olduğu için $x=1$ çözüme asla giremez. Payı iki kare farkıyla çarpanlarına ayır.",
+          "$$\\frac{x^2-16}{(x-1)^2}=\\frac{(x+4)(x-4)}{(x-1)^2}<0$$",
+          "İşaret tablosunun sınır noktaları $x=-4$, $x=1$ (çift katlı, payda kökü) ve $x=4$’tür. Her $x\\ne 1$ için $(x-1)^2>0$ olduğundan kesrin işareti $x=1$ etrafında değişmez; işareti yalnızca $(x+4)(x-4)$ belirler.",
+          "Aralıklarda işaret kontrolü: $(-\\infty,-4)$ üzerinde $+$, $(-4,1)$ üzerinde $-$, $(1,4)$ üzerinde $-$ ve $(4,\\infty)$ üzerinde $+$ elde edilir.",
+          "Eşitsizlik kesin ($<0$) olduğu için pay kökleri $-4$ ve $4$ dışarıda kalır; $x=1$ ise payda sıfırlandığından mutlaka çıkarılmalıdır."
+        ],
+        "answer": "$(-4,1)\\cup(1,4)$."
       }
     ]
   },
@@ -368,6 +390,52 @@ window.MAT1_EXAM_PREP = [
           "Dizi $-\\frac12$ değerine istediğimiz kadar yaklaşabildiğinden daha büyük bir sayı bütün terimlere alt sınır olamaz. Alt sınırların en büyüğü $-\\frac12$’dir ve bu değer hiçbir terimde alınmaz."
         ],
         "answer": "Azalan dizi. $-\\frac12<a_n\\le\\frac35$."
+      },
+      {
+        "number": 70,
+        "title": "Üstel toplamın n’inci kökünde Sıkıştırma Teoremi",
+        "difficulty": "orta",
+        "source": {
+          "name": "IIT Kanpur · MTH101, Practice Problems 2",
+          "url": "https://home.iitk.ac.in/~psraj/mth101/practice-problems/pp2.pdf",
+          "number": "1(b)",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$0<a<b$ olmak üzere $x_n=(a^n+b^n)^{1/n}$ dizisinin limitini Sıkıştırma Teoremiyle hesapla."
+        ],
+        "steps": [
+          "$0<a<b$ koşulu her $n\\ge 1$ için $0<a^n<b^n$ verir. Bu eşitsizliğe $b^n$ ekleyerek $a^n+b^n$ toplamını büyük taban $b^n$ cinsinden iki yandan sınırla.",
+          "$$b^n<a^n+b^n<b^n+b^n=2b^n$$",
+          "Pozitif reel sayılarda $n$’inci kök alma artan bir işlem olduğundan eşitsizliklerin yönü korunur.",
+          "$$b<(a^n+b^n)^{1/n}<2^{1/n}\\,b$$",
+          "Üst sınırdaki $2^{1/n}$ için $2^{1/n}=1+t_n$ ($t_n>0$) yazarsak Bernoulli eşitsizliğiyle $2=(1+t_n)^n\\ge 1+nt_n$, yani $0<t_n\\le\\frac{1}{n}$ elde edilir; buradan $2^{1/n}\\to 1$ ve $2^{1/n}b\\to b$ olur.",
+          "Alt sınır sabit $b$, üst sınır ise $b$’ye yakınsadığından Sıkıştırma Teoremi $x_n\\to b$ sonucunu verir."
+        ],
+        "answer": "$\\displaystyle\\lim_{n\\to\\infty}(a^n+b^n)^{1/n}=b$."
+      },
+      {
+        "number": 71,
+        "title": "Euler biçimine dönüştürerek (1 − 2/n)ⁿ dizisinin limiti",
+        "difficulty": "orta",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 2, §5.1",
+          "url": "https://openstax.org/books/calculus-volume-2/pages/5-1-sequences",
+          "number": "Exercise 49",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "L’Hôpital kuralı kullanmadan $a_n=\\left(1-\\frac{2}{n}\\right)^n$ dizisinin limitini temel Euler dönüşümüyle hesapla."
+        ],
+        "steps": [
+          "$n\\ge 3$ için taban $1-\\frac{2}{n}=\\frac{n-2}{n}$ pozitiftir. İşareti artıya çevirmek için kesri ters çevirip $\\left(1+\\frac{1}{u}\\right)^u$ kalıbına yaklaştır.",
+          "$$a_n=\\left(\\frac{n-2}{n}\\right)^n=\\frac{1}{\\left(\\frac{n}{n-2}\\right)^n}=\\frac{1}{\\left(1+\\frac{2}{n-2}\\right)^n}$$",
+          "Şimdi $u_n=\\frac{n-2}{2}$ tanımla; böylece $n=2u_n+2$ ve $n\\to\\infty$ iken $u_n\\to+\\infty$ olur. Paydadaki kuvveti $u_n$ cinsinden ayır.",
+          "$$a_n=\\frac{1}{\\left(1+\\frac{1}{u_n}\\right)^{2u_n+2}}=\\frac{1}{\\left[\\left(1+\\frac{1}{u_n}\\right)^{u_n}\\right]^2\\left(1+\\frac{1}{u_n}\\right)^2}$$",
+          "$k_n=\\lfloor u_n\\rfloor$ tam sayısıyla $\\left(1+\\frac{1}{k_n+1}\\right)^{k_n}\\le\\left(1+\\frac{1}{u_n}\\right)^{u_n}\\le\\left(1+\\frac{1}{k_n}\\right)^{k_n+1}$ sıkıştırmasından $\\left(1+\\frac{1}{u_n}\\right)^{u_n}\\to e$ ve $\\left(1+\\frac{1}{u_n}\\right)^2\\to 1$ bulunur.",
+          "Bölümün limit kuralıyla $a_n\\to\\frac{1}{e^2\\cdot 1}=e^{-2}$ elde edilir."
+        ],
+        "answer": "$e^{-2}=\\dfrac{1}{e^2}$."
       }
     ]
   },
@@ -501,6 +569,29 @@ window.MAT1_EXAM_PREP = [
           "Tanjantın periyodu $\\pi$’dir. Aralıkta yalnız $k=0$ ve $k=1$ kalır."
         ],
         "answer": "$x=\\frac\\pi3$ veya $x=\\frac{4\\pi}3$."
+      },
+      {
+        "number": 72,
+        "title": "İki kat açı özdeşliğiyle ters trigonometrik bileşke değeri",
+        "difficulty": "kolay",
+        "source": {
+          "name": "Waterloo · MATH137, 2012 Güz vizesi",
+          "url": "https://www.math.uwaterloo.ca/~snew/MATH137/Tests/Test.pdf#page=2",
+          "number": "1(b)",
+          "kind": "Yurt dışı · Çıkmış vize · EN",
+          "answerURL": "https://www.math.uwaterloo.ca/~snew/MATH137/Tests/TestSoln.pdf"
+        },
+        "prompt": [
+          "$\\sin\\!\\left(2\\arctan\\!\\left(\\frac{1}{3}\\right)\\right)$ ifadesinin tam değerini hesapla."
+        ],
+        "steps": [
+          "$\\theta=\\arctan\\!\\left(\\frac{1}{3}\\right)$ diyelim. $\\arctan$ değer kümesi $\\left(-\\frac{\\pi}{2},\\frac{\\pi}{2}\\right)$ ve $\\frac{1}{3}>0$ olduğundan $\\theta\\in\\left(0,\\frac{\\pi}{2}\\right)$ birinci bölgededir ve $\\tan\\theta=\\frac{1}{3}$ olur.",
+          "Karşı dik kenarı $1$, komşu dik kenarı $3$ olan dik üçgende hipotenüs $\\sqrt{1^2+3^2}=\\sqrt{10}$ bulunur. Birinci bölgede sinüs ve kosinüs pozitiftir.",
+          "$$\\sin\\theta=\\frac{1}{\\sqrt{10}},\\qquad \\cos\\theta=\\frac{3}{\\sqrt{10}}$$",
+          "İki kat açı özdeşliği $\\sin(2\\theta)=2\\sin\\theta\\cos\\theta$ uygulayarak tam değeri hesapla.",
+          "$$\\sin\\!\\left(2\\arctan\\!\\left(\\frac{1}{3}\\right)\\right)=2\\cdot\\frac{1}{\\sqrt{10}}\\cdot\\frac{3}{\\sqrt{10}}=\\frac{6}{10}=\\frac{3}{5}$$"
+        ],
+        "answer": "$\\dfrac{3}{5}$."
       }
     ]
   },
@@ -719,6 +810,52 @@ window.MAT1_EXAM_PREP = [
           "Ortadaki $12/5$ katsayısı, iç açılardaki ölçek farkından gelir."
         ],
         "answer": "$\\frac{12}{5}$."
+      },
+      {
+        "number": 73,
+        "title": "Eşlenik ve temel sinüs limiti ile kosinüslü 0/0 limiti",
+        "difficulty": "kolay",
+        "source": {
+          "name": "Lamar · Calculus I §3.5",
+          "url": "https://tutorial.math.lamar.edu/Problems/CalcI/DiffTrigFcns.aspx",
+          "number": "3",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "L’Hôpital kuralı kullanmadan $\\displaystyle\\lim_{x\\to 0}\\frac{\\cos(4x)-1}{x}$ limitini hesapla."
+        ],
+        "steps": [
+          "$x=0$ yerine konduğunda $\\frac{\\cos 0-1}{0}=\\frac{0}{0}$ belirsizliği çıkar. $0$ civarında $\\cos(4x)+1\\ne 0$ olduğundan kesri $\\cos(4x)+1$ eşleniğiyle genişlet.",
+          "$$\\frac{\\cos(4x)-1}{x}=\\frac{\\cos^2(4x)-1}{x\\bigl(\\cos(4x)+1\\bigr)}=\\frac{-\\sin^2(4x)}{x\\bigl(\\cos(4x)+1\\bigr)}$$",
+          "Temel $\\lim_{u\\to 0}\\frac{\\sin u}{u}=1$ limitini $u=4x$ için kullanabilecek biçimde pay ve paydayı $4$ ile dengeleyerek iki çarpana ayır.",
+          "$$\\frac{-\\sin^2(4x)}{x\\bigl(\\cos(4x)+1\\bigr)}=-4\\cdot\\frac{\\sin(4x)}{4x}\\cdot\\frac{\\sin(4x)}{\\cos(4x)+1}$$",
+          "$x\\to 0$ iken $4x\\to 0$ olduğundan $\\frac{\\sin(4x)}{4x}\\to 1$, $\\sin(4x)\\to 0$ ve $\\cos(4x)+1\\to 2$ olur.",
+          "$$\\lim_{x\\to 0}\\frac{\\cos(4x)-1}{x}=-4\\cdot 1\\cdot\\frac{0}{2}=0$$"
+        ],
+        "answer": "$0$."
+      },
+      {
+        "number": 74,
+        "title": "Artı ve eksi sonsuzda köklü kesrin iki farklı limiti",
+        "difficulty": "orta",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §4.6",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes",
+          "number": "Example 4.26",
+          "kind": "Yurt dışı · Ders örneği · EN"
+        },
+        "prompt": [
+          "$\\displaystyle\\lim_{x\\to+\\infty}\\frac{3x-2}{\\sqrt{4x^2+5}}$ ve $\\displaystyle\\lim_{x\\to-\\infty}\\frac{3x-2}{\\sqrt{4x^2+5}}$ limitlerini hesapla."
+        ],
+        "steps": [
+          "$x\\ne 0$ için paydadaki kökten $x^2$ çarpanını dışarı alırken mutlak değer kuralı $\\sqrt{x^2}=|x|$ mutlaka korunmalıdır.",
+          "$$\\frac{3x-2}{\\sqrt{4x^2+5}}=\\frac{x(3-2/x)}{|x|\\sqrt{4+5/x^2}}=\\frac{x}{|x|}\\cdot\\frac{3-2/x}{\\sqrt{4+5/x^2}}$$",
+          "$x\\to+\\infty$ iken $x>0$ olduğundan $|x|=x$ ve $\\frac{x}{|x|}=1$ olur. $2/x\\to 0$ ve $5/x^2\\to 0$ kullanılarak ilk limit bulunur.",
+          "$$\\lim_{x\\to+\\infty}\\frac{3x-2}{\\sqrt{4x^2+5}}=1\\cdot\\frac{3-0}{\\sqrt{4+0}}=\\frac{3}{2}$$",
+          "$x\\to-\\infty$ iken $x<0$ olduğundan $|x|=-x$ ve $\\frac{x}{|x|}=-1$ gelir. Bu işaret değişikliği negatif sonsuzdaki limiti ters çevirir.",
+          "$$\\lim_{x\\to-\\infty}\\frac{3x-2}{\\sqrt{4x^2+5}}=(-1)\\cdot\\frac{3-0}{\\sqrt{4+0}}=-\\frac{3}{2}$$"
+        ],
+        "answer": "$x\\to+\\infty$ için $+\\dfrac{3}{2}$, $x\\to-\\infty$ için $-\\dfrac{3}{2}$."
       }
     ]
   },
@@ -876,6 +1013,32 @@ window.MAT1_EXAM_PREP = [
           "Sağdan eğim $1$, soldan eğim $-1$’dir. İki tek taraflı türev farklı olduğu için birleşimde türev yoktur. Grafik bir V oluşturur ve iki kol $(1,0)$ noktasında birbirine değdiği için süreklidir."
         ],
         "answer": "$f(x)=|x-1|$ istenen örnektir."
+      },
+      {
+        "number": 75,
+        "title": "Parçalı fonksiyonu birleşim noktasında sürekli ve türevlenebilir yapma",
+        "difficulty": "orta",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §3.2",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-2-the-derivative-as-a-function",
+          "number": "Example 3.14",
+          "kind": "Yurt dışı · Ders örneği · EN"
+        },
+        "prompt": [
+          "Aşağıdaki parçalı fonksiyonun $x=-10$ noktasında hem sürekli hem de türevlenebilir olması için $b$ ve $c$ değerlerini bul.",
+          "$$f(x)=\\begin{cases}\\dfrac{1}{10}x^2+bx+c,&x<-10,\\\\-\\dfrac{1}{4}x+\\dfrac{5}{2},&x\\ge -10.\\end{cases}$$"
+        ],
+        "steps": [
+          "Bir noktada türevlenebilirlik için önce süreklilik sağlanmalıdır. $x=-10$ noktasındaki sağ limit ve fonksiyon değerini ikinci parçadan hesapla.",
+          "$$f(-10)=\\lim_{x\\to -10^+}f(x)=-\\frac{1}{4}(-10)+\\frac{5}{2}=\\frac{5}{2}+\\frac{5}{2}=5$$",
+          "Sol limiti ilk parçadan hesaplayıp sağ limite eşitle.",
+          "$$\\lim_{x\\to -10^-}f(x)=\\frac{1}{10}(-10)^2+b(-10)+c=10-10b+c=5\\implies c=10b-5$$",
+          "Süreklilik sağlandığında iki parçanın tek taraflı türevleri $x=-10$ noktasında eşit olmalıdır. $x<-10$ için $f'(x)=\\frac{1}{5}x+b$ ve $x>-10$ için $f'(x)=-\\frac{1}{4}$ olur.",
+          "$$\\frac{1}{5}(-10)+b=-\\frac{1}{4}\\implies -2+b=-\\frac{1}{4}\\implies b=\\frac{7}{4}$$",
+          "Bulunan $b=\\frac{7}{4}$ değerini süreklilik denkleminde yerine koyarak $c$’yi bul ve kontrol et.",
+          "$$c=10\\cdot\\frac{7}{4}-5=\\frac{35}{2}-\\frac{10}{2}=\\frac{25}{2}$$"
+        ],
+        "answer": "$b=\\dfrac{7}{4}$ ve $c=\\dfrac{25}{2}$."
       }
     ]
   },
@@ -1097,6 +1260,819 @@ window.MAT1_EXAM_PREP = [
           "$f$ iki pozitif türev aralığında da artar. Birleşim noktasındaki tek sıfır, artanlığı bozmaz. $f$ türevlenebilir olduğu için $-2$’de süreklidir. $-2$’nin solundaki değerler $f(-2)$’den küçük, sağındaki değerler büyüktür. Bu nedenle $f$ bütün $(-7,5)$ boyunca kesin artandır."
         ],
         "answer": "Artan bölge $(-7,5)$. Azalan bölgeler $(-\\infty,-7)$ ve $(5,\\infty)$."
+      },
+      {
+        "number": 76,
+        "title": "Düşey teğet ve türevsiz büküm noktası içeren f(x) = x − 3x¹/³ analizi",
+        "difficulty": "zor",
+        "source": {
+          "name": "MIT OCW · 18.01SC, 2010 Güz Exam 2",
+          "url": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/exam-2/",
+          "number": "Problem 3",
+          "kind": "Yurt dışı · Yayımlanan sınav · EN",
+          "answerURL": "https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/resources/mit18_01scf10_exam2_sol/"
+        },
+        "prompt": [
+          "$f(x)=x-3x^{1/3}$ fonksiyonunun artan–azalan aralıklarını, yerel ekstremumlarını, konkavlık yapısını, büküm noktasını ve $x=0$’daki teğet davranışını incele."
+        ],
+        "steps": [
+          "Tek dereceli kök tüm reel sayılarda tanımlı olduğundan $D_f=\\mathbb R$’dir ve $f(-x)=-f(x)$ (tek fonksiyon). Birinci türevi $x\\ne 0$ için tek kesir biçiminde yaz.",
+          "$$f'(x)=1-x^{-2/3}=\\frac{x^{2/3}-1}{x^{2/3}}$$",
+          "Kritik noktalar: $f'(x)=0\\iff x^{2/3}=1\\iff x=\\pm 1$ ve $f'(x)$ tanımsız $\\iff x=0$ ($f(0)=0$ tanımlı!). $\\lim_{x\\to 0}f'(x)=-\\infty$ olduğundan $(0,0)$ noktasında düşey teğet vardır.",
+          "Her $x\\ne 0$ için $x^{2/3}>0$ olduğundan işareti $x^{2/3}-1$ belirler: $(-\\infty,-1)$ ve $(1,\\infty)$ üzerinde $f'>0$ (artan); $(-1,0)$ ve $(0,1)$ üzerinde $f'<0$ (azalan). $f$ sıfırda sürekli olduğundan $(-1,1)$ boyunca kesin azalandır.",
+          "Birinci türev testiyle $x=-1$’de ($+\\to -$) yerel maksimum $(-1,f(-1))=(-1,2)$, $x=1$’de ($-\\to +$) yerel minimum $(1,f(1))=(1,-2)$ bulunur. $x=0$’da işaret değişmediğinden ekstremum yoktur.",
+          "İkinci türevi $x\\ne 0$ için hesapla: $f''(x)=\\frac{2}{3}x^{-5/3}=\\frac{2}{3x^{5/3}}$. $x<0$ iken $f''(x)<0$ (aşağı konkav), $x>0$ iken $f''(x)>0$ (yukarı konkav) olduğundan sürekli birleşim noktası $(0,0)$ düşey teğetli bir büküm noktasıdır."
+        ],
+        "answer": "Artan $(-\\infty,-1)\\cup(1,\\infty)$, azalan $(-1,1)$; yerel maksimum $(-1,2)$, yerel minimum $(1,-2)$; aşağı konkav $(-\\infty,0)$, yukarı konkav $(0,\\infty)$; $(0,0)$ noktasında düşey teğet ve büküm noktası vardır."
+      }
+    ]
+  },
+  {
+    "id": "transandantlar",
+    "title": "9–10. hafta · Transandant, ters trig ve hiperbolik türevler",
+    "label": "Transandantlar",
+    "questions": [
+      {
+        "number": 51,
+        "title": "Ters fonksiyonun bir noktadaki türevini hesaplama",
+        "difficulty": "kolay",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 51",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+        },
+        "prompt": [
+          "$f(x)=x^3+2x+e^x$ fonksiyonunun $\\mathbb R$ üzerinde bire bir olduğunu göster ve $(f^{-1})'(1)$ değerini hesapla."
+        ],
+        "steps": [
+          "Önce $f$’nin türevini alarak kesin monotonluğunu kontrol et. Her reel $x$ için $3x^2\\ge 0$ ve $e^x>0$ olduğundan türev daima pozitiftir.",
+          "$$f'(x)=3x^2+2+e^x>2>0\\qquad(\\forall x\\in\\mathbb R)$$",
+          "Türevi her yerde kesin pozitif olduğu için $f$ tüm $\\mathbb R$ üzerinde kesin artandır; dolayısıyla bire birdir ve türevlenebilir bir $f^{-1}$ ters fonksiyonuna sahiptir.",
+          "$(f^{-1})'(1)$ için $f(a)=1$ denklemini sağlayan tek $a$ sayısını bul. $a=0$ denendiğinde $f(0)=0^3+2\\cdot 0+e^0=1$ eşitliği sağlanır; bire birlik nedeniyle bu tek çözümdür, yani $f^{-1}(1)=0$.",
+          "Şimdi ters fonksiyonun türev kuralını $a=0$ ve $b=1$ için uygula. Paydada $f'(1)$ değil $f'(0)$ kullanıldığına dikkat et.",
+          "$$f'(0)=3\\cdot 0^2+2+e^0=3\\ne 0\\implies (f^{-1})'(1)=\\frac{1}{f'(0)}=\\frac13$$"
+        ],
+        "answer": "$(f^{-1})'(1)=\\frac13$."
+      },
+      {
+        "number": 52,
+        "title": "Değişken taban–üs ifadesinde logaritmik türev alma",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 52",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions"
+        },
+        "prompt": [
+          "$y=(x^2+1)^{\\sin x}$ fonksiyonunun türevini ($y'$) bul ve $x=\\frac{\\pi}{2}$ noktasındaki değerini hesapla."
+        ],
+        "steps": [
+          "Her reel $x$ için taban $x^2+1\\ge 1>0$ olduğundan $y>0$ her yerde tanımlıdır. Hem taban hem üs $x$’e bağlı olduğu için doğrudan kuvvet ya da üstel kuralı uygulanamaz; iki tarafın doğal logaritmasını al.",
+          "$$\\ln y=\\sin x\\cdot\\ln(x^2+1)$$",
+          "İki tarafın $x$’e göre kapalı türevini çarpım ve zincir kurallarıyla hesapla.",
+          "$$\\frac{y'}{y}=\\cos x\\cdot\\ln(x^2+1)+\\sin x\\cdot\\frac{2x}{x^2+1}$$",
+          "Her iki tarafı $y=(x^2+1)^{\\sin x}$ ile çarparak $y'$ ifadesini açık biçimde yaz.",
+          "$$y'=(x^2+1)^{\\sin x}\\left(\\cos x\\cdot\\ln(x^2+1)+\\frac{2x\\sin x}{x^2+1}\\right)$$",
+          "$x=\\frac{\\pi}{2}$ noktasında $\\sin\\frac{\\pi}{2}=1$ ve $\\cos\\frac{\\pi}{2}=0$ olduğundan ilk terim sıfırlanır, baştaki çarpan ise paydadaki $(x^2+1)$ ile sadeleşir.",
+          "$$y'\\!\\left(\\frac{\\pi}{2}\\right)=\\left(\\frac{\\pi^2}{4}+1\\right)^1\\left(0+\\frac{\\pi}{\\frac{\\pi^2}{4}+1}\\right)=\\pi$$"
+        ],
+        "answer": "$y'=(x^2+1)^{\\sin x}\\left(\\cos x\\ln(x^2+1)+\\frac{2x\\sin x}{x^2+1}\\right)$ ve $y'\\!\\left(\\frac{\\pi}{2}\\right)=\\pi$."
+      },
+      {
+        "number": 53,
+        "title": "arcsec ve arccot bileşke türevinde mutlak değer kontrolü",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 53",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+        },
+        "prompt": [
+          "$f(x)=\\operatorname{arcsec}(2x)+\\operatorname{arccot}(3x)$ fonksiyonunun tanım kümesini ve türevini bul; ardından $f'(-1)$ değerini hesapla."
+        ],
+        "steps": [
+          "$\\operatorname{arccot}(3x)$ tüm reel sayılarda tanımlıdır; $\\operatorname{arcsec}(2x)$ için ise $|2x|\\ge 1\\iff |x|\\ge\\frac12$ gerekir. Dolayısıyla tanım kümesi $(-\\infty,-\\frac12]\\cup[\\frac12,\\infty)$ olur ve türev $|x|>\\frac12$ üzerinde tanımlıdır.",
+          "$\\operatorname{arcsec}u$ türevinde paydada mutlak değer $|u|$ zorunludur. $u=2x$ ve $u'=2$ ile zincir kuralını uygula.",
+          "$$\\frac{d}{dx}\\bigl[\\operatorname{arcsec}(2x)\\bigr]=\\frac{2}{|2x|\\sqrt{(2x)^2-1}}=\\frac{1}{|x|\\sqrt{4x^2-1}}$$",
+          "$\\operatorname{arccot}v$ türevi $-v'/(1+v^2)$ kuralıyla hesaplanır. $v=3x$ ve $v'=3$ yazarak iki terimi birleştir.",
+          "$$f'(x)=\\frac{1}{|x|\\sqrt{4x^2-1}}-\\frac{3}{1+9x^2}\\qquad\\left(|x|>\\frac12\\right)$$",
+          "$x=-1$ noktasında $|-1|=1$ alınır; mutlak değer atlanıp $-1$ yazılsaydı ilk terimin işareti hatalı olarak negatif çıkardı.",
+          "$$f'(-1)=\\frac{1}{|-1|\\sqrt{4(-1)^2-1}}-\\frac{3}{1+9(-1)^2}=\\frac{1}{\\sqrt3}-\\frac{3}{10}=\\frac{\\sqrt3}{3}-\\frac{3}{10}$$"
+        ],
+        "answer": "$D_f=(-\\infty,-\\frac12]\\cup[\\frac12,\\infty)$, $f'(x)=\\frac{1}{|x|\\sqrt{4x^2-1}}-\\frac{3}{1+9x^2}$ ve $f'(-1)=\\frac{\\sqrt3}{3}-\\frac{3}{10}$."
+      },
+      {
+        "number": 54,
+        "title": "Üstel ve logaritmik bileşke eğrisinin teğet doğrusu",
+        "difficulty": "kolay",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 54",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions"
+        },
+        "prompt": [
+          "$f(x)=e^{x^2-1}+\\ln(2x-1)$ eğrisinin $x=1$ noktasındaki teğet doğrusunun denklemini bul."
+        ],
+        "steps": [
+          "Logaritmanın içi pozitif olmalı: $2x-1>0\\iff x>\\frac12$. İstenen $x=1$ noktası tanım kümesindedir. Önce değme noktasının ordinatını hesapla.",
+          "$$f(1)=e^{1^2-1}+\\ln(2\\cdot 1-1)=e^0+\\ln 1=1+0=1$$",
+          "Her iki terime de zincir kuralı uygulayarak $f'(x)$ türevini bul: $(e^u)'=e^u u'$ ve $(\\ln v)'=v'/v$.",
+          "$$f'(x)=2x\\,e^{x^2-1}+\\frac{2}{2x-1}$$",
+          "$x=1$ noktasındaki teğet eğimini hesapla ve $(1,1)$ noktasından geçen doğru denklemini kur.",
+          "$$f'(1)=2(1)e^0+\\frac{2}{2(1)-1}=2+2=4\\implies y-1=4(x-1)$$"
+        ],
+        "answer": "Teğet doğrusu $y=4x-3$."
+      },
+      {
+        "number": 55,
+        "title": "Hiperbolik özdeşliklerle değer bulma ve sech/coth türevleri",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 55",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions"
+        },
+        "prompt": [
+          "$\\sinh x=\\frac34$ olduğuna göre $\\cosh x$, $\\operatorname{sech}x$ ve $\\coth x$ değerlerini bul; ayrıca $g(x)=\\operatorname{sech}(2x)+\\coth x$ fonksiyonunun türevini ($g'(x)$) hesapla."
+        ],
+        "steps": [
+          "Temel hiperbolik özdeşlik $\\cosh^2x-\\sinh^2x=1$ ile $\\cosh x$ değerini hesapla. Her reel $x$ için $\\cosh x\\ge 1>0$ olduğundan yalnız pozitif kök alınır.",
+          "$$\\cosh^2x=1+\\left(\\frac34\\right)^2=\\frac{25}{16}\\implies \\cosh x=\\frac54$$",
+          "Tanımları kullanarak $\\operatorname{sech}x$ ve $\\coth x$ değerlerini yaz.",
+          "$$\\operatorname{sech}x=\\frac{1}{\\cosh x}=\\frac45,\\qquad \\coth x=\\frac{\\cosh x}{\\sinh x}=\\frac{5/4}{3/4}=\\frac53$$",
+          "Sağlama: $\\coth^2x-1=\\frac{25}{9}-1=\\frac{16}{9}=\\operatorname{csch}^2x$ özdeşliği de doğrulanır. Şimdi $g(x)$ için $x\\ne 0$ koşuluyla $(\\operatorname{sech}u)'=-\\operatorname{sech}u\\tanh u\\cdot u'$ ve $(\\coth x)'=-\\operatorname{csch}^2x$ kurallarını uygula.",
+          "$$g'(x)=-2\\operatorname{sech}(2x)\\tanh(2x)-\\operatorname{csch}^2x\\qquad(x\\ne 0)$$"
+        ],
+        "answer": "$\\cosh x=\\frac54$, $\\operatorname{sech}x=\\frac45$, $\\coth x=\\frac53$ ve $g'(x)=-2\\operatorname{sech}(2x)\\tanh(2x)-\\operatorname{csch}^2x$."
+      },
+      {
+        "number": 56,
+        "title": "Ters hiperbolik fonksiyonlarda tanım aralığı ve türev",
+        "difficulty": "zor",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 56",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions"
+        },
+        "prompt": [
+          "$h(x)=\\operatorname{arcosh}(2x)-\\operatorname{artanh}\\!\\left(\\frac{x}{2}\\right)$ fonksiyonunun tanım kümesini, türevlenebilir olduğu aralığı ve $h'(x)$ türevini bul; ardından $h'(1)$ değerini hesapla."
+        ],
+        "steps": [
+          "Her terimin tanım koşulunu ayrı belirle: $\\operatorname{arcosh}(2x)$ için $2x\\ge 1\\iff x\\ge\\frac12$; $\\operatorname{artanh}(x/2)$ için $\\left|\\frac{x}{2}\\right|<1\\iff -2<x<2$. İki kümenin kesişimi tanım kümesini verir.",
+          "$$D_h=\\left[\\frac12,2\\right)$$",
+          "$\\operatorname{arcosh}u$ fonksiyonu $u=1$ uç noktasında düşey teğet verir, bu nedenle $u>1$ açık bölgesinde türevlenebilirdir. Dolayısıyla $h$, $\\left(\\frac12,2\\right)$ açık aralığında türevlenebilirdir.",
+          "Zincir kuralıyla $(\\operatorname{arcosh}u)'=\\frac{u'}{\\sqrt{u^2-1}}$ ve $(\\operatorname{artanh}v)'=\\frac{v'}{1-v^2}$ formüllerini uygula (not: $|v|>1$ bölgesinde aynı kesir $\\operatorname{arcoth}v$ türevini verir).",
+          "$$h'(x)=\\frac{2}{\\sqrt{(2x)^2-1}}-\\frac{1/2}{1-(x/2)^2}=\\frac{2}{\\sqrt{4x^2-1}}-\\frac{2}{4-x^2}\\qquad\\left(\\frac12<x<2\\right)$$",
+          "$x=1\\in\\left(\\frac12,2\\right)$ noktasını türevde yerine koy.",
+          "$$h'(1)=\\frac{2}{\\sqrt{4-1}}-\\frac{2}{4-1}=\\frac{2}{\\sqrt3}-\\frac23=\\frac{2\\sqrt3-2}{3}$$"
+        ],
+        "answer": "$D_h=\\left[\\frac12,2\\right)$, türev aralığı $\\left(\\frac12,2\\right)$, $h'(x)=\\frac{2}{\\sqrt{4x^2-1}}-\\frac{2}{4-x^2}$ ve $h'(1)=\\frac{2\\sqrt3-2}{3}$."
+      },
+      {
+        "number": 77,
+        "title": "Kübik fonksiyonun tersinin sıfır noktasındaki türevi",
+        "difficulty": "kolay",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §3.7",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-7-derivatives-of-inverse-functions",
+          "number": "Exercise 269",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$f(x)=x^3+2x+3$ fonksiyonu için $(f^{-1})'(0)$ değerini hesapla."
+        ],
+        "steps": [
+          "Önce $f$’nin terslenebilir olduğunu doğrula: $f'(x)=3x^2+2\\ge 2>0$ her $x\\in\\mathbb R$ için pozitif olduğundan $f$ kesin artan ve bire birdir.",
+          "$(f^{-1})'(0)$ için $f(a)=0$ denklemini sağlayan tek $a$ sayısını bul. $a=-1$ denendiğinde $f(-1)=(-1)^3+2(-1)+3=0$ sağlanır; dolayısıyla $f^{-1}(0)=-1$.",
+          "Ters fonksiyonun türev kuralını $b=0$ ve $a=f^{-1}(0)=-1$ için uygula. Paydada $f'(0)$ değil $f'(-1)$ kullanıldığına dikkat et.",
+          "$$f'(-1)=3(-1)^2+2=5\\ne 0\\implies (f^{-1})'(0)=\\frac{1}{f'(-1)}=\\frac{1}{5}$$"
+        ],
+        "answer": "$(f^{-1})'(0)=\\dfrac{1}{5}$."
+      },
+      {
+        "number": 78,
+        "title": "Üs kulesi y = x^(x⁸) için logaritmik türev alma",
+        "difficulty": "orta",
+        "source": {
+          "name": "UBC · MATH 100A, Aralık 2024 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100_A/December_2024/Question_08",
+          "number": "Question 8",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$x>0$ için $y=x^{x^8}$ fonksiyonunun türevini ($y'$) logaritmik türev alma yöntemiyle bul."
+        ],
+        "steps": [
+          "Üs kulesinin sağdan parantezlendiğine dikkat et: $x^{x^8}=x^{(x^8)}$ olup $(x^x)^8=x^{8x}$ ile aynı değildir. $x>0$ olduğundan $y>0$ tanımlıdır; iki tarafın doğal logaritmasını al.",
+          "$$\\ln y=x^8\\ln x$$",
+          "İki tarafın $x$’e göre kapalı türevini sağ tarafta çarpım kuralı kullanarak hesapla.",
+          "$$\\frac{y'}{y}=8x^7\\ln x+x^8\\cdot\\frac{1}{x}=8x^7\\ln x+x^7=x^7(8\\ln x+1)$$",
+          "İki tarafı $y=x^{x^8}$ ile çarpıp tabanları aynı olan $x$ kuvvetlerini tek üste topla.",
+          "$$y'=x^{x^8}\\cdot x^7(8\\ln x+1)=x^{x^8+7}(8\\ln x+1)$$"
+        ],
+        "answer": "$y'=x^{x^8+7}(8\\ln x+1)$."
+      },
+      {
+        "number": 79,
+        "title": "Ters sinüs ve köklü toplamın türevinde terimlerin sadeleşmesi",
+        "difficulty": "orta",
+        "source": {
+          "name": "UBC · CLP-1, §2.12 Ters Trigonometrik",
+          "url": "https://personal.math.ubc.ca/~CLP/CLP1/clp_1_dc/sec_inverse_trig.html",
+          "number": "2.12.2.10",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$f(x)=x\\arcsin x+\\sqrt{1-x^2}$ fonksiyonunun tanım kümesini belirle ve türevini hesapla."
+        ],
+        "steps": [
+          "Hem $\\arcsin x$ hem de $\\sqrt{1-x^2}$ için $-1\\le x\\le 1$ gerektiğinden tanım kümesi $[-1,1]$’dir. Türev paydasında $\\sqrt{1-x^2}$ sıfır olamayacağı için türevi $(-1,1)$ açık aralığında hesapla.",
+          "İlk terime çarpım kuralı, ikinci terime zincir kuralı uygula.",
+          "$$\\frac{d}{dx}(x\\arcsin x)=1\\cdot\\arcsin x+x\\cdot\\frac{1}{\\sqrt{1-x^2}},\\qquad \\frac{d}{dx}\\bigl(\\sqrt{1-x^2}\\bigr)=\\frac{-2x}{2\\sqrt{1-x^2}}=-\\frac{x}{\\sqrt{1-x^2}}$$",
+          "İki türevi topladığında köklü kesirler zıt işaretli olduğu için birbirini tam olarak götürür.",
+          "$$f'(x)=\\arcsin x+\\frac{x}{\\sqrt{1-x^2}}-\\frac{x}{\\sqrt{1-x^2}}=\\arcsin x\\qquad(-1<x<1)$$"
+        ],
+        "answer": "$D_f=[-1,1]$ ve $(-1,1)$ üzerinde $f'(x)=\\arcsin x$."
+      },
+      {
+        "number": 80,
+        "title": "Üstel çarpım eğrisinin verilen noktadaki teğet doğrusu",
+        "difficulty": "kolay",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §3.9",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/3-9-derivatives-of-exponential-and-logarithmic-functions",
+          "number": "Exercise 354",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$f(x)=4x\\,e^{x^2-1}$ eğrisinin $x=-1$ noktasındaki teğet doğrusunun denklemini bul."
+        ],
+        "steps": [
+          "Önce değme noktasının ordinatını bul: $f(-1)=4(-1)e^{(-1)^2-1}=-4e^0=-4$. Değme noktası $(-1,-4)$’tür.",
+          "Çarpım ve zincir kurallarıyla $f'(x)$ türevini hesapla.",
+          "$$f'(x)=4e^{x^2-1}+4x\\cdot e^{x^2-1}\\cdot 2x=4e^{x^2-1}(1+2x^2)$$",
+          "$x=-1$ noktasındaki teğet eğimini hesapla.",
+          "$$f'(-1)=4e^0\\bigl(1+2(-1)^2\\bigr)=4\\cdot 3=12$$",
+          "Nokta-eğim denklemiyle $(-1,-4)$ noktasından geçen eğimi $12$ olan doğruyu yaz: $y-(-4)=12\\bigl(x-(-1)\\bigr)\\iff y=12x+8$."
+        ],
+        "answer": "$y=12x+8$."
+      },
+      {
+        "number": 81,
+        "title": "Üstel ve ters hiperbolik sinüs bileşkesinin türevi",
+        "difficulty": "orta",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §6.9",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/6-9-calculus-of-the-hyperbolic-functions",
+          "number": "Exercise 410",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$f(x)=e^{\\operatorname{arsinh}(x)}$ fonksiyonunun türevini bul ve sonucu logaritmik özdeşlikle cebirsel biçime dönüştür."
+        ],
+        "steps": [
+          "$\\operatorname{arsinh}(x)$ tüm reel sayılarda türevlenebilir ve $(\\operatorname{arsinh}x)'=\\frac{1}{\\sqrt{1+x^2}}$’dir. Zincir kuralını uygula.",
+          "$$f'(x)=e^{\\operatorname{arsinh}(x)}\\cdot\\frac{1}{\\sqrt{1+x^2}}=\\frac{e^{\\operatorname{arsinh}(x)}}{\\sqrt{1+x^2}}$$",
+          "Ters hiperbolik sinüsün logaritmik tanımı $\\operatorname{arsinh}(x)=\\ln\\!\\left(x+\\sqrt{1+x^2}\\right)$ ($\\forall x\\in\\mathbb R$) olduğundan $e^{\\operatorname{arsinh}(x)}=x+\\sqrt{1+x^2}$ yazılır.",
+          "Bu özdeşliği türevde yerine koyunca cebirsel biçim elde edilir (doğrudan $x+\\sqrt{1+x^2}$ türevlenerek de aynı sonuç doğrulanabilir).",
+          "$$f'(x)=\\frac{x+\\sqrt{1+x^2}}{\\sqrt{1+x^2}}=1+\\frac{x}{\\sqrt{1+x^2}}$$"
+        ],
+        "answer": "$f'(x)=\\dfrac{e^{\\operatorname{arsinh}(x)}}{\\sqrt{1+x^2}}=1+\\dfrac{x}{\\sqrt{1+x^2}}$."
+      }
+    ]
+  },
+  {
+    "id": "lhopital-ekstremum",
+    "title": "11–12. hafta · L’Hôpital, Rolle, ODT ve optimizasyon",
+    "label": "L’Hôpital · ODT",
+    "questions": [
+      {
+        "number": 57,
+        "title": "0/0 ve ∞/∞ belirsizliklerinde adım adım L’Hôpital kontrolü",
+        "difficulty": "kolay",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 57",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+        },
+        "prompt": [
+          "L’Hôpital kuralının koşullarını her adımda doğrulayarak (a) $\\lim_{x\\to 0}\\frac{e^{2x}-1-2x}{x^2}$ ve (b) $\\lim_{x\\to\\infty}\\frac{\\ln(x^2+1)}{x}$ limitlerini hesapla."
+        ],
+        "steps": [
+          "(a) $x\\to 0$ iken pay $e^0-1-0=0$ ve payda $0^2=0$ olduğundan $\\frac00$ belirsizliği vardır. Pay ve payda $0$ civarında türevlenebilir, payda türevi $2x\\ne 0$ ($x\\ne 0$) koşulunu sağlar. İlk kez L’Hôpital uygula.",
+          "$$\\lim_{x\\to 0}\\frac{e^{2x}-1-2x}{x^2}\\stackrel{\\text{L’H}}{=}\\lim_{x\\to 0}\\frac{2e^{2x}-2}{2x}=\\lim_{x\\to 0}\\frac{e^{2x}-1}{x}$$",
+          "İkinci adıma geçmeden önce biçimi yeniden kontrol et: $x\\to 0$ iken $e^{2x}-1\\to 0$ ve $x\\to 0$ olduğundan yine $\\frac00$ belirsizliği vardır. İkinci kez L’Hôpital uygula.",
+          "$$\\lim_{x\\to 0}\\frac{e^{2x}-1}{x}\\stackrel{\\text{L’H}}{=}\\lim_{x\\to 0}\\frac{2e^{2x}}{1}=2e^0=2$$",
+          "(b) $x\\to\\infty$ iken $\\ln(x^2+1)\\to\\infty$ ve $x\\to\\infty$ olduğundan $\\frac{\\infty}{\\infty}$ belirsizliği oluşur. $x>0$ için payda türevi $1\\ne 0$’dır; L’Hôpital uygula.",
+          "$$\\lim_{x\\to\\infty}\\frac{\\ln(x^2+1)}{x}\\stackrel{\\text{L’H}}{=}\\lim_{x\\to\\infty}\\frac{\\frac{2x}{x^2+1}}{1}=\\lim_{x\\to\\infty}\\frac{2x}{x^2+1}=\\lim_{x\\to\\infty}\\frac{2}{x+1/x}=0$$"
+        ],
+        "answer": "(a) $2$, (b) $0$."
+      },
+      {
+        "number": 58,
+        "title": "1^∞ kuvvet belirsizliğini logaritmayla çözme",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 58",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-8-lhopitals-rule"
+        },
+        "prompt": [
+          "$\\lim_{x\\to 0^+}(\\cos x+2x)^{1/x}$ limitini hesapla."
+        ],
+        "steps": [
+          "$x\\to 0^+$ iken taban $\\cos x+2x\\to 1>0$, üs $\\frac1x\\to +\\infty$ olduğundan bu bir $1^\\infty$ belirsizliğidir; doğrudan $1$ yazılamaz. Küçük pozitif $x$ için $y=(\\cos x+2x)^{1/x}>0$ tanımlayıp iki tarafın doğal logaritmasını al.",
+          "$$\\ln y=\\frac{\\ln(\\cos x+2x)}{x}$$",
+          "$x\\to 0^+$ iken pay $\\ln(1)=0$ ve payda $0$ olduğundan $\\frac00$ biçimine ulaşıldı. L’Hôpital kuralını uygula.",
+          "$$\\lim_{x\\to 0^+}\\ln y=\\lim_{x\\to 0^+}\\frac{\\frac{-\\sin x+2}{\\cos x+2x}}{1}=\\frac{-0+2}{1+0}=2$$",
+          "$\\ln y\\to 2$ bulunduktan sonra üstel fonksiyonun sürekliliğini kullanarak $y=e^{\\ln y}$ ifadesine geri dön.",
+          "$$\\lim_{x\\to 0^+}(\\cos x+2x)^{1/x}=e^2$$"
+        ],
+        "answer": "$e^2$."
+      },
+      {
+        "number": 59,
+        "title": "Türevsiz kritik nokta içeren kapalı aralıkta mutlak ekstremum",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 59",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima"
+        },
+        "prompt": [
+          "$f(x)=3x^{2/3}-2x$ fonksiyonunun $[-1,2]$ kapalı aralığındaki mutlak maksimum ve mutlak minimum değerlerini bul."
+        ],
+        "steps": [
+          "$f$ kapalı ve sınırlı $[-1,2]$ aralığında sürekli olduğundan Aşırı Değer Teoremine göre mutlak minimum ve mutlak maksimum alır. Önce türevi alıp tek kesir biçiminde yaz.",
+          "$$f'(x)=2x^{-1/3}-2=\\frac{2\\bigl(1-x^{1/3}\\bigr)}{x^{1/3}}$$",
+          "$(-1,2)$ içindeki kritik noktaları iki kaynaktan çıkar: $f'(x)=0\\iff x^{1/3}=1\\iff x=1$ ve $f'(x)$ tanımsız $\\iff x=0$ ($f(0)=0$ tanımlı olduğundan $x=0$ geçerli bir kritik noktadır!).",
+          "Aday kümesi uç noktalarla birlikte $\\{-1,0,1,2\\}$ olur. Her adayda $f$ değerini hesapla.",
+          "$$f(-1)=3(-1)^{2/3}-2(-1)=5,\\qquad f(0)=0,\\qquad f(1)=3-2=1,\\qquad f(2)=3\\sqrt[3]{4}-4$$",
+          "$f(2)$ değerini hesap makinesi olmadan sırala: $(3\\sqrt[3]{4})^3=108>64=4^3$ olduğundan $f(2)>0$’dır; ayrıca $(1,2)$ üzerinde $x^{1/3}>1\\implies f'(x)<0$ olduğundan $f(2)<f(1)=1$.",
+          "Dolayısıyla $0=f(0)<f(2)<f(1)=1<f(-1)=5$ sıralaması elde edilir. Türevsiz kritik nokta $x=0$ atlanırsa mutlak minimum kaçırılır."
+        ],
+        "answer": "Mutlak maksimum $f(-1)=5$; mutlak minimum $f(0)=0$."
+      },
+      {
+        "number": 60,
+        "title": "Ara Değer ve Rolle Teoremiyle tam olarak bir reel kök kanıtı",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 60",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+        },
+        "prompt": [
+          "$x^5+2x^3+4x-3=0$ denkleminin $(0,1)$ aralığında (ve tüm $\\mathbb R$ üzerinde) tam olarak bir reel kökü olduğunu Ara Değer Teoremi ve Rolle Teoremiyle kanıtla."
+        ],
+        "steps": [
+          "Varlık (Ara Değer Teoremi): $f(x)=x^5+2x^3+4x-3$ bir polinom olduğundan $[0,1]$ kapalı aralığında süreklidir. Uç nokta değerlerini hesapla.",
+          "$$f(0)=-3<0,\\qquad f(1)=1+2+4-3=4>0$$",
+          "$f(0)<0<f(1)$ olduğu için Ara Değer Teoremine göre $f(c)=0$ sağlayan en az bir $c\\in(0,1)$ vardır.",
+          "Teklik (Rolle Teoremiyle olmayana ergi): Denklemin $x_1<x_2$ gibi iki farklı reel kökü olduğunu varsay, yani $f(x_1)=f(x_2)=0$ olsun. Polinom $[x_1,x_2]$ üzerinde sürekli ve $(x_1,x_2)$ üzerinde türevlenebilir olduğundan Rolle Teoremi $f'(r)=0$ sağlayan bir $r\\in(x_1,x_2)$ verir.",
+          "$$f'(x)=5x^4+6x^2+4\\ge 4>0\\qquad(\\forall x\\in\\mathbb R)$$",
+          "Türev hiçbir reel noktada sıfır olamadığından $f'(r)=0$ çelişki doğurur. Dolayısıyla en fazla bir reel kök olabilir; varlıkla birleştiğinde $(0,1)$ içinde tam olarak bir reel kök bulunduğu kanıtlanır."
+        ],
+        "answer": "Ara Değer Teoremi $(0,1)$ içinde en az bir kök verir; $f'(x)=5x^4+6x^2+4>0$ olduğundan Rolle Teoremi ikinci bir kökü imkânsız kılar, dolayısıyla tam olarak bir reel kök vardır."
+      },
+      {
+        "number": 61,
+        "title": "Ortalama Değer Teoremi (ODT) ile iki temel eşitsizlik kanıtı",
+        "difficulty": "zor",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 61",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem"
+        },
+        "prompt": [
+          "Lagrange Ortalama Değer Teoremini (ODT) kullanarak (a) her $a,b\\in\\mathbb R$ için $|\\sin b-\\sin a|\\le |b-a|$, (b) her $x>0$ için $\\frac{x}{1+x}<\\ln(1+x)<x$ eşitsizliklerini kanıtla."
+        ],
+        "steps": [
+          "(a) $a=b$ iken iki taraf da $0$ olup eşitsizlik açıktır. Genelliği bozmadan $a<b$ al ve $f(t)=\\sin t$ fonksiyonunu $[a,b]$ üzerinde incele. $f$ kapalı aralıkta sürekli ve açık aralıkta türevlenebilirdir ($f'(t)=\\cos t$).",
+          "$$\\exists c\\in(a,b):\\quad \\frac{\\sin b-\\sin a}{b-a}=\\cos c\\implies \\left|\\frac{\\sin b-\\sin a}{b-a}\\right|=|\\cos c|\\le 1$$",
+          "Her iki tarafı $|b-a|>0$ ile çarpınca $|\\sin b-\\sin a|\\le |b-a|$ elde edilir.",
+          "(b) Her $x>0$ için $g(t)=\\ln(1+t)$ fonksiyonu $[0,x]$ üzerinde sürekli ve $(0,x)$ üzerinde türevlenebilirdir ($g'(t)=\\frac{1}{1+t}$). ODT’yi $[0,x]$ aralığına uygula.",
+          "$$\\exists c\\in(0,x):\\quad \\frac{\\ln(1+x)-\\ln 1}{x-0}=\\frac{\\ln(1+x)}{x}=\\frac{1}{1+c}$$",
+          "$0<c<x$ olduğundan $1<1+c<1+x$ yazılır; pozitif sayıların tersini almak eşitsizliği ters çevirir.",
+          "$$\\frac{1}{1+x}<\\frac{1}{1+c}<1\\implies \\frac{1}{1+x}<\\frac{\\ln(1+x)}{x}<1\\implies \\frac{x}{1+x}<\\ln(1+x)<x$$"
+        ],
+        "answer": "Her iki eşitsizlik de ilgili kapalı aralıkta sürekli, açık aralıkta türevlenebilir fonksiyonlara ODT uygulanarak kanıtlanır."
+      },
+      {
+        "number": 62,
+        "title": "Sabit yüzey alanlı üstü açık kutunun hacmini en büyükleme",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 62",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-7-applied-optimization"
+        },
+        "prompt": [
+          "Üstü açık, kare tabanlı dik prizma biçimindeki bir kutunun toplam yüzey alanı $108\\text{ cm}^2$ olarak veriliyor. Hacmi en büyük yapan taban kenarı $x$ ile yüksekliği $h$ bul ve sonucun maksimum olduğunu ikinci türevle doğrula."
+        ],
+        "steps": [
+          "Taban kenarı $x>0$ ve yükseklik $h>0$ olsun. Kutu üstü açık olduğundan yüzey alanı bir taban ve dört yan yüzden oluşur; bu kısıttan $h$’yi $x$ cinsinden çek.",
+          "$$A=x^2+4xh=108\\implies h=\\frac{108-x^2}{4x}$$",
+          "Fiziksel tanım aralığını yaz: $x>0$ ve $h>0\\iff 108-x^2>0\\iff 0<x<6\\sqrt3$. Şimdi hacim fonksiyonunu tek değişkene indir.",
+          "$$V(x)=x^2h=x^2\\cdot\\frac{108-x^2}{4x}=27x-\\frac{x^3}{4}\\qquad\\bigl(0<x<6\\sqrt3\\bigr)$$",
+          "Birinci türevi sıfıra eşitleyerek izinli aralıktaki kritik noktayı bul.",
+          "$$V'(x)=27-\\frac{3}{4}x^2=0\\iff x^2=36\\iff x=6\\in\\bigl(0,6\\sqrt3\\bigr)$$",
+          "İkinci türevi incele: $V''(x)=-\\frac32x$. Yalnız $V''(6)=-9<0$ değil, tüm $(0,6\\sqrt3)$ aralığında $V''(x)<0$ (aşağı konkav) olduğundan $x=6$ tek ve mutlak maksimumdur.",
+          "$$h=\\frac{108-6^2}{4\\cdot 6}=\\frac{72}{24}=3\\text{ cm},\\qquad V_{\\max}=V(6)=6^2\\cdot 3=108\\text{ cm}^3$$"
+        ],
+        "answer": "$x=6\\text{ cm}$, $h=3\\text{ cm}$ ve en büyük hacim $108\\text{ cm}^3$."
+      },
+      {
+        "number": 82,
+        "title": "İki kez L’Hôpital uygulamasıyla logaritma–sinüs farkı limiti",
+        "difficulty": "orta",
+        "source": {
+          "name": "UBC · MATH 100, Aralık 2015 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2015/Question_05_(d)",
+          "number": "Question 5(d)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$\\displaystyle\\lim_{x\\to 0}\\frac{\\ln(1+x)-\\sin x}{x^2}$ limitini L’Hôpital kuralıyla hesapla."
+        ],
+        "steps": [
+          "$x\\to 0$ iken pay $\\ln(1)-\\sin 0=0$ ve payda $0^2=0$ olduğundan $\\frac{0}{0}$ belirsizliği vardır. $x>-1$ için fonksiyonlar türevlenebilir ve $x\\ne 0$ için payda türevi $2x\\ne 0$’dır; ilk kez L’Hôpital uygula.",
+          "$$\\lim_{x\\to 0}\\frac{\\ln(1+x)-\\sin x}{x^2}\\stackrel{\\text{L’H}}{=}\\lim_{x\\to 0}\\frac{\\frac{1}{1+x}-\\cos x}{2x}$$",
+          "Yeni limitte biçimi yeniden kontrol et: $x\\to 0$ iken $\\frac{1}{1+0}-\\cos 0=1-1=0$ ve $2x\\to 0$ olduğundan yine $\\frac{0}{0}$ belirsizliği oluşur. İkinci kez L’Hôpital uygula.",
+          "$$\\lim_{x\\to 0}\\frac{\\frac{1}{1+x}-\\cos x}{2x}\\stackrel{\\text{L’H}}{=}\\lim_{x\\to 0}\\frac{-\\frac{1}{(1+x)^2}+\\sin x}{2}=\\frac{-1+0}{2}=-\\frac{1}{2}$$"
+        ],
+        "answer": "$-\\dfrac{1}{2}$."
+      },
+      {
+        "number": 83,
+        "title": "1^∞ belirsizliğini logaritma ve L’Hôpital ile çözme",
+        "difficulty": "kolay",
+        "source": {
+          "name": "UBC · MATH 100, Aralık 2012 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2012/Question_04_(c)",
+          "number": "Question 4(c)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$\\displaystyle\\lim_{x\\to\\infty}\\left(1+\\frac{5}{x}\\right)^x$ limitini logaritma ve L’Hôpital kuralıyla hesapla."
+        ],
+        "steps": [
+          "$x\\to\\infty$ iken $1+\\frac{5}{x}\\to 1^+$ ve üs $x\\to\\infty$ olduğundan $1^\\infty$ belirsizliği vardır. $x>0$ için $y=\\left(1+\\frac{5}{x}\\right)^x>0$ yazıp iki tarafın doğal logaritmasını al.",
+          "$$\\ln y=x\\ln\\!\\left(1+\\frac{5}{x}\\right)=\\frac{\\ln(1+5/x)}{1/x}$$",
+          "$x\\to\\infty$ iken pay $\\ln 1=0$ ve payda $1/x\\to 0$ olduğundan $\\frac{0}{0}$ belirsizliği elde edilir. L’Hôpital kuralını uygula.",
+          "$$\\lim_{x\\to\\infty}\\ln y\\stackrel{\\text{L’H}}{=}\\lim_{x\\to\\infty}\\frac{\\frac{1}{1+5/x}\\cdot\\left(-\\frac{5}{x^2}\\right)}{-\\frac{1}{x^2}}=\\lim_{x\\to\\infty}\\frac{5}{1+5/x}=5$$",
+          "Üstel fonksiyon sürekli olduğundan $y=e^{\\ln y}$ dönüşüyle asıl limite geç: $\\lim_{x\\to\\infty}y=e^5$."
+        ],
+        "answer": "$e^5$."
+      },
+      {
+        "number": 84,
+        "title": "İki köşe noktalı mutlak değer toplamının mutlak ekstremumları",
+        "difficulty": "orta",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §4.3",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-3-maxima-and-minima",
+          "number": "Exercise 125",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$y=|x+1|+|x-1|$ fonksiyonunun $[-3,2]$ kapalı aralığındaki mutlak maksimum ve mutlak minimum değerlerini bul."
+        ],
+        "steps": [
+          "$y$ kapalı ve sınırlı $[-3,2]$ aralığında sürekli olduğundan Aşırı Değer Teoremine göre mutlak maksimum ve mutlak minimum alır. İç ifadelerin kökleri $x=-1$ ve $x=1$ etrafında fonksiyonu parçalı yaz.",
+          "$$y=\\begin{cases}-2x,&-3\\le x<-1,\\\\2,&-1\\le x\\le 1,\\\\2x,&1<x\\le 2.\\end{cases}$$",
+          "İç bölgelerdeki türevler: $(-3,-1)$ üzerinde $y'=-2$, $(-1,1)$ üzerinde $y'=0$ (aralıktaki her nokta kritik!) ve $(1,2)$ üzerinde $y'=2$ olur. Ayrıca $x=-1$ ve $x=1$ noktalarında sol–sağ türevler uyuşmadığından türev yoktur; bu iki köşe de kritik noktadır.",
+          "Uç noktalar ile kritik noktalarda (ve sabit $[-1,1]$ parçasında) fonksiyon değerlerini karşılaştır.",
+          "$$y(-3)=|-2|+|-4|=6,\\qquad y(x)=2\\ (\\forall x\\in[-1,1]),\\qquad y(2)=|3|+|1|=4$$",
+          "Buna göre en büyük değer $6$ ($x=-3$ ucunda), en küçük değer ise $2$ (tüm $[-1,1]$ aralığında) elde edilir."
+        ],
+        "answer": "Mutlak maksimum $6$ ($x=-3$ noktasında); mutlak minimum $2$ ($[-1,1]$ aralığındaki her noktada)."
+      },
+      {
+        "number": 85,
+        "title": "Ara Değer ve Rolle Teoremiyle kübik denklemin tek kökünü kanıtlama ve bulma",
+        "difficulty": "zor",
+        "source": {
+          "name": "OpenStax · Calculus Vol. 1, §4.4",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-4-the-mean-value-theorem",
+          "number": "Exercise 182",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "$x^3+4x+16=0$ denkleminin tam olarak bir reel kökü olduğunu Ara Değer Teoremi ve Rolle Teoremiyle kanıtla; ardından bu kökü bul."
+        ],
+        "steps": [
+          "$f(x)=x^3+4x+16$ polinomu tüm $\\mathbb R$ üzerinde sürekli ve türevlenebilirdir. Varlık için $[-3,0]$ aralığında işaret değişimini kontrol et.",
+          "$$f(-3)=(-3)^3+4(-3)+16=-23<0,\\qquad f(0)=16>0$$",
+          "Ara Değer Teoremi $(-3,0)$ açık aralığında $f(c)=0$ sağlayan en az bir reel kök bulunduğunu garanti eder.",
+          "Teklik için olmayana ergi uygula: $x_1<x_2$ gibi iki farklı reel kök olsaydı $f(x_1)=f(x_2)=0$ koşuluyla Rolle Teoremi $[x_1,x_2]$ üzerinde $f'(r)=0$ sağlayan bir $r\\in(x_1,x_2)$ verirdi.",
+          "$$f'(x)=3x^2+4\\ge 4>0\\qquad(\\forall x\\in\\mathbb R)$$",
+          "Türev hiçbir reel noktada sıfır olamadığından çelişki doğar; yani en fazla bir reel kök vardır. Şimdi tam sayı adaylarını deneyerek kökü bul: $f(-2)=(-2)^3+4(-2)+16=-8-8+16=0$. Teklik nedeniyle $x=-2$ yegâne reel köktür."
+        ],
+        "answer": "Denklemin tam olarak bir reel kökü vardır ve bu kök $x=-2$’dir."
+      },
+      {
+        "number": 86,
+        "title": "45 m² malzeme ile üstü açık kare tabanlı kutuda hacim maksimizasyonu",
+        "difficulty": "orta",
+        "source": {
+          "name": "Lamar · Calculus I §4.8 (Optimization)",
+          "url": "https://tutorial.math.lamar.edu/Problems/CalcI/Optimization.aspx",
+          "number": "Problem 5",
+          "kind": "Yurt dışı · Alıştırma · EN"
+        },
+        "prompt": [
+          "Toplam $45\\text{ m}^2$ malzeme kullanılarak üstü açık, kare tabanlı dik prizma biçiminde bir kutu yapılacaktır. Kutunun hacmini en büyük yapan taban kenarı $x$, yükseklik $h$ ve maksimum hacim $V_{\\max}$ değerlerini bul."
+        ],
+        "steps": [
+          "Taban kenarı $x>0$ ve yükseklik $h>0$ olsun. Kutu üstü açık olduğundan alan kısıtı $x^2+4xh=45$ biçimindedir; buradan $h$’yi çek ve fiziksel tanım aralığını belirle.",
+          "$$h=\\frac{45-x^2}{4x},\\qquad h>0\\iff 0<x<3\\sqrt{5}$$",
+          "Hacim fonksiyonunu yalnızca $x$ cinsinden yaz ve türevini al.",
+          "$$V(x)=x^2h=\\frac{45}{4}x-\\frac{1}{4}x^3,\\qquad V'(x)=\\frac{45}{4}-\\frac{3}{4}x^2=\\frac{3}{4}(15-x^2)$$",
+          "İzinli aralıktaki kritik nokta $V'(x)=0\\iff x^2=15\\iff x=\\sqrt{15}\\in(0,3\\sqrt{5})$ olur.",
+          "İkinci türev $V''(x)=-\\frac{3}{2}x$ her $x\\in(0,3\\sqrt{5})$ için kesin negatiftir (özellikle $V''(\\sqrt{15})=-\\frac{3\\sqrt{15}}{2}<0$). Dolayısıyla $x=\\sqrt{15}$ tek ve mutlak maksimumu verir.",
+          "$$h=\\frac{45-15}{4\\sqrt{15}}=\\frac{15}{2\\sqrt{15}}=\\frac{\\sqrt{15}}{2}\\text{ m},\\qquad V_{\\max}=(\\sqrt{15})^2\\cdot\\frac{\\sqrt{15}}{2}=\\frac{15\\sqrt{15}}{2}\\text{ m}^3$$"
+        ],
+        "answer": "$x=\\sqrt{15}\\text{ m}$, $h=\\dfrac{\\sqrt{15}}{2}\\text{ m}$ ve $V_{\\max}=\\dfrac{15\\sqrt{15}}{2}\\text{ m}^3$."
+      }
+    ]
+  },
+  {
+    "id": "egri-cizimi",
+    "title": "13–15. hafta · Türev testleri, asimptotlar ve eğri çizimi",
+    "label": "Eğri Çizimi",
+    "questions": [
+      {
+        "number": 63,
+        "title": "Birinci türev işaret tablosu ve çift katlı kökte işaret korunması",
+        "difficulty": "kolay",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 63",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+        },
+        "prompt": [
+          "$f(x)=3x^4-8x^3+6x^2$ fonksiyonunun birinci türev işaret tablosunu kur, artan–azalan aralıklarını belirle ve yerel ekstremumlarını sınıflandır."
+        ],
+        "steps": [
+          "Önce $f'(x)$ türevini alıp tamamen çarpanlarına ayır.",
+          "$$f'(x)=12x^3-24x^2+12x=12x(x^2-2x+1)=12x(x-1)^2$$",
+          "Kritik sayılar $x=0$ (tek katlı) ve $x=1$ (çift katlı) noktalarıdır. $(x-1)^2\\ge 0$ olduğundan $x=1$ çevresinde $f'$ işaret değiştirmez.",
+          "İşaret tablosu: $x<0$ için $f'(x)<0$; $0<x<1$ için $f'(x)>0$; $x>1$ için $f'(x)>0$.",
+          "$f$ polinom olup $x=1$’de sürekli olduğundan $(0,1)$ ve $(1,\\infty)$ artan aralıkları birleşerek $[0,\\infty)$ boyunca kesin artanlık verir. $(-\\infty,0]$ üzerinde kesin azalandır.",
+          "Birinci türev testiyle $x=0$’da işaret $-$’den $+$’ya döndüğünden $(0,f(0))=(0,0)$ yerel (hatta mutlak) minimumdur. $x=1$’de işaret değişmediği için $(1,f(1))=(1,1)$ yerel ekstremum değildir."
+        ],
+        "answer": "Azalan: $(-\\infty,0]$; artan: $[0,\\infty)$; yerel minimum $(0,0)$; $(1,1)$ noktasında ekstremum yoktur."
+      },
+      {
+        "number": 64,
+        "title": "Konkavlık aralıkları ve gerçek büküm noktası koşulu",
+        "difficulty": "kolay",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 64",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+        },
+        "prompt": [
+          "$f(x)=x^4-4x^3+10$ ve $g(x)=x^4$ fonksiyonlarının konkavlık aralıklarını ve büküm noktalarını bul; $g''(0)=0$ olduğu hâlde $(0,0)$ noktasının neden büküm noktası olmadığını açıkla."
+        ],
+        "steps": [
+          "$f$ için birinci ve ikinci türevleri hesaplayıp çarpanlarına ayır.",
+          "$$f'(x)=4x^3-12x^2,\\qquad f''(x)=12x^2-24x=12x(x-2)$$",
+          "$f''(x)=0$ denkleminin kökleri $x=0$ ve $x=2$’dir (ikisi de tek katlı). İşaret tablosuna göre $(-\\infty,0)$ ve $(2,\\infty)$ aralıklarında $f''>0$ (yukarı konkav), $(0,2)$ aralığında $f''<0$ (aşağı konkav) olur.",
+          "Her iki kökte de konkavlık yönü değiştiği için büküm noktaları $(0,f(0))=(0,10)$ ve $(2,f(2))=(2,16-32+10)=(2,-6)$ noktalarıdır.",
+          "$g(x)=x^4$ için $g''(x)=12x^2$ bulunur. $g''(0)=0$ çift katlı köktür; hem $x<0$ hem $x>0$ tarafında $g''(x)>0$ (yukarı konkav) kalır.",
+          "Büküm noktası için yalnızca $g''(c)=0$ yetmez, konkavlığın işaret değiştirmesi gerekir. Bu yüzden $(0,0)$, $g$ için büküm noktası değil yerel minimumdur."
+        ],
+        "answer": "$f$ yukarı konkav $(-\\infty,0)\\cup(2,\\infty)$, aşağı konkav $(0,2)$, büküm noktaları $(0,10)$ ve $(2,-6)$; $g$ her iki yanda yukarı konkav olup büküm noktası yoktur."
+      },
+      {
+        "number": 65,
+        "title": "İkinci türev testi ve f″(c) = 0 kararsızlığında birinci türeve dönüş",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 65",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+        },
+        "prompt": [
+          "$f(x)=x^5-5x^4$ fonksiyonunun tüm kritik noktalarını bul; her birini ikinci türev testiyle incele ve testin kararsız kaldığı noktada birinci türev testine dönerek sınıflandır."
+        ],
+        "steps": [
+          "Birinci ve ikinci türevleri hesaplayıp çarpanlarına ayır.",
+          "$$f'(x)=5x^4-20x^3=5x^3(x-4),\\qquad f''(x)=20x^3-60x^2=20x^2(x-3)$$",
+          "$f'(x)=0$ kökleri $x=0$ ve $x=4$ kritik noktalarını verir. Şimdi her ikisinde ikinci türev testini dene.",
+          "$$f''(4)=20\\cdot 4^2\\cdot(4-3)=320>0,\\qquad f''(0)=0$$",
+          "$x=4$ noktasında $f'(4)=0$ ve $f''(4)>0$ olduğundan ikinci türev testi hemen $(4,f(4))=(4,-256)$ noktasının yerel minimum olduğunu söyler.",
+          "$x=0$ noktasında $f''(0)=0$ olduğundan ikinci türev testi kararsızdır (ekstremum yok anlamına gelmez!). $f'(x)=5x^3(x-4)$ işaretini $0$’ın iki yanında incele: $x<0$ için $(-)(-)=+$, $0<x<4$ için $(+)(-)=-$ olur.",
+          "Birinci türev $x=0$’da $+$’dan $-$’ye geçtiğinden $(0,f(0))=(0,0)$ bir yerel maksimumdur."
+        ],
+        "answer": "Yerel maksimum $(0,0)$ (1. türev testiyle); yerel minimum $(4,-256)$ (2. türev testiyle)."
+      },
+      {
+        "number": 66,
+        "title": "İki uçta farklı yatay asimptot ve düşey asimptot analizi",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 66",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+        },
+        "prompt": [
+          "$f(x)=\\frac{\\sqrt{4x^2+1}}{x-1}$ fonksiyonunun düşey ve yatay asimptotlarını sağ ve sol uçlarda ayrı inceleyerek bul."
+        ],
+        "steps": [
+          "Kök içi $4x^2+1>0$ her reel $x$ için pozitiftir; yalnız payda $x=1$’de sıfır olur. $x\\to 1$ iken pay $\\sqrt5>0$ sayısına gider.",
+          "$$\\lim_{x\\to 1^+}\\frac{\\sqrt{4x^2+1}}{x-1}=+\\infty,\\qquad \\lim_{x\\to 1^-}\\frac{\\sqrt{4x^2+1}}{x-1}=-\\infty$$",
+          "Tek taraflı limitler sonsuz olduğundan $x=1$ doğrusu düşey asimptottur. Yatay asimptotlar için kök dışına $x^2$ çıkarırken $\\sqrt{x^2}=|x|$ kuralını uygula.",
+          "$$f(x)=\\frac{|x|\\sqrt{4+1/x^2}}{x(1-1/x)}$$",
+          "$x\\to +\\infty$ için $|x|=x$ olduğundan $\\frac{|x|}{x}=1$; $x\\to -\\infty$ için $|x|=-x$ olduğundan $\\frac{|x|}{x}=-1$ olur.",
+          "$$\\lim_{x\\to +\\infty}f(x)=\\lim_{x\\to +\\infty}\\frac{\\sqrt{4+1/x^2}}{1-1/x}=2,\\qquad \\lim_{x\\to -\\infty}f(x)=\\lim_{x\\to -\\infty}\\frac{-\\sqrt{4+1/x^2}}{1-1/x}=-2$$"
+        ],
+        "answer": "Düşey asimptot $x=1$; yatay asimptotlar $x\\to +\\infty$ için $y=2$ ve $x\\to -\\infty$ için $y=-2$."
+      },
+      {
+        "number": 67,
+        "title": "Eğik asimptot, kesim noktası ve grafiğin asimptota göre konumu",
+        "difficulty": "orta",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 67",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-6-limits-at-infinity-and-asymptotes"
+        },
+        "prompt": [
+          "$f(x)=\\frac{x^3+2x^2+1}{x^2-1}$ fonksiyonunun düşey ve eğik asimptotlarını bul; eğrinin eğik asimptotu kestiği noktayı ve asimptotun üstünde/altında kaldığı aralıkları belirle."
+        ],
+        "steps": [
+          "Tanım kümesi $x\\ne\\pm 1$’dir. $x=1$ için pay $4\\ne 0$ ve $x=-1$ için pay $2\\ne 0$ olduğundan $x=-1$ ile $x=1$ düşey asimptotlardır.",
+          "Payın derecesi paydanın derecesinden $1$ büyük olduğundan polinom bölmesiyle eğik asimptotu çıkar (veya $m=\\lim f(x)/x=1$, $b=\\lim(f(x)-x)=2$ limitlerini hesapla).",
+          "$$f(x)=\\frac{(x+2)(x^2-1)+(x+3)}{x^2-1}=x+2+\\frac{x+3}{x^2-1}$$",
+          "$x\\to\\pm\\infty$ iken kalan terim $\\frac{x+3}{x^2-1}\\to 0$ olduğundan $y=x+2$ iki uçta da eğik asimptottur. Eğrinin asimptota göre konumunu fark fonksiyonu $d(x)=f(x)-(x+2)$ belirler.",
+          "$$d(x)=\\frac{x+3}{(x+1)(x-1)}$$",
+          "Kesim noktası: $d(x)=0\\iff x=-3$ (tanım kümesinde!). Ordinat $y=-3+2=-1$ olup eğri asimptotu $(-3,-1)$ noktasında keser.",
+          "$-3<-1<1$ tek katlı kökleriyle $d(x)$ işaret tablosu kurulur: $(-3,-1)\\cup(1,\\infty)$ üzerinde $d(x)>0$ (eğri asimptotun üstünde); $(-\\infty,-3)\\cup(-1,1)$ üzerinde $d(x)<0$ (eğri asimptotun altında)."
+        ],
+        "answer": "Düşey asimptotlar $x=\\pm 1$, eğik asimptot $y=x+2$; kesim noktası $(-3,-1)$; üstte $(-3,-1)\\cup(1,\\infty)$, altta $(-\\infty,-3)\\cup(-1,1)$."
+      },
+      {
+        "number": 68,
+        "title": "Tam eğri çizimi: simetri, asimptot, ekstremum ve büküm koordinatları",
+        "difficulty": "zor",
+        "source": {
+          "kind": "Özgün çalışma sorusu · 2. Vize / Final",
+          "name": "Bologna 9–15. hafta · OpenStax Calculus Vol. 1",
+          "number": "Çalışma 68",
+          "url": "https://openstax.org/books/calculus-volume-1/pages/4-5-derivatives-and-the-shape-of-a-graph"
+        },
+        "prompt": [
+          "$f(x)=\\frac{x}{x^2+1}$ fonksiyonunun tam eğri analizini yap: tanım kümesi, simetri, eksen kesişimleri, asimptotlar, artan–azalan aralıklar, yerel ekstremumlar, konkavlık ve tüm büküm noktalarının koordinatlarını bul."
+        ],
+        "steps": [
+          "Tanım kümesi, simetri ve kesişimler: Payda $x^2+1\\ge 1>0$ olduğundan $D_f=\\mathbb R$’dir. $f(-x)=-f(x)$ sağlandığı için $f$ tek fonksiyondur (orijine göre simetrik). Tek eksen kesişimi $(0,0)$ noktasıdır.",
+          "Asimptotlar: Payda hiç sıfır olmadığından düşey asimptot yoktur. İki uçta yatay asimptot $y=0$ doğrusudur ($x\\to +\\infty$ iken $0^+$’dan, $x\\to -\\infty$ iken $0^-$’den yaklaşır).",
+          "$$\\lim_{x\\to\\pm\\infty}\\frac{x}{x^2+1}=0$$",
+          "Birinci türev: Bölüm kuralıyla $f'(x)$ hesaplanır. Payda $(x^2+1)^2>0$ olduğundan işareti yalnız $1-x^2$ belirler.",
+          "$$f'(x)=\\frac{(x^2+1)-x(2x)}{(x^2+1)^2}=\\frac{1-x^2}{(x^2+1)^2}$$",
+          "Kritik noktalar $x=-1$ ve $x=1$’dir. $(-\\infty,-1)$ ve $(1,\\infty)$ aralıklarında $f'<0$ (azalan), $(-1,1)$ aralığında $f'>0$ (artan). Yerel ve mutlak minimum $\\left(-1,-\\frac12\\right)$, yerel ve mutlak maksimum $\\left(1,\\frac12\\right)$ olur.",
+          "İkinci türev: Bölüm kuralını sadeleştirerek $f''(x)$ ifadesini çarpanlarına ayır.",
+          "$$f''(x)=\\frac{-2x(x^2+1)^2-(1-x^2)\\cdot 4x(x^2+1)}{(x^2+1)^4}=\\frac{2x(x^2-3)}{(x^2+1)^3}$$",
+          "Kökler $x=-\\sqrt3$, $x=0$ ve $x=\\sqrt3$ (hepsi tek katlı) olup konkavlık her üçünde de yön değiştirir: $(-\\infty,-\\sqrt3)$ ve $(0,\\sqrt3)$ aralıklarında $f''<0$ (aşağı konkav); $(-\\sqrt3,0)$ ve $(\\sqrt3,\\infty)$ aralıklarında $f''>0$ (yukarı konkav).",
+          "Büküm noktalarının ordinatlarını özgün $f$’de yerine koy: $f(\\pm\\sqrt3)=\\frac{\\pm\\sqrt3}{3+1}=\\pm\\frac{\\sqrt3}{4}$ ve $f(0)=0$. Böylece üç büküm noktası $\\left(-\\sqrt3,-\\frac{\\sqrt3}{4}\\right)$, $(0,0)$ ve $\\left(\\sqrt3,\\frac{\\sqrt3}{4}\\right)$ olur."
+        ],
+        "answer": "$D_f=\\mathbb R$, tek fonksiyon, yatay asimptot $y=0$; azalan $(-\\infty,-1]\\cup[1,\\infty)$, artan $[-1,1]$; min $\\left(-1,-\\frac12\\right)$, max $\\left(1,\\frac12\\right)$; büküm noktaları $\\left(-\\sqrt3,-\\frac{\\sqrt3}{4}\\right)$, $(0,0)$ ve $\\left(\\sqrt3,\\frac{\\sqrt3}{4}\\right)$."
+      },
+      {
+        "number": 87,
+        "title": "Köşe noktalı parçalı fonksiyonda süreklilik, kritik noktalar ve ekstremumlar",
+        "difficulty": "zor",
+        "source": {
+          "name": "UBC · MATH 100, Aralık 2010 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2010/Question_04_(c)",
+          "number": "Question 4(c)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "Aşağıdaki parçalı fonksiyonun $x=1$ noktasındaki sürekliliğini kontrol et; tüm kritik noktalarını, artan–azalan aralıklarını ve yerel ekstremumlarını bul.",
+          "$$f(x)=\\begin{cases}\\dfrac{4}{\\pi}\\arctan x,&x\\ge 1,\\\\2-x^4,&x<1.\\end{cases}$$"
+        ],
+        "steps": [
+          "Önce birleşim noktası $x=1$’deki sürekliliği kontrol et. Her iki parça kendi açık aralığında süreklidir; sınırda sol ve sağ değerleri karşılaştır.",
+          "$$\\lim_{x\\to 1^-}f(x)=2-1^4=1,\\qquad f(1)=\\lim_{x\\to 1^+}f(x)=\\frac{4}{\\pi}\\arctan 1=\\frac{4}{\\pi}\\cdot\\frac{\\pi}{4}=1$$",
+          "Sol limit, sağ limit ve $f(1)$ eşit olduğundan $f$ tüm $\\mathbb R$ üzerinde süreklidir. Şimdi her iki açık dalda türev al.",
+          "$$f'(x)=\\begin{cases}\\dfrac{4}{\\pi(1+x^2)},&x>1,\\\\-4x^3,&x<1.\\end{cases}$$",
+          "$x<1$ dalında $f'(x)=0\\iff x=0$ (kritik nokta). $x>1$ dalında $f'(x)>0$ hiç sıfırlanmaz. $x=1$’de sol türev $-4(1)^3=-4$ ile sağ türev $\\frac{4}{\\pi(1+1^2)}=\\frac{2}{\\pi}$ farklı olduğundan $f'(1)$ yoktur; $1\\in D_f$ olduğundan $x=1$ de köşe tipinde bir kritik noktadır.",
+          "İşaret tablosu: $(-\\infty,0)$ üzerinde $f'>0$ (artan), $(0,1)$ üzerinde $f'<0$ (azalan), $(1,\\infty)$ üzerinde $f'>0$ (artan). Süreklilik nedeniyle birinci türev testi her iki kritik noktada da geçerlidir: $(0,f(0))=(0,2)$ yerel maksimum, $(1,f(1))=(1,1)$ ise köşe noktasında yerel minimumdur."
+        ],
+        "answer": "$x=1$’de sürekli; kritik noktalar $x=0$ ve $x=1$ (köşe); artan $(-\\infty,0)$ ve $(1,\\infty)$, azalan $(0,1)$; yerel maksimum $(0,2)$, yerel minimum $(1,1)$."
+      },
+      {
+        "number": 88,
+        "title": "f(x) = ln x / √x fonksiyonunda konkavlık aralıkları ve büküm noktası",
+        "difficulty": "orta",
+        "source": {
+          "name": "UBC · MATH 100, Aralık 2014 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2014/Question_08_(f)",
+          "number": "Question 8(f)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$x>0$ için tanımlı $f(x)=\\dfrac{\\ln x}{\\sqrt{x}}$ fonksiyonunun ikinci türevini hesapla; konkavlık aralıklarını ve büküm noktasının koordinatlarını bul."
+        ],
+        "steps": [
+          "$f(x)=x^{-1/2}\\ln x$ yazarak çarpım (veya bölüm) kuralıyla birinci türevi hesapla.",
+          "$$f'(x)=-\\frac{1}{2}x^{-3/2}\\ln x+x^{-1/2}\\cdot\\frac{1}{x}=\\frac{2-\\ln x}{2x^{3/2}}$$",
+          "Şimdi ikinci türevi alıp tek kesir hâlinde sadeleştir.",
+          "$$f''(x)=\\frac{\\left(-\\frac{1}{x}\\right)(2x^{3/2})-(2-\\ln x)(3x^{1/2})}{4x^3}=\\frac{-2x^{1/2}-6x^{1/2}+3x^{1/2}\\ln x}{4x^3}=\\frac{3\\ln x-8}{4x^{5/2}}$$",
+          "$x>0$ için payda $4x^{5/2}>0$ olduğundan $f''$ işaretini yalnız $3\\ln x-8$ belirler. Sıfırı $3\\ln x-8=0\\iff \\ln x=\\frac{8}{3}\\iff x=e^{8/3}$ noktasındadır.",
+          "$(0,e^{8/3})$ aralığında $\\ln x<\\frac{8}{3}\\implies f''(x)<0$ (aşağı konkav); $(e^{8/3},\\infty)$ aralığında $\\ln x>\\frac{8}{3}\\implies f''(x)>0$ (yukarı konkav). Ordinatı $f(e^{8/3})=\\frac{8/3}{e^{4/3}}=\\frac{8}{3e^{4/3}}$ olup tek büküm noktası bulunur."
+        ],
+        "answer": "Aşağı konkav $(0,e^{8/3})$, yukarı konkav $(e^{8/3},\\infty)$; büküm noktası $\\left(e^{8/3},\\dfrac{8}{3e^{4/3}}\\right)$."
+      },
+      {
+        "number": 89,
+        "title": "Düşey asimptotlu rasyonel fonksiyonda monotonluk ve ikinci türev testi",
+        "difficulty": "orta",
+        "source": {
+          "name": "UBC · MATH 104, Aralık 2016 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH104/December_2016/Question_11_(b)",
+          "number": "Question 11(b)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$f(x)=\\dfrac{x^2-2}{(x-2)^2}$ fonksiyonu için $f'(x)$ ve $f''(x)$ türevlerini hesapla; artan–azalan aralıkları ve varsa tüm yerel ekstremumları belirle."
+        ],
+        "steps": [
+          "Tanım kümesi $D_f=\\mathbb R\\setminus\\{2\\}$’dir ($x=2$ noktasında pay $2\\ne 0$ olduğundan düşey asimptot vardır). Bölüm kuralıyla $f'(x)$’i bul ve $(x-2)$ çarpanını sadeleştir.",
+          "$$f'(x)=\\frac{2x(x-2)^2-(x^2-2)\\cdot 2(x-2)}{(x-2)^4}=\\frac{2x(x-2)-2(x^2-2)}{(x-2)^3}=\\frac{4(1-x)}{(x-2)^3}$$",
+          "Benzer biçimde $f''(x)$’i hesapla.",
+          "$$f''(x)=\\frac{-4(x-2)^3-4(1-x)\\cdot 3(x-2)^2}{(x-2)^6}=\\frac{-4(x-2)-12(1-x)}{(x-2)^4}=\\frac{4(2x-1)}{(x-2)^4}$$",
+          "$f'(x)$ işaret tablosunda hem kritik nokta $x=1$ ($f'(1)=0$) hem de tanımsızlık noktası $x=2$ yer alır: $(-\\infty,1)$ üzerinde $f'<0$ (azalan), $(1,2)$ üzerinde $f'>0$ (artan), $(2,\\infty)$ üzerinde $f'<0$ (azalan).",
+          "$x=1$ noktasında $f(1)=\\frac{1-2}{(-1)^2}=-1$ ve $f''(1)=\\frac{4(2-1)}{(-1)^4}=4>0$ olduğundan $(1,-1)$ yerel minimumdur. $x=2$ tanım kümesinde olmadığından $f'$’nin $+\\to -$ değişimi yerel maksimum vermez; yerel maksimum yoktur."
+        ],
+        "answer": "$f'(x)=\\dfrac{4(1-x)}{(x-2)^3}$, $f''(x)=\\dfrac{4(2x-1)}{(x-2)^4}$; azalan $(-\\infty,1)$ ve $(2,\\infty)$, artan $(1,2)$; yerel minimum $(1,-1)$, yerel maksimum yoktur."
+      },
+      {
+        "number": 90,
+        "title": "Polinom bölmesiyle düşey ve eğik asimptotların belirlenmesi",
+        "difficulty": "orta",
+        "source": {
+          "name": "UBC · MATH 104, Aralık 2012 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH104/December_2012/Question_02_(d)",
+          "number": "Question 2(d)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$f(x)=\\dfrac{2x^3}{3x^2-9}$ fonksiyonunun tüm düşey, yatay ve eğik asimptotlarını bul."
+        ],
+        "steps": [
+          "Paydayı çarpanlarına ayır: $3x^2-9=3(x^2-3)=3(x-\\sqrt{3})(x+\\sqrt{3})$. Pay $x=\\pm\\sqrt{3}$ noktalarında $\\pm 6\\sqrt{3}\\ne 0$ olduğundan her iki nokta da sadeleşmez ve tek taraflı limitler $\\pm\\infty$ olur.",
+          "Bu nedenle $x=-\\sqrt{3}$ ve $x=\\sqrt{3}$ doğruları düşey asimptotlardır. Payın derecesi ($3$) paydanın derecesinden ($2$) büyük olduğundan $\\lim_{x\\to\\pm\\infty}f(x)=\\pm\\infty$ çıkar; dolayısıyla yatay asimptot yoktur.",
+          "Derece farkı tam $1$ olduğundan eğik asimptot vardır. Polinom bölmesiyle $2x^3=\\frac{2}{3}x(3x^2-9)+6x$ özdeşliğini yazıp her terimi $3x^2-9$ ile böl.",
+          "$$f(x)=\\frac{2}{3}x+\\frac{6x}{3x^2-9}=\\frac{2}{3}x+\\frac{2x}{x^2-3}$$",
+          "$x\\to\\pm\\infty$ iken kalan terim $\\frac{2x}{x^2-3}\\to 0$ olduğundan $y=\\frac{2}{3}x$ doğrusu her iki uçta da eğik asimptottur."
+        ],
+        "answer": "Düşey asimptotlar $x=-\\sqrt{3}$ ve $x=\\sqrt{3}$; yatay asimptot yoktur; eğik asimptot $y=\\dfrac{2}{3}x$."
+      },
+      {
+        "number": 91,
+        "title": "Dördüncü derece polinomda tam eğri çizimi ve yatay eyer büküm noktası",
+        "difficulty": "zor",
+        "source": {
+          "name": "UBC · MATH 102, Aralık 2011 Finali",
+          "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH102/December_2011/Question_04_(vi)",
+          "number": "Question 4(i–vi)",
+          "kind": "Yurt dışı · Çıkmış final · EN"
+        },
+        "prompt": [
+          "$f(x)=\\dfrac{1}{4}x^4-2x^3+\\dfrac{9}{2}x^2$ fonksiyonunun tam eğri analizini yap: tanım kümesi, eksen kesişimleri, asimptotlar, artan–azalan aralıklar, ekstremumlar, konkavlık ve tüm büküm noktalarını bul."
+        ],
+        "steps": [
+          "Tanım kümesi, asimptotlar ve kesişimler: $f$ bir polinom olduğundan $D_f=\\mathbb R$’dir, $\\lim_{x\\to\\pm\\infty}f(x)=+\\infty$ ve düşey, yatay veya eğik asimptot yoktur. Çarpanlara ayırınca $f(x)=\\frac{1}{4}x^2(x^2-8x+18)$ elde edilir; $x^2-8x+18=(x-4)^2+2>0$ olduğundan tek eksen kesişimi $(0,0)$’dır.",
+          "Birinci türev ve monotonluk: $f'(x)$’i çarpanlarına ayırarak kritik noktaları bul.",
+          "$$f'(x)=x^3-6x^2+9x=x(x-3)^2$$",
+          "Kritik noktalar $x=0$ (tek katlı) ve $x=3$ (çift katlı) noktalarıdır. $(-\\infty,0)$ üzerinde $f'<0$ (azalan); $(0,3)$ ve $(3,\\infty)$ üzerinde $f'>0$ (artan) olur. Süreklilik nedeniyle $f$, $(-\\infty,0)$ üzerinde kesin azalan ve $(0,\\infty)$ üzerinde kesin artandır.",
+          "Ekstremumlar: $x=0$’da türev $-\\to +$ döndüğünden $(0,0)$ yerel ve aynı zamanda mutlak minimumdur. $x=3$’te $(x-3)^2\\ge 0$ işaret değiştirmediğinden ekstremum oluşmaz; $(3,\\frac{27}{4})$ yatay teğetli eyer (büküm) noktasıdır.",
+          "İkinci türev ve büküm noktaları: $f''(x)=3x^2-12x+9=3(x-1)(x-3)$ kökleri $x=1$ ve $x=3$ (ikisi de tek katlı) olup $(-\\infty,1)\\cup(3,\\infty)$ üzerinde $f''>0$ (yukarı konkav), $(1,3)$ üzerinde $f''<0$ (aşağı konkav) bulunur.",
+          "$$f(1)=\\frac{1}{4}-2+\\frac{9}{2}=\\frac{11}{4},\\qquad f(3)=\\frac{81}{4}-54+\\frac{81}{2}=\\frac{27}{4}$$"
+        ],
+        "answer": "$D_f=\\mathbb R$, tek kesişim $(0,0)$, asimptot yok; azalan $(-\\infty,0)$, artan $(0,\\infty)$; yerel ve mutlak minimum $(0,0)$, $x=3$’te yatay teğetli büküm; yukarı konkav $(-\\infty,1)\\cup(3,\\infty)$, aşağı konkav $(1,3)$; büküm noktaları $\\left(1,\\dfrac{11}{4}\\right)$ ve $\\left(3,\\dfrac{27}{4}\\right)$."
       }
     ]
   }

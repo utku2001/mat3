@@ -16,23 +16,26 @@ Ardından http://localhost:8033 adresini açın.
 
 ## Özellikler
 
-- Obsidian notlarından eklenen seviye eğrisi ve gradyan anlatımı, kaynak etiketiyle bir soru ve isteğe bağlı yedi günlük tekrar rotası
+- Obsidian notlarından eklenen seviye eğrisi/gradyan anlatımı, kaynak etiketiyle bir soru ve tüm dönemi kapsayan 12 günlük kısa tekrar rotası
 
-- Zihin haritası: altı ana dal, 32 alt konu, ön bilgiler, konu bağlantıları ve anlatımın ilgili bölümüne doğrudan geçiş
+- Zihin haritası: 10 ana dal, 61 alt konu, ön bilgiler, konu bağlantıları ve anlatımın ilgili bölümüne doğrudan geçiş
 
-- İntegral ve trigonometri hızlı başvuru notu: özel açılar, formüller ve iki uygulamalı örnek
+- İntegral, trigonometri ve çok değişkenli/çok katlı hızlı başvuru notu (`notes.js`): özel açılar, 10 çok değişkenli/integral formül kartı ve 6 formüllü uygulamalı örnek
+- Tüm dönem çalışma ve video rehberi (`youtube-guide.js`): 1–7. hafta BUders videoları + 9–15. hafta OpenStax Vol. 3 / MIT OCW açık kaynakları, kontrol görevleri ve 15 oturumluk dağılım
+- AI alıştırmaları ve sınav tahminleri (`sinav-tahminleri.js`, `ai-sorulari.js`): 1–7. hafta (14) + 9–15. hafta (10) toplam 24 tahmin ve 14 benzer alıştırma (38 tam çözümlü soru)
 - Kutupsal koordinatlarda öğretim üyesi notlarına göre genişletilmiş anlatım ve üç grafik
 - Kesir, integral, kök ve türevler için ders notlarına benzer matematik gösterimi
-- Konu arama ve altı öğrenme modülü
-- 32 küçük adımlı anlatım, cevaplı kontrol soruları ve 17 çözümlü örnek
+- Konu arama ve 10 öğrenme modülü (1. vize + 2. vize & final)
+- 61 küçük adımlı anlatım, cevaplı kontrol soruları ve 57 çözümlü örnek (her modülde en az 5 örnek, formüllü ve zorluk etiketli)
 - Her konuda kavramsal gerekçe, kullanım alanı, sembol açıklamaları, ara işlemleriyle ek örnek ve yaygın hata notu
-- Bologna’daki ilk yedi haftayı gösteren 1. vize kapsam sayfası
+- Bologna’daki tüm 16 haftayı (14 öğretim haftası + 8/12/16. hafta sınavları) gösteren sınav kapsamı sayfası
 - Adım adım çözümler, açılır örnekler ve konu kontrol listeleri
-- Konu ve yanıt durumuna göre filtrelenen soru bankası
+- Konu, zorluk (`Kolay / Orta / Zor`) ve yanıt durumuna göre filtrelenen soru bankası (**122 soru** — her modülde dengeli Kolay/Orta/Zor)
+- Diğer üniversitelerin (TOBB ETÜ, Bilkent, UBC, MIT 18.02, Lamar, OpenStax) sınav ve arşivlerinden 10 başlıkta **56 çözümlü üniversite sorusu** (`universite-sorulari.js`)
 - BUders videolarından üç kaynaklı soru, videodan sorular filtresi ve 13 video çalışma bağlantısı
 - Her yanıtın ardından açıklama ve yeniden deneme
 - Tarayıcıda saklanan modül ilerlemesi ve soru yanıtları
-- Toplam 10 saatlik, üç haftaya yayılan beş oturum
+- 1. vize için 5 oturum (10 saat) + 2. vize/final için 6 oturumluk çalışma planı
 - Mobil ve masaüstü düzeni; klavye desteği
 
 İlerleme bu tarayıcının yerel depolamasında saklanır; cihazlar arasında eşitlenmez. Tarayıcı yerel depolamayı engellerse ilerleme yalnızca mevcut sayfa oturumunda tutulur. Kaynaklar sayfasından tüm ilerlemeyi, soru bankasından yalnızca yanıtları sıfırlayabilirsiniz.
@@ -50,7 +53,9 @@ Ardından http://localhost:8033 adresini açın.
 - `videos.js`: BUders video bağlantıları ve kaynaklı sorular
 - `polar-notes.js`: Öğretim üyesi notlarıyla genişletilen kutupsal içerik
 - `learning-guide.js`: Küçük adımlı anlatım, sembol sözlüğü ve kontrol soruları
-- `detailed-explanations.js`: 32 konuda ayrıntılı kavram açıklaması ve 32 ek çözümlü örnek
+- `detailed-explanations.js`: 1–7. hafta konularında ayrıntılı kavram açıklaması ve ek çözümlü örnek
+- `mat3-extensions.js`: 1–7. hafta eksik alt konular (kutupsal eşitsizlikler, vektörel çarpım/nokta–düzlem uzaklığı/uzay eğrisi yay uzunluğu, ters trig tanım kümeleri/kutupsal limit, parçalı tanımdan kısmi türev & diferansiyellenebilirlik/iki parametreli zincir, 3B Lagrange), eksik ipuçları ve çok değişkenli özet notları
+- `mat3-integrals.js`: 9–15. hafta dört yeni modül (`double-integrals`, `polar-jacobian`, `triple-integrals`, `line-integrals`), zihin haritası bağlantıları, tam Bologna 16 hafta kapsamı ve 2. faz çalışma planı
 - `bologna-scope.js` / `BOLOGNA-RESEARCH.md`: Doğrulanan haftalık plan
 - `study-scope.js`: Kapsama göre beş oturumluk çalışma rotası
 - `math-format.js` ve `vendor/katex/`: Yerel matematik gösterimi (KaTeX, MIT lisansı)
@@ -61,14 +66,14 @@ Google Fonts erişimi isteğe bağlıdır; bağlantı yoksa sistem yazı tipleri
 
 ## Kapsam
 
-Bologna haftalık planında 1. ara sınav 8. haftadadır. Site ilk 7 haftanın konularını kapsar: kutupsal, vektörler, çok değişkenli limit, kısmi türev, gradyan/teğet düzlem, maksimum–minimum ve Lagrange. Güncel şubede hocanın sınav duyurusu önceliklidir. Özgün alıştırmaların yanında BUders videolarından doğrulanan, kaynak etiketli üç soru vardır. Bunlar çıkmış YTÜ sınav sorusu olarak sunulmaz.
+Bologna haftalık planında 1. ara sınav 8., 2. ara sınav 12. ve final 16. haftadadır. Site resmî plandaki tüm 14 öğretim haftasını (kutupsal, vektörler, çok değişkenli limit, kısmi türev, gradyan/teğet düzlem, maksimum–minimum/Lagrange, iki katlı integraller ve Jakobiyen, kutupsal iki katlı ve değişken dönüşümü, üç katlı/silindirik/küresel koordinatlar, eğrisel integraller ve Green teoremi) kapsar. Güncel şubede hocanın sınav duyurusu önceliklidir. Özgün alıştırmaların yanında BUders videolarından doğrulanan, kaynak etiketli üç soru vardır. Bunlar çıkmış YTÜ sınav sorusu olarak sunulmaz.
 
 ## Matematik 1
 
 `mat1/index.html`, MAT1001 Matematik 1 için ayrı çalışma alanını açar. Kenar çubuğundaki ders seçiciyle MAT1 ve MAT3 arasında geçilebilir. MAT1 ders verisi, kaynaklar ve çalışma planı `mat1-arastirma/` içindeki araştırmaya dayanır; çevrimdışı kullanım için `mat1/data.js` içinde de bulunur. İlerleme her ders için ayrı saklanır. Harici video ve kaynak bağlantıları internet gerektirir. Sınav kapsamına ilişkin güncel ders duyuruları esas alınmalıdır.
 
-MAT1’in ilk konu anlatımları Astra medium ile hazırlandı. Güncel içerikte 10 modül, 54 konu bölümü, 29 çözümlü örnek, 38 açıklamalı soru ve bölüm başına cevaplı kontrol sorusu bulunur. İlk vize, ikinci vize ve final için 15 + 12 + 15 oturumluk plan, zihin haritası, kaynak/video listesi ve ayrı ilerleme takibi bulunur. MAT3'ün mevcut içerik ve ilerleme anahtarı korunmuştur.
+MAT1’in ilk konu anlatımları Astra medium ile hazırlandı; ardından resmî YTÜ MAT1001 Bologna 14 haftalık içeriğine göre genişletildi. Güncel içerikte 10 modül, 63 konu bölümü (her bölümde ayrıntılı kavram açıklaması ve ara işlemli örnek), **62 çözümlü örnek**, zorluk filtreli (`Kolay / Orta / Zor`) **114 test sorusu** (`mat1/question-bank.js`), 9 başlıklı **91 soruluk** tüm dönem çok üniversiteli Sınava Hazırlık seçkisi (`mat1/exam-prep.js`), tüm 63 bölümü ve 9 yeni alt konuyu kapsayan Kritik Özet (`mat1/critical-summary-*.js`), 13 kartlı / 5 formüllü örnekli Temel Notlar (`mat1/notes.js`) ve bölüm başına cevaplı kontrol sorusu bulunur. İlk vize, ikinci vize ve final için 15 + 12 + 15 oturumluk plan, ayrıntılı zihin haritası (`mat1/mind-map.js`), kaynak/video listesi ve ayrı ilerleme takibi bulunur. MAT3'ün mevcut içerik ve ilerleme anahtarı korunmuştur.
 
 MAT1 YouTube rehberinde 115 videoluk çalışma listesi Bologna haftalarına göre sıralanır. 1. vize için 77, 2. vize için 24, final için 14 video bulunur. 5. haftadaki sonsuzda limit grubunda 7 video vardır. Konu grupları, izleme sonrası görevler, bölüm bağlantıları ve tamamlandı işaretleri vardır. `mat1/youtube-guide.js` listeyi, `mat1/YOUTUBE-LISTESI.md` okunabilir bağlantı dökümünü, `mat1/youtube-verification.json` YouTube başlık/kanal kontrolünü içerir. Videoların tamamı veya transkriptleri izlenmedi. Liste kontrolü: `node tests/mat1-youtube.test.js`.
 
-Kontroller: `node tests/mat1-data.test.js`, `node tests/mat1-content.test.js`, `node tests/mat1-runtime.test.js`. Son test gerçek tarayıcı yerine simüle edilmiş sayfa ortamında etkileşim senaryolarını kontrol eder. Görsel tarayıcı doğrulaması tamamlanmamıştır; ayrıntılar `MAT1-DELIVERY.md` içindedir.
+Kontroller: `node tests/mat1-data.test.js`, `node tests/mat1-content.test.js`, `node tests/mat1-runtime.test.js`, `node tests/mat1-youtube.test.js`, `node tests/mat1-deep.test.js`, `node tests/mat3-content.test.js` ve `node tests/mat3-runtime.test.js`. Runtime testleri simüle edilmiş sayfa ortamında etkileşim senaryolarını kontrol eder.

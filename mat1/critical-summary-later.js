@@ -36,6 +36,18 @@
           body: 'sinh ve cosh birbirinin türevidir. Tersleri için arsinh tüm reelde, arcosh [1, ∞) üzerinde, artanh (−1, 1) üzerinde tanımlıdır. arcosh’un sonlu türev formülü x>1 ister.',
           formula: tex`\begin{aligned}(\sinh x)'&=\cosh x,\quad (\cosh x)'=\sinh x,\quad (\tanh x)'=\frac{1}{\cosh^2 x}\\ (\operatorname{arsinh}x)'&=\frac{1}{\sqrt{1+x^2}},\quad (\operatorname{arcosh}x)'=\frac{1}{\sqrt{x^2-1}},\quad (\operatorname{artanh}x)'=\frac{1}{1-x^2}\end{aligned}`,
           section: 5
+        },
+        {
+          title: 'arccot, arcsec ve arccsc türevlerinde |u| mutlak değeri',
+          body: 'Altı ters trigonometrik fonksiyon üç eşlenik çifte ayrılır: arccot türevi arctan türevinin, arccsc türevi arcsec türevinin tam eksisidir. arcsec u ve arccsc u türevlerinde |u| > 1 koşulu aranır ve paydadaki |u| mutlak değeri atlanırsa u < −1 bölgesinde işaret yanlış çıkar.',
+          formula: tex`\begin{aligned}(\operatorname{arccot}u)'&=-\frac{u'}{1+u^2}\quad(u\in\mathbb R)\\ (\operatorname{arcsec}u)'&=\frac{u'}{|u|\sqrt{u^2-1}},\qquad (\operatorname{arccsc}u)'=-\frac{u'}{|u|\sqrt{u^2-1}}\quad(|u|>1)\end{aligned}`,
+          section: 6
+        },
+        {
+          title: 'Hiperbolik özdeşlikler ve tüm ters hiperbolik türevler',
+          body: 'cosh²x − sinh²x = 1 özdeşliğinden 1 − tanh²x = sech²x ve coth²x − 1 = csch²x elde edilir; coth, sech ve csch türevlerinin üçü de eksi işaretlidir. artanh u (|u| < 1) ile arcoth u (|u| > 1) aynı u′/(1 − u²) kuralını ayrık tanım kümelerinde taşır; arsech u için 0 < u < 1, arcsch u için u ≠ 0 ve paydada |u| gerekir.',
+          formula: tex`\begin{gathered}\cosh^2x-\sinh^2x=1,\quad 1-\tanh^2x=\operatorname{sech}^2x,\quad \coth^2x-1=\operatorname{csch}^2x\\ (\coth u)'=-\operatorname{csch}^2u\cdot u',\quad (\operatorname{sech}u)'=-\operatorname{sech}u\tanh u\cdot u',\quad (\operatorname{csch}u)'=-\operatorname{csch}u\coth u\cdot u'\\ (\operatorname{artanh}u)'=\frac{u'}{1-u^2}\ (|u|<1),\quad (\operatorname{arcoth}u)'=\frac{u'}{1-u^2}\ (|u|>1)\\ (\operatorname{arsech}u)'=-\frac{u'}{u\sqrt{1-u^2}}\ (0<u<1),\quad (\operatorname{arcsch}u)'=-\frac{u'}{|u|\sqrt{1+u^2}}\ (u\ne0)\end{gathered}`,
+          section: 7
         }
       ],
       trap: 'Ters fonksiyon simgesi ile çarpmaya göre tersi ayır. Örneğin arcsin, sinüsün belirli bir aralıktaki tersidir. 1/sin x ifadesi kosekanttır.'

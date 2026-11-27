@@ -28,6 +28,12 @@
           body: 'Modülü orijine uzaklıktan bul. Açıyı seçerken reel ve sanal kısımların işaretlerini birlikte kullan. Sonucu kosinüs ve sinüs bileşenlerine dönerek doğrula.',
           formula: R`z=r(\cos\theta+i\sin\theta),\quad r=\sqrt{a^2+b^2}`,
           section: 3
+        },
+        {
+          title: 'İşaret tablosu ve katlılık kuralı',
+          body: 'İkinci derece veya kesirli eşitsizlikte işareti bilinmeyen çarpanla içler-dışlar çarpımı yapma; tüm terimleri tek kesirde toplayıp sıfırla karşılaştır. Pay ve payda köklerini sayı doğrusunda sırala; tek katlı kökte işaret değişir, çift katlı kökte işaret korunur. ≤ veya ≥ durumunda bile paydayı sıfır yapan kökleri daima açık parantezle dışla.',
+          formula: R`\begin{gathered}\frac{P(x)}{Q(x)}\le 0\quad(Q(x)\ne0)\\ (x-r)^{2m+1}:\ \text{işaret değişir},\qquad (x-r)^{2m}:\ \text{işaret korunur}\end{gathered}`,
+          section: 4
         }
       ],
       trap: 'Karekökten kareyi çıkarırken √(x²)=|x| yaz. Kompleks düzlemde z=0 için bir argüman seçme.'
@@ -59,6 +65,18 @@
           body: 'Önce monotonluk ve uygun sınırla yakınsaklığı kanıtla. Geçiş fonksiyonu limit noktasında sürekliyse bağıntıda limite geç. Birden çok aday çıkarsa dizinin sınırlarını kullan.',
           formula: R`a_{n+1}=F(a_n),\quad a_n\to L\quad\Longrightarrow\quad L=F(L)\quad(F\text{, }L\text{’de sürekli})`,
           section: 3
+        },
+        {
+          title: 'Sıkıştırma Teoremi ve alt dizilerle ıraksaklık',
+          body: 'Yeterince büyük n için bₙ ≤ aₙ ≤ cₙ kurulup bₙ ve cₙ aynı sonlu L sayısına yakınsıyorsa aₙ de L’ye yakınsar. Yakınsak bir dizinin tüm alt dizileri aynı L limitine gider; bu nedenle tek ve çift indisli gibi iki alt dizi farklı limitlere yaklaşıyorsa dizi ıraksaktır.',
+          formula: R`\begin{gathered}b_n\le a_n\le c_n\ (n\ge N_0),\quad b_n,c_n\to L\ \Longrightarrow\ a_n\to L\\ a_{2k}\to L_1\ne L_2\leftarrow a_{2k-1}\ \Longrightarrow\ (a_n)\ \text{ıraksak}\end{gathered}`,
+          section: 4
+        },
+        {
+          title: 'Özel dizi limitleri ve köklü eşlenik',
+          body: 'Geometrik terim rⁿ (|r| < 1) ile xⁿ/n! sıfıra, n^(1/n) ve c^(1/n) (c > 0) bire, (1 + a/n)ⁿ ise eᵃ sayısına yakınsar. √(n² + an) − n gibi ∞ − ∞ farklarında ifadeyi eşleniğiyle çarpıp bölerek pay ve paydayı n ile sadeleştir.',
+          formula: R`\begin{gathered}\lim_{n\to\infty}\left(1+\frac{a}{n}\right)^n=e^a,\quad \lim_{n\to\infty}n^{1/n}=1,\quad \lim_{n\to\infty}\frac{x^n}{n!}=0\\ \lim_{n\to\infty}\left(\sqrt{n^2+an}-n\right)=\lim_{n\to\infty}\frac{an}{\sqrt{n^2+an}+n}=\frac{a}{2}\end{gathered}`,
+          section: 5
         }
       ],
       trap: '(−1)ⁿ sınırlıdır ama tek ve çift indislerde farklı değerlere gider. Sınırlılığın yanında yakınsaklık için bir gerekçe daha gerekir.'
@@ -90,6 +108,12 @@
           body: 'Her formülü yalnız kendi aralığında çiz. Eşitliği içeren uçta dolu nokta kullan. Trigonometrik grafikte katsayı büyüdükçe yatay periyot kısalır. Tanjantın periyodu sinüs ve kosinüsün yarısıdır.',
           formula: R`T_{\sin(bx)}=T_{\cos(bx)}=\frac{2\pi}{|b|},\quad T_{\tan(bx)}=\frac{\pi}{|b|}\quad(b\ne0)`,
           section: 3
+        },
+        {
+          title: 'Ölçekleme, yansıma ve temel trigonometrik özdeşlikler',
+          body: 'y = A f(b(x − c)) + d dönüşümünde |A| grafiği dikeyde ölçekler, |b| yatayda 1/|b| oranında sıkıştırır veya genişletir; −f(x) x eksenine, f(−x) y eksenine göre yansıma verir. Limit ve türev sadeleştirmelerinde Pisagor, çift açı ve yarım açı özdeşliklerini radyan ölçüyle kullan.',
+          formula: R`\begin{gathered}y=A\,f\bigl(b(x-c)\bigr)+d:\quad \text{dikey }|A|,\ \text{yatay }\frac{1}{|b|}\\ \sin^2x+\cos^2x=1,\quad 1+\tan^2x=\sec^2x,\quad \cos(2x)=2\cos^2x-1=1-2\sin^2x\end{gathered}`,
+          section: 4
         }
       ],
       trap: 'Sadeleşen bir çarpanın sıfır olduğu x değerini tanım kümesine geri ekleme. Örneğin (x²−1)/(x−1) için x=1 dışarıda kalır.'
@@ -121,6 +145,12 @@
           body: 'İstenen çıktı hatasını |f(x)−L| ile yaz. Girdi hatası |x−a| çarpanını ayır. Kalan çarpanı a’nın yakınında sabit bir üst sınırla tut ve δ’yı her iki koşulu sağlayacak kadar küçük seç.',
           formula: R`\begin{gathered}|f(x)-L|\le M|x-a|\quad(|x-a|<r,\ r,M>0)\\ \delta=\min\{r,\varepsilon/M\}\end{gathered}`,
           section: 3
+        },
+        {
+          title: 'Limit kuralları ve (1 − cos u)/u kalıpları',
+          body: 'f ve g sonlu L ve M limitlerine sahipse toplam, fark, sabit kat ve çarpım limitleri doğrudan hesaplanır; bölüm kuralında payda limiti M ≠ 0 olmalıdır. 1 − cos u içeren 0/0 limitlerinde 1 + cos u eşleniği veya 2sin²(u/2) özdeşliğiyle temel kalıplara ulaş.',
+          formula: R`\begin{gathered}\lim(af\pm bg)=aL\pm bM,\quad \lim(fg)=LM,\quad \lim\frac{f}{g}=\frac{L}{M}\ (M\ne0)\\ \lim_{u\to0}\frac{1-\cos u}{u}=0,\qquad \lim_{u\to0}\frac{1-\cos u}{u^2}=\frac12\end{gathered}`,
+          section: 9
         }
       ],
       trap: 'x→−∞ iken √(x²) yerine −x yaz. Payda 0’a giderken işaretini görmeden +∞ veya −∞ seçme.'
@@ -182,6 +212,18 @@
           body: 'Hedefe yakın ve hesabı kolay bir a seç. Başlangıç değerine, türev ile girdi değişiminin çarpımını ekle. Diferansiyel dy çıktıdaki değişimin birinci mertebeden yaklaşımıdır.',
           formula: R`f(a+\Delta x)\approx f(a)+f'(a)\Delta x,\quad dy=f'(a)\,dx`,
           section: 3
+        },
+        {
+          title: 'f ve f′ grafik ilişkisi sözlüğü',
+          body: 'f′ grafiğinde yüksekliğe değil işarete bak: f′ > 0 iken f artar, f′ < 0 iken f azalır, f′’nin işaret değiştirerek sıfır olduğu yerde f yerel uç alır. f′’nin artan olduğu aralıkta f″ > 0 (yukarı konkav), f′’nin yerel uç noktalarında ise f’nin büküm noktası oluşur.',
+          formula: R`\begin{gathered}f'>0\Rightarrow f\text{ artan},\qquad f'<0\Rightarrow f\text{ azalan}\\ f'\text{ artan}\iff f''>0\text{ (yukarı konkav)},\qquad f'\text{ uç noktası}\Rightarrow f\text{ büküm adayı}\end{gathered}`,
+          section: 4
+        },
+        {
+          title: 'Aralıkta türevlenebilirlik ve monotonluk testi',
+          body: 'Kapalı [a,b] aralığında türevlenebilirlik için açık (a,b) içinde sonlu f′(x) ile uçlarda sonlu sağ türev f′₊(a) ve sol türev f′₋(b) gerekir. Bir aralıkta f′(x) > 0 ise f o aralıkta kesin artan, f′(x) < 0 ise kesin azalandır; tekil bir noktada f′ = 0 olması sürekli fonksiyonda artanlığı bozmaz.',
+          formula: R`\begin{gathered}f\text{, }[a,b]\text{’de türevlenebilir}\iff f'(x)\in\mathbb R\ \forall x\in(a,b)\ \text{ve}\ f'_+(a),f'_-(b)\in\mathbb R\\ f'(x)>0\ \forall x\in I\ \Longrightarrow\ f\text{, }I\text{ üzerinde kesin artan}\end{gathered}`,
+          section: 5
         }
       ],
       trap: 'Türev tanımında payı ve paydayı sadeleştirmeden h=0 yazma. Normalde −1/m kullanmadan önce m’nin sıfır olup olmadığına bak.'

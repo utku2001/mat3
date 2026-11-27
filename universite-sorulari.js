@@ -15,9 +15,38 @@
     {label: 'MIT 18.02 · 2006 Deneme Finali A', url: 'https://ocw.mit.edu/courses/18-02-multivariable-calculus-spring-2006/8b58cfd68a0128cd3567446795af1f6d_pracfinala.pdf'},
     {label: 'MIT 18.02 · Deneme Finali A çözümleri', url: 'https://ocw.mit.edu/courses/18-02-multivariable-calculus-spring-2006/585d5c7040c9089f65aa80c600a69223_pracfinalasol.pdf'}
   ];
+  const mitScFinal = [
+    {label: 'MIT 18.02SC · 2010 Deneme Finali', url: 'https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/904c6ca3318bd35307bb65ba3dd0f50e_MIT18_02SC_pracfinal.pdf'},
+    {label: 'MIT 18.02SC · Deneme Finali çözümleri', url: 'https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/a0d43da5e56f31dd1e41e874fe5415d2_MIT18_02SC_pracfinalsol.pdf'}
+  ];
+  const mitExam3A = [
+    {label: 'MIT 18.02 · 2007 Deneme 3A', url: 'https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/practice-exam-3a/'},
+    {label: 'MIT 18.02 · 2007 Deneme 3A çözümleri', url: 'https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/practice-exam-3a-solutions/'}
+  ];
+  const mitExam3B = [
+    {label: 'MIT 18.02 · 2007 Deneme 3B', url: 'https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/practice-exam-3b/'},
+    {label: 'MIT 18.02 · 2007 Deneme 3B çözümleri', url: 'https://ocw.mit.edu/courses/18-02-multivariable-calculus-fall-2007/resources/practice-exam-3b-solutions/'}
+  ];
+  const bilkentM2 = {label: 'Bilkent MATH116 · 2009 Yaz 2. Vize çözümleri', url: 'https://sertoz.bilkent.edu.tr/courses/math116/2009summer/m2sol.pdf'};
+  const ubcDouble = [{label: 'UBC CLP-3 · §3.1 alıştırmaları', url: ubc + 'sec_doubleInt.html'}, ubcSolutions];
+  const openstaxPolarArc = {label: 'OpenStax Calculus Vol. 2 · §7.4, Alıştırma 219', url: 'https://openstax.org/books/calculus-volume-2/pages/7-4-area-and-arc-length-in-polar-coordinates'};
+  const ubcCurves = [{label: 'UBC CLP-3 · §1.6 alıştırmaları', url: ubc + 'sec_curves.html'}, ubcSolutions];
+  const openstaxLimits = {label: 'OpenStax Calculus Vol. 3 · §4.2, Alıştırma 107', url: 'https://openstax.org/books/calculus-volume-3/pages/4-2-limits-and-continuity'};
+  const ubcPartials = [{label: 'UBC CLP-3 · §2.2 alıştırmaları', url: ubc + 'sec_partials.html'}, ubcSolutions];
+  const ubcChain = [{label: 'UBC CLP-3 · §2.4 alıştırmaları', url: ubc + 'sec_chain_rule.html'}, ubcSolutions];
+  const ubcDirectional = [{label: 'UBC CLP-3 · §2.7 alıştırmaları', url: ubc + 'sec_directional_derivatives.html'}, ubcSolutions];
+  const lamarGeneralNotes = {label: 'Lamar Calc III · Genel Bölgelerde İki Katlı İntegral', url: 'https://tutorial.math.lamar.edu/Classes/CalcIII/DIGeneralRegion.aspx'};
+  const lamarGeneralProbs = {label: 'Lamar Calc III · Genel Bölge Alıştırmaları', url: 'https://tutorial.math.lamar.edu/Problems/CalcIII/DIGeneralRegion.aspx'};
+  const openstaxPolarDouble = {label: 'OpenStax Calculus Vol. 3 · §5.3, Alıştırma 161', url: 'https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates'};
+  const lamarChangeVar = {label: 'Lamar Calc III · Değişken Değiştirme Alıştırmaları', url: 'https://tutorial.math.lamar.edu/Problems/CalcIII/ChangeOfVariables.aspx'};
+  const ubcCyl = [{label: 'UBC CLP-3 · §3.6 alıştırmaları', url: ubc + 'sec_cyl_int.html'}, ubcSolutions];
+  const ubcSph = [{label: 'UBC CLP-3 · §3.7 alıştırmaları', url: ubc + 'sec_sph_int.html'}, ubcSolutions];
+  const lamarLinePt1 = {label: 'Lamar Calc III · Eğrisel İntegraller I Alıştırmaları', url: 'https://tutorial.math.lamar.edu/Problems/CalcIII/LineIntegralsPtI.aspx'};
+  const lamarLineVec = {label: 'Lamar Calc III · Vektör Alanlarında Eğrisel İntegral', url: 'https://tutorial.math.lamar.edu/Problems/CalcIII/LineIntegralsVectorFields.aspx'};
 
   window.MAT3_UNIVERSITY_PROBLEMS = [
     {
+      id: 'univ-polar',
       title: 'Kutupsal koordinatlar ve alan',
       problems: [
         {
@@ -169,10 +198,38 @@
             math`**Sivri ucu kiriş eğimiyle çöz.** \(\theta=\pi\)’de \(r=0\) ve nokta orijindir. Yakındaki bir noktayı orijine bağlayan doğrunun eğimi \(y/x=\tan\theta\), çünkü \(\theta\ne\pi\) iken \(r\) sadeleşir. \(\theta\to\pi\) iken eğim 0’a yaklaşır. Bu yüzden sivri uçtaki teğet \(y=0\).`
           ],
           answer: math`Yatay açılar \(\pi/3,\pi,5\pi/3\). Dikey açılar \(0,2\pi/3,4\pi/3\).`
+        },
+        {
+          number: 'OpenStax Vol. 2 · §7.4, 219', title: 'Logaritmik spiralin kutupsal yay uzunluğu', module: 'polar', difficulty: 'orta', sources: [openstaxPolarArc],
+          topic: {
+            title: 'Üstel kutupsal eğrilerde yay uzunluğu integrali',
+            explanation: [
+              math`Kutupsal denklemle verilen \(r=r(\theta)\) eğrisinin \(\alpha\le\theta\le\beta\) aralığındaki yay uzunluğu \(L=\int_\alpha^\beta\sqrt{r(\theta)^2+r'(\theta)^2}\,d\theta\) formülüyle hesaplanır. Üstel spirallerde \(r'(\theta)=k\,r(\theta)\) olduğu için karekökün içi tek bir üstel çarpana sadeleşir.`,
+              math`Karekökten çıkarken \(e^{k\theta}>0\) olduğundan işaret belirsizliği oluşmaz. Bu yapıda yay uzunluğu, uçlardaki yarıçap farkı \(r(\beta)-r(\alpha)\) ile sabit bir geometrik oranın çarpımına eşit çıkar.`
+            ]
+          },
+          question: [math`\(r=e^{3\theta}\) logaritmik spiralinin \(0\le\theta\le2\) aralığındaki yay uzunluğunu hesapla.`],
+          steps: [
+            math`**Yarıçapın türevini hesapla.** \(r(\theta)=e^{3\theta}\) için \(r'(\theta)=3e^{3\theta}\). Verilen aralıkta eğri kendi üzerinden geçmeden tek yönlü olarak dışa açılır.`,
+            math`**Karekökün içini sadeleştir.**
+            \[
+            r(\theta)^2+r'(\theta)^2=e^{6\theta}+(3e^{3\theta})^2=e^{6\theta}+9e^{6\theta}=10e^{6\theta}.
+            \]
+            \(e^{3\theta}>0\) olduğundan \(\sqrt{r^2+(r')^2}=\sqrt{10}\,e^{3\theta}\).`,
+            math`**Belirli integrali hesapla.**
+            \[
+            L=\int_0^2\sqrt{10}\,e^{3\theta}\,d\theta
+             =\sqrt{10}\left[\frac{e^{3\theta}}{3}\right]_0^2
+             =\frac{\sqrt{10}}{3}\bigl(e^6-1\bigr).
+            \]`,
+            math`**Sonucu radyal değişimle kontrol et.** \(\theta=0\)’da \(r=1\), \(\theta=2\)’de \(r=e^6\). Yalnızca radyal uzaklık artışı \(e^6-1\) birimdir; \(\sqrt{10}/3\approx1{,}054>1\) çarpanı eğrinin aynı zamanda dönerek ilerlemesinden gelen ek uzunluğu gösterir.`
+          ],
+          answer: math`Yay uzunluğu \(L=\dfrac{\sqrt{10}}{3}(e^6-1)\).`
         }
       ]
     },
     {
+      id: 'univ-vectors',
       title: 'Uzayda doğru ve düzlem',
       problems: [
         {
@@ -259,10 +316,77 @@
             math`**Sonucu geometrik olarak kontrol et.** Hız, aynı büyüklükte iki dik bileşenin toplamıdır. Birincisi radyal \(e^t(\cos t,\sin t)\), ikincisi dönme yönündeki \(e^t(-\sin t,\cos t)\). İki bileşenin uzunluğu da \(e^t\) olduğundan bileşke radyal yönle \(45^\circ\) yapar.`
           ],
           answer: math`\(\mathbf v=e^t(\cos t-\sin t,\sin t+\cos t)\), sürat \(\sqrt2 e^t\), açı \(\pi/4\).`
+        },
+        {
+          number: 'UBC · §1.4, 12*', title: 'Üç noktadan geçen düzleme uzaklık', module: 'vectors', difficulty: 'orta', sources: planes,
+          topic: {
+            title: 'Vektörel çarpımla düzlem kurma ve nokta–düzlem uzaklığı',
+            explanation: [
+              math`Doğrusal olmayan üç nokta \(A,B,C\) verildiğinde \(\overrightarrow{AB}\) ve \(\overrightarrow{AC}\) düzlem içindeki iki bağımsız vektördür. Vektörel çarpımları \(\mathbf n=\overrightarrow{AB}\times\overrightarrow{AC}\) düzleme dik bir normal verir; ortak pozitif katsayıyı sadeleştirmek normal doğrultusunu değiştirmez.`,
+              math`\(ax+by+cz=d\) düzlemine \(Q=(x_0,y_0,z_0)\) noktasının dik uzaklığı, düzlemden \(Q\)’ya çizilen vektörün birim normal üzerindeki izdüşümüdür: \(D=|ax_0+by_0+cz_0-d|/\sqrt{a^2+b^2+c^2}\). Paydadaki normu unutmak en sık yapılan hatadır.`
+            ]
+          },
+          question: [math`\(Q=(1,2,3)\) noktasının \(A=(0,1,1)\), \(B=(1,-1,3)\) ve \(C=(2,0,-1)\) noktalarından geçen düzleme olan uzaklığını hesapla.`],
+          steps: [
+            math`**Düzlem içinde iki yön vektörü oluştur.** \(A\)’yı başlangıç seçerek \(\overrightarrow{AB}=B-A=(1,-2,2)\) ve \(\overrightarrow{AC}=C-A=(2,-1,-2)\) vektörlerini bul.`,
+            math`**Vektörel çarpımla normali bul.**
+            \[
+            \overrightarrow{AB}\times\overrightarrow{AC}
+            =\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ 1&-2&2\\ 2&-1&-2\end{vmatrix}
+            =(4+2,\ -(-2-4),\ -1+4)=(6,6,3)=3(2,2,1).
+            \]
+            Sadeleştirerek normali \(\mathbf n=(2,2,1)\) seçebiliriz. Hem \(\mathbf n\cdot\overrightarrow{AB}=0\) hem de \(\mathbf n\cdot\overrightarrow{AC}=0\) sağlanır.`,
+            math`**Düzlem denklemini yaz ve üç noktayı doğrula.** \(A=(0,1,1)\) üzerinden
+            \[
+            2(x-0)+2(y-1)+1(z-1)=0\quad\Longleftrightarrow\quad 2x+2y+z=3.
+            \]
+            Kontrol: \(B\) için \(2-2+3=3\), \(C\) için \(4+0-1=3\).`,
+            math`**Nokta–düzlem uzaklık formülünü uygula.** \(\|\mathbf n\|=\sqrt{2^2+2^2+1^2}=\sqrt9=3\) olduğundan
+            \[
+            D=\frac{|2(1)+2(2)+1(3)-3|}{\sqrt{2^2+2^2+1^2}}=\frac{|9-3|}{3}=2.
+            \]
+            Alternatif kontrol: \(\overrightarrow{AQ}=(1,1,2)\) ve \(|\overrightarrow{AQ}\cdot\mathbf n|/\|\mathbf n\|=|2+2+2|/3=2\).`
+          ],
+          answer: math`Düzlem \(2x+2y+z=3\), uzaklık \(D=2\).`
+        },
+        {
+          number: 'UBC · §1.6, 19*', title: 'Parametrik uzay eğrisinin genel yay uzunluğu', module: 'vectors', difficulty: 'zor', sources: ubcCurves,
+          topic: {
+            title: 'Uzay eğrisinde hız normunu ortak çarpanla düzenleme',
+            explanation: [
+              math`\(\mathbf r(t)=(x(t),y(t),z(t))\) uzay eğrisinin \([a,b]\) aralığındaki yay uzunluğu \(L=\int_a^b\|\mathbf r'(t)\|\,dt\) ile verilir. Kuvvet fonksiyonları içeren bileşenlerde türevlerin kareleri toplanırken en küçük kuvveti ortak paranteze almak, karekök dışında tam bir değişken değiştirme çarpanı ortaya çıkarır.`,
+              math`Ayrıca \(s=t^m\) yazıldığında bu eğri \((s,s,s^{3/2})\) geometrik eğrisinin \(m\)’ye bağlı bir yeniden parametreleştirmesidir. Yay uzunluğu yalnızca geometrik eğriye ve uç noktalara bağlı olduğundan, sonuçta \(a,b,m\) yalnızca \(a^m\) ve \(b^m\) aracılığıyla görünür.`
+            ]
+          },
+          question: [math`\(0\le a\le b\) ve \(m>0\) olmak üzere \(\mathbf r(t)=(t^m,\ t^m,\ t^{3m/2})\) uzay eğrisinin \(a\le t\le b\) aralığındaki yay uzunluğunu bul.`],
+          steps: [
+            math`**Hız vektörünü bileşen bileşen türet.** \(t>0\) için
+            \[
+            \mathbf r'(t)=\left(m t^{m-1},\ m t^{m-1},\ \frac{3m}{2}t^{\frac{3m}{2}-1}\right).
+            \]`,
+            math`**Sürati ortak çarpanla sadeleştir.** Kareleri toplayıp \(m^2t^{2m-2}\) parantezine al.
+            \[
+            \|\mathbf r'(t)\|^2
+            =m^2t^{2m-2}+m^2t^{2m-2}+\frac{9m^2}{4}t^{3m-2}
+            =m^2t^{2m-2}\left(2+\frac{9}{4}t^m\right).
+            \]
+            \(m>0\) ve \(t>0\) iken \(m t^{m-1}>0\) olduğundan \(\|\mathbf r'(t)\|=m t^{m-1}\sqrt{2+\tfrac{9}{4}t^m}\).`,
+            math`**\(u\)-dönüşümüyle integrali hesapla.** \(u=2+\frac{9}{4}t^m\) seç. O zaman \(du=\frac{9}{4}m t^{m-1}\,dt\), yani \(m t^{m-1}\,dt=\frac{4}{9}\,du\). Yeni sınırlar \(u(a)=2+\frac{9}{4}a^m\) ve \(u(b)=2+\frac{9}{4}b^m\) olur (\(0<m<1\) ve \(a=0\) durumunda da genelleşmiş integral aynı dönüşümle yakınsaktır).
+            \[
+            \begin{aligned}
+            L&=\int_{2+\frac{9}{4}a^m}^{2+\frac{9}{4}b^m}\frac{4}{9}u^{1/2}\,du
+              =\frac{4}{9}\cdot\frac{2}{3}\left[u^{3/2}\right]_{2+\frac{9}{4}a^m}^{2+\frac{9}{4}b^m}\\
+             &=\frac{8}{27}\left[\left(2+\frac{9}{4}b^m\right)^{3/2}-\left(2+\frac{9}{4}a^m\right)^{3/2}\right].
+            \end{aligned}
+            \]`,
+            math`**Üst sınıra göre türevle sonucu doğrula.** Sonucun \(b\)’ye göre türevi \(\frac{8}{27}\cdot\frac{3}{2}\bigl(2+\frac{9}{4}b^m\bigr)^{1/2}\cdot\frac{9}{4}m b^{m-1}=m b^{m-1}\sqrt{2+\frac{9}{4}b^m}=\|\mathbf r'(b)\|\) verir ve \(b=a\) iken \(L=0\) olur.`
+          ],
+          answer: math`\(L=\dfrac{8}{27}\left[\left(2+\dfrac{9}{4}b^m\right)^{3/2}-\left(2+\dfrac{9}{4}a^m\right)^{3/2}\right].\)`
         }
       ]
     },
     {
+      id: 'univ-limits',
       title: 'Tanım kümesi, limit ve süreklilik',
       problems: [
         {
@@ -456,10 +580,38 @@
             math`**Çapraz yol bu koşulu bozuyor.** \(x=y=t\ne0\) boyunca \(|f(t,t)|=t^2/(\sqrt2|t|)=|t|/\sqrt2\). Uzaklık \(\sqrt2|t|\) olduğundan oran \(1/2\) kalır. Böylece süreklilik ve iki kısmi türevin varlığına rağmen orijinde diferansiyellenebilirlik sağlanmaz.`
           ],
           answer: math`\(f\) orijinde süreklidir ve \(f_x(0,0)=f_y(0,0)=0\). Orijinde diferansiyellenebilir değildir.`
+        },
+        {
+          number: 'OpenStax Vol. 3 · §4.2, 107', title: 'Kutupsal koordinatlarla radyal limit', module: 'limits', difficulty: 'orta', sources: [openstaxLimits],
+          topic: {
+            title: 'Açıdan bağımsız radyal ifadelerde kutupsal limit',
+            explanation: [
+              math`İfade yalnızca \(x^2+y^2\) kombinasyonuna bağlıysa \(x=r\cos\theta,\ y=r\sin\theta\) dönüşümü problemi tek değişkenli bir \(r\to0^+\) limitine indirger. \((x,y)\to(0,0)\) koşulu tam olarak \(r=\sqrt{x^2+y^2}\to0^+\) koşuluna denktir.`,
+              math`Kutupsal yöntemle limitin varlığını kanıtlamak için sonucun \(\theta\)’dan bağımsız olarak tek biçimli (uniform) biçimde aynı sayıya yaklaşması gerekir. Burada \(\theta\) ifadeden tamamen düştüğü için her yaklaşım yolu aynı limiti verir.`
+            ]
+          },
+          question: [math`Kutupsal koordinatları kullanarak \(\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sin(x^2+y^2)}{x^2+y^2}\) limitini hesapla.`],
+          steps: [
+            math`**Kutupsal dönüşümü uygula.** \(x=r\cos\theta,\ y=r\sin\theta\) (\(r>0\)) yazınca \(x^2+y^2=r^2\) olur. Orijine yaklaşmak \(r\to0^+\) ile eşdeğerdir.`,
+            math`**İfadeyi yalnızca \(r\) cinsinden yaz.**
+            \[
+            \frac{\sin(x^2+y^2)}{x^2+y^2}=\frac{\sin(r^2)}{r^2}.
+            \]
+            Sonuç \(\theta\) açısına hiçbir şekilde bağlı değildir; yani uzaklık \(r\) küçülürken hata tüm yönlerde aynı hızda küçülür.`,
+            math`**Temel trigonometrik limiti kullan.** \(u=r^2\) değişkenini tanımla. \(r\to0^+\) iken \(u\to0^+\) olduğundan
+            \[
+            \lim_{(x,y)\to(0,0)}\frac{\sin(x^2+y^2)}{x^2+y^2}
+            =\lim_{r\to0^+}\frac{\sin(r^2)}{r^2}
+            =\lim_{u\to0^+}\frac{\sin u}{u}=1.
+            \]`,
+            math`**Tek biçimliliği eşitsizlikle doğrula.** \(u>0\) için \(u-\tfrac{u^3}{6}\le\sin u\le u\), dolayısıyla \(1-\tfrac{r^4}{6}\le\frac{\sin(r^2)}{r^2}\le1\). İki yan da \(\theta\)’dan bağımsız olarak 1’e gittiğinden sıkıştırma teoremi limiti kesinleştirir.`
+          ],
+          answer: math`\(\displaystyle\lim_{(x,y)\to(0,0)}\frac{\sin(x^2+y^2)}{x^2+y^2}=1.\)`
         }
       ]
     },
     {
+      id: 'univ-partials',
       title: 'Kısmi türev ve zincir kuralı',
       problems: [
         {
@@ -571,10 +723,92 @@
             math`**Değerleri karşılaştır.** \(y=-x\) doğrusu üzerinde fonksiyon 0. Eğri boyunca 1’e yaklaşıldığı için iki değişkenli limit yoktur. İki eksendeki fark oranlarının sonlu olması bu eğri boyunca ne olacağını belirlemez.`
           ],
           answer: math`\(f_x(0,0)=1\), \(f_y(0,0)=4\). \(f\) orijinde süreksizdir.`
+        },
+        {
+          number: 'UBC · §2.2, 3', title: 'Sürekli ve kısmi türevli, ama diferansiyellenemeyen fonksiyon', module: 'partials', difficulty: 'zor', sources: ubcPartials,
+          topic: {
+            title: 'Kısmi türevlerin varlığı zincir kuralını garanti etmez',
+            explanation: [
+              math`İki değişkenli bir fonksiyonun orijinde sürekli olması ve hem \(f_x(0,0)\) hem de \(f_y(0,0)\) kısmi türevlerinin var olması, fonksiyonun orijinde diferansiyellenebilir (teğet düzleme sahip) olmasını gerektirmez. Kısmi türevler yalnızca koordinat eksenleri boyunca alınan kesitleri görür.`,
+              math`Eğer \(f\) orijinde diferansiyellenebilir olsaydı, \(\gamma(t)=(t,t)\) eğrisi boyunca zincir kuralı \(\left.\frac{d}{dt}f(t,t)\right|_{t=0}=f_x(0,0)\cdot1+f_y(0,0)\cdot1\) eşitliğini zorunlu kılardı. Bu eşitliğin bozulması diferansiyellenebilirliğin olmadığını tek hamlede kanıtlar.`
+            ]
+          },
+          question: [
+            math`\[
+            f(x,y)=
+            \begin{cases}
+            \dfrac{x^2y}{x^2+y^2},&(x,y)\ne(0,0),\\
+            0,&(x,y)=(0,0)
+            \end{cases}
+            \]
+            fonksiyonu için: a) Orijinde sürekliliği göster, b) Tanımdan \(f_x(0,0)\) ve \(f_y(0,0)\) değerlerini hesapla, c) \(\left.\dfrac{d}{dt}f(t,t)\right|_{t=0}\) türevini bul ve \(f\)’nin orijinde neden diferansiyellenebilir olmadığını açıkla.`
+          ],
+          steps: [
+            math`**a) Sıkıştırmayla sürekliliği göster.** Orijin dışında \(0\le\frac{x^2}{x^2+y^2}\le1\) olduğundan
+            \[
+            0\le|f(x,y)|=\frac{x^2}{x^2+y^2}|y|\le|y|.
+            \]
+            \((x,y)\to(0,0)\) iken \(|y|\to0\), dolayısıyla \(\lim_{(x,y)\to(0,0)}f(x,y)=0=f(0,0)\) ve \(f\) orijinde süreklidir.`,
+            math`**b) Kısmi türevleri tanımdan hesapla.** Eksenler üzerinde \(h\ne0\) için \(f(h,0)=\frac{h^2\cdot0}{h^2}=0\) ve \(f(0,h)=\frac{0\cdot h}{h^2}=0\). Böylece
+            \[
+            f_x(0,0)=\lim_{h\to0}\frac{f(h,0)-f(0,0)}{h}=0,\qquad
+            f_y(0,0)=\lim_{h\to0}\frac{f(0,h)-f(0,0)}{h}=0.
+            \]`,
+            math`**c) \(y=x\) doğrusu üzerindeki türevi doğrudan al.** \(t\ne0\) için \(f(t,t)=\frac{t^2\cdot t}{t^2+t^2}=\frac{t^3}{2t^2}=\frac{t}{2}\); \(t=0\) için de \(f(0,0)=0=\frac{0}{2}\). Dolayısıyla her \(t\in\mathbb R\) için \(f(t,t)=\frac{t}{2}\) ve
+            \[
+            \left.\frac{d}{dt}f(t,t)\right|_{t=0}=\frac12.
+            \]`,
+            math`**Diferansiyellenebilirlik testinin neden başarısız olduğunu gör.** \(f\) orijinde diferansiyellenebilir olsaydı zincir kuralı \(\left.\frac{d}{dt}f(t,t)\right|_{t=0}=f_x(0,0)\cdot1+f_y(0,0)\cdot1=0+0=0\) verirdi; oysa bulunan değer \(\frac12\ne0\). Benzer biçimde doğrusal yaklaşım \(L(x,y)=0\) için \(\frac{f(t,t)-L(t,t)}{\sqrt{t^2+t^2}}=\frac{t/2}{\sqrt2|t|}=\pm\frac{1}{2\sqrt2}\not\to0\).`
+          ],
+          answer: math`\(f\) orijinde süreklidir, \(f_x(0,0)=f_y(0,0)=0\), \(\left.\dfrac{d}{dt}f(t,t)\right|_{t=0}=\dfrac12\). Bu yüzden \(f\) orijinde diferansiyellenebilir değildir.`
+        },
+        {
+          number: 'UBC · §2.4, 9*', title: 'Laplace denkleminin doğrusal dönüşüm altında korunumu', module: 'partials', difficulty: 'zor', sources: ubcChain,
+          topic: {
+            title: 'İkinci mertebeden zincir kuralı ve Clairaut teoremi',
+            explanation: [
+              math`\(g(s,t)=f(x(s,t),y(s,t))\) bileşkesinin birinci türevleri \(f_x\) ve \(f_y\)’nin doğrusal birleşimleridir; ancak \(f_x\) ile \(f_y\) de hâlâ \((x(s,t),y(s,t))\) noktalarında değerlendirilen bileşke fonksiyonlardır. İkinci türevi alırken zincir kuralını her kısmi türeve bir kez daha uygulamak gerekir.`,
+              math`\(f\in C^2\) varsayımı (ikinci kısmi türevlerin sürekliliği), Clairaut teoremi gereği \(f_{xy}=f_{yx}\) yazabilmemizi sağlar. \((s,t)\mapsto(s-t,s+t)\) dönüşümü düzlemi \(45^\circ\) döndürüp \(\sqrt2\) kat büyüttüğü için Laplace operatörü \(\Delta f=f_{xx}+f_{yy}\) bir sabit çarpanla korunur.`
+            ]
+          },
+          question: [math`\(f(x,y)\) fonksiyonunun ikinci mertebeden kısmi türevleri sürekli (\(f\in C^2\)) ve \(f_{xx}+f_{yy}=0\) (Laplace denklemi) olsun. \(g(s,t)=f(s-t,\ s+t)\) için \(g_{ss}+g_{tt}=2(f_{xx}+f_{yy})=0\) olduğunu göster.`],
+          steps: [
+            math`**Ara değişkenleri ve türevlerini yaz.** \(x(s,t)=s-t\) ve \(y(s,t)=s+t\) olsun. Sabit kısmi türevler:
+            \[
+            x_s=1,\qquad x_t=-1,\qquad y_s=1,\qquad y_t=1.
+            \]`,
+            math`**Birinci mertebeden zincir kuralını uygula.**
+            \[
+            \begin{aligned}
+            g_s&=f_x x_s+f_y y_s=f_x+f_y,\\
+            g_t&=f_x x_t+f_y y_t=-f_x+f_y.
+            \end{aligned}
+            \]
+            Burada \(f_x\) ve \(f_y\) fonksiyonları \((s-t,s+t)\) noktasında değerlendirilmektedir.`,
+            math`**İkinci mertebeden türevleri al ve Clairaut teoremini kullan.** \(f\in C^2\) olduğundan \(f_{xy}=f_{yx}\).
+            \[
+            \begin{aligned}
+            g_{ss}&=\frac{\partial}{\partial s}(f_x+f_y)
+                  =(f_{xx}x_s+f_{xy}y_s)+(f_{yx}x_s+f_{yy}y_s)\\
+                  &=f_{xx}+2f_{xy}+f_{yy},\\
+            g_{tt}&=\frac{\partial}{\partial t}(-f_x+f_y)
+                  =-(f_{xx}x_t+f_{xy}y_t)+(f_{yx}x_t+f_{yy}y_t)\\
+                  &=-(-f_{xx}+f_{xy})+(-f_{yx}+f_{yy})
+                  =f_{xx}-2f_{xy}+f_{yy}.
+            \end{aligned}
+            \]`,
+            math`**İki ifadeyi toplayıp sonucu tamamla.** Karma \(+2f_{xy}\) ve \(-2f_{xy}\) terimleri birbirini sıfırlar:
+            \[
+            g_{ss}+g_{tt}=(f_{xx}+2f_{xy}+f_{yy})+(f_{xx}-2f_{xy}+f_{yy})=2(f_{xx}+f_{yy}).
+            \]
+            Varsayımdan \(f_{xx}+f_{yy}=0\) olduğundan \(g_{ss}+g_{tt}=0\) elde edilir.`
+          ],
+          answer: math`\(g_{ss}+g_{tt}=2(f_{xx}+f_{yy})=0.\)`
         }
       ]
     },
     {
+      id: 'univ-gradient',
       title: 'Gradyan, yönlü türev ve teğet düzlem',
       problems: [
         {
@@ -694,10 +928,58 @@
             math`**Verilen türevleri geri hesapla.** İkinci yöndeki iç çarpım \((2-4)/\sqrt2=-\sqrt2\). Üçüncüde \((2-4-3)/\sqrt3=-5/\sqrt3\). Birinci yön doğrudan \(a=2\)’yi verir.`
           ],
           answer: math`Gradyan \((2,-4,-3)\), en hızlı artışın birim yönü \((2,-4,-3)/\sqrt{29}\), artış hızı \(\sqrt{29}\).`
+        },
+        {
+          number: 'UBC · §2.7, 31*', title: 'İki fonksiyonun gradyanıyla lineer yaklaşım, yönlü türev ve ortak sabit yön', module: 'gradient', difficulty: 'zor', sources: ubcDirectional,
+          topic: {
+            title: 'Üç değişkende gradyanın üç geometrik rolü',
+            explanation: [
+              math`Diferansiyellenebilir \(F(x,y,z)\) için \(\nabla F(P)\) vektörü üç soruyu birden yanıtlar: küçük yer değiştirmelerde doğrusal yaklaşım \(\Delta F\approx\nabla F(P)\cdot\Delta\mathbf r\) verir; birim \(\mathbf u\) yönündeki anlık değişim \(D_{\mathbf u}F(P)=\nabla F(P)\cdot\mathbf u\) olur; \(\nabla F(P)\cdot\mathbf v=0\) koşulu ise \(F\)’nin anlık olarak değişmediği (seviye yüzeyine teğet) yönleri belirler.`,
+              math`Hem \(F\)’nin hem de \(G\)’nin anlık değişiminin sıfır olması için yön vektörü hem \(\nabla F(P)\)’ye hem \(\nabla G(P)\)’ye dik olmalıdır. Üç boyutlu uzayda iki vektöre birden dik olan doğrusal doğrultuyu vektörel çarpım \(\nabla F(P)\times\nabla G(P)\) verir.`
+            ]
+          },
+          question: [
+            math`\(F(x,y,z)=z^3+xy^2+xz\) ve \(G(x,y,z)=3x-y+4z\) fonksiyonları ile \(P=(0,1,2)\) noktası verilsin.`,
+            math`a) \(P\) noktasında doğrusal yaklaşımla \((0{,}1,\ 0{,}9,\ 1{,}8)\) noktasına giderken \(\Delta F\) değişimini yaklaşık hesapla.`,
+            math`b) \(P\)’den başlayarak \(G\)’nin en hızlı arttığı yönde ilerlersek \(F\) artar mı azalır mı? Bu yöndeki \(D_{\mathbf u}F(P)\) türevini bul.`,
+            math`c) \(P\)’de hem \(F\)’nin hem \(G\)’nin anlık değişim hızının sıfır olduğu sıfırdan farklı bir yön vektörü bul.`
+          ],
+          steps: [
+            math`**İki fonksiyonun gradyanlarını \(P=(0,1,2)\)’de hesapla.**
+            \[
+            \nabla F(x,y,z)=(y^2+z,\ 2xy,\ 3z^2+x)\implies\nabla F(0,1,2)=(3,0,12),
+            \]
+            \[
+            \nabla G(x,y,z)=(3,-1,4)\implies\nabla G(0,1,2)=(3,-1,4).
+            \]
+            Ayrıca \(F(0,1,2)=2^3+0+0=8\).`,
+            math`**a) Doğrusal yaklaşımla \(\Delta F\)’yi bul.** Yer değiştirme \(\Delta\mathbf r=(0{,}1-0,\ 0{,}9-1,\ 1{,}8-2)=(0{,}1,\ -0{,}1,\ -0{,}2)\).
+            \[
+            \Delta F\approx\nabla F(P)\cdot\Delta\mathbf r
+            =3(0{,}1)+0(-0{,}1)+12(-0{,}2)=0{,}3-2{,}4=-2{,}1.
+            \]
+            Buradan \(F(0{,}1,\ 0{,}9,\ 1{,}8)\approx8-2{,}1=5{,}9\) elde edilir.`,
+            math`**b) \(G\)’nin en hızlı artış yönünde \(F\)’nin yönlü türevini al.** \(G\)’nin en hızlı arttığı birim yön \(\mathbf u=\nabla G/\|\nabla G\|\). \(\|\nabla G\|=\sqrt{3^2+(-1)^2+4^2}=\sqrt{26}\) olduğundan \(\mathbf u=\frac{1}{\sqrt{26}}(3,-1,4)\).
+            \[
+            D_{\mathbf u}F(P)=\nabla F(P)\cdot\mathbf u
+            =\frac{3(3)+0(-1)+12(4)}{\sqrt{26}}
+            =\frac{9+0+48}{\sqrt{26}}=\frac{57}{\sqrt{26}}>0.
+            \]
+            Türev pozitif olduğu için \(F\) bu yönde artar.`,
+            math`**c) İki gradyana birden dik yönü vektörel çarpımla kur.** Hem \(\mathbf v\cdot\nabla F(P)=0\) hem \(\mathbf v\cdot\nabla G(P)=0\) olması için \(\mathbf v\), \(\nabla F(P)\times\nabla G(P)\)’ye paralel olmalıdır:
+            \[
+            \nabla F(P)\times\nabla G(P)
+            =\begin{vmatrix}\mathbf i&\mathbf j&\mathbf k\\ 3&0&12\\ 3&-1&4\end{vmatrix}
+            =(12,\ 24,\ -3)=3\langle4,8,-1\rangle.
+            \]
+            Kontrol: \((4,8,-1)\cdot(3,0,12)=12-12=0\) ve \((4,8,-1)\cdot(3,-1,4)=12-8-4=0\). (Birim vektör olarak \(\pm\frac19\langle4,8,-1\rangle\) de yazılabilir.)`
+          ],
+          answer: math`a) \(\Delta F\approx-2{,}1\) (\(F\approx5{,}9\)). b) \(D_{\mathbf u}F(P)=\dfrac{57}{\sqrt{26}}>0\), yani \(F\) artar. c) \(\nabla F\times\nabla G=3\langle4,8,-1\rangle\) (veya sıfırdan farklı herhangi bir katı \(\langle4,8,-1\rangle\)).`
         }
       ]
     },
     {
+      id: 'univ-extrema',
       title: 'Ekstremum ve Lagrange çarpanları',
       problems: [
         {
@@ -818,6 +1100,623 @@
             math`**Adayları karşılaştır ve sonucu denetle.** \(16/3>4\), dolayısıyla en uzak iki nokta \(y\ne0\) dalındadır. Kısıttan \(y^2=4(1-x^2)\) yazıp yerine koy. \(D=-3x^2+2x+5=-3(x-1/3)^2+16/3\) elde edilir ve tepe noktası yine \(x=1/3\).`
           ],
           answer: math`En uzak noktalar \((1/3,\pm4\sqrt2/3)\), uzaklık \(4/\sqrt3\).`
+        },
+        {
+          number: 'MIT 18.02SC · 2010 Deneme Finali, 7', title: 'Düzlem üzerinde orijine en yakın nokta', module: 'extrema', difficulty: 'orta', sources: mitScFinal,
+          topic: {
+            title: 'Üç değişkende Lagrange çarpanıyla mesafe minimizasyonu',
+            explanation: [
+              math`Orijine uzaklık \(\sqrt{x^2+y^2+z^2}\) yerine uzaklığın karesi \(f(x,y,z)=x^2+y^2+z^2\) fonksiyonunu minimize etmek karekök türevinden kurtarır ve aynı en yakın noktayı verir. Kısıt \(g(x,y,z)=2x+y-z-6=0\) düzlemidir ve \(\nabla g=(2,1,-1)\ne\mathbf0\).`,
+              math`Lagrange koşulu \(\nabla f=\lambda\nabla g\), en yakın noktanın konum vektörünün düzlemin normaline paralel olduğunu söyler. Düzlem üzerinde noktalar sonsuza giderken \(f\to\infty\) olduğu için tek kritik nokta zorunlu olarak mutlak minimumdur.`
+            ]
+          },
+          question: [math`Lagrange çarpanlarını kullanarak \(2x+y-z=6\) düzlemi üzerinde orijine en yakın noktayı ve bu en küçük uzaklığı bul.`],
+          steps: [
+            math`**Amaç fonksiyonunu ve kısıtı yaz.** \(f(x,y,z)=x^2+y^2+z^2\) ve \(g(x,y,z)=2x+y-z-6=0\). \(\nabla f=(2x,2y,2z)\) ile \(\nabla g=(2,1,-1)\) olduğundan Lagrange denklemi \(\nabla f=\lambda\nabla g\) şu sistemi verir:
+            \[
+            2x=2\lambda,\qquad 2y=\lambda,\qquad 2z=-\lambda.
+            \]`,
+            math`**Koordinatları \(\lambda\) cinsinden ifade et.** Sistemden \(x=\lambda\), \(y=\lambda/2\) ve \(z=-\lambda/2\) elde edilir.`,
+            math`**Kısıt denkleminde yerine koyup \(\lambda\)’yı bul.**
+            \[
+            2(\lambda)+\frac{\lambda}{2}-\left(-\frac{\lambda}{2}\right)=6
+            \quad\Longrightarrow\quad 3\lambda=6
+            \quad\Longrightarrow\quad \lambda=2.
+            \]
+            Buradan en yakın aday nokta \((x,y,z)=(2,1,-1)\) olur.`,
+            math`**Minimum uzaklığı hesapla ve formülle doğrula.** Nokta düzlemdedir: \(2(2)+1-(-1)=6\). Orijine uzaklık
+            \[
+            d=\sqrt{2^2+1^2+(-1)^2}=\sqrt6.
+            \]
+            Düzlem sınırsız olduğundan \(\|(x,y,z)\|\to\infty\) iken \(f\to\infty\); dolayısıyla tek aday mutlak minimumdur. Nokta–düzlem uzaklık formülü de \(|0-6|/\sqrt{2^2+1^2+(-1)^2}=6/\sqrt6=\sqrt6\) vererek sonucu doğrular.`
+          ],
+          answer: math`En yakın nokta \((2,1,-1)\), en küçük uzaklık \(\sqrt6\).`
+        }
+      ]
+    },
+    {
+      id: 'univ-double',
+      title: 'İki katlı integraller ve sıra değişimi',
+      problems: [
+        {
+          number: 'Lamar Calc III · Örnek 2', title: 'Sıra değişimiyle e^(y²) integralini açma', module: 'double-integrals', difficulty: 'kolay', sources: [lamarGeneralNotes],
+          topic: {
+            title: 'İlkeli elemanter olmayan integralde Fubini sıra değişimi',
+            explanation: [
+              math`\(e^{y^2}\) fonksiyonunun \(y\)’ye göre elemanter bir ilkeli yoktur; bu nedenle \(\int e^{y^2}\,dy\) doğrudan hesaplanamaz. Fubini teoremi, sürekli bir integrand için \(dy\,dx\) sırasını \(dx\,dy\) sırasına çevirmemize izin verir.`,
+              math`Sıra değiştirirken yalnızca sınırları yer değiştirmek yanlıştır. Önce verilen eşitsizliklerden düzlemdeki bölgeyi çiz, sonra dış değişkenin sabit sayı aralığını ve iç değişkenin sol–sağ eğrilerini o çizimden oku.`
+            ]
+          },
+          question: [math`İntegrasyon sırasını değiştirerek \(\displaystyle\int_0^3\int_{x/3}^1 e^{y^2}\,dy\,dx\) iki katlı integralini hesapla.`],
+          steps: [
+            math`**Bölgeyi eşitsizliklerden çıkar.** Verilen sınırlar \(0\le x\le3\) ve \(x/3\le y\le1\). Bu bölge, \(x=0\), \(y=1\) ve \(y=x/3\) doğrularının sınırladığı \((0,0)\), \((0,1)\), \((3,1)\) köşeli dik üçgendir.`,
+            math`**Sınırları \(dx\,dy\) sırasına çevir.** Üçgende \(y\) dikey olarak \(0\)’dan \(1\)’e gider. Sabit bir \(y\in[0,1]\) için yatay dilim solda \(x=0\)’dan başlar, sağda \(y=x/3\iff x=3y\) doğrusunda biter:
+            \[
+            0\le y\le1,\qquad 0\le x\le3y.
+            \]`,
+            math`**İç ve dış integralleri hesapla.** \(e^{y^2}\) ifadesi \(x\)’e göre sabittir; iç integral yalnızca uzunluğu verir ve \(y\) çarpanını oluşturur:
+            \[
+            \begin{aligned}
+            \int_0^1\int_0^{3y}e^{y^2}\,dx\,dy
+            &=\int_0^1 3y\,e^{y^2}\,dy.
+            \end{aligned}
+            \]
+            \(u=y^2\) dönüşümüyle \(du=2y\,dy\implies 3y\,dy=\frac32\,du\), sınırlar \(u=0\)’dan \(u=1\)’e gider:
+            \[
+            \frac32\int_0^1 e^u\,du=\frac32\bigl[e^u\bigr]_0^1=\frac32(e-1).
+            \]`,
+            math`**Büyüklüğü alan tahminiyle kontrol et.** Üçgenin alanı \(\frac12\cdot3\cdot1=1{,}5\) ve bölgede \(1\le e^{y^2}\le e\). İntegral \(1{,}5\) ile \(1{,}5e\approx4{,}08\) arasında olmalı; \(\frac32(e-1)\approx2{,}58\) bu aralıktadır.`
+          ],
+          answer: math`\(\displaystyle\int_0^3\int_{x/3}^1 e^{y^2}\,dy\,dx=\frac32(e-1).\)`
+        },
+        {
+          number: 'UBC · §3.1, 6*', title: 'Üçgen bölgede e^(x/y) integralinin sıra değişimi', module: 'double-integrals', difficulty: 'orta', sources: ubcDouble,
+          topic: {
+            title: 'Oran içeren üstel integrandlarda uygun iç değişken seçimi',
+            explanation: [
+              math`\(e^{x/y}\) ifadesi \(y\) değişkenine göre elemanter olarak integre edilemez, ancak \(y\) sabitken \(x\) değişkenine göre \(e^{kx}\) biçiminde basit bir üstel fonksiyondur ve ilkeli \(y\,e^{x/y}\) olur.`,
+              math`\(0\le x\le y\le1\) üçgeninde \(y=0\) yalnızca tek bir köşe noktası \((0,0)\)’da ortaya çıkar ve bölgenin iç kısmında \(0\le x/y\le1\) olduğundan integrand sınırlıdır (\(1\le e^{x/y}\le e\)). Bu sayede sıra değişimi güvenle uygulanır.`
+            ]
+          },
+          question: [math`\(\displaystyle\int_0^1\int_x^1 e^{x/y}\,dy\,dx\) integralini integrasyon sırasını değiştirerek hesapla.`],
+          steps: [
+            math`**Bölgeyi tanımla.** Verilen sınırlar \(0\le x\le1\) ve \(x\le y\le1\). Bu, \(x=0\), \(y=1\) ve \(y=x\) doğrularıyla çevrili \((0,0)\), \((0,1)\), \((1,1)\) üçgenidir.`,
+            math`**Sınırları \(dx\,dy\) sırasıyla yeniden yaz.** Üçgende \(y\) dışta \(0\le y\le1\) aralığında değişir; her sabit \(y>0\) için \(x\) solda \(0\)’dan sağda \(y\)’ye uzanır:
+            \[
+            \int_0^1\int_x^1 e^{x/y}\,dy\,dx=\int_0^1\int_0^y e^{x/y}\,dx\,dy.
+            \]`,
+            math`**Önce \(x\)’e göre integre et.** \(y>0\) sabit tutulduğunda \(\frac{\partial}{\partial x}(y\,e^{x/y})=e^{x/y}\) olduğundan
+            \[
+            \int_0^y e^{x/y}\,dx=\Bigl[y\,e^{x/y}\Bigr]_{x=0}^{x=y}=y(e^1-e^0)=(e-1)y.
+            \]`,
+            math`**Dış \(y\)-integralini tamamla ve kontrol et.**
+            \[
+            \int_0^1 (e-1)y\,dy=(e-1)\left[\frac{y^2}{2}\right]_0^1=\frac{e-1}{2}.
+            \]
+            Kontrol: üçgenin alanı \(\frac12\) ve \(1\le e^{x/y}\le e\) olduğundan sonuç \(\frac12\) ile \(\frac e2\approx1{,}36\) arasında olmalı; \(\frac{e-1}{2}\approx0{,}86\) uygundur.`
+          ],
+          answer: math`\(\displaystyle\int_0^1\int_x^1 e^{x/y}\,dy\,dx=\frac{e-1}{2}.\)`
+        },
+        {
+          number: 'UBC · §3.1, 8*', title: 'Parabol ile doğru arasındaki bölge ve iki parçalı sıra değişimi', module: 'double-integrals', difficulty: 'orta', sources: ubcDouble,
+          topic: {
+            title: 'Tip I ve Tip II bölge seçimi — ne zaman bölünme gerekir?',
+            explanation: [
+              math`Bazı bölgeler bir sırada tek bir integral olarak yazılırken ters sırada sol veya sağ sınırın denklem değiştirmesi yüzünden iki parçaya bölünür. Parabol \(y=x^2\) ile doğru \(y=2x+3\) arasındaki bölgede üst–alt sınırlar tek parça olduğundan \(dy\,dx\) tek integraldir.`,
+              math`Ters \(dx\,dy\) sırasını yazarken \(y\)’yi yatay dilimlerle tararız. Sol sınırın parabolün sol kolundan doğruya geçtiği kesişim yüksekliği \(y=1\), integrali iki parçaya ayırma noktasıdır. Her iki sıranın aynı sonucu vermesi harika bir doğrulama yöntemidir.`
+            ]
+          },
+          question: [math`\(\displaystyle\int_{-1}^3\int_{x^2}^{2x+3}x\,dy\,dx\) integralini hesapla, integrasyon bölgesini tarif et ve aynı integrali ters sıra (\(dx\,dy\)) ile iki parça hâlinde yaz.`],
+          steps: [
+            math`**Sınır eğrilerinin kesişimlerini bul.** \(x^2=2x+3\iff(x-3)(x+1)=0\) olduğundan parabol ile doğru \((-1,1)\) ve \((3,9)\) noktalarında kesişir. \(x\in[-1,3]\) aralığında doğru \(y=2x+3\) daima parabol \(y=x^2\)’nin üzerindedir.`,
+            math`**Verilen \(dy\,dx\) sırasında integrali hesapla.**
+            \[
+            \begin{aligned}
+            \int_{-1}^3\int_{x^2}^{2x+3}x\,dy\,dx
+            &=\int_{-1}^3 x(2x+3-x^2)\,dx
+             =\int_{-1}^3(-x^3+2x^2+3x)\,dx\\
+            &=\left[-\frac{x^4}{4}+\frac{2x^3}{3}+\frac{3x^2}{2}\right]_{-1}^3
+             =\left(-\frac{81}{4}+18+\frac{27}{2}\right)-\left(-\frac14-\frac23+\frac32\right)\\
+            &=\frac{45}{4}-\frac{7}{12}=\frac{128}{12}=\frac{32}{3}.
+            \end{aligned}
+            \]`,
+            math`**\(dx\,dy\) ters sırasını iki parça olarak kur.** Bölgenin en alt noktası parabol tepesi \((0,0)\), en üst noktası \((3,9)\). \(y=1\) seviyesinde sol sınır parabolün sol kolu \(x=-\sqrt y\)’den doğru \(x=(y-3)/2\)’ye geçer:
+            \[
+            \int_0^1\int_{-\sqrt y}^{\sqrt y}x\,dx\,dy
+            +\int_1^9\int_{(y-3)/2}^{\sqrt y}x\,dx\,dy.
+            \]`,
+            math`**Ters sırayla aynı sonucu doğrula.** İlk integralde \(x\) tek fonksiyon ve aralık simetrik olduğundan değer \(0\)’dır. İkinci integral:
+            \[
+            \frac12\int_1^9\left(y-\frac{(y-3)^2}{4}\right)dy
+            =\frac18\int_1^9(-y^2+10y-9)\,dy
+            =\frac18\left[-\frac{y^3}{3}+5y^2-9y\right]_1^9
+            =\frac18\left(81+\frac{13}{3}\right)=\frac{32}{3}.
+            \]`
+          ],
+          answer: math`Değer \(\dfrac{32}{3}\). Ters sıra: \(\displaystyle\int_0^1\int_{-\sqrt y}^{\sqrt y}x\,dx\,dy+\int_1^9\int_{(y-3)/2}^{\sqrt y}x\,dx\,dy.\)`
+        },
+        {
+          number: 'Lamar Calc III · Alıştırma 14', title: 'Dik kesişen iki silindirin ortak hacmi (Steinmetz cismi)', module: 'double-integrals', difficulty: 'zor', sources: [lamarGeneralProbs],
+          topic: {
+            title: 'Simetri ve doğru integrasyon sırasıyla kareköksüz hacim hesabı',
+            explanation: [
+              math`\(x^2+y^2=4\) ve \(x^2+z^2=4\) denklemleri \(x\mapsto-x\), \(y\mapsto-y\), \(z\mapsto-z\) yansımalarının tümü altında değişmez. Bu yüzden tüm hacim birinci oktanttaki (\(x,y,z\ge0\)) parçanın tam \(8\) katıdır.`,
+              math`Birinci oktantta tavan \(z=\sqrt{4-x^2}\) yalnızca \(x\)’e bağlıdır ve \(xy\)-tabanı \(0\le x\le2,\ 0\le y\le\sqrt{4-x^2}\) çeyrek diskidir. Önce \(y\)’ye göre integre edince \(\sqrt{4-x^2}\) çarpılarak karekökten tamamen kurtulur ve basit bir polinom integrali kalır.`
+            ]
+          },
+          question: [math`\(x^2+y^2=4\) ve \(x^2+z^2=4\) silindirlerinin kesişimiyle sınırlanan cismin hacmini iki katlı integralle hesapla.`],
+          steps: [
+            math`**Simetriyle birinci oktanta indirge.** Her iki denklem tüm koordinat düzlemlerine göre simetriktir; dolayısıyla toplam hacim \(V=8V_1\) olur (\(V_1\), \(x,y,z\ge0\) bölgesindeki hacim).`,
+            math`**Taban bölgesini ve tavan yüksekliğini belirle.** Birinci oktantta \(x^2+y^2\le4\) koşulu \(xy\)-düzleminde \(0\le x\le2,\ 0\le y\le\sqrt{4-x^2}\) çeyrek diskini verir. Bu taban üzerinde \(x^2+z^2\le4\) koşulu \(0\le z\le\sqrt{4-x^2}\) tavanını belirler.`,
+            math`**\(dy\,dx\) sırasını seçerek karekökü yok et.**
+            \[
+            \begin{aligned}
+            V_1&=\int_0^2\int_0^{\sqrt{4-x^2}}\sqrt{4-x^2}\,dy\,dx
+                =\int_0^2\sqrt{4-x^2}\cdot\sqrt{4-x^2}\,dx\\
+               &=\int_0^2(4-x^2)\,dx
+                =\left[4x-\frac{x^3}{3}\right]_0^2
+                =8-\frac83=\frac{16}{3}.
+            \end{aligned}
+            \]`,
+            math`**Toplam hacmi bul ve bilinen formülle doğrula.** \(V=8V_1=8\cdot\frac{16}{3}=\frac{128}{3}\). Yarıçapı \(R\) olan iki dik silindirin kesişim hacmi \(\frac{16}{3}R^3\) formülünü verir; \(R=2\) için \(\frac{16}{3}\cdot8=\frac{128}{3}\) tam uyumludur.`
+          ],
+          answer: math`Ortak cismin hacmi \(V=\dfrac{128}{3}\).`
+        }
+      ]
+    },
+    {
+      id: 'univ-polar-jacobian',
+      title: 'Kutupsal iki katlı integraller ve Jakobiyen dönüşümü',
+      problems: [
+        {
+          number: 'Bilkent MATH116 · 2009 Yaz 2. Vize, 1', title: 'Halka diliminde arctan(y/x) iki katlı integrali', module: 'polar-jacobian', difficulty: 'kolay', sources: [bilkentM2],
+          topic: {
+            title: 'Kutupsal bölgede açı fonksiyonu ve ayrılabilir integral',
+            explanation: [
+              math`\(1\le x^2+y^2\le4\) halka bölgesi ile \(0\le y\le x\) açısal dilimi kutupsal koordinatlarda sabit sınırlı bir dikdörtgene dönüşür: \(1\le r\le2\) ve \(0\le\theta\le\pi/4\). Bölgenin tamamında \(x>0\) olduğundan \(y/x=\tan\theta\) tanımlıdır.`,
+              math`\(\theta\in[0,\pi/4]\subset(-\pi/2,\pi/2)\) aralığında \(\arctan(\tan\theta)=\theta\) sadeleşmesi geçerlidir. Alan elemanındaki \(r\) Jakobiyen çarpanını (\(dA=r\,dr\,d\theta\)) ekledikten sonra integral \(\theta\) ve \(r\) integrallerinin çarpımına ayrılır.`
+            ]
+          },
+          question: [math`\(R=\{(x,y):1\le x^2+y^2\le4,\ 0\le y\le x\}\) bölgesi üzerinde \(\displaystyle\iint_R\arctan\!\left(\frac{y}{x}\right)dA\) integralini hesapla.`],
+          steps: [
+            math`**Bölgeyi kutupsal sınırlara çevir.** \(x^2+y^2=r^2\) olduğundan \(1\le r^2\le4\iff1\le r\le2\). \(y\ge0\) ve \(y\le x\) (ve \(r\ge1\) nedeniyle \(x>0\)) koşulları \(0\le\tan\theta\le1\), yani \(0\le\theta\le\pi/4\) verir.`,
+            math`**İntegrandı ve alan elemanını kutupsal yaz.** \(\theta\in[0,\pi/4]\) olduğundan \(\arctan(y/x)=\arctan(\tan\theta)=\theta\). Ayrıca \(dA=r\,dr\,d\theta\).`,
+            math`**Ayrılabilir integrali hesapla.**
+            \[
+            \begin{aligned}
+            \iint_R\arctan\!\left(\frac{y}{x}\right)dA
+            &=\int_0^{\pi/4}\int_1^2 \theta\,r\,dr\,d\theta
+             =\left(\int_0^{\pi/4}\theta\,d\theta\right)\left(\int_1^2 r\,dr\right)\\
+            &=\left[\frac{\theta^2}{2}\right]_0^{\pi/4}\cdot\left[\frac{r^2}{2}\right]_1^2
+             =\frac{\pi^2}{32}\cdot\frac32=\frac{3\pi^2}{64}.
+            \end{aligned}
+            \]`,
+            math`**Ortalama değerle sonucu kontrol et.** \(R\)’nin alanı \(\frac18\pi(2^2-1^2)=\frac{3\pi}{8}\). İntegrand \(\theta\)’nın \([0,\pi/4]\) aralığındaki ortalaması \(\frac{\pi}{8}\) ve \(r\)’den bağımsız; çarpımları \(\frac{3\pi}{8}\cdot\frac{\pi}{8}=\frac{3\pi^2}{64}\) sonucu doğrular.`
+          ],
+          answer: math`\(\displaystyle\iint_R\arctan\!\left(\frac{y}{x}\right)dA=\frac{3\pi^2}{64}.\)`
+        },
+        {
+          number: 'OpenStax Vol. 3 · §5.3, 161', title: 'Paraboloid ile yatay düzlem arasındaki hacim', module: 'polar-jacobian', difficulty: 'orta', sources: [openstaxPolarDouble],
+          topic: {
+            title: 'İki yüzey arasındaki hacmi kutupsal taban üzerinde kurma',
+            explanation: [
+              math`İki yüzey \(z=z_{\rm üst}(x,y)\) ve \(z=z_{\rm alt}(x,y)\) arasında kalan cismin hacmi \(V=\iint_D(z_{\rm üst}-z_{\rm alt})\,dA\) ile bulunur. Taban bölgesi \(D\), iki yüzeyin kesişim eğrisinin \(xy\)-düzlemindeki izdüşümüdür.`,
+              math`Hem taban hem de yükseklik farkı yalnızca \(x^2+y^2=r^2\) terimine bağlı olduğundan kutupsal dönüşüm integrali tek bir radyal polinom integraline çevirir. \(dA=r\,dr\,d\theta\) içindeki \(r\) çarpanını integranda dağıtmayı unutma.`
+            ]
+          },
+          question: [math`Üstten \(z=2-9x^2-9y^2\) paraboloidi ve alttan \(z=1\) düzlemi ile sınırlanan cismin hacmini kutupsal iki katlı integralle bul.`],
+          steps: [
+            math`**Kesişim eğrisinden taban diskini bul.** İki yüzeyi eşitle:
+            \[
+            2-9(x^2+y^2)=1\quad\Longleftrightarrow\quad x^2+y^2=\frac19.
+            \]
+            Taban \(D\), merkezi orijinde ve yarıçapı \(1/3\) olan disktir: \(0\le r\le1/3\), \(0\le\theta\le2\pi\).`,
+            math`**Yükseklik farkını yaz.** \(D\) üzerinde \(z_{\rm üst}-z_{\rm alt}=(2-9r^2)-1=1-9r^2\ge0\).`,
+            math`**Kutupsal hacim integralini hesapla.**
+            \[
+            \begin{aligned}
+            V&=\int_0^{2\pi}\int_0^{1/3}(1-9r^2)\,r\,dr\,d\theta
+              =2\pi\int_0^{1/3}(r-9r^3)\,dr\\
+             &=2\pi\left[\frac{r^2}{2}-\frac{9r^4}{4}\right]_0^{1/3}
+              =2\pi\left(\frac1{18}-\frac{9}{4\cdot81}\right)
+              =2\pi\left(\frac1{18}-\frac1{36}\right)
+              =\frac{\pi}{18}.
+            \end{aligned}
+            \]`,
+            math`**Geometrik kural ile doğrula.** Dairesel bir paraboloid başlığının hacmi çevreleyen silindirin yarısıdır: \(\frac12\cdot\pi R^2 H=\frac12\cdot\pi(1/3)^2\cdot1=\frac{\pi}{18}\).`
+          ],
+          answer: math`Cismin hacmi \(V=\dfrac{\pi}{18}\).`
+        },
+        {
+          number: 'Lamar Calc III · Değişken Değiştirme, 8', title: 'Paralelkenarda doğrusal dönüşüm ve Jakobiyen', module: 'polar-jacobian', difficulty: 'orta', sources: [lamarChangeVar],
+          topic: {
+            title: 'Eğik paralelkenarı uv-düzleminde dikdörtgene çevirme',
+            explanation: [
+              math`Paralelkenar üzerindeki bir iki katlı integrali Kartezyen koordinatlarda kurmak üç ayrı parçaya bölmeyi gerektirir. Doğrusal bir \(x=x(u,v),\ y=y(u,v)\) dönüşümüyle paralelkenar \(uv\)-düzleminde eksenlere paralel bir dikdörtgene taşınır ve sabit bir Jakobiyen çarpanı gelir.`,
+              math`Değişken değiştirme formülü \(\iint_R f(x,y)\,dA=\iint_S f(x(u,v),y(u,v))\left|\frac{\partial(x,y)}{\partial(u,v)}\right|du\,dv\) biçimindedir. Jakobiyen determinantı negatif çıkabilir; alan elemanı pozitif olduğu için daima mutlak değer alınır.`
+            ]
+          },
+          question: [math`Köşeleri \((2,0)\), \((5,3)\), \((6,7)\) ve \((3,4)\) olan \(R\) paralelkenarı üzerinde \(\displaystyle\iint_R(6x-3y)\,dA\) integralini \(x=\frac13(v-u)\), \(y=\frac13(4v-u)\) dönüşümüyle hesapla.`],
+          steps: [
+            math`**Ters dönüşümü bularak \(uv\)-dikdörtgenini çıkar.** \(y-x=\frac13\bigl((4v-u)-(v-u)\bigr)=v\) ve \(y-4x=\frac13\bigl((4v-u)-4(v-u)\bigr)=u\). Dört köşeyi \((u,v)=(y-4x,\ y-x)\) altında dönüştür:
+            \[
+            (2,0)\mapsto(-8,-2),\quad (5,3)\mapsto(-17,-2),\quad (6,7)\mapsto(-17,1),\quad (3,4)\mapsto(-8,1).
+            \]
+            Doğrusal dönüşüm doğruları doğrulara götürdüğünden yeni bölge \(S=[-17,-8]\times[-2,1]\) dikdörtgenidir.`,
+            math`**Jakobiyen determinantının mutlak değerini hesapla.**
+            \[
+            \frac{\partial(x,y)}{\partial(u,v)}
+            =\begin{vmatrix}x_u&x_v\\ y_u&y_v\end{vmatrix}
+            =\begin{vmatrix}-1/3&1/3\\ -1/3&4/3\end{vmatrix}
+            =-\frac49+\frac19=-\frac13
+            \implies \left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac13.
+            \]`,
+            math`**İntegrandı \(u,v\) cinsinden yaz ve integrali hesapla.**
+            \[
+            6x-3y=2(v-u)-(4v-u)=-u-2v.
+            \]
+            Böylece
+            \[
+            \begin{aligned}
+            \iint_R(6x-3y)\,dA
+            &=\int_{-2}^1\int_{-17}^{-8}(-u-2v)\cdot\frac13\,du\,dv\\
+            &=\frac13\int_{-2}^1\left[-\frac{u^2}{2}-2uv\right]_{-17}^{-8}dv
+             =\frac13\int_{-2}^1\left(\frac{225}{2}-18v\right)dv\\
+            &=\int_{-2}^1\left(\frac{75}{2}-6v\right)dv
+             =\left[\frac{75}{2}v-3v^2\right]_{-2}^1
+             =\frac{69}{2}-(-87)=\frac{243}{2}.
+            \end{aligned}
+            \]`,
+            math`**Ağırlık merkeziyle sonucu hızlıca doğrula.** \(R\)’nin kenar vektörleri \((3,3)\) ve \((1,4)\) olduğundan \(\text{Alan}(R)=|3\cdot4-3\cdot1|=9\). Doğrusal bir fonksiyonun paralelkenar üzerindeki integrali, alan ile merkez \((4,7/2)\) değerinin çarpımıdır: \(9\cdot\bigl(6\cdot4-3\cdot\tfrac72\bigr)=9\cdot\frac{27}{2}=\frac{243}{2}\).`
+          ],
+          answer: math`\(\displaystyle\iint_R(6x-3y)\,dA=\frac{243}{2}.\)`
+        },
+        {
+          number: 'MIT 18.02 · 2007 Deneme 3A, 5', title: 'Hiperbol ve parabollerle sınırlı bölgenin Jakobiyenle alanı', module: 'polar-jacobian', difficulty: 'zor', sources: mitExam3A,
+          topic: {
+            title: 'Ters Jakobiyen kuralı ile alan dönüşümü',
+            explanation: [
+              math`Bölge sınırları \(u(x,y)=c_1,c_2\) ve \(v(x,y)=d_1,d_2\) eğrileriyle verilmişse \(x\) ve \(y\)’yi \(u,v\) cinsinden çözmek çoğu zaman zahmetlidir. Bunun yerine doğrudan \(\frac{\partial(u,v)}{\partial(x,y)}\) determinantını hesaplayıp ters fonksiyon teoremiyle çarpmaya göre tersini alırız.`,
+              math`\(dx\,dy=\left|\frac{\partial(u,v)}{\partial(x,y)}\right|^{-1}du\,dv\) ifadesini yazdıktan sonra tüm \(x,y\) değişkenlerini \(u,v\) cinsinden ifade etmek şarttır. Birinci bölgede \(x,y>0\) olduğundan mutlak değer işaretleri temiz biçimde belirlenir.`
+            ]
+          },
+          question: [
+            math`Birinci bölgede (\(x>0,\ y>0\)) \(y=x^2\), \(y=x^2/5\), \(xy=2\) ve \(xy=4\) eğrileriyle sınırlanan \(R\) bölgesi için \(u=x^2/y\) ve \(v=xy\) değişken dönüşümünü kullan.`,
+            math`a) \(dx\,dy\) alan elemanını \(u,v\) ve \(du\,dv\) cinsinden ifade et.`,
+            math`b) \(R\) bölgesinin alanını hesapla.`
+          ],
+          steps: [
+            math`**\(uv\)-düzlemindeki yeni sınırları belirle.** \(x,y>0\) için \(y=x^2\iff u=1\) ve \(y=x^2/5\iff u=5\). Ayrıca \(xy=2\iff v=2\) ve \(xy=4\iff v=4\). Böylece \(R\), \(S=[1,5]\times[2,4]\) dikdörtgenine dönüşür.`,
+            math`**a) Ters Jakobiyen determinantını hesapla.**
+            \[
+            \frac{\partial(u,v)}{\partial(x,y)}
+            =\begin{vmatrix}u_x&u_y\\ v_x&v_y\end{vmatrix}
+            =\begin{vmatrix}\dfrac{2x}{y}&-\dfrac{x^2}{y^2}\\ y&x\end{vmatrix}
+            =\frac{2x^2}{y}-\left(-\frac{x^2}{y}\right)=\frac{3x^2}{y}=3u.
+            \]
+            Birinci bölgede \(u>0\) olduğundan \(\left|\frac{\partial(x,y)}{\partial(u,v)}\right|=\frac{1}{3u}\) ve \(dx\,dy=\frac{1}{3u}\,du\,dv\).`,
+            math`**b) Alan integralini \(uv\)-dikdörtgeni üzerinde hesapla.**
+            \[
+            \text{Alan}(R)=\iint_R dx\,dy
+            =\int_2^4\int_1^5\frac{1}{3u}\,du\,dv
+            =\left(\int_2^4 dv\right)\left(\frac13\int_1^5\frac{du}{u}\right)
+            =2\cdot\frac13\bigl[\ln u\bigr]_1^5=\frac23\ln5.
+            \]`,
+            math`**Doğrudan çözümle Jakobiyeni kontrol et.** \(uv=x^3\implies x=u^{1/3}v^{1/3}\) ve \(y=v/x=u^{-1/3}v^{2/3}\). Bu açık ifadeden \(\frac{\partial(x,y)}{\partial(u,v)}=\frac29 u^{-1}-\bigl(-\frac19 u^{-1}\bigr)=\frac{1}{3u}\) çıkar ve önceki sonuçla tam örtüşür.`
+          ],
+          answer: math`a) \(dx\,dy=\dfrac{1}{3u}\,du\,dv\). b) \(\text{Alan}(R)=\dfrac23\ln5\).`
+        }
+      ]
+    },
+    {
+      id: 'univ-triple',
+      title: 'Üç katlı, silindirik ve küresel integraller',
+      problems: [
+        {
+          number: 'Bilkent MATH116 · 2009 Yaz 2. Vize, 2', title: 'Birinci oktantta iki düzlem arasında üç katlı integral', module: 'triple-integrals', difficulty: 'orta', sources: [bilkentM2],
+          topic: {
+            title: 'İki düzlem arasındaki cismi tek parça yapmak için iç değişken seçimi',
+            explanation: [
+              math`Birinci oktantta \(z+x+2y=4\) ve \(2z+2x+y=8\) düzlemleri arasında kalan \(E\) bölgesinde \(z\)’ye göre önce integre edilirse taban iki farklı üçgene bölünür. Oysa iki denklemi \(y\) için çözdüğümüzde her iki yüzey de \(x+z\) toplamının doğrusal fonksiyonu olur: \(y=\frac12(4-x-z)\) ve \(y=2(4-x-z)\).`,
+              math`Bu nedenle önce \(y\) değişkenine göre integre edip bölgeyi \(xz\)-düzlemindeki \(x\ge0,\ z\ge0,\ x+z\le4\) üçgenine iz düşürmek tüm hesabı tek bir üç katlı integrale indirger. Sonuç, iki büyük ve küçük dörtyüzlünün (tetrahedronun) farkıyla da kolayca doğrulanabilir.`
+            ]
+          },
+          question: [math`Birinci oktantta (\(x,y,z\ge0\)) \(z+x+2y=4\) ve \(2z+2x+y=8\) düzlemleri arasında kalan \(E\) bölgesi üzerinde \(\displaystyle\iiint_E y\,dV\) integralini hesapla.`],
+          steps: [
+            math`**İki düzlemi \(y\) cinsinden karşılaştır.** Birinci oktantta iki düzlem:
+            \[
+            y_1=\frac{4-x-z}{2},\qquad y_2=8-2x-2z=2(4-x-z).
+            \]
+            \(x+z\le4\) olduğu sürece \(0\le y_1\le y_2\) sağlanır. İki düzlem \(y=0,\ x+z=4\) doğrusu boyunca kesişir; dolayısıyla \(E\)’nin \(xz\)-düzlemine izdüşümü \(0\le x\le4\), \(0\le z\le4-x\) üçgenidir.`,
+            math`**Önce \(y\)’ye göre integre et.** \(u=4-x-z\ge0\) kısaltmasıyla \(y\) sınırları \(u/2\) ile \(2u\) arasındadır:
+            \[
+            \int_{u/2}^{2u} y\,dy
+            =\left[\frac{y^2}{2}\right]_{u/2}^{2u}
+            =\frac12\left(4u^2-\frac{u^2}{4}\right)
+            =\frac{15}{8}u^2
+            =\frac{15}{8}(4-x-z)^2.
+            \]`,
+            math`**Sırayla \(z\) ve \(x\) integrallerini hesapla.**
+            \[
+            \begin{aligned}
+            \iiint_E y\,dV
+            &=\int_0^4\int_0^{4-x}\frac{15}{8}(4-x-z)^2\,dz\,dx\\
+            &=\int_0^4\frac{15}{8}\left[-\frac{(4-x-z)^3}{3}\right]_{z=0}^{z=4-x}dx
+             =\int_0^4\frac58(4-x)^3\,dx\\
+            &=\frac58\left[-\frac{(4-x)^4}{4}\right]_0^4
+             =\frac{5}{32}\cdot4^4=\frac{5\cdot256}{32}=40.
+            \end{aligned}
+            \]`,
+            math`**İki dörtyüzlü farkıyla sonucu doğrula.** Eksenleri \(a,b,c\)’de kesen \(T(a,b,c)\) dörtyüzlüsünün hacmi \(\frac{abc}{6}\) ve ağırlık merkezi \((\frac a4,\frac b4,\frac c4)\) olduğundan \(\iiint_{T(a,b,c)}y\,dV=\frac{ab^2c}{24}\). Burada \(E=T(4,8,4)\setminus T(4,2,4)\) ve
+            \[
+            \frac{4\cdot8^2\cdot4}{24}-\frac{4\cdot2^2\cdot4}{24}=\frac{128}{3}-\frac{8}{3}=\frac{120}{3}=40.
+            \]`
+          ],
+          answer: math`\(\displaystyle\iiint_E y\,dV=40.\)`
+        },
+        {
+          number: 'UBC · §3.6, 6(c)', title: 'Paraboloid ile eğik düzlem arasındaki hacim (silindirik koordinatlar)', module: 'triple-integrals', difficulty: 'zor', sources: ubcCyl,
+          topic: {
+            title: 'Orijinden kaymış dairesel tabanda silindirik hacim integrali',
+            explanation: [
+              math`\(z=x^2+y^2\) paraboloidi ile \(z=2y\) düzleminin kesişimi \(xy\)-düzlemine \(x^2+y^2=2y\), yani merkezi \((0,1)\) ve yarıçapı \(1\) olan çember olarak iz düşer. Silindirik koordinatlarda \(x=r\cos\theta,\ y=r\sin\theta\) ile bu çember \(r=2\sin\theta\) biçimini alır.`,
+              math`\(r\ge0\) koşulu \(2\sin\theta\ge0\), yani \(0\le\theta\le\pi\) açı aralığını zorunlu kılar (çember bütünüyle üst yarı düzlemdedir). Hacim elemanındaki \(dV=r\,dz\,dr\,d\theta\) çarpanı iç integralde \(r\) kuvvetlerini yükseltir ve dışta \(\int_0^\pi\sin^4\theta\,d\theta\) integralini verir.`
+            ]
+          },
+          question: [math`Silindirik koordinatları kullanarak \(z=x^2+y^2\) paraboloidinin üstünde ve \(z=2y\) düzleminin altında kalan cismin hacmini hesapla.`],
+          steps: [
+            math`**İki yüzeyin kesişim izdüşümünü silindirik yaz.** \(x^2+y^2\le2y\iff x^2+(y-1)^2\le1\). Silindirik koordinatlarda \(r^2\le2r\sin\theta\), dolayısıyla \(0\le r\le2\sin\theta\) ve \(0\le\theta\le\pi\). Dikey sınırlar \(r^2\le z\le2r\sin\theta\) olur.`,
+            math`**\(z\) ve \(r\) integrallerini hesapla.**
+            \[
+            \begin{aligned}
+            V&=\int_0^\pi\int_0^{2\sin\theta}\int_{r^2}^{2r\sin\theta}r\,dz\,dr\,d\theta
+              =\int_0^\pi\int_0^{2\sin\theta}\bigl(2r^2\sin\theta-r^3\bigr)\,dr\,d\theta\\
+             &=\int_0^\pi\left[\frac23 r^3\sin\theta-\frac{r^4}{4}\right]_0^{2\sin\theta}d\theta
+              =\int_0^\pi\left(\frac{16}{3}-4\right)\sin^4\theta\,d\theta
+              =\frac43\int_0^\pi\sin^4\theta\,d\theta.
+            \end{aligned}
+            \]`,
+            math`**Derece düşürme özdeşliğiyle \(\theta\)-integralini tamamla.**
+            \[
+            \sin^4\theta
+            =\left(\frac{1-\cos2\theta}{2}\right)^2
+            =\frac14\left(1-2\cos2\theta+\frac{1+\cos4\theta}{2}\right)
+            =\frac38-\frac12\cos2\theta+\frac18\cos4\theta.
+            \]
+            \([0,\pi]\) aralığında \(\cos2\theta\) ve \(\cos4\theta\) terimlerinin integrali sıfırdır. Böylece
+            \[
+            V=\frac43\cdot\frac{3\pi}{8}=\frac{\pi}{2}.
+            \]`,
+            math`**Kaydırılmış koordinatlarla sonucu kontrol et.** \(u=x,\ v=y-1\) alınırsa taban \(u^2+v^2\le1\) birim diski ve yükseklik \(2y-(x^2+y^2)=1-(u^2+v^2)\) olur. Yarıçapı \(1\), yüksekliği \(1\) olan dairesel paraboloidin hacmi \(\frac12\pi R^2H=\frac{\pi}{2}\).`
+          ],
+          answer: math`Cismin hacmi \(V=\dfrac{\pi}{2}\).`
+        },
+        {
+          number: 'UBC MATH 200 · Aralık 2006 Finali, 6(b)', title: 'Koni ile küre arasındaki bölgede küresel üç katlı integral', module: 'triple-integrals', difficulty: 'orta', sources: [ubcFinal],
+          topic: {
+            title: 'Thomas küresel koordinatlarında koni–küre sınırı',
+            explanation: [
+              math`Thomas Kalkülüs notasyonunda \(\rho\) orijine uzaklık, \(\phi\in[0,\pi]\) pozitif \(z\)-ekseniyle yapılan açı ve \(\theta\in[0,2\pi]\) yatay düzlemdeki açıdır. Bu seçimde \(z=\rho\cos\phi\), \(\sqrt{x^2+y^2}=\rho\sin\phi\) ve hacim elemanı \(dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\) olur.`,
+              math`\(z=\sqrt{x^2+y^2}\) konisi \(\rho\cos\phi=\rho\sin\phi\implies\phi=\pi/4\) sabit açısını, \(x^2+y^2+z^2=4\) küresi ise \(\rho=2\) sabit yarıçapını verir. Üç değişkenin sınırları sabit sayılar olduğundan integral üç tek katlı integralin çarpımına ayrılır.`
+            ]
+          },
+          question: [math`\(z=\sqrt{x^2+y^2}\) konisinin üstünde ve \(x^2+y^2+z^2=4\) küresinin içinde kalan \(D\) bölgesi üzerinde \(\displaystyle\iiint_D z\,dV\) integralini küresel koordinatlarla (Thomas notasyonu \(\rho,\phi,\theta\)) hesapla.`],
+          steps: [
+            math`**Küresel sınırları belirle.** Küre \(x^2+y^2+z^2=4\iff\rho=2\) olduğundan \(0\le\rho\le2\). Koni \(z=\sqrt{x^2+y^2}\iff\rho\cos\phi=\rho\sin\phi\) (\(z\ge0\)) olduğundan \(\tan\phi=1\implies\phi=\pi/4\); koninin üst tarafı \(0\le\phi\le\pi/4\) aralığıdır. \(z\)-ekseni etrafında tam tur için \(0\le\theta\le2\pi\).`,
+            math`**İntegrandı ve hacim elemanını yerleştir.** \(z=\rho\cos\phi\) ve \(dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\) olduğundan
+            \[
+            \iiint_D z\,dV
+            =\int_0^{2\pi}\int_0^{\pi/4}\int_0^2 (\rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta.
+            \]`,
+            math`**Ayrılabilir üç integrali hesapla.**
+            \[
+            \begin{aligned}
+            \iiint_D z\,dV
+            &=\left(\int_0^{2\pi}d\theta\right)\left(\int_0^{\pi/4}\sin\phi\cos\phi\,d\phi\right)\left(\int_0^2\rho^3\,d\rho\right)\\
+            &=2\pi\cdot\left[\frac{\sin^2\phi}{2}\right]_0^{\pi/4}\cdot\left[\frac{\rho^4}{4}\right]_0^2
+             =2\pi\cdot\frac14\cdot4=2\pi.
+            \end{aligned}
+            \]`,
+            math`**Silindirik koordinatlarla çapraz kontrol et.** Koni ile küre \(r=\sqrt2\) çemberinde kesişir; \(r\le z\le\sqrt{4-r^2}\) aralığında \(2\pi\int_0^{\sqrt2}\frac12(4-r^2-r^2)r\,dr=\pi\bigl[2r^2-\frac{r^4}{2}\bigr]_0^{\sqrt2}=\pi(4-2)=2\pi\).`
+          ],
+          answer: math`\(\displaystyle\iiint_D z\,dV=2\pi.\)`
+        },
+        {
+          number: 'UBC · §3.7, 17*', title: 'Birinci oktant birim küresinde z-momenti ve yarım kürenin ağırlık merkezi', module: 'triple-integrals', difficulty: 'kolay', sources: ubcSph,
+          topic: {
+            title: 'Küresel koordinatlarla birinci moment ve geometrik merkez',
+            explanation: [
+              math`Homojen bir \(H\) cisminin ağırlık merkezi \((\bar x,\bar y,\bar z)\), koordinatların hacme göre ortalamasıdır: \(\bar z=\frac{1}{V(H)}\iiint_H z\,dV\). Cisim \(xz\)- ve \(yz\)-düzlemlerine göre simetrikse \(\bar x=\bar y=0\) doğrudan yazılabilir.`,
+              math`Üst birim yarım küre, \(z\ge0\) olan dört eş oktant parçasından oluşur. Birinci oktantta \(0\le\rho\le1,\ 0\le\phi\le\pi/2,\ 0\le\theta\le\pi/2\) sınırlarıyla tek bir ayrılabilir küresel integral hesaplayıp \(4\) ile çarpmak yarım kürenin tüm \(z\)-momentini verir.`
+            ]
+          },
+          question: [
+            math`a) Birim kürenin birinci oktantta kalan \(B=\{(x,y,z):x^2+y^2+z^2\le1,\ x,y,z\ge0\}\) parçası üzerinde \(\displaystyle\iiint_B z\,dV\) integralini küresel koordinatlarla hesapla.`,
+            math`b) Bu sonucu ve simetriyi kullanarak üst birim yarım kürenin (\(x^2+y^2+z^2\le1,\ z\ge0\)) ağırlık merkezini \((\bar x,\bar y,\bar z)\) bul.`
+          ],
+          steps: [
+            math`**a) Birinci oktant için küresel sınırları yaz.** Thomas notasyonunda \(0\le\rho\le1\), \(0\le\phi\le\pi/2\) ve \(0\le\theta\le\pi/2\). İntegrand \(z=\rho\cos\phi\) ve hacim elemanı \(dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta\).`,
+            math`**a) Ayrılabilir integrali hesapla.**
+            \[
+            \begin{aligned}
+            \iiint_B z\,dV
+            &=\left(\int_0^{\pi/2}d\theta\right)\left(\int_0^{\pi/2}\sin\phi\cos\phi\,d\phi\right)\left(\int_0^1\rho^3\,d\rho\right)\\
+            &=\frac{\pi}{2}\cdot\left[\frac{\sin^2\phi}{2}\right]_0^{\pi/2}\cdot\left[\frac{\rho^4}{4}\right]_0^1
+             =\frac{\pi}{2}\cdot\frac12\cdot\frac14=\frac{\pi}{16}.
+            \end{aligned}
+            \]`,
+            math`**b) Simetriden \(\bar x,\bar y\) ve üst yarım kürenin toplam \(z\)-momentini bul.** Üst birim yarım küre \(H\), \(xz\)- ve \(yz\)-düzlemlerine göre simetrik olduğundan \(\bar x=0\) ve \(\bar y=0\). Ayrıca \(z\ge0\) olan dört oktant parçası eş olduğundan
+            \[
+            \iiint_H z\,dV=4\iiint_B z\,dV=4\cdot\frac{\pi}{16}=\frac{\pi}{4}.
+            \]`,
+            math`**b) Hacme bölerek \(\bar z\)’yi bul.** Birim yarım kürenin hacmi \(V(H)=\frac12\cdot\frac43\pi(1)^3=\frac{2\pi}{3}\). Buradan
+            \[
+            \bar z=\frac{\iiint_H z\,dV}{V(H)}=\frac{\pi/4}{2\pi/3}=\frac38.
+            \]
+            \(\bar z=3/8=0{,}375<1/2\) çıkması, yarım kürenin kütlesinin tabana (\(z=0\) yakınına) doğru daha yoğun toplanmasıyla uyumludur.`
+          ],
+          answer: math`a) \(\displaystyle\iiint_B z\,dV=\frac{\pi}{16}\). b) Üst yarım kürenin ağırlık merkezi \(\left(0,\ 0,\ \dfrac38\right)\).`
+        }
+      ]
+    },
+    {
+      id: 'univ-line',
+      title: 'Eğrisel integraller, konservatif alanlar ve Green teoremi',
+      problems: [
+        {
+          number: 'Lamar Calc III · Eğrisel İntegral I, 2', title: 'Alt yarım çember boyunca skaler eğrisel integral', module: 'line-integrals', difficulty: 'kolay', sources: [lamarLinePt1],
+          topic: {
+            title: 'Skaler eğrisel integralde yay elemanı ds ve yön bağımsızlığı',
+            explanation: [
+              math`Skaler bir fonksiyonun \(C\) eğrisi üzerindeki eğrisel integrali \(\int_C f(x,y)\,ds=\int_a^b f(x(t),y(t))\|\mathbf r'(t)\|\,dt\) ile hesaplanır. Yay uzunluğu elemanı \(ds=\|\mathbf r'(t)\|\,dt\) daima pozitif olduğu için skaler eğrisel integral, vektörel iş integralinin aksine eğrinin gidiş yönünden (saat yönü veya tersi) bağımsızdır.`,
+              math`Yarıçapı \(R\) olan çember yayı boyunca sürat sabit \(\|\mathbf r'(t)\|=R\) çıkar. Parametreyi kurduktan sonra başlangıç, orta ve bitiş noktalarını kontrol ederek doğru yarım çemberi taradığından emin ol.`
+            ]
+          },
+          question: [math`\(C\), \(x^2+y^2=9\) çemberinin \((3,0)\)’dan \((-3,0)\)’a saat yönünde ilerleyen alt yarısı olmak üzere \(\displaystyle\int_C(2yx^2-4x)\,ds\) skaler eğrisel integralini hesapla.`],
+          steps: [
+            math`**Alt yarım çemberi saat yönünde parametreleştir.**
+            \[
+            \mathbf r(t)=(3\cos t,\ -3\sin t),\qquad 0\le t\le\pi.
+            \]
+            Kontrol: \(t=0\) için \((3,0)\), \(t=\pi/2\) için \((0,-3)\), \(t=\pi\) için \((-3,0)\) ve her \(t\)’de \(x^2+y^2=9\).`,
+            math`**Yay uzunluğu elemanını \(ds\) olarak hesapla.** \(\mathbf r'(t)=(-3\sin t,\ -3\cos t)\), dolayısıyla
+            \[
+            ds=\|\mathbf r'(t)\|\,dt=\sqrt{9\sin^2t+9\cos^2t}\,dt=3\,dt.
+            \]`,
+            math`**İntegrandı \(t\) cinsinden yaz ve belirli integrali al.**
+            \[
+            2yx^2-4x=2(-3\sin t)(9\cos^2t)-4(3\cos t)=-54\sin t\cos^2t-12\cos t.
+            \]
+            \(ds=3\,dt\) ile çarpıp \(0\)’dan \(\pi\)’ye integre et:
+            \[
+            \begin{aligned}
+            \int_C(2yx^2-4x)\,ds
+            &=\int_0^\pi\bigl(-162\sin t\cos^2t-36\cos t\bigr)\,dt\\
+            &=\Bigl[54\cos^3t-36\sin t\Bigr]_0^\pi
+             =\bigl(54(-1)-0\bigr)-\bigl(54(1)-0\bigr)=-108.
+            \end{aligned}
+            \]`,
+            math`**İşareti ve simetriyi kontrol et.** Alt yarım çember \(y\)-eksenine göre simetrik olduğundan tek fonksiyon \(-4x\)’in integrali \(0\)’dır. Kalan \(2yx^2\) terimi alt yarıda (\(y\le0\)) hep negatif ya da sıfır olduğu için toplamın negatif çıkması beklenir.`
+          ],
+          answer: math`\(\displaystyle\int_C(2yx^2-4x)\,ds=-108.\)`
+        },
+        {
+          number: 'Lamar Calc III · Vektör Alanları, 1', title: 'İki farklı yolda iş integrali ve yola bağımlılık', module: 'line-integrals', difficulty: 'orta', sources: [lamarLineVec],
+          topic: {
+            title: 'Parçalı doğrularda vektörel iş integrali ve konservatiflik testi',
+            explanation: [
+              math`\(\mathbf F=(P,Q)\) vektör alanının \(C\) boyunca yaptığı iş \(\int_C\mathbf F\cdot d\mathbf r=\int_a^b\mathbf F(\mathbf r(t))\cdot\mathbf r'(t)\,dt\) olarak hesaplanır. Parçalı düzgün bir \(C=C_1\cup C_2\) eğrisinde integral her parçada ayrı hesaplanıp toplanır.`,
+              math`Aynı başlangıç ve bitiş noktalarını birleştiren iki farklı yolda farklı değerler elde edilmesi, vektör alanının konservatif olmadığının doğrudan kanıtıdır. İki yol arasındaki fark, iki yolun oluşturduğu kapalı üçgenin içindeki rotasyonel \(Q_x-P_y\) integraline (Green teoremi) eşittir.`
+            ]
+          },
+          question: [
+            math`\(\mathbf F(x,y)=(6x-2y)\mathbf i+x^2\mathbf j\) vektör alanı için \(\displaystyle\int_C\mathbf F\cdot d\mathbf r\) integralini aynı uç noktalar arasında şu iki yol boyunca hesapla:`,
+            math`a) \((6,-3)\)’ten \((0,0)\)’a giden \(C_1\) doğru parçası ve ardından \((0,0)\)’dan \((6,3)\)’e giden \(C_2\) doğru parçası;`,
+            math`b) Doğrudan \((6,-3)\)’ten \((6,3)\)’e giden \(C_3\) dikey doğru parçası.`
+          ],
+          steps: [
+            math`**a) \(C_1\) parçası boyunca işi hesapla.** \((6,-3)\to(0,0)\) için \(\mathbf r_1(t)=(6-6t,\ -3+3t)\), \(0\le t\le1\) ve \(\mathbf r_1'(t)=(-6,3)\). Yol boyunca \(6x-2y=42(1-t)\) ve \(x^2=36(1-t)^2\).
+            \[
+            \begin{aligned}
+            \int_{C_1}\mathbf F\cdot d\mathbf r
+            &=\int_0^1\bigl[-6\cdot42(1-t)+3\cdot36(1-t)^2\bigr]\,dt\\
+            &=\int_0^1\bigl(-252(1-t)+108(1-t)^2\bigr)\,dt
+             =\left[126(1-t)^2-36(1-t)^3\right]_0^1\\
+            &=0-(126-36)=-90.
+            \end{aligned}
+            \]`,
+            math`**a) \(C_2\) parçası boyunca işi hesapla ve topla.** \((0,0)\to(6,3)\) için \(\mathbf r_2(t)=(6t,3t)\), \(0\le t\le1\) ve \(\mathbf r_2'(t)=(6,3)\). Yol boyunca \(6x-2y=30t\) ve \(x^2=36t^2\).
+            \[
+            \int_{C_2}\mathbf F\cdot d\mathbf r
+            =\int_0^1\bigl(180t+108t^2\bigr)\,dt
+            =\left[90t^2+36t^3\right]_0^1=90+36=126.
+            \]
+            Toplam: \(\int_{C_1\cup C_2}\mathbf F\cdot d\mathbf r=-90+126=36\).`,
+            math`**b) \(C_3\) dikey parçası boyunca işi hesapla.** \((6,-3)\to(6,3)\) için \(\mathbf r_3(t)=(6,t)\), \(-3\le t\le3\) ve \(\mathbf r_3'(t)=(0,1)\). Burada \(x=6\) sabit olduğundan \(\mathbf F\cdot\mathbf r_3'(t)=0\cdot(36-2t)+1\cdot36=36\):
+            \[
+            \int_{C_3}\mathbf F\cdot d\mathbf r=\int_{-3}^3 36\,dt=36\cdot6=216.
+            \]`,
+            math`**İki yol farkını Green teoremiyle doğrula.** \(P=6x-2y,\ Q=x^2\) için \(Q_x-P_y=2x+2\ne0\), yani \(\mathbf F\) konservatif değildir ve iş yola bağlıdır. Pozitif (saat yönü tersi) yönlü üçgen sınırı \(C_3-(C_1\cup C_2)\) boyunca fark \(216-36=180\); üçgen içindeki çift integral de \(\int_0^6\int_{-x/2}^{x/2}(2x+2)\,dy\,dx=\int_0^6(2x^2+2x)\,dx=144+36=180\) verir.`
+          ],
+          answer: math`a) \(36\). b) \(216\). Sonuçlar farklıdır çünkü \(\mathbf F\) konservatif değildir.`
+        },
+        {
+          number: 'MIT 18.02 · 2007 Deneme 3A, 3', title: 'Konservatiflik parametreleri, potansiyel fonksiyon ve spiralde iş', module: 'line-integrals', difficulty: 'zor', sources: mitExam3A,
+          topic: {
+            title: 'Konservatif alanlarda Eğrisel İntegrallerin Temel Teoremi',
+            explanation: [
+              math`Tüm \(\mathbb R^2\) basit bağlantılı olduğundan \(\mathbf F=(M,N)\) (sürekli türevli) alanının konservatif olması için gerek ve yeter koşul \(M_y=N_x\) özdeşliğidir. Bilinmeyen katsayılar, iki taraftaki polinom terimlerini eşitleyerek bulunur.`,
+              math`Potansiyel fonksiyon \(f\) (\(\nabla f=\mathbf F\)) kurulduktan sonra karmaşık bir eğri boyunca iş integrali parametreleştirmeye hiç girmeden yalnızca uç noktalardan hesaplanır: \(\int_C\mathbf F\cdot d\mathbf r=f(\mathbf r(b))-f(\mathbf r(a))\).`
+            ]
+          },
+          question: [
+            math`\(\mathbf F(x,y)=(ax^2y+y^3+1)\mathbf i+(2x^3+bxy^2+2)\mathbf j\) vektör alanı verilsin.`,
+            math`a) \(\mathbf F\)’nin \(\mathbb R^2\)’de konservatif olması için \(a\) ve \(b\) sabitlerini bul.`,
+            math`b) Bu \(a,b\) değerleri için \(\nabla f=\mathbf F\) koşulunu sağlayan bir \(f(x,y)\) potansiyel fonksiyonu bul.`,
+            math`c) \(0\le t\le\pi\) aralığında \(\mathbf r(t)=(e^t\cos t,\ e^t\sin t)\) eğrisi boyunca \(\displaystyle\int_C\mathbf F\cdot d\mathbf r\) işini hesapla.`
+          ],
+          steps: [
+            math`**a) \(M_y=N_x\) koşulundan \(a,b\)’yi çöz.** \(M=ax^2y+y^3+1\) ve \(N=2x^3+bxy^2+2\) için
+            \[
+            M_y=ax^2+3y^2,\qquad N_x=6x^2+by^2.
+            \]
+            Eşitliğin tüm \((x,y)\in\mathbb R^2\) için sağlanması için \(a=6\) ve \(b=3\) olmalıdır.`,
+            math`**b) Kısmi integrasyonla potansiyel fonksiyonu kur.** \(f_x=6x^2y+y^3+1\) eşitliğini \(x\)’e göre integre et:
+            \[
+            f(x,y)=2x^3y+xy^3+x+g(y).
+            \]
+            Şimdi \(y\)’ye göre türetip \(N\) ile eşleştir:
+            \[
+            f_y=2x^3+3xy^2+g'(y)=2x^3+3xy^2+2\implies g'(y)=2\implies g(y)=2y+C.
+            \]
+            Dolayısıyla \(f(x,y)=2x^3y+xy^3+x+2y+C\). Kontrol: \(f_x=6x^2y+y^3+1\) ve \(f_y=2x^3+3xy^2+2\).`,
+            math`**c) Eğrinin uç noktalarını hesapla.**
+            \[
+            \mathbf r(0)=(e^0\cos0,\ e^0\sin0)=(1,0),\qquad
+            \mathbf r(\pi)=(e^\pi\cos\pi,\ e^\pi\sin\pi)=(-e^\pi,0).
+            \]`,
+            math`**c) Temel teoremle işi tek adımda bul.** \(C=0\) alarak \(f(1,0)=1\) ve \(f(-e^\pi,0)=-e^\pi\).
+            \[
+            \int_C\mathbf F\cdot d\mathbf r=f(-e^\pi,0)-f(1,0)=-e^\pi-1.
+            \]
+            Ek kontrol: yol bağımsızlığından \((1,0)\to(-e^\pi,0)\) boyunca \(x\)-ekseninde (\(y=0,dy=0\)) \(\int_1^{-e^\pi}1\,dx=-e^\pi-1\).`
+          ],
+          answer: math`a) \(a=6,\ b=3\). b) \(f(x,y)=2x^3y+xy^3+x+2y+C\). c) İş \(-e^\pi-1\).`
+        },
+        {
+          number: 'MIT 18.02 · 2007 Deneme 3B, 4', title: 'Birim çemberde parametrik kurulum ve Green teoremi', module: 'line-integrals', difficulty: 'orta', sources: mitExam3B,
+          topic: {
+            title: 'Parametrik eğrisel integral yerine Green teoremiyle alan hesabı',
+            explanation: [
+              math`Kapalı bir \(C\) eğrisi saat yönünün tersine (pozitif yönlü) dönüyorsa ve \(\mathbf F=(P,Q)\) alanının kısmi türevleri içteki \(D\) bölgesinde sürekli ise Green teoremi \(\oint_C(P\,dx+Q\,dy)=\iint_D(Q_x-P_y)\,dA\) eşitliğini verir.`,
+              math`Bu soruda parametrik kurulumda \(\cos(\sin t)\cos t\) gibi görünüşte karmaşık bir terim ortaya çıkar; oysa \(Q=1+\cos y\) yalnız \(y\)’ye bağlı olduğundan \(Q_x=0\) olur ve Green teoremi integrali tek bir sabitin birim disk alanıyla çarpımına indirger.`
+            ]
+          },
+          question: [
+            math`\(\mathbf F(x,y)=(5x+3y)\mathbf i+(1+\cos y)\mathbf j\) vektör alanı ve saat yönünün tersine (CCW) dönülen \(C:\ x^2+y^2=1\) birim çemberi verilsin.`,
+            math`a) \(\displaystyle\oint_C\mathbf F\cdot d\mathbf r\) integralini doğrudan parametreleştirmeyle tek değişkenli \(t\)-integrali olarak kur (hesaplama gerekmez).`,
+            math`b) Green teoremini kullanarak \(\displaystyle\oint_C\mathbf F\cdot d\mathbf r\) değerini hesapla.`
+          ],
+          steps: [
+            math`**a) Birim çemberi pozitif yönde parametreleştir.** \(\mathbf r(t)=(\cos t,\ \sin t)\), \(0\le t\le2\pi\). Buradan \(dx=-\sin t\,dt\) ve \(dy=\cos t\,dt\) elde edilir.`,
+            math`**a) Parametrik integrali kur.** \(\mathbf F(\mathbf r(t))=(5\cos t+3\sin t,\ 1+\cos(\sin t))\) olduğundan
+            \[
+            \oint_C\mathbf F\cdot d\mathbf r
+            =\int_0^{2\pi}\Bigl[-(5\cos t+3\sin t)\sin t+\bigl(1+\cos(\sin t)\bigr)\cos t\Bigr]\,dt.
+            \]`,
+            math`**b) Green teoreminin koşullarını ve rotasyoneli kontrol et.** \(C\) basit, kapalı, pozitif yönlüdür ve \(D=\{x^2+y^2\le1\}\) birim diskini çevreler. \(P=5x+3y\) ve \(Q=1+\cos y\) tüm düzlemde \(C^1\)’dir:
+            \[
+            \frac{\partial Q}{\partial x}=0,\qquad \frac{\partial P}{\partial y}=3.
+            \]`,
+            math`**b) Çift integrali hesapla ve parametrik kurulumla doğrula.**
+            \[
+            \oint_C\mathbf F\cdot d\mathbf r
+            =\iint_D\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA
+            =\iint_D(0-3)\,dA=-3\cdot\text{Alan}(D)=-3\pi.
+            \]
+            Kontrol: (a)’daki integralde \(\int_0^{2\pi}(-5\cos t\sin t)\,dt=0\), \(\int_0^{2\pi}\cos t\,dt=0\), \(\int_0^{2\pi}\cos(\sin t)\cos t\,dt=[\sin(\sin t)]_0^{2\pi}=0\) ve yalnızca \(\int_0^{2\pi}(-3\sin^2t)\,dt=-3\pi\) kalır.`
+          ],
+          answer: math`a) \(\displaystyle\int_0^{2\pi}\Bigl[-(5\cos t+3\sin t)\sin t+\bigl(1+\cos(\sin t)\bigr)\cos t\Bigr]\,dt\). b) \(-3\pi\).`
         }
       ]
     }
