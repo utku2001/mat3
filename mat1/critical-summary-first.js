@@ -34,6 +34,18 @@
           body: 'İkinci derece veya kesirli eşitsizlikte işareti bilinmeyen çarpanla içler-dışlar çarpımı yapma; tüm terimleri tek kesirde toplayıp sıfırla karşılaştır. Pay ve payda köklerini sayı doğrusunda sırala; tek katlı kökte işaret değişir, çift katlı kökte işaret korunur. ≤ veya ≥ durumunda bile paydayı sıfır yapan kökleri daima açık parantezle dışla.',
           formula: R`\begin{gathered}\frac{P(x)}{Q(x)}\le 0\quad(Q(x)\ne0)\\ (x-r)^{2m+1}:\ \text{işaret değişir},\qquad (x-r)^{2m}:\ \text{işaret korunur}\end{gathered}`,
           section: 4
+        },
+        {
+          title: 'Supremum–infimum, tamlık ve üçgen eşitsizliği',
+          body: 'Boş olmayan ve üstten sınırlı her reel kümenin en küçük üst sınırı (sup) vardır; sup kümeye aitse aynı zamanda maksimumdur. Üçgen eşitsizliği |a+b| ≤ |a|+|b| ve ters üçgen eşitsizliği ||a|−|b|| ≤ |a−b| analiz ispatlarının temel aracıdır.',
+          formula: R`\begin{gathered}||a|-|b||\le |a-b|\le |a|+|b|\\ s=\sup A \iff (\forall a\in A,\ a\le s)\ \text{ve}\ (\forall\varepsilon>0\ \exists a\in A:\ s-\varepsilon<a)\end{gathered}`,
+          section: 5
+        },
+        {
+          title: 'Euler biçimi, kompleks n. kökler ve geometrik yerler',
+          body: 'z = r e^(iθ) gösteriminde zⁿ = w denkleminin n farklı kökü yarıçapı r^(1/n) olan çember üzerinde 2π/n açıyla düzgün n-gen oluşturur. |z−z₀| = r çember, |z−a| = |z−b| ise orta dikme doğrusudur.',
+          formula: R`z_k=r^{1/n}\exp\!\left(i\frac{\theta+2k\pi}{n}\right)\quad (k=0,1,\ldots,n-1)`,
+          section: 6
         }
       ],
       trap: 'Karekökten kareyi çıkarırken √(x²)=|x| yaz. Kompleks düzlemde z=0 için bir argüman seçme.'
@@ -77,6 +89,18 @@
           body: 'Geometrik terim rⁿ (|r| < 1) ile xⁿ/n! sıfıra, n^(1/n) ve c^(1/n) (c > 0) bire, (1 + a/n)ⁿ ise eᵃ sayısına yakınsar. √(n² + an) − n gibi ∞ − ∞ farklarında ifadeyi eşleniğiyle çarpıp bölerek pay ve paydayı n ile sadeleştir.',
           formula: R`\begin{gathered}\lim_{n\to\infty}\left(1+\frac{a}{n}\right)^n=e^a,\quad \lim_{n\to\infty}n^{1/n}=1,\quad \lim_{n\to\infty}\frac{x^n}{n!}=0\\ \lim_{n\to\infty}\left(\sqrt{n^2+an}-n\right)=\lim_{n\to\infty}\frac{an}{\sqrt{n^2+an}+n}=\frac{a}{2}\end{gathered}`,
           section: 5
+        },
+        {
+          title: 'Sürekli fonksiyon teoremi, oran testi ve sürekli uzantı',
+          body: 'aₙ → L ve f, L’de sürekli ise f(aₙ) → f(L) olur. Pozitif terimli dizilerde aₙ₊₁/aₙ → L < 1 ise aₙ → 0, L > 1 ise aₙ → +∞ elde edilir. f(n) = aₙ için lim[x→∞] f(x) = L varsa aₙ → L bulunur.',
+          formula: R`a_n>0,\ \lim_{n\to\infty}\frac{a_{n+1}}{a_n}=L<1\ \Longrightarrow\ a_n\to 0;\qquad f(a_n)\to f(L)`,
+          section: 6
+        },
+        {
+          title: 'Bolzano–Weierstrass ve Cauchy dizileri',
+          body: 'Her sınırlı reel dizinin yakınsak bir alt dizisi vardır. Reel sayılar tam olduğundan bir dizi ancak ve ancak Cauchy koşulunu (m,n ≥ N için |aₘ − aₙ| < ε) sağlıyorsa yakınsaktır.',
+          formula: R`\forall\varepsilon>0\ \exists N:\ m,n\ge N\ \Longrightarrow\ |a_m-a_n|<\varepsilon`,
+          section: 7
         }
       ],
       trap: '(−1)ⁿ sınırlıdır ama tek ve çift indislerde farklı değerlere gider. Sınırlılığın yanında yakınsaklık için bir gerekçe daha gerekir.'
@@ -114,6 +138,18 @@
           body: 'y = A f(b(x − c)) + d dönüşümünde |A| grafiği dikeyde ölçekler, |b| yatayda 1/|b| oranında sıkıştırır veya genişletir; −f(x) x eksenine, f(−x) y eksenine göre yansıma verir. Limit ve türev sadeleştirmelerinde Pisagor, çift açı ve yarım açı özdeşliklerini radyan ölçüyle kullan.',
           formula: R`\begin{gathered}y=A\,f\bigl(b(x-c)\bigr)+d:\quad \text{dikey }|A|,\ \text{yatay }\frac{1}{|b|}\\ \sin^2x+\cos^2x=1,\quad 1+\tan^2x=\sec^2x,\quad \cos(2x)=2\cos^2x-1=1-2\sin^2x\end{gathered}`,
           section: 4
+        },
+        {
+          title: 'Bire bir, örten, bijektif fonksiyonlar ve yatay doğru testi',
+          body: 'Bire bir fonksiyon her yatay doğruyu en fazla bir kez keser ve f(x₁) = f(x₂) ⇒ x₁ = x₂ koşulunu sağlar. Hem bire bir hem örten (bijektif) fonksiyonların tersi vardır; gerekirse tanım kümesi kısıtlanarak bire birlik kurulur.',
+          formula: R`f(x_1)=f(x_2)\ \Longrightarrow\ x_1=x_2\quad(\text{bire bir / injektif})`,
+          section: 5
+        },
+        {
+          title: 'Polinom, rasyonel ve özel fonksiyonlar: ⌊x⌋ ve sgn(x)',
+          body: 'Polinomların uç davranışını baş terim belirler; çift katlı kökler eksene teğettir. Tam değer fonksiyonu ⌊x⌋ her tam sayıda sıçrama yapar (⌊−2,3⌋ = −3), işaret fonksiyonu sgn(x) ise x = 0’da sıçrar.',
+          formula: R`n\le x<n+1\iff \lfloor x\rfloor=n,\qquad \operatorname{sgn}(x)=\frac{x}{|x|}\ (x\ne 0)`,
+          section: 6
         }
       ],
       trap: 'Sadeleşen bir çarpanın sıfır olduğu x değerini tanım kümesine geri ekleme. Örneğin (x²−1)/(x−1) için x=1 dışarıda kalır.'
@@ -151,6 +187,18 @@
           body: 'f ve g sonlu L ve M limitlerine sahipse toplam, fark, sabit kat ve çarpım limitleri doğrudan hesaplanır; bölüm kuralında payda limiti M ≠ 0 olmalıdır. 1 − cos u içeren 0/0 limitlerinde 1 + cos u eşleniği veya 2sin²(u/2) özdeşliğiyle temel kalıplara ulaş.',
           formula: R`\begin{gathered}\lim(af\pm bg)=aL\pm bM,\quad \lim(fg)=LM,\quad \lim\frac{f}{g}=\frac{L}{M}\ (M\ne0)\\ \lim_{u\to0}\frac{1-\cos u}{u}=0,\qquad \lim_{u\to0}\frac{1-\cos u}{u^2}=\frac12\end{gathered}`,
           section: 9
+        },
+        {
+          title: 'Bileşke limit ve temel üstel–logaritmik limitler',
+          body: 'g(x) → b ve dış fonksiyon f, b noktasında sürekli ise lim f(g(x)) = f(b) olur. L’Hôpital öncesinde (1 + u)^(1/u) → e, (eᵘ − 1)/u → 1, (aᵘ − 1)/u → ln a ve ln(1 + u)/u → 1 temel kalıplarını değişken dönüşümüyle kullan.',
+          formula: R`\lim_{u\to 0}(1+u)^{1/u}=e,\quad \lim_{u\to 0}\frac{e^u-1}{u}=1,\quad \lim_{u\to 0}\frac{\ln(1+u)}{u}=1`,
+          section: 10
+        },
+        {
+          title: 'Doğrusal olmayan ε–δ ile M–δ ve ε–N tanımları',
+          body: 'x² veya 1/x gibi doğrusal olmayan ε–δ kanıtlarında önce |x − a| < r ön kısıtıyla kalan çarpanı sabitleyip δ = min(r, ε/K) seç. Sonsuz limit M–δ, sonsuzda limit ise ε–N nicel tanımlarıyla kanıtlanır.',
+          formula: R`\lim_{x\to a}f(x)=+\infty\iff \forall M>0\ \exists\delta>0:\ 0<|x-a|<\delta\Rightarrow f(x)>M`,
+          section: 11
         }
       ],
       trap: 'x→−∞ iken √(x²) yerine −x yaz. Payda 0’a giderken işaretini görmeden +∞ veya −∞ seçme.'
@@ -181,6 +229,12 @@
           body: 'Fonksiyon kapalı aralıkta sürekli ve uç değerleri zıt işaretliyse açık aralıkta en az bir kök vardır. Kökün tekliği istenirse kesin monotonluk gibi ek bir gerekçe göster.',
           formula: R`\begin{gathered}f\text{, }[a,b]\text{ üzerinde sürekli},\quad f(a)f(b)<0\\ \Longrightarrow\quad \exists\,c\in(a,b)\ \text{ile}\ f(c)=0\end{gathered}`,
           section: 3
+        },
+        {
+          title: 'Bileşke sürekliliği ve Weierstrass Aşırı Değer Teoremi',
+          body: 'g, a’da ve f, g(a)’da sürekli ise f ∘ g de a’da süreklidir. Kapalı ve sınırlı [a, b] aralığında sürekli her fonksiyon sınırlıdır ve bu aralıkta mutlak maksimum ile mutlak minimum değerlerine mutlaka ulaşır.',
+          formula: R`f\in C[a,b]\ \Longrightarrow\ \exists\,c,d\in[a,b]:\ f(c)\le f(x)\le f(d)\quad(\forall x\in[a,b])`,
+          section: 5
         }
       ],
       trap: 'İşaret değişimi gördüğünde önce aralığın tamamında sürekliliği kontrol et. Arada tanımsız bir nokta varsa Ara Değer Teoremini doğrudan uygulama.'
@@ -224,6 +278,12 @@
           body: 'Kapalı [a,b] aralığında türevlenebilirlik için açık (a,b) içinde sonlu f′(x) ile uçlarda sonlu sağ türev f′₊(a) ve sol türev f′₋(b) gerekir. Bir aralıkta f′(x) > 0 ise f o aralıkta kesin artan, f′(x) < 0 ise kesin azalandır; tekil bir noktada f′ = 0 olması sürekli fonksiyonda artanlığı bozmaz.',
           formula: R`\begin{gathered}f\text{, }[a,b]\text{’de türevlenebilir}\iff f'(x)\in\mathbb R\ \forall x\in(a,b)\ \text{ve}\ f'_+(a),f'_-(b)\in\mathbb R\\ f'(x)>0\ \forall x\in I\ \Longrightarrow\ f\text{, }I\text{ üzerinde kesin artan}\end{gathered}`,
           section: 5
+        },
+        {
+          title: 'Diferansiyelle mutlak, bağıl ve yüzde hata tahmini',
+          body: 'Küçük ölçüm hatası dx için çıktıdaki mutlak hata |dy| = |f′(a)||dx|, bağıl hata dy/y ile kestirilir. y = C·xⁿ kuvvet yasalarında bağıl hata doğrudan n·(dx/x) olur.',
+          formula: R`|\Delta y|\approx |dy|=|f'(a)||dx|,\qquad y=Cx^n\ \Longrightarrow\ \frac{dy}{y}=n\frac{dx}{x}`,
+          section: 6
         }
       ],
       trap: 'Türev tanımında payı ve paydayı sadeleştirmeden h=0 yazma. Normalde −1/m kullanmadan önce m’nin sıfır olup olmadığına bak.'
@@ -255,6 +315,12 @@
           body: 'Her iki tarafı x’e göre türevle. y içeren terimlerde zincir kuralıyla y′ gelir. y′ terimlerini topla ve katsayısı sıfır değilse böl. İkinci türev için sonucu yeniden türevlerken y bağımlılığını sürdür.',
           formula: R`x^2+y^2=c\ \Rightarrow\ 2x+2yy'=0\ \Rightarrow\ y'=-x/y\quad(y\ne0)`,
           section: 4
+        },
+        {
+          title: 'n. mertebeden türev örüntüleri ve Leibniz çarpım kuralı',
+          body: 'eᵃˣ, sin(ax), cos(ax) ve (ax+b)⁻¹ türevleri düzenli örüntü kurar. Polinom içeren çarpımlarda Leibniz kuralıyla (fg)⁽ⁿ⁾ toplamı yalnız birkaç terimde biter; parametrik ikinci türevde d(dy/dx)/dt ifadesini dx/dt’ye bölmeyi unutma.',
+          formula: R`(fg)^{(n)}=\sum_{k=0}^{n}\binom{n}{k}f^{(k)}g^{(n-k)},\qquad \frac{d^2y}{dx^2}=\frac{\frac{d}{dt}(dy/dx)}{dx/dt}`,
+          section: 6
         }
       ],
       trap: 'y²’yi x’e göre türevlerken 2yy′ yaz. Örneğin xy’nin türevi için de çarpım kuralından y+xy′ gelir.'

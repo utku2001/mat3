@@ -48,6 +48,12 @@
           body: 'cosh²x − sinh²x = 1 özdeşliğinden 1 − tanh²x = sech²x ve coth²x − 1 = csch²x elde edilir; coth, sech ve csch türevlerinin üçü de eksi işaretlidir. artanh u (|u| < 1) ile arcoth u (|u| > 1) aynı u′/(1 − u²) kuralını ayrık tanım kümelerinde taşır; arsech u için 0 < u < 1, arcsch u için u ≠ 0 ve paydada |u| gerekir.',
           formula: tex`\begin{gathered}\cosh^2x-\sinh^2x=1,\quad 1-\tanh^2x=\operatorname{sech}^2x,\quad \coth^2x-1=\operatorname{csch}^2x\\ (\coth u)'=-\operatorname{csch}^2u\cdot u',\quad (\operatorname{sech}u)'=-\operatorname{sech}u\tanh u\cdot u',\quad (\operatorname{csch}u)'=-\operatorname{csch}u\coth u\cdot u'\\ (\operatorname{artanh}u)'=\frac{u'}{1-u^2}\ (|u|<1),\quad (\operatorname{arcoth}u)'=\frac{u'}{1-u^2}\ (|u|>1)\\ (\operatorname{arsech}u)'=-\frac{u'}{u\sqrt{1-u^2}}\ (0<u<1),\quad (\operatorname{arcsch}u)'=-\frac{u'}{|u|\sqrt{1+u^2}}\ (u\ne0)\end{gathered}`,
           section: 7
+        },
+        {
+          title: 'Ters trigonometrik dik üçgen sadeleştirmesi ve (f⁻¹)″',
+          body: 'sin(arccos x) veya tan(arcsin x) gibi bileşkelerde θ = arccos x (veya arcsin x) seçip esas daldaki işareti dik üçgenle belirle. Ters fonksiyonun ikinci türevi f(a) = b iken (f⁻¹)″(b) = −f″(a)/[f′(a)]³ formülüyle bulunur.',
+          formula: tex`\tan(\arcsin x)=\frac{x}{\sqrt{1-x^2}}\ (|x|<1),\qquad (f^{-1})''(b)=-\frac{f''(a)}{[f'(a)]^3}`,
+          section: 8
         }
       ],
       trap: 'Ters fonksiyon simgesi ile çarpmaya göre tersi ayır. Örneğin arcsin, sinüsün belirli bir aralıktaki tersidir. 1/sin x ifadesi kosekanttır.'
@@ -84,6 +90,12 @@
           title: 'Optimizasyonda önce değişkenin aralığını kur',
           body: 'Sözel kısıttan yararlanarak amaç fonksiyonunu tek değişkene indir. Değişkenin alabileceği değerleri baştan yaz. Kritik noktaları, varsa izinli uçları ve açık uçlardaki yaklaşma davranışını incele.',
           section: 4
+        },
+        {
+          title: 'Cauchy ODT ve ODT ile eşitsizlik–sabitlik ispatları',
+          body: 'Cauchy ODT iki fonksiyonun değişim oranını türev oranına bağlar ve 0/0 L’Hôpital kuralının teorik temelidir. Bir aralıkta f′ ≡ 0 ise f sabittir; ODT ayrıca |sin b − sin a| ≤ |b − a| ve x/(1+x) < ln(1+x) < x gibi klasik eşitsizlikleri doğrudan kanıtlar.',
+          formula: tex`\frac{f'(c)}{g'(c)}=\frac{f(b)-f(a)}{g(b)-g(a)},\qquad |\sin b-\sin a|\le |b-a|`,
+          section: 6
         }
       ],
       trap: 'Türevler oranı salınıyorsa L’Hôpital bu hesapta sonuç vermez. Asıl limiti belirlemek için sadeleştirme veya sıkıştırma gibi başka bir yöntem dene.'
@@ -121,6 +133,12 @@
           body: 'Tanım kümesini, simetriyi, eksen kesişimlerini ve asimptotları belirle. Artış ve konkavlık tablolarını her dalda birleştir. Kritik veya büküm adayının ordinatını f ile hesapla.',
           formula: tex`\text{Eğri üzerindeki nokta}\quad (c,f(c))`,
           section: 4
+        },
+        {
+          title: 'Rasyonel dışı eğik asimptotlar ve özel eğri aileleri',
+          body: '√(x²+2x+5) veya x e^(1/x) gibi rasyonel olmayan fonksiyonlarda m = lim f(x)/x ve b = lim(f(x) − mx) limitlerini +∞ ve −∞ uçlarında ayrı hesapla. Sivri uç (x^(2/3)) ve düşey teğet (x^(1/3)) noktalarını özel olarak işaretle.',
+          formula: tex`m_\pm=\lim_{x\to\pm\infty}\frac{f(x)}{x},\qquad b_\pm=\lim_{x\to\pm\infty}\bigl(f(x)-m_\pm x\bigr)`,
+          section: 6
         }
       ],
       trap: 'Paydanın sıfır olduğu yerde özgün tanım kümesini koru. Ortak çarpan sadeleşip limit sonlu çıkarsa orada düşey asimptot yerine giderilebilir bir delik vardır.'
