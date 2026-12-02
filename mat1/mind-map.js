@@ -9,9 +9,9 @@ window.MAT1_MIND_MAP = {
     notes: true,
     connection: 'Aralık gösterimi ve mutlak değer uzaklık dili, fonksiyon tanım kümelerinde ve ε–δ limit tanımında doğrudan kullanılır.',
     groups: [
-      { title: 'Kümeler, aralık ve uzaklık', sections: [0, 1] },
+      { title: 'Kümeler, aralık, uzaklık ve tamlık', sections: [0, 1, 6] },
       { title: 'İşaret tablosu ile eşitsizlik', sections: [4] },
-      { title: 'Kompleks sayılar ve kutupsal biçim', sections: [2, 3] }
+      { title: 'Kompleks sayılar, kutupsal biçim ve kökler', sections: [2, 3, 5] }
     ]
   },
   sequences: {
@@ -39,7 +39,7 @@ window.MAT1_MIND_MAP = {
     groups: [
       { title: 'Tanım, bileşke ve ters', sections: [0, 1] },
       { title: 'Simetri ve dönüşümler', sections: [2, 4] },
-      { title: 'Parçalı, rasyonel ve trig grafik', sections: [3] }
+      { title: 'Parçalı, polinom, rasyonel ve trig grafik', sections: [3, 5] }
     ]
   },
   limits: {
@@ -93,7 +93,7 @@ window.MAT1_MIND_MAP = {
     notes: true,
     connection: 'Zincir ve kapalı türev kuralları, ters fonksiyon türevini, logaritmik türevi ve L’Hôpital hesaplarını doğrudan besler.',
     groups: [
-      { title: 'Temel, çarpım, bölüm ve trig', sections: [0, 1, 3] },
+      { title: 'Temel, çarpım, bölüm, trig ve yüksek mertebe', sections: [0, 1, 3, 6] },
       { title: 'Zincir kuralı', sections: [2] },
       { title: 'Kapalı türev (y′ ve y″)', sections: [4, 5] }
     ]
@@ -122,8 +122,8 @@ window.MAT1_MIND_MAP = {
     connection: 'Rolle ve Ortalama Değer Teoremi, artış–azalış ve optimizasyonla birleşip son dal olan eğri çizimine bağlanır.',
     groups: [
       { title: 'L’Hôpital ve kuvvet belirsizlikleri', sections: [0, 1, 5] },
-      { title: 'Kritik noktalar ve mutlak ekstremum', sections: [2, 4] },
-      { title: 'Rolle ve Ortalama Değer Teoremi', sections: [3] }
+      { title: 'Kritik noktalar, EDT ve mutlak ekstremum', sections: [2, 4, 6] },
+      { title: 'Rolle, ODT ve sonuçları', sections: [3, 7] }
     ]
   },
   'curve-analysis': {

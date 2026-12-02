@@ -34,6 +34,18 @@
           body: 'İkinci derece veya kesirli eşitsizlikte işareti bilinmeyen çarpanla içler-dışlar çarpımı yapma; tüm terimleri tek kesirde toplayıp sıfırla karşılaştır. Pay ve payda köklerini sayı doğrusunda sırala; tek katlı kökte işaret değişir, çift katlı kökte işaret korunur. ≤ veya ≥ durumunda bile paydayı sıfır yapan kökleri daima açık parantezle dışla.',
           formula: R`\begin{gathered}\frac{P(x)}{Q(x)}\le 0\quad(Q(x)\ne0)\\ (x-r)^{2m+1}:\ \text{işaret değişir},\qquad (x-r)^{2m}:\ \text{işaret korunur}\end{gathered}`,
           section: 4
+        },
+        {
+          title: 'n. kök: tam n çözüm',
+          body: 'z’yi r·e^(iθ) yaz. Modülün reel n. kökünü al, açıya 2kπ ekleyip n’e böl (k = 0, …, n − 1). Kökler çember üzerinde düzgün n-gen oluşturur; yalnız reel kökü yazmak eksik cevaptır.',
+          formula: R`w_k=\sqrt[n]{r}\,e^{\,i\frac{\theta+2k\pi}{n}},\quad k=0,\dots,n-1`,
+          section: 5
+        },
+        {
+          title: 'Supremum: üst sınır + ε-ölçütü',
+          body: 'sup A en küçük üst sınırdır ve kümede olmak zorunda değildir; kümedeyse maksimumdur. Kanıtta iki adım yaz: s bir üst sınırdır ve her ε > 0 için s − ε’dan büyük bir eleman vardır.',
+          formula: R`\begin{gathered}a\le s\ \ \forall a\in A\\ \forall\varepsilon>0\ \exists a\in A:\ a>s-\varepsilon\end{gathered}`,
+          section: 6
         }
       ],
       trap: 'Karekökten kareyi çıkarırken √(x²)=|x| yaz. Kompleks düzlemde z=0 için bir argüman seçme.'
@@ -114,6 +126,12 @@
           body: 'y = A f(b(x − c)) + d dönüşümünde |A| grafiği dikeyde ölçekler, |b| yatayda 1/|b| oranında sıkıştırır veya genişletir; −f(x) x eksenine, f(−x) y eksenine göre yansıma verir. Limit ve türev sadeleştirmelerinde Pisagor, çift açı ve yarım açı özdeşliklerini radyan ölçüyle kullan.',
           formula: R`\begin{gathered}y=A\,f\bigl(b(x-c)\bigr)+d:\quad \text{dikey }|A|,\ \text{yatay }\frac{1}{|b|}\\ \sin^2x+\cos^2x=1,\quad 1+\tan^2x=\sec^2x,\quad \cos(2x)=2\cos^2x-1=1-2\sin^2x\end{gathered}`,
           section: 4
+        },
+        {
+          title: 'Polinom ucu ve rasyonel delik',
+          body: 'Polinomun iki ucunu baş terim belirler; tek katlı kökte grafik keser, çift katlıda değip döner. Rasyonel fonksiyonda önce sadeleştir: sadeleşen çarpan delik, paydada kalan kök düşey asimptottur.',
+          formula: R`\frac{(x-1)(x+1)}{(x-2)(x+1)}:\ \ x=-1\ \text{delik},\ \ x=2\ \text{asimptot}`,
+          section: 5
         }
       ],
       trap: 'Sadeleşen bir çarpanın sıfır olduğu x değerini tanım kümesine geri ekleme. Örneğin (x²−1)/(x−1) için x=1 dışarıda kalır.'
@@ -255,6 +273,12 @@
           body: 'Her iki tarafı x’e göre türevle. y içeren terimlerde zincir kuralıyla y′ gelir. y′ terimlerini topla ve katsayısı sıfır değilse böl. İkinci türev için sonucu yeniden türevlerken y bağımlılığını sürdür.',
           formula: R`x^2+y^2=c\ \Rightarrow\ 2x+2yy'=0\ \Rightarrow\ y'=-x/y\quad(y\ne0)`,
           section: 4
+        },
+        {
+          title: 'n. türev ve Leibniz',
+          body: 'İlk birkaç türevden işaret, faktöriyel ve üs örüntüsünü çıkar. Çarpımın n. türevinde binom katsayılı Leibniz kuralını kullan; polinom çarpanın türevleri sıfırlandığı için yalnız birkaç terim kalır.',
+          formula: R`(uv)^{(n)}=\sum_{k=0}^{n}\binom nk u^{(k)}v^{(n-k)}`,
+          section: 6
         }
       ],
       trap: 'y²’yi x’e göre türevlerken 2yy′ yaz. Örneğin xy’nin türevi için de çarpım kuralından y+xy′ gelir.'

@@ -84,6 +84,18 @@
           title: 'Optimizasyonda önce değişkenin aralığını kur',
           body: 'Sözel kısıttan yararlanarak amaç fonksiyonunu tek değişkene indir. Değişkenin alabileceği değerleri baştan yaz. Kritik noktaları, varsa izinli uçları ve açık uçlardaki yaklaşma davranışını incele.',
           section: 4
+        },
+        {
+          title: 'EDT yalnız kapalı aralıkta garanti verir',
+          body: 'Kapalı ve sınırlı aralıkta sürekli fonksiyon mutlak max ve min alır. Açık veya sonsuz aralıkta kritik değerleri uç limitleriyle karşılaştır; yaklaşılan ama alınmayan değer ekstremum değildir.',
+          formula: tex`f\in C[a,b]\ \Rightarrow\ \exists\,c,d:\ f(c)\le f(x)\le f(d)`,
+          section: 6
+        },
+        {
+          title: 'ODT sonuçları: sabit, eşitsizlik, tek kök',
+          body: 'f′ = 0 ise f sabittir; f′ = g′ ise f = g + C. Eşitsizlikte f(b) − f(a) = f′(c)(b − a) yazıp f′(c)’yi c’nin aralığıyla sınırla. ADT varlığı, f′ ≠ 0 (Rolle) tekliği verir.',
+          formula: tex`\frac{x}{1+x}<\ln(1+x)<x\quad(x>0)`,
+          section: 7
         }
       ],
       trap: 'Türevler oranı salınıyorsa L’Hôpital bu hesapta sonuç vermez. Asıl limiti belirlemek için sadeleştirme veya sıkıştırma gibi başka bir yöntem dene.'

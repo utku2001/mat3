@@ -30,17 +30,7 @@ const mindMap = context.window.MAT1_MIND_MAP;
 const quickNotes = context.window.MAT1_QUICK_NOTES;
 assert.equal(content.modules.length, 10);
 
-const NEW_MAT1_TITLES = new Set([
-  'İkinci derece ve rasyonel eşitsizliklerde işaret tablosu',
-  'Dizilerde Sıkıştırma Teoremi ve alt diziler',
-  'Temel özel dizi limitleri ve köklü eşlenik',
-  'Ölçekleme, yansıma ve temel trigonometrik özdeşlikler',
-  'Limit kuralları ve (1 − cos u)/u limiti',
-  'Bir fonksiyon olarak türev: f ve f′ grafik ilişkisi',
-  'Bir aralık üzerinde türev ve artan–azalan fonksiyonlara giriş',
-  'Ters trigonometrik türevlerin tamamı: arccot, arcsec ve arccsc',
-  'Hiperbolik özdeşlikler ve tüm ters hiperbolik türevler'
-]);
+// Tüm MAT1 bölümleri ayrıntılı konu anlatımı ölçütünü sağlamalıdır (eski 9 yeni + 54 derinleştirilmiş + 6 müfredat ekleri).
 
 let sections = 0;
 let newSectionCount = 0;
@@ -100,21 +90,17 @@ for (const m of content.modules) {
       if (st.latex) renderLatex(st.latex);
     }
 
-    if (NEW_MAT1_TITLES.has(s.title)) {
-      assert.ok(s.body.length >= 360, `Yeni MAT1 bölüm body kısa (${s.body.length}): ${s.title}`);
-      assert.ok(Array.isArray(s.formulaLatex) && s.formulaLatex.length >= 2, `Yeni MAT1 formulaLatex < 2: ${s.title}`);
-      assert.ok(s.guide.steps.length >= 3, `Yeni MAT1 guide.steps < 3: ${s.title}`);
-      assert.ok(s.guide.steps.filter(st => st.latex).length >= 2, `Yeni MAT1 guide latex < 2: ${s.title}`);
-      assert.ok(Boolean(s.guide.check.latex), `Yeni MAT1 guide check latex eksik: ${s.title}`);
-      assert.ok(s.deepDive.why.length >= 3, `Yeni MAT1 deepDive.why < 3: ${s.title}`);
-      assert.ok(s.deepDive.reading.length >= 4, `Yeni MAT1 deepDive.reading < 4: ${s.title}`);
-      assert.ok(s.deepDive.worked.steps.length >= 4, `Yeni MAT1 worked.steps < 4: ${s.title}`);
-      assert.ok(s.deepDive.worked.steps.filter(wst => wst.latex).length >= 3, `Yeni MAT1 worked latex < 3: ${s.title}`);
+    {
+      assert.ok(s.body.length >= 360, `MAT1 bölüm body kısa (${s.body.length}): ${s.title}`);
+      assert.ok(Array.isArray(s.formulaLatex) && s.formulaLatex.length >= 2, `MAT1 formulaLatex < 2: ${s.title}`);
+      assert.ok(s.guide.steps.length >= 3, `MAT1 guide.steps < 3: ${s.title}`);
+      assert.ok(s.guide.steps.filter(st => st.latex).length >= 2, `MAT1 guide latex < 2: ${s.title}`);
+      assert.ok(Boolean(s.guide.check.latex), `MAT1 guide check latex eksik: ${s.title}`);
+      assert.ok(s.deepDive.why.length >= 3, `MAT1 deepDive.why < 3: ${s.title}`);
+      assert.ok(s.deepDive.reading.length >= 4, `MAT1 deepDive.reading < 4: ${s.title}`);
+      assert.ok(s.deepDive.worked.steps.length >= 4, `MAT1 worked.steps < 4: ${s.title}`);
+      assert.ok(s.deepDive.worked.steps.filter(wst => wst.latex).length >= 3, `MAT1 worked latex < 3: ${s.title}`);
       newSectionCount++;
-    } else {
-      assert.ok(s.deepDive.reading.length >= 3, `MAT1 deepDive.reading < 3: ${s.title}`);
-      assert.ok(s.deepDive.worked.steps.length >= 3, `MAT1 worked.steps < 3: ${s.title}`);
-      assert.ok(s.deepDive.worked.steps.filter(wst => wst.latex).length >= 2, `MAT1 worked latex < 2: ${s.title}`);
     }
     sections++;
   }
@@ -162,8 +148,8 @@ for (const m of content.modules) {
   assert.equal(covered.size, m.sections.length, `Zihin haritası eksik bölüm: ${m.id}`);
 }
 
-assert.equal(sections, 63);
-assert.equal(newSectionCount, 9);
+assert.equal(sections, 69);
+assert.equal(newSectionCount, 69);
 assert.equal(examples, 62);
 assert.ok(exampleFormulaCount >= 33, `Beklenen en az 33 formüllü MAT1 örneği, bulunan ${exampleFormulaCount}`);
 assert.equal(questions, 114);
@@ -217,7 +203,7 @@ for (const c of [...context.window.MAT1_CRITICAL_FIRST, ...context.window.MAT1_C
   }
 }
 for (const req of ['numbers:4','sequences:4','sequences:5','functions:4','limits:9','derivative-basics:4','derivative-basics:5','transcendentals:6','transcendentals:7']) {
-  assert.ok(critCovered.has(req), `Yeni MAT1 bölümü kritik özette eksik: ${req}`);
+  assert.ok(critCovered.has(req), `MAT1 bölümü kritik özette eksik: ${req}`);
 }
 for (const note of Object.values(context.window.MAT1_CRITICAL_STUDENT_NOTES)) {
   if (note.formula) renderLatex(note.formula, true);
@@ -280,4 +266,4 @@ assert.match(elements.main.innerHTML, /href="#exam-prep"/);
 go('#scope');
 assert.match(elements.main.innerHTML, /Konuyu çalış/);
 
-console.log(`MAT1 deep: 10 modules, ${sections} sections (${newSectionCount} deep new), ${examples} examples (${exampleFormulaCount} with KaTeX), ${questions} questions, ${formulas} KaTeX checks, full DOM: OK`);
+console.log(`MAT1 deep: 10 modules, ${sections} sections (${newSectionCount} deep), ${examples} examples (${exampleFormulaCount} with KaTeX), ${questions} questions, ${formulas} KaTeX checks, full DOM: OK`);
