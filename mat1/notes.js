@@ -63,6 +63,15 @@
               R`\sin^2\frac{x}{2}=\frac{1-\cos x}{2},\qquad \cos^2\frac{x}{2}=\frac{1+\cos x}{2}`
             ],
             tip: 'Yatay ölçekleme ters yönde çalışır: f(2x) grafiği yatayda 2 kat genişletmez, 1/2 oranında daraltır.'
+          },
+          {
+            title: 'Logaritma (ln) cebiri ve ters trig dik üçgen özdeşlikleri',
+            body: 'Türev veya limit almadan önce ln içindeki çarpım, bölüm ve kökleri mutlaka toplam–farka parçala. sin(2 arctan x) veya tan(arcsin x) ifadelerinde ise açıya θ deyip dik üçgen çizerek cebirsel kesre geç.',
+            formulaLatex: [
+              R`\ln(AB)=\ln A+\ln B,\quad \ln\!\left(\frac{A}{B}\right)=\ln A-\ln B,\quad \ln(u^k)=k\ln u,\quad \ln(x^2)=2\ln|x|\ (x\ne0)`,
+              R`\tan(\arcsin x)=\frac{x}{\sqrt{1-x^2}}\ (|x|<1),\qquad \sin(2\arctan x)=\frac{2x}{1+x^2},\qquad \arccos(\cos\alpha)\in[0,\pi]`
+            ],
+            tip: 'ln(x²) ifadesini x < 0 olabilecek bir soruda 2 ln x diye açma; mutlak değerle 2 ln|x| yaz.'
           }
         ]
       },
@@ -100,6 +109,15 @@
             tip: '1^∞ bir belirsizliktir; doğrudan 1 yazma, logaritma alarak incele.'
           },
           {
+            title: 'Sorularda çıkan ln, e^(1/x) ve üstel büyüme limitleri',
+            body: 'e^(1/x) sıfır noktasında sağdan +∞, soldan 0 üretir. x → +∞ ucunda üstel fonksiyon her polinomu, her pozitif kuvvetli polinom da ln x’i bastırır; u → 0’da (eᵘ − 1)/u = 1 ve ln(1 + u)/u = 1 temel kalıplardır.',
+            formulaLatex: [
+              R`\lim_{u\to 0}\frac{e^u-1}{u}=1,\qquad \lim_{u\to 0}\frac{\ln(1+u)}{u}=1,\qquad \lim_{x\to 0^+}e^{1/x}=+\infty,\quad \lim_{x\to 0^-}e^{1/x}=0`,
+              R`p,k>0,\ a>1:\quad \lim_{x\to+\infty}\frac{(\ln x)^k}{x^p}=0,\quad \lim_{x\to+\infty}\frac{x^p}{a^x}=0,\quad \lim_{x\to 0^+}x^p\ln x=0,\quad \lim_{x\to 0^+}x^x=1`
+            ],
+            tip: '0 · ∞ biçimindeki x ln x limitinde her zaman ln x’i payda üstünde bırakıp polinom çarpanı 1/x olarak paydaya indir.'
+          },
+          {
             title: 'Süreklilik ve Ara Değer Teoremi',
             body: 'a noktasında süreklilik için f(a) tanımlı, limit var ve limit = f(a) olmalıdır. Parçalı fonksiyonda türevden önce sürekliliği kontrol et.',
             formulaLatex: [
@@ -118,10 +136,28 @@
             title: 'Temel, çarpım, bölüm ve zincir',
             body: 'Bileşik ifadelerde dıştan içe katmanları çarp. Kapalı türevde y içeren her terimde zincir kuralından y′ gelir.',
             formulaLatex: [
-              R`(fg)'=f'g+fg',\qquad \left(\frac fg\right)'=\frac{f'g-fg'}{g^2}`,
-              R`(f(g(x)))'=f'(g(x))g'(x),\qquad (f^{-1})'(b)=\frac{1}{f'(a)}\ (f(a)=b)`
+              R`(fg)'=f'g+fg',\qquad \left(\frac fg\right)'=\frac{f'g-fg'}{g^2},\qquad (\sqrt{u})'=\frac{u'}{2\sqrt{u}},\qquad \left(\frac{1}{u^n}\right)'=-\frac{n\,u'}{u^{n+1}}`,
+              R`(f(g(x)))'=f'(g(x))g'(x),\qquad (f^{-1})'(b)=\frac{1}{f'(a)}\ (f(a)=b),\qquad (f^{-1})''(b)=-\frac{f''(a)}{[f'(a)]^3}`
             ],
             tip: 'f⁻¹ türevinde b’yi değil f(a) = b sağlayan a noktasını f′ içinde kullan.'
+          },
+          {
+            title: '6 trigonometrik türev, katman sırası ve kapalı–parametrik türev',
+            body: '“co-” ile başlayan üç trigonometrik fonksiyonun (cos, cot, csc) türevleri daima eksi işaretlidir. sinⁿ(u) ile sin(uⁿ) katman sırasını ayır; kapalı F(x,y) = 0 denkleminde dy/dx = −F_x / F_y kısayolunu kullan.',
+            formulaLatex: [
+              R`\begin{gathered}(\sin u)'=\cos u\cdot u',\quad (\cos u)'=-\sin u\cdot u',\quad (\tan u)'=\sec^2u\cdot u'\\ (\cot u)'=-\csc^2u\cdot u',\quad (\sec u)'=\sec u\tan u\cdot u',\quad (\csc u)'=-\csc u\cot u\cdot u'\end{gathered}`,
+              R`\bigl[\sin^n(u)\bigr]'=n\sin^{n-1}(u)\cos(u)\,u',\qquad F(x,y)=0\Rightarrow y'=-\frac{F_x}{F_y},\qquad \frac{d^2y}{dx^2}=\frac{\frac{d}{dt}(dy/dx)}{dx/dt}`
+            ],
+            tip: 'Parametrik ikinci türevde d²y/dt² ifadesini d²x/dt²’ye bölme; birinci türev dy/dx’i t’ye göre türevleyip tekrar dx/dt’ye böl.'
+          },
+          {
+            title: 'Sorularda çıkan ln ve üstel türev kısayolları',
+            body: 'ln içinde çarpım, bölüm veya kök gördüğünde türev almadan önce toplam–farka aç. Çok çarpanlı ifadelerde ve değişken üslü u(x)^v(x) fonksiyonlarında her iki tarafın doğal logaritmasını alıp türevle.',
+            formulaLatex: [
+              R`(e^u)'=e^u u',\quad (a^u)'=a^u(\ln a)u',\quad (\ln|u|)'=\frac{u'}{u},\quad (u^v)'=u^v\left(v'\ln u+v\frac{u'}{u}\right)`,
+              R`\frac{d}{dx}\ln\!\left(\frac{A^p\sqrt{B}}{C^r}\right)=p\frac{A'}{A}+\frac{B'}{2B}-r\frac{C'}{C},\qquad \left(\frac{\ln x}{x}\right)'=\frac{1-\ln x}{x^2},\qquad \bigl(\ln|\sec x+\tan x|\bigr)'=\sec x`
+            ],
+            tip: 'f(x) = (ln x)/x eğrisi x = e’de 1/e mutlak maksimumunu, x = e^(3/2) noktasında ise büküm noktasını alır.'
           },
           {
             title: 'f ve f′ grafik sözlüğü ve aralıkta monotonluk',
@@ -212,6 +248,30 @@
         ],
         formulaLatex: R`\lim_{x\to\infty}\left(1-\frac3x\right)^{2x}=e^{-6},\qquad \lim_{x\to\pm\infty}\frac{\sqrt{9x^2+4}}{x}=\lim_{x\to\pm\infty}\frac{|x|}{x}\sqrt{9+\frac{4}{x^2}}=\pm 3`,
         answer: 'Limit e⁻⁶; yatay asimptotlar y = 3 (x → +∞) ve y = −3 (x → −∞)'
+      },
+      {
+        title: 'ln parçalama kısayolu ve trigonometrik katman türevi birlikte',
+        question: 'f(x) = ln(x² √(1 + sin²x) / (2x − 1)³) (x > 1/2) ve g(x) = tan³(2x) fonksiyonlarının birinci türevlerini bul.',
+        steps: [
+          'f(x) içinde bölüm ve karekök türevi almamak için önce logaritmayı aç: f(x) = 2 ln x + (1/2) ln(1 + sin²x) − 3 ln(2x − 1).',
+          'Her terimi u′/u kuralıyla türevle; (sin²x)′ = 2 sin x cos x = sin(2x) olduğundan ortadaki terimin payında 2 çarpanları sadeleşir.',
+          'g(x) = [tan(2x)]³ ifadesinde en dış katman küp, orta katman tanjant, en iç katman 2x’tir.',
+          'Zincir kuralıyla g′(x) = 3 tan²(2x) · sec²(2x) · 2 = 6 tan²(2x) sec²(2x) elde edilir.'
+        ],
+        formulaLatex: R`f'(x)=\frac{2}{x}+\frac{\sin x\cos x}{1+\sin^2x}-\frac{6}{2x-1},\qquad g'(x)=6\tan^2(2x)\sec^2(2x)`,
+        answer: 'f′(x) = 2/x + (sin 2x)/(2(1 + sin²x)) − 6/(2x − 1) ve g′(x) = 6 tan²(2x) sec²(2x)'
+      },
+      {
+        title: 'ln–trigo L’Hôpital limiti ve (ln x)/x eğri analizi birlikte',
+        question: 'x → 0 iken [ln(1 + x) − sin x] / x² limitini ve y = (ln x)/x (x > 0) eğrisinin mutlak maksimum ile büküm noktasını bul.',
+        steps: [
+          'Limitte x = 0 için pay ln 1 − 0 = 0, payda 0 olduğundan 1. L’Hôpital uygulanır: [1/(1 + x) − cos x] / (2x) yine 0/0 verir.',
+          '2. L’Hôpital uygulanır: [−1/(1 + x)² + sin x] / 2 ifadesinde x → 0 için (−1 + 0)/2 = −1/2 bulunur.',
+          'y = (ln x)/x için y′ = (1 − ln x)/x² = 0 ⇒ x = e; y′ işareti + → − olduğundan (e, 1/e) mutlak maksimumdur.',
+          'İkinci türev y″ = (2 ln x − 3)/x³ = 0 ⇒ ln x = 3/2 ⇒ x = e^(3/2) noktasında konkavlık yön değiştirdiğinden büküm oluşur.'
+        ],
+        formulaLatex: R`\lim_{x\to 0}\frac{\ln(1+x)-\sin x}{x^2}\stackrel{\text{2}\times\text{L’H}}{=}-\frac12,\qquad y=\frac{\ln x}{x}:\ \text{max }\left(e,\frac1e\right),\ \text{büküm }\left(e^{3/2},\frac{3}{2e^{3/2}}\right)`,
+        answer: 'Limit = −1/2; mutlak maksimum (e, 1/e), büküm noktası (e^(3/2), 3/(2e^(3/2)))'
       }
     ]
   };

@@ -142,10 +142,22 @@ function criticalStudentNote(note){
 }
 function criticalModule(module){
   const {id,title}=module;
-  const {takeaway,points,trap}=criticalNotes.get(id);
+  const data=criticalNotes.get(id);
+  const {week,takeaway,overview,points,formulaSheet,examPatterns,trap,traps}=data;
+  const overviewList=Array.isArray(overview)?overview:(overview?[overview]:[]);
+  const trapList=Array.isArray(traps)&&traps.length?traps:(trap?[trap]:[]);
   return `<section class="critical-module" aria-labelledby="critical-${esc(id)}">
+    <div class="critical-module-head">
+      ${week?`<span class="critical-week-pill">${esc(week)}</span>`:'<span></span>'}
+      <div class="critical-head-links">
+        <a href="#module/${encodeURIComponent(id)}">Konu anlatımı →</a>
+        <a href="#questions/${encodeURIComponent(id)}">Soru bankası →</a>
+      </div>
+    </div>
     <h2 id="critical-${esc(id)}">${esc(title)}</h2>
     <p class="critical-takeaway">${math(takeaway)}</p>
+    ${overviewList.length?`<div class="critical-overview"><span class="critical-overview-label">Konu Özeti ve Yol Haritası</span>${overviewList.map(par=>`<p>${math(par)}</p>`).join('')}</div>`:''}
+    <h3 class="critical-subhead">Alt Konu Özetleri (${points.length} başlık)</h3>
     <ul class="critical-points">
       ${points.map(point=>`<li>
         <h3><a href="#module/${encodeURIComponent(id)}/${point.section}">${esc(point.title)}</a></h3>
@@ -153,20 +165,30 @@ function criticalModule(module){
         ${point.formula?`<div class="critical-formula">${latex(point.formula)}</div>`:''}
       </li>`).join('')}
     </ul>
-    <div class="critical-trap"><strong>Sık yapılan hata</strong><p>${math(trap)}</p></div>
+    ${Array.isArray(formulaSheet)&&formulaSheet.length?`<h3 class="critical-subhead">Türev, ln ve Trigonometri Kritik Not Paketi</h3><div class="critical-sheets">${formulaSheet.map(sheet=>`<article class="critical-sheet-card">${sheet.badge?`<span class="critical-sheet-badge">${esc(sheet.badge)}</span>`:''}<h4>${esc(sheet.title)}</h4><p>${math(sheet.body)}</p>${(sheet.formulas||[]).map(f=>`<div class="critical-formula">${latex(f)}</div>`).join('')}</article>`).join('')}</div>`:''}
+    ${Array.isArray(examPatterns)&&examPatterns.length?`<h3 class="critical-subhead">Sorularda Çıkan Kalıplar ve Çözüm Hamleleri</h3><div class="critical-patterns">${examPatterns.map(pat=>`<article class="critical-pattern-card"><h4>${esc(pat.title)}</h4>${pat.when?`<p class="critical-pattern-when">${math(pat.when)}</p>`:''}<ol class="critical-pattern-steps">${(pat.steps||[]).map(st=>`<li>${math(st)}</li>`).join('')}</ol>${pat.formula?`<div class="critical-formula">${latex(pat.formula)}</div>`:''}</article>`).join('')}</div>`:''}
+    <div class="critical-trap"><strong>Kritik Tuzaklar ve İşaret Kontrolü</strong>${trapList.length>1?`<ul class="critical-trap-list">${trapList.map(t=>`<li>${math(t)}</li>`).join('')}</ul>`:`<p>${math(trapList[0]||'')}</p>`}</div>
     ${criticalStudentNote(criticalStudentNotes[id])}
   </section>`;
 }
 function criticalSummary(id){
   const available=modules.filter(module=>criticalNotes.has(module.id));
   if(!available.length)return heading('Kritik Özet','Özetler yüklenemedi.');
-  const selected=available.find(module=>module.id===id);
-  return `${heading('Kritik Özet','Temel kurallar, sık yapılan hatalar ve öğrenci notlarından uyarlanan çözümlü örnekler.')}
+  const focusOnly=id==='odak';
+  const selected=focusOnly?null:available.find(module=>module.id===id);
+  const shown=focusOnly?available.filter(m=>!['numbers','sequences'].includes(m.id)):(selected?[selected]:available);
+  return `${heading('Kritik Konu Özeti ve Sınav Notları','4–15. haftalar odaklı tam konu özetleri, türev kuralları, sorularda çıkan ln/trigonometri kalıpları ve kritik tuzaklar.')}
+    <section class="critical-intro-banner">
+      <span class="eyebrow">KAPSAMLI KONU ÖZETİ · 4–15. HAFTA ODAKLI</span>
+      <h2>Sadece ipucu değil; tanım, teorem şartı, türev–ln–trigo tabloları ve soru kalıpları bir arada.</h2>
+      <p>3. hafta sonrası konular (Fonksiyonlar, Limit, Süreklilik, Türev Temeli, Türev Kuralları, Transandantlar, L’Hôpital &amp; ODT, Eğri Çizimi) bütün alt başlıklarıyla baştan sona konu özeti olarak yapılandırıldı. Yalnızca 3. hafta sonrasını görmek için aşağıdaki <strong>4–15. Haftalar (Odak)</strong> filtresini seçebilirsin.</p>
+    </section>
     <nav class="plan-links critical-topics" aria-label="Kritik özet konuları">
-      <a href="#critical-summary"${selected?'':' aria-current="page"'}>Tümü</a>
+      <a href="#critical-summary"${!selected&&!focusOnly?' aria-current="page"':''}>Tümü</a>
+      <a href="#critical-summary/odak"${focusOnly?' aria-current="page"':''}>4–15. Haftalar (Odak)</a>
       ${available.map(module=>`<a href="#critical-summary/${encodeURIComponent(module.id)}"${module===selected?' aria-current="page"':''}>${esc(module.shortTitle||module.title)}</a>`).join('')}
     </nav>
-    ${(selected?[selected]:available).map(criticalModule).join('')}`;
+    ${shown.map(criticalModule).join('')}`;
 }
 function plan(){const total=phases.reduce((n,p)=>n+(p.sessions||[]).length,0);return `${heading('Çalışma planın',`${phases.length} aşama, ${total} oturum. Tarihleri kendi sınav takvimine göre yerleştir.`)}<div class="plan-intro"><div><h2>Düzenli ilerle.</h2><p>Haftada 5 gün, normal oturumda 60–90 dakika önerilir. Denemeler hazırlık alıştırmasıdır. Hatalarını 1, 3 ve 7 gün sonra yeniden çöz.</p></div></div>${scopeNote()}<p>${esc(study.plan?.scopeNote||'')}</p><nav class="plan-links" aria-label="Plan aşamaları">${phases.map((p,i)=>`<a href="#plan/${i}">${esc(p.title)} ↓</a>`).join('')}</nav>${phases.map((p,pi)=>`<section id="plan-${pi}" tabindex="-1"><div class="section-heading"><h2>${esc(p.title)}</h2><p data-plan-count="${pi}">${(p.sessions||[]).filter((s,i)=>state.planChecks.includes(`${pi}-${i}`)).length} / ${(p.sessions||[]).length} tamamlandı</p></div><div class="plan-grid">${(p.sessions||[]).map((s,i)=>`<section class="plan-day"><label><input type="checkbox" data-plan="${pi}-${i}" ${state.planChecks.includes(`${pi}-${i}`)?'checked':''}> <span class="day-label">${esc(s.session)}. OTURUM</span></label><h3>${esc(s.objective)}</h3><p>Uygulama: ${esc(s.practiceTarget)}</p><p>Kaynak: ${esc(s.sources)}</p><div class="plan-links">${codes(s.sources)}</div></section>`).join('')}</div></section>`).join('')}`;}
 function videoArchive(){

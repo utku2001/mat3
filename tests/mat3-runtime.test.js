@@ -65,7 +65,7 @@ function boot(seed = {}, disabled = false) {
     'learning-guide.js', 'bologna-scope.js', 'study-scope.js', 'detailed-explanations.js',
     'mind-map.js', 'obsidian-content.js', 'mat3-extensions.js', 'mat3-integrals.js',
     'mat3-question-bank.js', 'youtube-guide.js', 'hoca-cozumu.js', 'universite-sorulari.js', 'ai-sorulari.js',
-    'sinav-tahminleri.js', 'app.js'
+    'sinav-tahminleri.js', 'mat3-critical-summary.js', 'app.js'
   ];
   for (const f of files) {
     vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), context, { filename: f });
@@ -125,10 +125,14 @@ a.click({ dataset: { retry: qk } });
 assert.equal(JSON.parse(a.storage['mat3-progress-v1']).answers[qk], undefined);
 
 // Tüm diğer rotalar
-for (const route of ['#scope', '#hoca-cozumu', '#hoca-cozumu/universiteler', '#hoca-cozumu/ai', '#plan', '#youtube', '#notes', '#sources']) {
+for (const route of ['#scope', '#critical-summary', '#critical-summary/partials', '#critical-summary/line-integrals', '#hoca-cozumu', '#hoca-cozumu/universiteler', '#hoca-cozumu/ai', '#plan', '#youtube', '#notes', '#sources']) {
   a.go(route);
   assert.ok(a.elements.main.innerHTML.length > 200, `Boş sayfa: ${route}`);
 }
+a.go('#critical-summary');
+assert.match(a.elements.main.innerHTML, /Kısmi Türev, ln, Trigonometri ve İntegral Kritik Not Paketi/);
+assert.match(a.elements.main.innerHTML, /Sorularda Çıkan Kalıplar/);
+assert.ok(!a.elements.main.innerHTML.includes('>undefined<'));
 a.go('#scope');
 assert.match(a.elements.main.innerHTML, /Green teoremi/);
 assert.match(a.elements.main.innerHTML, /#module\/double-integrals/);

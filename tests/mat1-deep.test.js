@@ -205,14 +205,35 @@ for (const topic of context.window.MAT1_EXAM_PREP) {
 }
 assert.equal(examPrepCount, 91, `MAT1_EXAM_PREP 91 soru bekleniyor, bulunan ${examPrepCount}`);
 const critCovered = new Set();
+const afterWeek3Mods = new Set(['functions', 'limits', 'continuity', 'derivative-basics', 'derivative-rules', 'transcendentals', 'lhopital-extrema', 'curve-analysis']);
 for (const c of [...context.window.MAT1_CRITICAL_FIRST, ...context.window.MAT1_CRITICAL_LATER]) {
   const mod = content.modules.find(m => m.id === c.id);
   assert.ok(mod, `Kritik özet modülü yok: ${c.id}`);
+  assertNoDelimitedMath(c.takeaway, `crit:${c.id}:takeaway`);
   for (const pt of c.points) {
     assert.ok(Number.isInteger(pt.section) && pt.section >= 0 && pt.section < mod.sections.length, `Geçersiz kritik özet section indeksi: ${c.id}:${pt.section}`);
     assertNoDelimitedMath(pt.body, `crit:${c.id}:${pt.title}`);
     if (pt.formula) renderLatex(pt.formula, true);
     critCovered.add(`${c.id}:${pt.section}`);
+  }
+  if (afterWeek3Mods.has(c.id)) {
+    assert.ok(c.week && Array.isArray(c.overview) && c.overview.length >= 2, `4+ hafta kritik özet overview eksik: ${c.id}`);
+    c.overview.forEach(p => assertNoDelimitedMath(p, `crit:${c.id}:overview`));
+    assert.equal(c.points.length, mod.sections.length, `4+ hafta kritik özet tüm bölümleri kapsamalı: ${c.id}`);
+    assert.ok(Array.isArray(c.formulaSheet) && c.formulaSheet.length >= 2, `formulaSheet eksik: ${c.id}`);
+    for (const sh of c.formulaSheet) {
+      assertNoDelimitedMath(sh.body, `crit-sheet:${c.id}:${sh.title}`);
+      assert.ok(Array.isArray(sh.formulas) && sh.formulas.length >= 1);
+      sh.formulas.forEach(f => renderLatex(f, true));
+    }
+    assert.ok(Array.isArray(c.examPatterns) && c.examPatterns.length >= 2, `examPatterns eksik: ${c.id}`);
+    for (const pat of c.examPatterns) {
+      assertNoDelimitedMath(pat.when, `crit-pat:${c.id}:${pat.title}:when`);
+      pat.steps.forEach(st => assertNoDelimitedMath(st, `crit-pat:${c.id}:${pat.title}:step`));
+      renderLatex(pat.formula, true);
+    }
+    assert.ok(Array.isArray(c.traps) && c.traps.length >= 3, `traps eksik: ${c.id}`);
+    c.traps.forEach(t => assertNoDelimitedMath(t, `crit-trap:${c.id}`));
   }
 }
 for (const req of [
@@ -266,10 +287,14 @@ for (const m of content.modules) {
   go('#mindmap/' + m.id);
   assert.ok(elements.main.innerHTML.includes(mindMap[m.id].label));
 }
-for (const r of ['#dashboard', '#scope', '#topics', '#critical-summary', '#questions', '#exam-prep', '#plan', '#youtube', '#notes', '#sources']) {
+for (const r of ['#dashboard', '#scope', '#topics', '#critical-summary', '#critical-summary/odak', '#critical-summary/derivative-rules', '#critical-summary/transcendentals', '#questions', '#exam-prep', '#plan', '#youtube', '#notes', '#sources']) {
   go(r);
   assert.ok(elements.main.innerHTML.length > 200, `Boş rota: ${r}`);
 }
+go('#critical-summary/odak');
+assert.match(elements.main.innerHTML, /Türev, ln ve Trigonometri Kritik Not Paketi/);
+assert.match(elements.main.innerHTML, /Sorularda Çıkan Kalıplar/);
+assert.ok(!elements.main.innerHTML.includes('Reel ve kompleks sayılar'));
 go('#notes');
 assert.match(elements.main.innerHTML, /Özel açı tablosu/);
 assert.match(elements.main.innerHTML, /Cebir, mutlak değer ve trigonometri/);

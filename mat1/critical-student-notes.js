@@ -101,6 +101,7 @@
       body: 'İki fonksiyonun da birinci ve ikinci türevi aynı noktada sıfır olabilir. Ekstremum için birinci türevin, büküm için konkavlığın o noktanın iki yanında nasıl değiştiğine bak.',
       prompt: 'x⁵ ve x⁶ grafiklerinde x=0 yerel ekstremum mu, büküm noktası mı?',
       answer: 'x⁵ için birinci türev 5x⁴ iki yanda pozitiftir ve ikinci türev 20x³ işaret değiştirir. Dolayısıyla 0 bir büküm noktasıdır. x⁶ için birinci türev 6x⁵ negatiften pozitife döner, ikinci türev 30x⁴ iki yanda pozitiftir. Dolayısıyla 0 yerel minimumdur.',
+      formula: R`(x^5)'=5x^4\ge0,\ (x^5)''=20x^3\ (\text{büküm});\qquad (x^6)'=6x^5\ (-\to+,\ \text{yerel min})`,
       source: 'Calculus I · Öğrenci tarafından dizilen not, §19–22',
       url: calculus+'#page=27',
       context: 'Kobe Marshall-Stevens’ın 2024 dersi · İngilizce'

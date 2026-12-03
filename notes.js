@@ -109,6 +109,24 @@
           R`\mathbf F=\nabla f\Rightarrow\int_C\mathbf F\cdot d\mathbf r=f(B)-f(A),\qquad \oint_C(P\,dx+Q\,dy)=\iint_R\left(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right)dA`
         ],
         tip: 'Green Teoreminde C saat yönündeyse (CW) önüne eksi koy. P = −y/2, Q = x/2 seçimiyle kapalı bölge alanı A = (1/2)∮(x dy − y dx) olarak hesaplanır.'
+      },
+      {
+        title: 'Çok değişkenli ln, üstel ve ters trigo kısmi türevleri ve teğet düzlem',
+        body: 'Defter ve vize sorularında çok çıkan logaritmik z = ln(ax² + by² + c), ters trigonometrik arctan(y/x) ve üstel e^(xy) ifadelerinde diğer değişken sabit sayı gibi tutulur. Açık z = f(x, y) yüzeyinde normal vektör n = (fₓ, fᵧ, −1) iken kapalı F(x, y, z) = c yüzeyinde normal doğrudan ∇F vektörüdür.',
+        formulaLatex: [
+          R`z=\ln(ax^2+by^2+c)\ \Longrightarrow\ z_x=\frac{2ax}{ax^2+by^2+c},\qquad z_y=\frac{2by}{ax^2+by^2+c},\qquad \mathbf n=\bigl(z_x(P_0),\,z_y(P_0),\,-1\bigr)`,
+          R`z=\arctan\!\left(\frac{y}{x}\right)\ \Longrightarrow\ \nabla z=\left(-\frac{y}{x^2+y^2},\,\frac{x}{x^2+y^2}\right),\qquad F(x,y,z)=0\ \Longrightarrow\ z_x=-\frac{F_x}{F_z},\ \ z_y=-\frac{F_y}{F_z}`
+        ],
+        tip: 'Kapalı denklemde ln(xyz) varsa türev almadan önce ln x + ln y + ln z diye aç; kesirli türev karmaşası tek satıra iner.'
+      },
+      {
+        title: 'Kutupsal, küresel ve Green sorularında ln – trigo integral kısayolları',
+        body: 'Kutupsal iki katlı integralde ln(x² + y²) = 2 ln r dönüşümü r Jakobiyeniyle çarpılıp ∫ r ln r dr kısmi integralini doğurur. Green Teoreminde ise P içinde yalnız x’li (sin(x²), e^(x²)), Q içinde yalnız y’li (ln(1 + y²)) korkutucu terimler kısmi türev farkı Qₓ − Pᵧ alınırken anında sıfırlanır.',
+        formulaLatex: [
+          R`\iint_R\ln(x^2+y^2)\,dA=\int_\alpha^\beta\!\!\int_a^b 2r\ln r\,dr\,d\theta,\qquad \int r\ln r\,dr=\frac{r^2}{2}\ln r-\frac{r^2}{4}+C`,
+          R`P=g(x)-y^3,\ Q=x^3+h(y)\ \Longrightarrow\ \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=3(x^2+y^2)\quad\bigl(g(x)\text{ ve }h(y)\text{ türevde yok olur!}\bigr)`
+        ],
+        tip: 'Sıra değişimi gerektiren iki katlı integralleri e^(x²), e^(y³), sin(y²) ve 1/ln y integrantlarından tanı; bölgeyi çizip tarama okunu 90° çevir.'
       }
     ],
     examples: [
@@ -197,6 +215,35 @@
           R`\oint_C(P\,dx+Q\,dy)=\int_0^2\!\!\int_0^{2-x}4y\,dy\,dx=\int_0^2 2(2-x)^2\,dx=\left[-\frac{2(2-x)^3}{3}\right]_0^2=\frac{16}{3}`
         ],
         answer: 'I = 16/3'
+      },
+      {
+        title: 'Logaritmik yüzeyde teğet düzlem, normal doğru ve yaklaşık değer',
+        question: 'z = f(x, y) = ln(2x² + y²) yüzeyinin (x, y) = (1, 1) noktasındaki teğet düzlemini, normal doğrusunu ve f(1.03, 0.97) doğrusal yaklaşımını bul.',
+        steps: [
+          'Başlangıç yüksekliğini bul: z₀ = f(1, 1) = ln(2 + 1) = ln 3; yüzey üzerindeki değme noktası P₀(1, 1, ln 3).',
+          'Kısmi türevleri al: fₓ = 4x / (2x² + y²) ve fᵧ = 2y / (2x² + y²); (1, 1) noktasında fₓ(1, 1) = 4/3 ve fᵧ(1, 1) = 2/3.',
+          'Teğet düzlemi z = ln 3 + (4/3)(x − 1) + (2/3)(y − 1), normal doğruyu ise n = (4/3, 2/3, −1) doğrultusuyla r(t) = (1 + 4t/3, 1 + 2t/3, ln 3 − t) biçiminde yaz.',
+          'dx = 0.03 ve dy = −0.03 için df = (4/3)(0.03) + (2/3)(−0.03) = 0.04 − 0.02 = 0.02 eklenerek f(1.03, 0.97) ≈ ln 3 + 0.02 elde edilir.'
+        ],
+        formulaLatex: [
+          R`f_x(1,1)=\frac43,\quad f_y(1,1)=\frac23\;\Longrightarrow\;z=\ln 3+\frac43(x-1)+\frac23(y-1)`,
+          R`\mathbf r_N(t)=\left(1+\frac43 t,\,1+\frac23 t,\,\ln 3-t\right),\qquad f(1{,}03,0{,}97)\approx\ln 3+0{,}02`
+        ],
+        answer: 'Teğet düzlem z = ln 3 + (4/3)(x−1) + (2/3)(y−1); f(1.03, 0.97) ≈ ln 3 + 0.02'
+      },
+      {
+        title: 'Kutupsal halka diliminde ln(x² + y²) iki katlı integrali',
+        question: 'Birinci bölgedeki 1 ≤ x² + y² ≤ e², x ≥ 0, y ≥ 0 çeyrek halkası R üzerinde ∬_R ln(x² + y²) dA integralini hesapla.',
+        steps: [
+          'Çeyrek halka kutupsal koordinatlarda 1 ≤ r ≤ e ve 0 ≤ θ ≤ π/2 sabit sınırlı kutusuna dönüşür.',
+          'İntegrant ln(r²) = 2 ln r ve alan elemanı dA = r dr dθ yerleştirilir: I = (∫[0,π/2] dθ) · (∫[1,e] 2r ln r dr).',
+          'u = ln r, dv = 2r dr kısmi integraliyle ∫ 2r ln r dr = r² ln r − r²/2 ilkel fonksiyonu bulunur.',
+          '1’den e’ye sınırlar yazıldığında (e² − e²/2) − (0 − 1/2) = (e² + 1)/2 çıkar; π/2 ile çarpılınca π(e² + 1)/4 elde edilir.'
+        ],
+        formulaLatex: [
+          R`\iint_R\ln(x^2+y^2)\,dA=\int_0^{\pi/2}d\theta\int_1^e 2r\ln r\,dr=\frac\pi2\left[r^2\ln r-\frac{r^2}{2}\right]_1^e=\frac{\pi(e^2+1)}{4}`
+        ],
+        answer: 'I = π(e² + 1)/4'
       }
     ]
   };
