@@ -1,0 +1,33 @@
+/* Örnek Sınav Soruları bölümü (MAT1 + MAT3). Mevcut renk değişkenleri ve .filter-btn/.diff-badge sınıfları kullanılır. */
+.os-notice{margin:0 0 18px;padding:12px 15px;background:#fbf1e6;border-left:2px solid #e6bb8f;border-radius:0 6px 6px 0;color:#7b5f43;font-size:12px}
+.os-filters{display:grid;gap:12px;margin:0 0 14px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.os-filter-row{display:flex;align-items:flex-start;gap:12px}
+.os-filter-label{flex:0 0 52px;padding-top:7px;font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#8c9388}
+.os-filter-row .filters{min-width:0}
+.os-chip span{margin-left:3px;opacity:.6}
+.os-count{font-size:11px;color:var(--muted);margin:0 0 18px}
+.os-module{margin-bottom:30px}
+.os-question{min-width:0;margin:0 0 16px;padding:clamp(16px,4vw,26px);background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+.os-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:10px;font-size:10px}
+.os-exam{padding:2px 9px;border-radius:20px;background:#e9ede0;color:#5f7355;font-weight:700;letter-spacing:.4px}
+.os-origin{color:#8c9388}
+.os-question h3{margin:0 0 4px;font-size:16px;line-height:1.5}
+.os-topic{margin:0 0 12px;font-size:11px;color:#8c9388}
+.os-prompt p,.os-steps p{margin:8px 0;font-size:14px;line-height:1.85;color:var(--ink)}
+.os-prompt ul,.os-steps ul{margin:8px 0;padding-left:22px;font-size:14px;line-height:1.85}
+.os-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.os-display .katex-display{margin:.6em 0}
+.os-table{overflow-x:auto;margin:10px 0}
+.os-table table{border-collapse:collapse;font-size:13px}
+.os-table th,.os-table td{border:1px solid var(--line);padding:6px 11px;text-align:center}
+.os-table th{background:#f0f2e8}
+.os-note{margin:10px 0 0;padding:10px 13px;background:#fbf1e6;border-left:2px solid #e6bb8f;border-radius:0 5px 5px 0;font-size:12px;color:#7b5f43}
+.os-source{margin:14px 0 0;font-size:12px;color:#516054}
+.os-source a{color:#355e3d;text-decoration:underline;text-underline-offset:3px}
+.os-solution{margin-top:14px;border-top:1px solid var(--line)}
+.os-solution summary{padding:12px 0 0;cursor:pointer;font-weight:700;font-size:13px;color:#355e3d}
+.os-steps{margin:10px 0 0;padding-left:22px}
+.os-steps li{margin-bottom:8px;padding-left:4px;min-width:0}
+.os-answer{margin-top:14px;padding:10px 14px;border-left:3px solid #77946b;border-radius:4px;background:#edf2e7;font-size:14px}
+.os-answer p{margin:4px 0 0}
+@media(max-width:650px){.os-filters{padding:14px}.os-filter-row{flex-direction:column;gap:6px}.os-filter-label{flex:none;padding-top:0}.os-question h3{font-size:15px}.os-prompt p,.os-steps p{font-size:13px}}
