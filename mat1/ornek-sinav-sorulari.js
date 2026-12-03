@@ -2402,6 +2402,266 @@ window.MAT1_ORNEK_SINAV = {
    "answer": "Rolle iki kez (önce $h$, sonra $h'$) uygulanır; $t\\in(a,b)$ vardır ve $f''(t)=0$."
   },
   {
+   "id": "MAT1-V2-S39",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 39,
+   "title": "Polinom Oranında İki Adımlı L'Hôpital Belirsizliği",
+   "topic": "L'Hôpital belirsizlikleri (0/0)",
+   "difficulty": "Kolay",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme, Soru 1(b)",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf#page=1"
+   },
+   "prompt": "Mevcutsa, L'Hôpital kuralı kullanarak $\\lim_{x\\to 1} \\frac{7x^3 - 17x^2 + 13x - 3}{3x^3 - 7x^2 + 5x - 1}$ limitini bulunuz.",
+   "steps": [
+    "$x = 1$ yerine konulduğunda pay $7(1)^3 - 17(1)^2 + 13(1) - 3 = 0$ ve payda $3(1)^3 - 7(1)^2 + 5(1) - 1 = 0$ olduğundan $\\frac{0}{0}$ belirsizliği vardır; pay ve payda polinom olduğu için her yerde türevlenebilirdir.",
+    "İlk kez L'Hôpital kuralı uygulanırsa:\n$$\\lim_{x\\to 1} \\frac{21x^2 - 34x + 13}{9x^2 - 14x + 5}$$\nelde edilir. $x = 1$ için pay $21 - 34 + 13 = 0$ ve payda $9 - 14 + 5 = 0$ olduğundan yeniden $\\frac{0}{0}$ belirsizliği oluşur.",
+    "İkinci kez L'Hôpital kuralı uygulanırsa:\n$$\\lim_{x\\to 1} \\frac{42x - 34}{18x - 14} = \\frac{42(1) - 34}{18(1) - 14} = \\frac{8}{4} = 2$$\nbulunur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$2$"
+  },
+  {
+   "id": "MAT1-V2-S40",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 40,
+   "title": "Trigonometrik Paylı $0/0$ Belirsizliği",
+   "topic": "L'Hôpital belirsizlikleri (0/0)",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Georgia · MATH 2250, 2019 Bahar Final, Soru 1(c)",
+    "url": "https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=2"
+   },
+   "prompt": "Aşağıdaki limiti hesaplayınız; her adımda düşüncenizi kısaca açıklayınız. L'Hôpital kuralı uygularsanız nerede ve neden uygulayabildiğinizi belirtiniz:\n$$\\lim_{x\\to \\pi/2} \\frac{\\cos(x)}{x - \\frac{\\pi}{2}}$$",
+   "steps": [
+    "$x \\to \\pi/2$ iken $\\cos(\\pi/2) = 0$ ve $\\frac{\\pi}{2} - \\frac{\\pi}{2} = 0$ olduğundan $\\frac{0}{0}$ belirsizliği vardır.",
+    "Pay ve payda $x = \\pi/2$ civarında türevlenebilir ve paydanın türevi $1 \\ne 0$ olduğundan L'Hôpital kuralı uygulanabilir:\n$$\\lim_{x\\to \\pi/2} \\frac{\\cos(x)}{x - \\frac{\\pi}{2}} = \\lim_{x\\to \\pi/2} \\frac{-\\sin(x)}{1} = -\\sin\\!\\left(\\frac{\\pi}{2}\\right) = -1.$$",
+    "Limit değeri $-1$ olarak bulunur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$-1$"
+  },
+  {
+   "id": "MAT1-V2-S41",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 41,
+   "title": "Tanjant Paydalı $0/0$ Belirsizliği",
+   "topic": "L'Hôpital belirsizlikleri (0/0)",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 2(b)",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=1"
+   },
+   "prompt": "Aşağıdaki limiti hesaplayınız (uygun olan yerlerde $\\infty$, $-\\infty$ veya \"mevcut değil\" ifadelerini kullanınız):\n$$\\lim_{\\theta\\to 0} \\frac{\\theta^2 - \\theta}{\\tan(4\\theta)}$$",
+   "steps": [
+    "$\\theta \\to 0$ iken $\\theta^2 - \\theta \\to 0$ ve $\\tan(0) = 0$ olduğundan $\\frac{0}{0}$ belirsizliği vardır; pay ve payda $\\theta = 0$ civarında türevlenebilirdir.",
+    "L'Hôpital kuralı uygulandığında payın türevi $2\\theta - 1$, paydanın türevi $4\\sec^2(4\\theta)$ olur:\n$$\\lim_{\\theta\\to 0} \\frac{\\theta^2 - \\theta}{\\tan(4\\theta)} = \\lim_{\\theta\\to 0} \\frac{2\\theta - 1}{4\\sec^2(4\\theta)}.$$",
+    "$\\theta = 0$ yerine konulduğunda $\\frac{2(0) - 1}{4\\sec^2(0)} = \\frac{-1}{4\\cdot 1^2} = -\\frac{1}{4}$ bulunur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$-\\frac{1}{4}$"
+  },
+  {
+   "id": "MAT1-V2-S42",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 42,
+   "title": "Sonsuzda $\\infty/\\infty$ Belirsizliği",
+   "topic": "L'Hôpital belirsizlikleri ($\\infty/\\infty$)",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Georgia · MATH 2250, 2019 Bahar Final, Soru 1(d)",
+    "url": "https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=2"
+   },
+   "prompt": "Aşağıdaki limiti hesaplayınız; düşüncenizi kısaca açıklayınız. L'Hôpital kuralı uygularsanız nerede ve neden uygulayabildiğinizi belirtiniz. Sonuç $\\infty$, $-\\infty$ veya \"mevcut değil\" ise cevabınızı kısaca açıklayınız:\n$$\\lim_{x\\to \\infty} \\frac{3x^2(x - 1)}{x^2 - 2}$$",
+   "steps": [
+    "$x \\to \\infty$ iken $3x^2(x-1) = 3x^3 - 3x^2 \\to \\infty$ ve $x^2 - 2 \\to \\infty$ olduğundan $\\frac{\\infty}{\\infty}$ belirsizliği vardır. Pay ve payda polinomdur.",
+    "İlk kez L'Hôpital kuralı uygulanırsa:\n$$\\lim_{x\\to \\infty} \\frac{9x^2 - 6x}{2x}$$\nelde edilir; $9x^2 - 6x = x(9x - 6) \\to \\infty$ ve $2x \\to \\infty$ olduğundan yeniden $\\frac{\\infty}{\\infty}$ belirsizliği vardır.",
+    "İkinci kez L'Hôpital kuralı uygulanırsa:\n$$\\lim_{x\\to \\infty} \\frac{18x - 6}{2} = \\lim_{x\\to \\infty} (9x - 3) = \\infty$$\nbulunur (pay ve payda $x^2$'ye bölünerek de $\\lim_{x\\to\\infty}\\frac{3(x-1)}{1-2/x^2}=\\infty$ görülür). Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\infty$"
+  },
+  {
+   "id": "MAT1-V2-S43",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 43,
+   "title": "Köklü İfadelerde $\\infty - \\infty$ Belirsizliği",
+   "topic": "L'Hôpital belirsizlikleri ($\\infty - \\infty$)",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 2(c)",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=1"
+   },
+   "prompt": "Aşağıdaki limiti hesaplayınız (uygun olan yerlerde $\\infty$, $-\\infty$ veya \"mevcut değil\" ifadelerini kullanınız):\n$$\\lim_{x\\to \\infty} \\left(\\sqrt{x^2 + 5x} - \\sqrt{x^2 + 2x}\\right)$$",
+   "steps": [
+    "$x \\to \\infty$ iken her iki karekök de $\\infty$'a gittiğinden $\\infty - \\infty$ belirsizliği oluşur. $t = \\frac{1}{x}$ dönüşümü yapılırsa $x \\to \\infty$ iken $t \\to 0^+$ olur:\n$$\\sqrt{\\frac{1}{t^2} + \\frac{5}{t}} - \\sqrt{\\frac{1}{t^2} + \\frac{2}{t}} = \\frac{\\sqrt{1 + 5t} - \\sqrt{1 + 2t}}{t}.$$",
+    "$t \\to 0^+$ iken pay $1 - 1 = 0$ ve payda $0$ olduğundan $\\frac{0}{0}$ belirsizliği elde edilir. L'Hôpital kuralı uygulanırsa:\n$$\\lim_{t\\to 0^+} \\frac{\\frac{5}{2\\sqrt{1+5t}} - \\frac{2}{2\\sqrt{1+2t}}}{1} = \\frac{5}{2} - \\frac{2}{2} = \\frac{3}{2}.$$",
+    "Aynı sonuç eşlenikle çarpma yoluyla $\\lim_{x\\to\\infty}\\frac{3x}{\\sqrt{x^2+5x}+\\sqrt{x^2+2x}} = \\frac{3}{1+1} = \\frac{3}{2}$ şeklinde de doğrulanır. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\frac{3}{2}$"
+  },
+  {
+   "id": "MAT1-V2-S44",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 44,
+   "title": "Çarpım Fonksiyonunda Yatay Teğet (Kritik Noktalar)",
+   "topic": "Kritik nokta",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 9",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2"
+   },
+   "prompt": "$y = (x - 5)^4(2x - 1)^5$ eğrisine çizilen teğet doğrusunun hangi $x$ değerleri için yatay olduğunu bulunuz.",
+   "steps": [
+    "Teğet doğrusunun yatay olması için eğimin sıfır, yani $\\frac{dy}{dx} = 0$ olması gerekir. Çarpım ve zincir kuralı ile türev alınır:\n$$\\frac{dy}{dx} = 4(x-5)^3(2x-1)^5 + (x-5)^4 \\cdot 5(2x-1)^4 \\cdot 2 = 4(x-5)^3(2x-1)^5 + 10(x-5)^4(2x-1)^4.$$",
+    "Ortak çarpan olan $2(x-5)^3(2x-1)^4$ parantezine alınır:\n$$\\frac{dy}{dx} = 2(x-5)^3(2x-1)^4 \\big[2(2x-1) + 5(x-5)\\big] = 2(x-5)^3(2x-1)^4 (9x - 27) = 18(x-5)^3(2x-1)^4(x-3).$$",
+    "$\\frac{dy}{dx} = 0$ denkleminin kökleri $x = 5$, $x = \\frac{1}{2}$ ve $x = 3$ olarak bulunur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$x = 5,\\; x = \\frac{1}{2},\\; x = 3$"
+  },
+  {
+   "id": "MAT1-V2-S45",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 45,
+   "title": "Kapalı Aralıkta Rasyonel Fonksiyonun Mutlak Ekstremumu",
+   "topic": "Kapalı aralıkta mutlak ekstremum",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Georgia · MATH 2250, 2019 Bahar Final, Soru 8",
+    "url": "https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=9"
+   },
+   "prompt": "$[-10, 1]$ aralığı üzerinde aşağıdaki fonksiyonun mutlak maksimum ve mutlak minimum değerlerini türev kullanarak bulunuz:\n$$f(x) = \\frac{x}{x^2 + 9}$$",
+   "steps": [
+    "Payda $x^2 + 9 \\ge 9 > 0$ olduğundan $f$ tüm gerçel sayılarda, dolayısıyla $[-10, 1]$ kapalı aralığında sürekli ve türevlenebilirdir. Bölüm kuralıyla türev:\n$$f'(x) = \\frac{(x^2 + 9)(1) - x(2x)}{(x^2 + 9)^2} = \\frac{9 - x^2}{(x^2 + 9)^2}.$$",
+    "Kritik noktalar için $f'(x) = 0 \\implies 9 - x^2 = 0 \\implies x = \\pm 3$ bulunur. Bunlardan yalnızca $x = -3$, $[-10, 1]$ aralığının içindedir ($x = 3$ aralık dışındadır).",
+    "Uç noktalar ve aralıktaki kritik noktada fonksiyon değerleri hesaplanır:\n$$f(-10) = \\frac{-10}{100 + 9} = -\\frac{10}{109}, \\qquad f(-3) = \\frac{-3}{9 + 9} = -\\frac{1}{6}, \\qquad f(1) = \\frac{1}{1 + 9} = \\frac{1}{10}.$$",
+    "$-\\frac{1}{6} < -\\frac{10}{109} < \\frac{1}{10}$ olduğundan mutlak minimum değer $-\\frac{1}{6}$ ($x = -3$'te) ve mutlak maksimum değer $\\frac{1}{10}$ ($x = 1$'de) olur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "Mutlak maksimum $\\frac{1}{10}$ ($x = 1$), mutlak minimum $-\\frac{1}{6}$ ($x = -3$)"
+  },
+  {
+   "id": "MAT1-V2-S46",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 46,
+   "title": "Köşeli Kritik Noktalı Fonksiyonun Mutlak Ekstremumu",
+   "topic": "Kapalı aralıkta mutlak ekstremum",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 13",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2"
+   },
+   "prompt": "$f(x) = (2x - 1)\\sqrt[3]{x}$ fonksiyonunun $[-1, 1]$ aralığındaki mutlak ekstremumlarını bulunuz.",
+   "steps": [
+    "$f(x) = 2x^{4/3} - x^{1/3}$ fonksiyonu $[-1, 1]$ kapalı aralığında süreklidir. Türevi:\n$$f'(x) = \\frac{8}{3}x^{1/3} - \\frac{1}{3}x^{-2/3} = \\frac{8x - 1}{3x^{2/3}}.$$",
+    "Kritik noktalar: $f'(x) = 0 \\implies x = \\frac{1}{8}$ ve $f'(x)$'in tanımsız olduğu $x = 0$ noktalarının ikisi de $(-1, 1)$ aralığındadır.",
+    "Uç noktalarda ve kritik noktalarda $f$ değerleri hesaplanır:\n$$f(-1) = (2(-1) - 1)\\sqrt[3]{-1} = (-3)(-1) = 3, \\qquad f(0) = 0,$$\n$$f\\!\\left(\\frac{1}{8}\\right) = \\left(2\\cdot\\frac{1}{8} - 1\\right)\\sqrt[3]{\\frac{1}{8}} = \\left(-\\frac{3}{4}\\right)\\left(\\frac{1}{2}\\right) = -\\frac{3}{8}, \\qquad f(1) = (2 - 1)\\sqrt[3]{1} = 1.$$",
+    "Değerler karşılaştırıldığında en büyük değer $(-1, 3)$ noktasında $3$, en küçük değer $(\\frac{1}{8}, -\\frac{3}{8})$ noktasında $-\\frac{3}{8}$ bulunur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "Mutlak maksimum $(-1, 3)$, mutlak minimum $\\left(\\frac{1}{8}, -\\frac{3}{8}\\right)$"
+  },
+  {
+   "id": "MAT1-V2-S47",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 47,
+   "title": "Ortalama Değer Teoremi ve Hipotez İhlali",
+   "topic": "Ortalama Değer Teoremi",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 5",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=1"
+   },
+   "prompt": "$f(x) = \\frac{4}{x - 1}$ olsun.\n(a) $[2, 5]$ aralığında bu $f$ fonksiyonu için Ortalama Değer Teoremi'nin sonucunu sağlayan tüm $c$ sayılarını bulunuz.\n(b) $[0, 2]$ aralığında bu $f$ fonksiyonu için Ortalama Değer Teoremi'nin sonucunu sağlayan hiçbir $c$ değeri olmadığını gösteriniz. Bu durum Ortalama Değer Teoremi ile neden çelişmez?",
+   "steps": [
+    "$f'(x) = -\\frac{4}{(x-1)^2}$ olur.",
+    "**(a)** $f$, $[2, 5]$ üzerinde sürekli ve $(2, 5)$ üzerinde türevlenebilir olduğundan Ortalama Değer Teoremi uygulanır. Ortalama değişim hızı:\n$$\\frac{f(5) - f(2)}{5 - 2} = \\frac{\\frac{4}{4} - \\frac{4}{1}}{3} = \\frac{1 - 4}{3} = -1.$$\n$f'(c) = -1$ eşitliğinden $-\\frac{4}{(c-1)^2} = -1 \\implies (c-1)^2 = 4 \\implies c - 1 = \\pm 2$, yani $c = 3$ veya $c = -1$ bulunur. $(2, 5)$ açık aralığında yer alan tek değer $c = 3$'tür.",
+    "**(b)** $[0, 2]$ aralığında ortalama değişim hızı $\\frac{f(2) - f(0)}{2 - 0} = \\frac{4 - (-4)}{2} = 4$'tür. $f'(c) = 4$ için $-\\frac{4}{(c-1)^2} = 4 \\implies (c-1)^2 = -1$ gerekir; ancak her $c \\in (0, 2)\\setminus\\{1\\}$ için $-\\frac{4}{(c-1)^2} < 0 \\ne 4$ olduğundan sağlayan bir $c$ değeri yoktur.",
+    "Bu durum Ortalama Değer Teoremi ile çelişmez; çünkü $f$ fonksiyonu $x = 1 \\in [0, 2]$ noktasında süreksizdir (teoremin $[0, 2]$ üzerinde süreklilik hipotezi sağlanmaz). Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $c = 3$; (b) Tüm $c \\in (0,2)$ için $f'(c) < 0 \\ne 4$ olduğundan $c$ yoktur; $f$, $x=1$'de süreksiz olduğu için teoremle çelişmez."
+  },
+  {
+   "id": "MAT1-V2-S48",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 48,
+   "title": "L'Hôpital ile $\\infty \\cdot 0$ Belirsizliği",
+   "topic": "L'Hôpital Kuralı ($\\infty \\cdot 0$ Belirsizliği)",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Kentucky · MA 113, Güz 2010 Final, Soru 1(b)",
+    "url": "https://www.ms.uky.edu/~MA113/exams/t4.f.10-sol.pdf#page=2"
+   },
+   "prompt": "Aşağıdaki limiti hesaplayınız:\n$$\\lim_{x \\to \\infty} x \\sin\\left(\\frac{\\pi}{x}\\right)$$",
+   "steps": [
+    "$x \\to \\infty$ iken $x \\to \\infty$ ve $\\frac{\\pi}{x} \\to 0$ olduğundan $\\sin\\left(\\frac{\\pi}{x}\\right) \\to 0$ olur; yani ifade $\\infty \\cdot 0$ belirsizliği biçimindedir.",
+    "L'Hôpital kuralını uygulayabilmek için ifadeyi $\\frac{0}{0}$ kesrine dönüştürelim: $\\lim_{x \\to \\infty} x \\sin\\left(\\frac{\\pi}{x}\\right) = \\lim_{x \\to \\infty} \\frac{\\sin\\left(\\frac{\\pi}{x}\\right)}{\\frac{1}{x}}$.",
+    "Pay ve paydanın $x$'e göre türevlerini alarak L'Hôpital kuralını uygulayalım: $\\lim_{x \\to \\infty} \\frac{-\\frac{\\pi}{x^2}\\cos\\left(\\frac{\\pi}{x}\\right)}{-\\frac{1}{x^2}} = \\lim_{x \\to \\infty} \\pi \\cos\\left(\\frac{\\pi}{x}\\right)$.",
+    "$x \\to \\infty$ iken $\\frac{\\pi}{x} \\to 0$ ve kosinüs fonksiyonu $0$'da sürekli olduğundan $\\lim_{x \\to \\infty} \\pi \\cos\\left(\\frac{\\pi}{x}\\right) = \\pi \\cos(0) = \\pi$ elde edilir.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\pi$"
+  },
+  {
+   "id": "MAT1-V2-S49",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 49,
+   "title": "Ortalama Değer ve Rolle Teoremi ile İkinci Türev Kökü",
+   "topic": "Ortalama Değer Teoremi ve Rolle Teoremi",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill University · 201-NYA-05, Kış 2016 Final, Soru 9",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1"
+   },
+   "prompt": "(a) Ortalama Değer Teoremi'ni ifade ediniz (veya açıklayınız).\n\n(b) $f(x)$ iki kez türevlenebilir bir fonksiyon olsun ve $f(x)$'in en az iki kritik değeri bulunsun. $f''(x)$'in en az bir kökü olduğunu gösteriniz.",
+   "steps": [
+    "**(a) Ortalama Değer Teoremi:** Eğer $f$ fonksiyonu $[a, b]$ kapalı aralığında sürekli ve $(a, b)$ açık aralığında türevlenebilir ise, $(a, b)$ aralığında $f(b) - f(a) = f'(c)(b - a)$ (yani $f'(c) = \\frac{f(b) - f(a)}{b - a}$) eşitliğini sağlayan en az bir $c \\in (a, b)$ sayısı vardır.",
+    "**(b)** $f$ fonksiyonu iki kez türevlenebilir olduğu için $f'$ her noktada tanımlıdır; dolayısıyla $f$'nin kritik değerleri yalnızca $f'(x) = 0$ denkleminin kökleri olabilir.",
+    "$f$'nin en az iki kritik değeri bulunduğundan $x_1 < x_2$ olmak üzere $f'(x_1) = 0$ ve $f'(x_2) = 0$ sağlayan iki nokta vardır.",
+    "$f''$ her yerde mevcut olduğundan $f'$ fonksiyonu $[x_1, x_2]$ aralığında sürekli ve $(x_1, x_2)$ aralığında türevlenebilirdir; ayrıca $f'(x_1) = f'(x_2) = 0$'dır. Rolle Teoremi gereğince $(x_1, x_2)$ aralığında $f''(c) = 0$ sağlayan en az bir $c \\in (x_1, x_2)$ noktası vardır.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $[a, b]$'de sürekli, $(a, b)$'de türevlenebilir $f$ için $f(b) - f(a) = f'(c)(b - a)$ sağlayan $c \\in (a, b)$ vardır. (b) Kritik noktalarda $f'(x_1) = f'(x_2) = 0$ olduğundan, $f'$'ye $[x_1, x_2]$ üzerinde Rolle Teoremi uygulanarak $f''(c) = 0$ sağlayan $c \\in (x_1, x_2)$ elde edilir."
+  },
+  {
    "id": "MAT1-F-S1",
    "exam": "Final",
    "moduleId": "10",
@@ -2862,6 +3122,285 @@ window.MAT1_ORNEK_SINAV = {
     "**Kontrol:** $x=2\\in(1.63,3.37)$'te $y''<0$ yerel maks ile uyumlu; $x=4>3.37$'te $y''>0$ yerel min ile uyumlu.\n\n**Tuzak:** $x=1$'de $y'=0$ olduğu halde ekstremum yoktur ($(x-1)^2$ işareti değiştirmez), ama $x=1$ aynı zamanda bir büküm noktasıdır (yatay teğetli). İkinci türevi hesaplarken tek bir köşeli parantezde toplayıp $(x-1)$'i dışarı almak çarpanlara ayırmayı kolaylaştırır."
    ],
    "answer": "Yerel maks $x=2$; yerel min $x=4$; büküm noktaları $x=1,\\ x=\\dfrac{5-\\sqrt3}2,\\ x=\\dfrac{5+\\sqrt3}2$."
+  },
+  {
+   "id": "MAT1-F-S19",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 19,
+   "title": "1. ve 2. Türev Tablosundan Tam Eğri Çizimi",
+   "topic": "Artan/azalan, 1. ve 2. türev testi, konkavlık-büküm, tam eğri çizimi",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme, Soru 4(a)",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf#page=4"
+   },
+   "prompt": "İki kere-türevli bir $y = f(x)$ fonksiyonunun verilen özelliklerini kullanarak grafiğini çiziniz. Bütün önemli noktaları belirtiniz.\n\n| $x$ | $y$ | Türevler |\n| :--- | :---: | :--- |\n| $x < -4$ | | $y' > 0,\\; y'' < 0$ |\n| $-4$ | $-3$ | $y' = 0,\\; y'' = 0$ |\n| $-4 < x < 0$ | | $y' > 0,\\; y'' > 0$ |\n| $0$ | $0$ | $y' > 0,\\; y'' = 0$ |\n| $0 < x < 3$ | | $y' > 0,\\; y'' < 0$ |\n| $3$ | $2$ | $y' = 0,\\; y'' < 0$ |\n| $x > 3$ | | $y' < 0,\\; y'' < 0$ |",
+   "steps": [
+    "**Artanlık ve azalanlık:** $x \\in (-\\infty, 3)$ üzerinde $y' \\ge 0$ (yalnızca $x = -4$'te $0$) olduğundan $f$ fonksiyonu $(-\\infty, 3]$ aralığında artan, $(3, \\infty)$ aralığında $y' < 0$ olduğundan azalandır.",
+    "**Ekstremumlar:** $x = -4$'te $y' = 0$ olmasına karşın $y'$ işaret değiştirmediği ($+$'dan $+$'a) için burada ekstremum yoktur (yatay teğet). $x = 3$'te $y' = 0$ ve $y'' < 0$ (ayrıca $y'$ işareti $+$'dan $-$'ye geçer) olduğundan $(3, 2)$ noktası yerel maksimumdur.",
+    "**Konkavlık ve büküm noktaları:**\n   - $(-\\infty, -4)$ üzerinde $y'' < 0$ (aşağı bükük / konkav aşağı),\n   - $(-4, 0)$ üzerinde $y'' > 0$ (yukarı bükük / konkav yukarı),\n   - $(0, \\infty)$ üzerinde $y'' < 0$ (aşağı bükük / konkav aşağı).\n   Dolayısıyla $(-4, -3)$ (yatay teğetli) ve $(0, 0)$ (pozitif eğimli) noktaları büküm (dönüm) noktalarıdır.",
+    "**Grafiğin çizimi:** İki kez türevli olduğundan eğri köşesiz ve süreklidir; $(-4, -3)$ noktasına kadar artarak ve aşağı bükük gelip yataylaşır, $(-4, -3)$'ten $(0, 0)$'a kadar yukarı bükük olarak artar, $(0, 0)$'da büküm değiştirip $(3, 2)$ yerel maksimumuna kadar aşağı bükük biçimde yükselir ve $x > 3$ için aşağı bükük olarak azalır. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$(-\\infty, 3]$'te artan, $[3, \\infty)$'da azalan; $(-4,-3)$ yatay büküm noktası, $(0,0)$ büküm noktası ve $(3,2)$ yerel maksimum noktası olan pürüzsüz eğri."
+  },
+  {
+   "id": "MAT1-F-S20",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 20,
+   "title": "Tam Eğri Çizimi (Kesenler, Asimptotlar, Ekstremum, Konkavlık ve Büküm)",
+   "topic": "Tam eğri çizimi, artan/azalan, konkavlık-büküm, asimptotlar",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 12",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2"
+   },
+   "prompt": "$f(x) = x\\sqrt[3]{x + 4}$, $f'(x) = \\frac{4(x+3)}{3(x+4)^{2/3}}$ ve $f''(x) = \\frac{4(x+6)}{9(x+4)^{5/3}}$ verildiğine göre aşağıdakilerin tümünü bulunuz:\n(a) $x$ ve $y$ eksenlerini kestiği noktalar.\n(b) Düşey ve yatay asimptotlar.\n(c) $f(x)$'in artan ve azalan olduğu aralıklar.\n(d) Yerel (bağıl) ekstremumlar.\n(e) Yukarı ve aşağı konkavlık aralıkları.\n(f) Büküm noktası / noktaları.\n(g) $f(x)$'in grafiğini çiziniz. Tüm eksen kesim noktalarını, asimptotları, ekstremumları ve büküm noktalarını işaretleyiniz.",
+   "steps": [
+    "**(a) Eksen kesimleri:** $f$ tüm $\\mathbb{R}$'de tanımlıdır. $y$-kesimi: $f(0) = 0 \\implies (0,0)$. $x$-kesimleri: $x\\sqrt[3]{x+4} = 0 \\implies x = 0$ veya $x = -4$, yani $(0,0)$ ve $(-4,0)$.",
+    "**(b) Asimptotlar:** $f$ her yerde sürekli olduğundan düşey asimptot yoktur ($x = -4$'te $f'$ tanımsızdır, yani düşey teğet vardır). $\\lim_{x\\to\\infty} x\\sqrt[3]{x+4} = \\infty$ ve $\\lim_{x\\to -\\infty} x\\sqrt[3]{x+4} = \\infty$ olduğundan yatay asimptot da yoktur.",
+    "**(c) Artan/azalan:** $x \\ne -4$ için $(x+4)^{2/3} > 0$ olduğundan $f'(x)$'in işareti $x + 3$'e bağlıdır. $x < -4$ ve $-4 < x < -3$ için $f'(x) < 0$, $x > -3$ için $f'(x) > 0$'dır. $f$ sürekli olduğundan $(-\\infty, -3)$ aralığında azalan, $(-3, \\infty)$ aralığında artandır.",
+    "**(d) Yerel ekstremumlar:** $x = -4$'te işaret değişimi yoktur. $x = -3$'te $f'$ negatiften pozitife geçtiğinden yerel minimum vardır: $f(-3) = -3\\sqrt[3]{1} = -3$. Yani $(-3, -3)$ yerel minimumdur; yerel maksimum yoktur.",
+    "**(e)–(f) Konkavlık ve büküm noktaları:** $(x+4)^{5/3}$ ifadesi $x < -4$ için negatif, $x > -4$ için pozitiftir:\n   - $(-\\infty, -6)$'da $x+6 < 0$ ve $(x+4)^{5/3} < 0 \\implies f''(x) > 0$ (yukarı bükük / konkav yukarı),\n   - $(-6, -4)$'te $x+6 > 0$ ve $(x+4)^{5/3} < 0 \\implies f''(x) < 0$ (aşağı bükük / konkav aşağı),\n   - $(-4, \\infty)$'da $x+6 > 0$ ve $(x+4)^{5/3} > 0 \\implies f''(x) > 0$ (yukarı bükük / konkav yukarı).\n   İşaret değişimi $x = -6$ ve $x = -4$ noktalarında gerçekleşir; $f(-6) = -6\\sqrt[3]{-2} = 6\\sqrt[3]{2}$ ve $f(-4) = 0$ olduğundan büküm noktaları $(-6, 6\\sqrt[3]{2})$ ve $(-4, 0)$'dır.",
+    "**(g) Grafik:** Eğri sol uçta $+\\infty$'dan azalıp yukarı bükük gelir, $(-6, 6\\sqrt[3]{2})$'de aşağı bükük olur, $(-4, 0)$'da düşey teğetle büküm değiştirip yukarı bükük olarak $(-3, -3)$ yerel minimumuna iner, ardından $(0,0)$'dan geçerek $+\\infty$'a yükselir. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $(0,0), (-4,0)$; (b) Asimptot yok; (c) $(-\\infty, -3)$'te azalan, $(-3, \\infty)$'da artan; (d) Yerel min $(-3,-3)$; (e) Yukarı konkav $(-\\infty,-6)\\cup(-4,\\infty)$, aşağı konkav $(-6,-4)$; (f) Büküm noktaları $(-6, 6\\sqrt[3]{2})$ ve $(-4,0)$."
+  },
+  {
+   "id": "MAT1-F-S21",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 21,
+   "title": "Renkli Yarım Daireli Pencere Optimizasyonu",
+   "topic": "Optimizasyon ve 2. türev testi",
+   "difficulty": "Zor",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme, Soru 3(b)",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf#page=3"
+   },
+   "prompt": "Şekildeki pencerenin toplam çevresi $P$ birim olup dikdörtgen kısmına düz cam takılmıştır. Yarım daire kısmın camı da renklidir. Renkli camın birim alanda ışık geçirgenliği düz camın yarısıdır. En fazla ışık geçirecek şekilde pencerenin oranlarını bulunuz. *(Şekilde dikdörtgenin tabanı $2r$, yüksekliği $h$ ve üstteki yarım dairenin yarıçapı $r$ olarak verilmiştir.)*",
+   "steps": [
+    "Toplam çevre koşulundan $P = 2r + 2h + \\pi r \\implies 2h = P - 2r - \\pi r$ elde edilir ($0 < r < \\frac{P}{2+\\pi}$).",
+    "Düz camın birim alan geçirgenliği $1$ alınırsa renkli camınki $\\frac{1}{2}$ olur; iletilen ışık miktarıyla orantılı $A$ fonksiyonu:\n$$A(r) = 2rh + \\frac{1}{2}\\left(\\frac{1}{2}\\pi r^2\\right) = r(P - 2r - \\pi r) + \\frac{1}{4}\\pi r^2 = Pr - 2r^2 - \\frac{3}{4}\\pi r^2.$$",
+    "Birinci türev sıfıra eşitlenir:\n$$\\frac{dA}{dr} = P - 4r - \\frac{3}{2}\\pi r = 0 \\implies r\\left(\\frac{8 + 3\\pi}{2}\\right) = P \\implies r = \\frac{2P}{8 + 3\\pi}.$$",
+    "İkinci türev $\\frac{d^2A}{dr^2} = -4 - \\frac{3}{2}\\pi < 0$ olduğundan bu kritik nokta mutlak maksimumu verir.",
+    "$2h$ ve genişlik/yükseklik oranı hesaplanır:\n$$2h = P - \\frac{4P}{8+3\\pi} - \\frac{2\\pi P}{8+3\\pi} = \\frac{(4+\\pi)P}{8+3\\pi} \\implies \\frac{2r}{h} = \\frac{\\frac{4P}{8+3\\pi}}{\\frac{(4+\\pi)P}{2(8+3\\pi)}} = \\frac{8}{4 + \\pi}.$$\nKaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\frac{2r}{h} = \\frac{8}{4 + \\pi}$"
+  },
+  {
+   "id": "MAT1-F-S22",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 22,
+   "title": "Dikdörtgen Alanı Optimizasyonu",
+   "topic": "Optimizasyon ve 1. türev testi / kapalı aralık",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Georgia · MATH 2250, 2019 Bahar Final, Soru 15",
+    "url": "https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=16"
+   },
+   "prompt": "Tabanı $x$ birim olan bir dikdörtgende, bir köşeyi karşı kenarın orta noktası $M$'ye birleştiren $4\\text{ cm}$ uzunluğunda bir doğru parçası bulunmaktadır. Dikdörtgenin alanı $A(x) = 2x\\sqrt{16 - x^2}$ fonksiyonu ile verilmektedir.\n(a) $A(x)$ fonksiyonu için uygun bir tanım kümesi belirleyiniz ve cevabınızı kısaca açıklayınız.\n(b) Dikdörtgenin mümkün olan maksimum alanını bulunuz. Cevabınızı türev (kalkülüs) kullanarak gerekçelendiriniz.",
+   "steps": [
+    "**(a)** $x$ uzunluk olduğundan $x > 0$ (dejenere \"düz\" dikdörtgenlere izin verilirse $x \\ge 0$) ve karekökün içi için $16 - x^2 \\ge 0 \\implies x \\le 4$ olmalıdır. Dolayısıyla uygun tanım kümesi $(0, 4)$ veya $[0, 4]$'tür.",
+    "**(b)** $A(x) = 2x(16 - x^2)^{1/2}$ fonksiyonunun türevi alınır:\n$$A'(x) = 2\\sqrt{16 - x^2} + 2x \\cdot \\frac{-2x}{2\\sqrt{16 - x^2}} = \\frac{2(16 - x^2) - 2x^2}{\\sqrt{16 - x^2}} = \\frac{32 - 4x^2}{\\sqrt{16 - x^2}} = \\frac{4(8 - x^2)}{\\sqrt{16 - x^2}}.$$",
+    "$(0, 4)$ aralığında $A'(x)$ her yerde tanımlıdır; $A'(x) = 0 \\implies 8 - x^2 = 0 \\implies x = \\sqrt{8}$ ($-\\sqrt{8}$ tanım kümesinde değildir).",
+    "**Gerekçelendirme:** $(0, \\sqrt{8})$ üzerinde $A'(x) > 0$ ve $(\\sqrt{8}, 4)$ üzerinde $A'(x) < 0$ olduğundan (1. türev testi ve tek kritik nokta olması nedeniyle) $x = \\sqrt{8}$'de mutlak maksimum vardır (kapalı aralık $[0,4]$ alınırsa $A(0)=A(4)=0$ ve $A(\\sqrt{8})=16$ bulunur).",
+    "Maksimum alan $A(\\sqrt{8}) = 2\\sqrt{8}\\sqrt{16 - 8} = 2\\sqrt{8}\\sqrt{8} = 16\\text{ cm}^2$ olur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $[0, 4]$ veya $(0, 4)$; (b) Maksimum alan $16\\text{ cm}^2$"
+  },
+  {
+   "id": "MAT1-F-S23",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 23,
+   "title": "Nehir Boyunca Boru Hattı Maliyet Optimizasyonu",
+   "topic": "Optimizasyon",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 14",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2"
+   },
+   "prompt": "Bir petrol şirketinin $1\\text{ km}$ genişliğinde düz bir nehrin kıyısındaki $A$ noktasında bir rafinerisi vardır. Şirket, $A$ noktasından karşı kıyıdaki bir $P$ noktasına su altından, ardından nehir kıyısı boyunca $A$'nın $3\\text{ km}$ akıntı aşağısındaki bir $T$ tankına düz bir boru hattı döşeyecektir. Boruyu su altından döşemenin maliyeti kilometre başına $15$ bin dolar, kıyı boyunca döşemenin maliyeti ise kilometre başına $9$ bin dolardır. Boru hattının toplam maliyetini en aza indirmek için $P$ ile $T$ arasındaki uzaklık ne olmalıdır?",
+   "steps": [
+    "$A$'nın tam karşısındaki kıyı noktasından $P$'ye olan uzaklık $u$ km olsun ($0 \\le u \\le 3$). Bu durumda su altındaki boru uzunluğu $\\sqrt{1 + u^2}$ km, kıyıdaki $PT$ uzunluğu ise $3 - u$ km olur.",
+    "Toplam maliyet fonksiyonu (bin dolar cinsinden):\n$$C(u) = 15\\sqrt{1 + u^2} + 9(3 - u), \\quad u \\in [0, 3].$$",
+    "Türev alınıp sıfıra eşitlenir:\n$$C'(u) = \\frac{15u}{\\sqrt{1 + u^2}} - 9 = 0 \\implies 15u = 9\\sqrt{1 + u^2} \\implies 5u = 3\\sqrt{1 + u^2}.$$\n$u \\ge 0$ olduğundan her iki tarafın karesi alınır:\n$$25u^2 = 9 + 9u^2 \\implies 16u^2 = 9 \\implies u = \\frac{3}{4}\\text{ km} \\in [0, 3].$$",
+    "Kapalı aralık $[0, 3]$ üzerinde uç ve kritik nokta değerleri kontrol edilir: $C(0) = 15 + 27 = 42$, $C\\!\\left(\\frac{3}{4}\\right) = 15\\cdot\\frac{5}{4} + 9\\cdot\\frac{9}{4} = \\frac{156}{4} = 39$, $C(3) = 15\\sqrt{10} \\approx 47{,}43$. Dolayısıyla minimum maliyet $u = \\frac{3}{4}\\text{ km}$ değerinde sağlanır.",
+    "İstenen $P$ ile $T$ arasındaki uzaklık $3 - u = 3 - \\frac{3}{4} = \\frac{9}{4}\\text{ km}$ olarak bulunur. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\frac{9}{4}\\text{ km}$"
+  },
+  {
+   "id": "MAT1-F-S24",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 24,
+   "title": "Trigonometrik Köklü Fonksiyonda Konkavlık ve Büküm Noktaları",
+   "topic": "Konkavlık ve Büküm Noktaları",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill University · 201-NYA-05, Kış 2016 Final, Soru 11",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1"
+   },
+   "prompt": "$$f(x) = (1 + \\sin(x))^{2/3}, \\qquad f''(x) = \\frac{-2(1 + 2\\sin(x))}{9\\sqrt[3]{1 + \\sin(x)}}$$\nverildiğine göre, $f(x)$ fonksiyonunun $[0, 2\\pi]$ aralığındaki konkavlık aralıklarını ve büküm noktalarını bulunuz.",
+   "steps": [
+    "$f(x) = (1 + \\sin(x))^{2/3}$ fonksiyonu $[0, 2\\pi]$ aralığının her noktasında tanımlı ve süreklidir. İkinci türevin işaret değiştirebileceği aday noktalar $f''(x) = 0$ ve $f''(x)$'in tanımsız olduğu yerlerdir.",
+    "Payın sıfır olması için $1 + 2\\sin(x) = 0 \\implies \\sin(x) = -\\frac{1}{2}$ olmalıdır; $[0, 2\\pi]$ aralığında bu değerler $x = \\frac{7\\pi}{6}$ ve $x = \\frac{11\\pi}{6}$'dır. Paydanın sıfır olması için $1 + \\sin(x) = 0 \\implies \\sin(x) = -1$ olmalıdır; bu da $x = \\frac{3\\pi}{2}$ noktasını verir.",
+    "Her $x \\in [0, 2\\pi]$ için $1 + \\sin(x) \\ge 0$ olduğundan $x \\neq \\frac{3\\pi}{2}$ iken payda $9\\sqrt[3]{1 + \\sin(x)} > 0$'dır. Bu nedenle $f''(x)$'in işaretini yalnızca $-2(1 + 2\\sin(x))$ payı belirler.",
+    "Alt aralıklarda $f''(x)$'in işaretini inceleyelim: $\\left(0, \\frac{7\\pi}{6}\\right)$ aralığında $\\sin(x) > -\\frac{1}{2}$ olduğundan $f''(x) < 0$ (aşağı konkav); $\\left(\\frac{7\\pi}{6}, \\frac{3\\pi}{2}\\right)$ ve $\\left(\\frac{3\\pi}{2}, \\frac{11\\pi}{6}\\right)$ aralıklarında $-1 < \\sin(x) < -\\frac{1}{2}$ olduğundan her iki aralıkta da $f''(x) > 0$ (yukarı konkav); $\\left(\\frac{11\\pi}{6}, 2\\pi\\right)$ aralığında $\\sin(x) > -\\frac{1}{2}$ olduğundan $f''(x) < 0$ (aşağı konkav) olur.",
+    "$x = \\frac{3\\pi}{2}$ noktasının her iki yanında da $f''(x) > 0$ kaldığından ve $f$ burada sürekli olduğundan büküm noktası değildir; yukarı konkavlık aralığı $\\left[\\frac{7\\pi}{6}, \\frac{11\\pi}{6}\\right]$ olarak birleşir. Konkavlığın değiştiği büküm noktaları $x = \\frac{7\\pi}{6}$ ve $x = \\frac{11\\pi}{6}$'dadır.",
+    "Fonksiyon değerleri $f\\left(\\frac{7\\pi}{6}\\right) = \\left(1 - \\frac{1}{2}\\right)^{2/3} = \\left(\\frac{1}{2}\\right)^{2/3} = \\frac{1}{\\sqrt[3]{4}}$ ve $f\\left(\\frac{11\\pi}{6}\\right) = \\left(1 - \\frac{1}{2}\\right)^{2/3} = \\frac{1}{\\sqrt[3]{4}}$ olur.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "Yukarı konkav: $\\left[\\frac{7\\pi}{6}, \\frac{11\\pi}{6}\\right]$; aşağı konkav: $\\left[0, \\frac{7\\pi}{6}\\right], \\left[\\frac{11\\pi}{6}, 2\\pi\\right]$; büküm noktaları: $\\left(\\frac{7\\pi}{6}, \\frac{1}{\\sqrt[3]{4}}\\right)$ ve $\\left(\\frac{11\\pi}{6}, \\frac{1}{\\sqrt[3]{4}}\\right)$."
+  },
+  {
+   "id": "MAT1-F-S25",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 25,
+   "title": "Kesirli Üslü Fonksiyonda Artanlık-Azalanlık ve Ekstremum",
+   "topic": "Artan-Azalan Aralıklar ve Yerel Ekstremum",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill University · 201-NYA-05, Kış 2016 Final, Soru 10",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1"
+   },
+   "prompt": "$f(x) = 9x^{2/3}(x - 20)$ fonksiyonunun artan/azalan olduğu aralıkları ve tüm yerel ekstremum noktalarının koordinatlarını bulunuz.",
+   "steps": [
+    "Fonksiyonun tanım kümesi $\\mathbb{R}$'dir. Parantezi açarak $f(x) = 9x^{5/3} - 180x^{2/3}$ biçiminde yazalım.",
+    "Birinci türevi hesaplayalım: $f'(x) = 9 \\cdot \\frac{5}{3}x^{2/3} - 180 \\cdot \\frac{2}{3}x^{-1/3} = 15x^{2/3} - 120x^{-1/3} = \\frac{15(x - 8)}{x^{1/3}}$.",
+    "Kritik noktalar $f'(x) = 0$ veren $x = 8$ ve $f'(x)$'in tanımsız olduğu (ancak $f$'nin tanımlı olduğu) $x = 0$ noktalarıdır.",
+    "İşaret incelemesi yapalım: $x \\in (-\\infty, 0)$ için $x - 8 < 0$ ve $x^{1/3} < 0$ olduğundan $f'(x) > 0$ ($f$ artan); $x \\in (0, 8)$ için $x - 8 < 0$ ve $x^{1/3} > 0$ olduğundan $f'(x) < 0$ ($f$ azalan); $x \\in (8, \\infty)$ için $x - 8 > 0$ ve $x^{1/3} > 0$ olduğundan $f'(x) > 0$ ($f$ artan).",
+    "Birinci türev testine göre $x = 0$'da yerel maksimum vardır ve $f(0) = 0$ olduğundan koordinatı $(0, 0)$'dır. $x = 8$'de yerel minimum vardır ve $f(8) = 9 \\cdot 8^{2/3}(8 - 20) = 9 \\cdot 4 \\cdot (-12) = -432$ olduğundan koordinatı $(8, -432)$'dir.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "Artan: $(-\\infty, 0)$ ve $(8, \\infty)$; azalan: $(0, 8)$; yerel maksimum: $(0, 0)$; yerel minimum: $(8, -432)$."
+  },
+  {
+   "id": "MAT1-F-S26",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 26,
+   "title": "Üstel Fonksiyonun Yatay ve Dikey Asimptotları",
+   "topic": "Yatay ve Dikey Asimptotlar (Üstel Fonksiyon)",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "Rutgers University · Math 135, Güz 2005 Final, Soru 13",
+    "url": "https://ow3.math.rutgers.edu/courses/135/resources/f05finalasolns.pdf#page=7"
+   },
+   "prompt": "$$\\frac{4e^{-x} + 3}{7e^{-x} - 2}$$\nfonksiyonunun tüm yatay ve dikey asimptotlarının denklemlerini bulunuz.",
+   "steps": [
+    "Fonksiyona $f(x) = \\frac{4e^{-x} + 3}{7e^{-x} - 2}$ diyelim. Yatay asimptotları bulmak için $x \\to \\infty$ ve $x \\to -\\infty$ limitlerini ayrı ayrı hesaplamalıyız.",
+    "$x \\to \\infty$ iken $e^{-x} \\to 0$ olduğundan $\\lim_{x \\to \\infty} f(x) = \\frac{4 \\cdot 0 + 3}{7 \\cdot 0 - 2} = -\\frac{3}{2}$ elde edilir; yani $y = -\\frac{3}{2}$ bir yatay asimptottur.",
+    "$x \\to -\\infty$ iken pay ve paydayı $e^x$ ile çarpalım: $\\lim_{x \\to -\\infty} f(x) = \\lim_{x \\to -\\infty} \\frac{4 + 3e^x}{7 - 2e^x} = \\frac{4 + 3 \\cdot 0}{7 - 2 \\cdot 0} = \\frac{4}{7}$ olur; dolayısıyla $y = \\frac{4}{7}$ ikinci bir yatay asimptottur.",
+    "Pay her yerde tanımlı ve sürekli olduğundan dikey asimptot yalnızca paydanın sıfır olduğu yerde oluşabilir: $7e^{-x} - 2 = 0 \\implies e^{-x} = \\frac{2}{7} \\implies -x = \\ln\\left(\\frac{2}{7}\\right) \\implies x = -\\ln\\left(\\frac{2}{7}\\right) = \\ln\\left(\\frac{7}{2}\\right)$. Bu noktada pay $4\\left(\\frac{2}{7}\\right) + 3 = \\frac{29}{7} \\neq 0$ olduğundan $x = \\ln\\left(\\frac{7}{2}\\right)$ tek dikey asimptottur.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "Yatay asimptotlar: $y = -\\frac{3}{2}$ ve $y = \\frac{4}{7}$; dikey asimptot: $x = \\ln\\left(\\frac{7}{2}\\right)$."
+  },
+  {
+   "id": "MAT1-F-S27",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 27,
+   "title": "Optimizasyon: Parkta En Büyük Alanlı Oyun Alanı",
+   "topic": "Optimizasyon",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "McGill University · 201-NYA-05, Kış 2016 Final, Soru 13",
+    "url": "https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1"
+   },
+   "prompt": "$600\\text{ m}$'ye $800\\text{ m}$ boyutlarında dikdörtgen biçimindeki bir parkı köşegen boyunca kesen bir bisiklet yolu vardır (şekilde parkın sol üst köşesinden sağ alt köşesine uzanan köşegenin altındaki dik üçgen bölgede, kenarları park kenarlarına paralel ve bir köşesi köşegen üzerinde olan dikdörtgen oyun alanı gösterilmektedir). Bisiklet yolunun altındaki alanda dikdörtgen bir oyun alanı çitle çevrilecektir. Oyun alanının mümkün olan en büyük alana sahip olması için boyutları ne olmalıdır?",
+   "steps": [
+    "Parkın yatay kenarını $800\\text{ m}$, dikey kenarını $600\\text{ m}$ alalım ve sol alt köşeyi orijin $(0, 0)$ seçelim (kenarların yeri değiştirilse de sonuç simetrik olarak aynı boyutları verir). Bisiklet yolu $(0, 600)$ ve $(800, 0)$ noktalarını birleştirdiğinden denklemi $\\frac{x}{800} + \\frac{y}{600} = 1$, yani $y = 600 - \\frac{3}{4}x$ olur.",
+    "Oyun alanının boyutları $x$ ve $y$ olmak üzere ($0 \\le x \\le 800$), alan fonksiyonu $A(x) = xy = x\\left(600 - \\frac{3}{4}x\\right) = 600x - \\frac{3}{4}x^2$ biçimindedir.",
+    "Türevi alıp sıfıra eşitleyelim: $A'(x) = 600 - \\frac{3}{2}x = 0 \\implies \\frac{3}{2}x = 600 \\implies x = 400\\text{ m}$.",
+    "$A''(x) = -\\frac{3}{2} < 0$ olduğundan (ve uç noktalarda $A(0) = A(800) = 0$ olduğundan) $x = 400\\text{ m}$ mutlak maksimum verir. Bu değer için $y = 600 - \\frac{3}{4}(400) = 600 - 300 = 300\\text{ m}$ bulunur.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "Oyun alanının boyutları $300\\text{ m} \\times 400\\text{ m}$ olmalıdır."
+  },
+  {
+   "id": "MAT1-F-S28",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 28,
+   "title": "Optimizasyon: Eğri Üzerindeki En Yakın Nokta",
+   "topic": "Optimizasyon",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "Rutgers University · Math 135, Güz 2005 Final, Soru 12",
+    "url": "https://ow3.math.rutgers.edu/courses/135/resources/f05finalasolns.pdf#page=6"
+   },
+   "prompt": "$y = \\sqrt{x}$ grafiği üzerindeki hangi nokta $(3, 0)$ noktasına en yakındır?",
+   "steps": [
+    "Grafik üzerindeki genel bir nokta $x \\ge 0$ olmak üzere $P = (x, \\sqrt{x})$ şeklindedir. Uzaklığı en aza indirmek için uzaklığın karesini en aza indirmek yeterlidir.",
+    "$P$ ile $(3, 0)$ arasındaki uzaklığın karesi $f(x) = (x - 3)^2 + (\\sqrt{x})^2 = x^2 - 6x + 9 + x = x^2 - 5x + 9$ ($x \\ge 0$) olur.",
+    "Türevi alıp kritik noktayı bulalım: $f'(x) = 2x - 5 = 0 \\implies x = \\frac{5}{2}$.",
+    "$0 \\le x < \\frac{5}{2}$ için $f'(x) < 0$ ve $x > \\frac{5}{2}$ için $f'(x) > 0$ olduğundan birinci türev testine göre $x = \\frac{5}{2}$ noktasında yerel minimum vardır; uç nokta $x = 0$'da $f(0) = 9 > 2{,}75 = f\\left(\\frac{5}{2}\\right)$ olduğu için bu nokta mutlak minimumdur.",
+    "$x = \\frac{5}{2}$ için $y = \\sqrt{\\frac{5}{2}}$ olduğundan aranan nokta $\\left(\\frac{5}{2}, \\sqrt{\\frac{5}{2}}\\right)$'dir.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\left(\\frac{5}{2}, \\sqrt{\\frac{5}{2}}\\right)$"
+  },
+  {
+   "id": "MAT1-F-S29",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 29,
+   "title": "Optimizasyon: Çarpımı Sabit Pozitif İki Sayı",
+   "topic": "Optimizasyon",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Kentucky · MA 113, Güz 2010 Final, Soru 7",
+    "url": "https://www.ms.uky.edu/~MA113/exams/t4.f.10-sol.pdf#page=8"
+   },
+   "prompt": "$a$ ve $b$, çarpımları $8$ olan pozitif sayılar olsun. $a^2 + 2b$ ifadesinin alabileceği en küçük değeri bulunuz. Bu en küçük değerin hangi $a$ ve $b$ değerleri için elde edildiğini belirleyiniz (her zamanki gibi yanıtınızı gerekçelendiriniz).",
+   "steps": [
+    "$a > 0$, $b > 0$ ve $ab = 8$ olduğundan $b = \\frac{8}{a}$ yazabiliriz. Buna göre en aza indirmek istediğimiz ifade tek değişkene bağlı olarak $F(a) = a^2 + 2b = a^2 + \\frac{16}{a}$ ($a > 0$) olur.",
+    "$a$'ya göre türev alıp sıfıra eşitleyelim: $F'(a) = 2a - \\frac{16}{a^2} = 0 \\implies 2a = \\frac{16}{a^2} \\implies a^3 = 8 \\implies a = 2$.",
+    "İşaret tablosuna göre $0 < a < 2$ için $F'(a) < 0$ ($F$ azalan) ve $a > 2$ için $F'(a) > 0$ ($F$ artan) olduğundan $F(a)$'nın mutlak minimumu $a = 2$ noktasında elde edilir.",
+    "Bu durumda $b = \\frac{8}{2} = 4$ ve en küçük değer $F(2) = 2^2 + \\frac{16}{2} = 4 + 8 = 12$ olarak bulunur.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "En küçük değer $12$'dir; $a = 2$ ve $b = 4$ için elde edilir."
   }
  ]
 };

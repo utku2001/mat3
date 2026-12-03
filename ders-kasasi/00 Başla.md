@@ -10,7 +10,7 @@ Bu kasa, bir AI (Claude) ile **konu konu ders öğrenmek**, **çıkmış/sınav 
 - [[Nerede Kaldık]] — **tek doğru kaynak**: aktif ders, aktif konu, sıradaki adım
 - [[İlerleme Panosu]] — tüm konuların durumu (Dataview eklentisi ile)
 - [[Çözülen Sorular]] — birlikte çözdüğümüz soruların listesi
-- [[Örnek Sınav Soruları]] — diğer üniversitelerin sınavlarından vize/final kapsamına göre 168 soru
+- [[Örnek Sınav Soruları]] — diğer üniversitelerin sınavlarından vize/final kapsamına göre 213 soru
 - `Oturumlar/` — her çalışma gününün kısa kaydı
 
 ## AI ile nasıl çalışılır?

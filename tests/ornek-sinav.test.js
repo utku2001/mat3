@@ -6,9 +6,9 @@ const root = path.resolve(__dirname, '..');
 const katex = require('../vendor/katex/katex.min.js');
 
 const SUITES = {
-  MAT1: {dir: 'mat1', global: 'MAT1_ORNEK_SINAV', total: 115, exams: {'1. Vize': 59, '2. Vize': 38, 'Final': 18},
+  MAT1: {dir: 'mat1', global: 'MAT1_ORNEK_SINAV', total: 137, exams: {'1. Vize': 59, '2. Vize': 49, 'Final': 29},
     files: ['mat1/data.js', 'mat1/content.js', 'mat1/youtube-guide.js', 'mat1/ornek-sinav-sorulari.js', 'ornek-sinav-view.js', 'mat1/app.js'], store: 'mat1-progress-v1'},
-  MAT3: {dir: '.', global: 'MAT3_ORNEK_SINAV', total: 53, exams: {'1. Vize': 29, '2. Vize': 11, 'Final': 13},
+  MAT3: {dir: '.', global: 'MAT3_ORNEK_SINAV', total: 76, exams: {'1. Vize': 29, '2. Vize': 15, 'Final': 32},
     files: ['content.js', 'notes.js', 'videos.js', 'polar-notes.js', 'math-format.js', 'learning-guide.js', 'bologna-scope.js', 'study-scope.js', 'detailed-explanations.js', 'mind-map.js', 'obsidian-content.js', 'mat3-extensions.js', 'mat3-integrals.js', 'mat3-question-bank.js', 'youtube-guide.js', 'hoca-cozumu.js', 'universite-sorulari.js', 'ai-sorulari.js', 'sinav-tahminleri.js', 'ornek-sinav-sorulari.js', 'ornek-sinav-view.js', 'app.js'], store: 'mat3-progress-v1'}
 };
 
@@ -94,4 +94,4 @@ for (const [name, s] of Object.entries(SUITES)) {
   a.go('#questions'); assert.ok(!a.elements.main.innerHTML.includes('os-question'));
   a.go('#ornek-sinav'); assert.equal(count(a.elements.main.innerHTML), s.total);
 }
-console.log('Örnek sınav soruları: 115 MAT1 / 53 MAT3, sınav-modül-zorluk filtreleri, uyarı, nav ve depolama izolasyonu: OK');
+console.log('Örnek sınav soruları: 137 MAT1 / 76 MAT3, sınav-modül-zorluk filtreleri, uyarı, nav ve depolama izolasyonu: OK');

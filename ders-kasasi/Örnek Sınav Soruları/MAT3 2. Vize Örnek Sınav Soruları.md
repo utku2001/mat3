@@ -10,9 +10,9 @@ olusturma: 2026-12-01
 > Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
 > Önce kendin dene; çözümler katlı. Çözdüğün soruları [[Çözülen Sorular]] tablosuna ekle. Tüm liste: [[Örnek Sınav Soruları]]
 
-**Toplam 11 soru**
-- [[MAT3-07 İki katlı integraller ve Jakobiyen]]: 6 soru
-- [[MAT3-08 Kutupsal iki katlı integral ve değişken dönüşümü]]: 5 soru
+**Toplam 15 soru**
+- [[MAT3-07 İki katlı integraller ve Jakobiyen]]: 9 soru
+- [[MAT3-08 Kutupsal iki katlı integral ve değişken dönüşümü]]: 6 soru
 
 ## 07 İki katlı integraller ve Jakobiyen
 
@@ -120,11 +120,68 @@ $\displaystyle\int_0^3\int_0^2 xy\,dy\,dx$ integralini hesaplayın. Sonra bu int
 
 ---
 
+### S7. İntegral Bölgesi İçin İki Farklı Sırada Sınır Kurma
+_Konu: İki katlı integralde sınır kurma · Zorluk: Kolay_  
+Türkiye · Çıkmış final · [İstanbul Okan Üniversitesi · Math 114, Güz 2018 Final, Soru 1b](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Math114/pastexams/114fxf18.pdf#page=2)
+
+$R$, $y = x^3$, $x = 0$ ve $y = 8$ ile sınırlanan bölge ise, $\iint_R dA$ için (i) önce $y$'ye göre sonra $x$'e göre, (ii) önce $x$'e göre sonra $y$'ye göre bir ardışık integral yazınız. (İntegralleri hesaplamayınız.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Kesişim noktalarını bulalım: $y = x^3$ ve $y = 8$ doğrusu $x^3 = 8 \Rightarrow x = 2$ noktasında kesişir; $x = 0$ ile $y = x^3$ ise $(0,0)$ noktasında kesişir.
+> 2. (i) Önce $y$, sonra $x$ (dikey kesitler): $x$ değerleri $0$'dan $2$'ye değişirken, sabit bir $x$ için $y$ alt sınır $y = x^3$'ten üst sınır $y = 8$'e gider: $\int_0^2 \int_{x^3}^8 dy\,dx$.
+> 3. (ii) Önce $x$, sonra $y$ (yatay kesitler): $y$ değerleri $0$'dan $8$'e değişirken, $y = x^3 \Rightarrow x = y^{1/3}$ olduğundan sabit bir $y$ için $x$ sol sınır $x = 0$'dan sağ sınır $x = y^{1/3}$'e gider: $\int_0^8 \int_0^{y^{1/3}} dx\,dy$.
+> 4. Kaynaktaki cevapla aynı (kaynakta (ii) şıkkının sonunda diferansiyel yazım hatası olarak `dydx` basılmış olsa da sınırlar aynıdır).
+>
+> **Cevap:** (i) $\displaystyle \int_0^2 \int_{x^3}^8 dy\,dx$, (ii) $\displaystyle \int_0^8 \int_0^{y^{1/3}} dx\,dy$
+
+---
+
+### S8. İntegral Sırası Değiştirme ile Hesaplama (Okan)
+_Konu: İki katlı integralde sıra değiştirme · Zorluk: Orta_  
+Türkiye · Çıkmış final · [İstanbul Okan Üniversitesi · Math 114, Güz 2018 Final, Soru 1a](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Math114/pastexams/114fxf18.pdf#page=2)
+
+$$\int_0^1 \int_y^1 x^2 e^{xy}\,dx\,dy$$
+iki katlı integralinin integrasyon sırasını değiştiriniz ve değerini hesaplayınız.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Verilen sınırlara göre bölge $0 \le y \le 1$ ve $y \le x \le 1$ eşitsizlikleriyle tanımlıdır. Bu bölge, köşeleri $(0,0)$, $(1,0)$ ve $(1,1)$ olan üçgendir.
+> 2. Sırayı $dy\,dx$ olarak değiştirdiğimizde $0 \le x \le 1$ ve $0 \le y \le x$ sınırlarını elde ederiz:
+> $$\int_0^1 \int_0^x x^2 e^{xy}\,dy\,dx$$
+> 3. İç integrali $y$'ye göre alalım ($x \neq 0$ için):
+> $$\int_0^x x^2 e^{xy}\,dy = \left[x^2 \cdot \frac{1}{x}e^{xy}\right]_0^x = x\left(e^{x^2} - 1\right) = xe^{x^2} - x$$
+> 4. Dış integrali $x$'e göre hesaplayalım:
+> $$\int_0^1 \left(xe^{x^2} - x\right)dx = \left[\frac{1}{2}e^{x^2} - \frac{x^2}{2}\right]_0^1 = \left(\frac{e}{2} - \frac{1}{2}\right) - \left(\frac{1}{2} - 0\right) = \frac{e - 2}{2}$$
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\dfrac{e - 2}{2}$
+
+---
+
+### S9. İntegral Sırası Değiştirme ile Hesaplama (OMÜ)
+_Konu: İki katlı integralde sıra değiştirme · Zorluk: Orta_  
+Türkiye · Çıkmış bütünleme · [Ondokuz Mayıs Üniversitesi · MAT 212, 16.07.2024 Bütünleme, Soru 6](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/AnalizIV18072024.pdf#page=1)
+
+$D = \{(x,y) \in \mathbb{R}^2 \mid 0 \le x \le 1,\; x \le y \le 1\}$ olmak üzere
+$$\iint_D x\cos(y^3)\,dA$$
+integralini hesaplayınız.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $\cos(y^3)$ fonksiyonunun $y$'ye göre ilkelini elementer olarak yazamadığımızdan integrali önce $x$, sonra $y$ sırasıyla kuralım. $0 \le x \le 1$ ve $x \le y \le 1$ bölgesi, $0 \le y \le 1$ ve $0 \le x \le y$ olarak yazılabilir.
+> 2. İntegrali kuralım ve iç integrali hesaplayalım:
+> $$\int_0^1 \int_0^y x\cos(y^3)\,dx\,dy = \int_0^1 \left[\frac{x^2}{2}\cos(y^3)\right]_0^y dy = \int_0^1 \frac{y^2}{2}\cos(y^3)\,dy$$
+> 3. $u = y^3$ dönüşümü yapalım; $du = 3y^2\,dy \Rightarrow y^2\,dy = \frac{du}{3}$ olur. Sınırlar $y = 0 \Rightarrow u = 0$ ve $y = 1 \Rightarrow u = 1$ şeklinde değişir:
+> $$\frac{1}{6}\int_0^1 \cos u\,du = \frac{1}{6}\Big[\sin u\Big]_0^1 = \frac{\sin 1}{6}$$
+> 4. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\dfrac{\sin 1}{6}$
+
+---
+
 ## 08 Kutupsal iki katlı integral ve değişken dönüşümü
 
 > Modül: [[MAT3-08 Kutupsal iki katlı integral ve değişken dönüşümü]] · Bu modülün kendi soruları: [[MAT3-08 Sorular ve örnekler]]
 
-### S7. Üst yarım diskte $e^{-(x^2+y^2)}$
+### S10. Üst yarım diskte $e^{-(x^2+y^2)}$
 _Konu: Kutupsal koordinatlara geçiş · Zorluk: Kolay_  
 Yabancı · Çıkmış final · [Cornell · Math 1920, Fall 2016 Final soru 1](https://pi.math.cornell.edu/%7Eweb1920/pdf/2016.fall.final.pdf#page=1)
 
@@ -142,7 +199,7 @@ $\displaystyle\int_{-1}^{1}\int_0^{\sqrt{1-x^2}} e^{-(x^2+y^2)}\,dy\,dx$ integra
 
 ---
 
-### S8. Kartezyen sınırları kutupsala çevirme (dilim bölge)
+### S11. Kartezyen sınırları kutupsala çevirme (dilim bölge)
 _Konu: Kutupsal koordinatlara geçiş · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [UC Berkeley · Math 53, Spring 2007 Midterm 2 soru 6](https://math.berkeley.edu/~hutching/teach/53-2007s/midterm2.pdf#page=1)
 
@@ -158,7 +215,7 @@ $$\int_0^{1/\sqrt2}\int_x^{\sqrt{1-x^2}} e^{x^2+y^2}\,dy\,dx$$
 
 ---
 
-### S9. Diskin dörtte üçü üzerinde kutupsal integral
+### S12. Diskin dörtte üçü üzerinde kutupsal integral
 _Konu: Kutupsal integral, açı aralığını doğru belirleme · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [Harvard · Math 21a, Summer 2024 Second Hourly soru 9](https://people.math.harvard.edu/~knill/teaching/summer2024/hourly2/mid2sol.pdf#page=15)
 
@@ -174,7 +231,7 @@ integralini hesaplayın. Burada $G$ bölgesi $\{x\ge0 \text{ veya } y\ge0\}$ kü
 
 ---
 
-### S10. Paralelkenarı birim kareye götürme
+### S13. Paralelkenarı birim kareye götürme
 _Konu: Doğrusal dönüşüm, Jakobiyen, iki sırada kurma · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [Johns Hopkins · Calculus III, Fall 2008 Exam 2 soru 8–9](https://math.jhu.edu/~wsw/F08/EXAM2/exam2.pdf#page=8)
 
@@ -193,7 +250,7 @@ $f(x,y)=xy$ fonksiyonunun $y=0$, $y=1$, $y=x$ ve $y=x-1$ doğrularıyla sınırl
 
 ---
 
-### S11. $x=u^2,\ y=v^2$ ile üçgeni çeyrek diske açma
+### S14. $x=u^2,\ y=v^2$ ile üçgeni çeyrek diske açma
 _Konu: Doğrusal olmayan değişken dönüşümü, Jakobiyen · Zorluk: Zor_  
 Yabancı · Çıkmış vize · [UC Berkeley · Math 53, Spring 2007 Midterm 2 soru 5](https://math.berkeley.edu/~hutching/teach/53-2007s/midterm2.pdf#page=1)
 
@@ -212,6 +269,30 @@ integralini hesaplayın.
 
 ---
 
+### S15. Jakobiyen ile Değişken Dönüşümü
+_Konu: İki katlı integralde Jakobiyen ile değişken dönüşümü · Zorluk: Zor_  
+Yabancı · Çıkmış final · [University of Maryland · MATH 241, Güz 2020 Final, Soru 8](https://www.math.umd.edu/~immortal/MATH241/exams/Final2020Fall_soln.pdf#page=9)
+
+($0<G<H$ pozitif sabitlerdir; sınavda bu sabitler öğrenci numarasından üretiliyordu.)  
+$R$, birinci bölgede şu dört eğri ile sınırlanan bölge olsun:
+$$y = Gx^2, \qquad y = Hx^2, \qquad y = \frac{G}{x}, \qquad y = \frac{H}{x}$$
+$$\iint_R xy\,dA$$
+integralini hesaplamak için $u = \dfrac{y}{x^2}$ ve $v = xy$ değişken dönüşümünü kullanınız.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Verilen eğriler $u = \frac{y}{x^2}$ ve $v = xy$ cinsinden $u = G$, $u = H$, $v = G$ ve $v = H$ doğrularına dönüşür. Dolayısıyla $uv$-düzlemindeki yeni bölge $S = [G, H] \times [G, H]$ dikdörtgenidir ($0 < G < H$).
+> 2. Ters dönüşümün Jakobiyenini bulmak için $\frac{\partial(u,v)}{\partial(x,y)}$ determinantını hesaplayıp tersini alalım:
+> $$\frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} -2x^{-3}y & x^{-2} \\ y & x \end{vmatrix} = -2x^{-2}y - x^{-2}y = -3\frac{y}{x^2} = -3u$$
+> 3. Birinci bölgede $x,y > 0$ olduğundan $u > 0$'dır ve alan dönüşüm çarpanı:
+> $$\left|\frac{\partial(x,y)}{\partial(u,v)}\right| = \frac{1}{|-3u|} = \frac{1}{3u}$$
+> 4. İntegrand $xy = v$ olduğundan yeni integrali hesaplayalım:
+> $$\int_G^H \int_G^H v \cdot \frac{1}{3u}\,dv\,du = \int_G^H \left[\frac{v^2}{6u}\right]_G^H du = \int_G^H \frac{H^2 - G^2}{6u}\,du = \frac{H^2 - G^2}{6}\Big[\ln|u|\Big]_G^H = \frac{H^2 - G^2}{6}(\ln H - \ln G)$$
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\dfrac{H^2 - G^2}{6}(\ln H - \ln G)$
+
+---
+
 ## Kaynak listesi
 
 - [UC Berkeley · Math 53 · Spring 2007 · Midterm 2 (M. Hutchings)](https://math.berkeley.edu/~hutching/teach/53-2007s/midterm2.pdf)
@@ -220,3 +301,6 @@ integralini hesaplayın.
 - [Johns Hopkins · Calculus III · Fall 2008 · Exam 2 (W. S. Wilson)](https://math.jhu.edu/~wsw/F08/EXAM2/exam2.pdf)
 - [University of Kentucky · MA 213 · Fall 2017 · Exam 3](https://www.ms.uky.edu/~ma213/213-f18/_assets/old-exams/MA213_F17_Exam_3.pdf)
 - [Bilkent Üniversitesi · MATH 102 · Bahar 2026 · Quiz 11, Bölüm 10 (çözüm anahtarı, A. S. Sertöz)](https://sertoz.bilkent.edu.tr/courses/math102/2026/Quiz11-Sec10-sol.pdf)
+- [İstanbul Okan Üniversitesi · Math 114, Güz 2018 Final](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Math114/pastexams/114fxf18.pdf)
+- [Ondokuz Mayıs Üniversitesi · MAT 212, 16.07.2024 Bütünleme](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/AnalizIV18072024.pdf)
+- [University of Maryland · MATH 241, Güz 2020 Final](https://www.math.umd.edu/~immortal/MATH241/exams/Final2020Fall_soln.pdf)

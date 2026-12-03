@@ -874,9 +874,82 @@ window.MAT3_ORNEK_SINAV = {
   {
    "id": "MAT3-V2-S7",
    "exam": "2. Vize",
+   "moduleId": "07",
+   "module": "İki katlı integraller ve Jakobiyen",
+   "number": 7,
+   "title": "İntegral Bölgesi İçin İki Farklı Sırada Sınır Kurma",
+   "topic": "İki katlı integralde sınır kurma",
+   "difficulty": "Kolay",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "İstanbul Okan Üniversitesi · Math 114, Güz 2018 Final, Soru 1b",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/Fall2018/Math114/pastexams/114fxf18.pdf#page=2"
+   },
+   "prompt": "$R$, $y = x^3$, $x = 0$ ve $y = 8$ ile sınırlanan bölge ise, $\\iint_R dA$ için (i) önce $y$'ye göre sonra $x$'e göre, (ii) önce $x$'e göre sonra $y$'ye göre bir ardışık integral yazınız. (İntegralleri hesaplamayınız.)",
+   "steps": [
+    "Kesişim noktalarını bulalım: $y = x^3$ ve $y = 8$ doğrusu $x^3 = 8 \\Rightarrow x = 2$ noktasında kesişir; $x = 0$ ile $y = x^3$ ise $(0,0)$ noktasında kesişir.",
+    "(i) Önce $y$, sonra $x$ (dikey kesitler): $x$ değerleri $0$'dan $2$'ye değişirken, sabit bir $x$ için $y$ alt sınır $y = x^3$'ten üst sınır $y = 8$'e gider: $\\int_0^2 \\int_{x^3}^8 dy\\,dx$.",
+    "(ii) Önce $x$, sonra $y$ (yatay kesitler): $y$ değerleri $0$'dan $8$'e değişirken, $y = x^3 \\Rightarrow x = y^{1/3}$ olduğundan sabit bir $y$ için $x$ sol sınır $x = 0$'dan sağ sınır $x = y^{1/3}$'e gider: $\\int_0^8 \\int_0^{y^{1/3}} dx\\,dy$.",
+    "Kaynaktaki cevapla aynı (kaynakta (ii) şıkkının sonunda diferansiyel yazım hatası olarak `dydx` basılmış olsa da sınırlar aynıdır)."
+   ],
+   "answer": "(i) $\\displaystyle \\int_0^2 \\int_{x^3}^8 dy\\,dx$, (ii) $\\displaystyle \\int_0^8 \\int_0^{y^{1/3}} dx\\,dy$"
+  },
+  {
+   "id": "MAT3-V2-S8",
+   "exam": "2. Vize",
+   "moduleId": "07",
+   "module": "İki katlı integraller ve Jakobiyen",
+   "number": 8,
+   "title": "İntegral Sırası Değiştirme ile Hesaplama (Okan)",
+   "topic": "İki katlı integralde sıra değiştirme",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "İstanbul Okan Üniversitesi · Math 114, Güz 2018 Final, Soru 1a",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/Fall2018/Math114/pastexams/114fxf18.pdf#page=2"
+   },
+   "prompt": "$$\\int_0^1 \\int_y^1 x^2 e^{xy}\\,dx\\,dy$$\niki katlı integralinin integrasyon sırasını değiştiriniz ve değerini hesaplayınız.",
+   "steps": [
+    "Verilen sınırlara göre bölge $0 \\le y \\le 1$ ve $y \\le x \\le 1$ eşitsizlikleriyle tanımlıdır. Bu bölge, köşeleri $(0,0)$, $(1,0)$ ve $(1,1)$ olan üçgendir.",
+    "Sırayı $dy\\,dx$ olarak değiştirdiğimizde $0 \\le x \\le 1$ ve $0 \\le y \\le x$ sınırlarını elde ederiz:\n$$\\int_0^1 \\int_0^x x^2 e^{xy}\\,dy\\,dx$$",
+    "İç integrali $y$'ye göre alalım ($x \\neq 0$ için):\n$$\\int_0^x x^2 e^{xy}\\,dy = \\left[x^2 \\cdot \\frac{1}{x}e^{xy}\\right]_0^x = x\\left(e^{x^2} - 1\\right) = xe^{x^2} - x$$",
+    "Dış integrali $x$'e göre hesaplayalım:\n$$\\int_0^1 \\left(xe^{x^2} - x\\right)dx = \\left[\\frac{1}{2}e^{x^2} - \\frac{x^2}{2}\\right]_0^1 = \\left(\\frac{e}{2} - \\frac{1}{2}\\right) - \\left(\\frac{1}{2} - 0\\right) = \\frac{e - 2}{2}$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{e - 2}{2}$"
+  },
+  {
+   "id": "MAT3-V2-S9",
+   "exam": "2. Vize",
+   "moduleId": "07",
+   "module": "İki katlı integraller ve Jakobiyen",
+   "number": 9,
+   "title": "İntegral Sırası Değiştirme ile Hesaplama (OMÜ)",
+   "topic": "İki katlı integralde sıra değiştirme",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "Ondokuz Mayıs Üniversitesi · MAT 212, 16.07.2024 Bütünleme, Soru 6",
+    "url": "https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/AnalizIV18072024.pdf#page=1"
+   },
+   "prompt": "$D = \\{(x,y) \\in \\mathbb{R}^2 \\mid 0 \\le x \\le 1,\\; x \\le y \\le 1\\}$ olmak üzere\n$$\\iint_D x\\cos(y^3)\\,dA$$\nintegralini hesaplayınız.",
+   "steps": [
+    "$\\cos(y^3)$ fonksiyonunun $y$'ye göre ilkelini elementer olarak yazamadığımızdan integrali önce $x$, sonra $y$ sırasıyla kuralım. $0 \\le x \\le 1$ ve $x \\le y \\le 1$ bölgesi, $0 \\le y \\le 1$ ve $0 \\le x \\le y$ olarak yazılabilir.",
+    "İntegrali kuralım ve iç integrali hesaplayalım:\n$$\\int_0^1 \\int_0^y x\\cos(y^3)\\,dx\\,dy = \\int_0^1 \\left[\\frac{x^2}{2}\\cos(y^3)\\right]_0^y dy = \\int_0^1 \\frac{y^2}{2}\\cos(y^3)\\,dy$$",
+    "$u = y^3$ dönüşümü yapalım; $du = 3y^2\\,dy \\Rightarrow y^2\\,dy = \\frac{du}{3}$ olur. Sınırlar $y = 0 \\Rightarrow u = 0$ ve $y = 1 \\Rightarrow u = 1$ şeklinde değişir:\n$$\\frac{1}{6}\\int_0^1 \\cos u\\,du = \\frac{1}{6}\\Big[\\sin u\\Big]_0^1 = \\frac{\\sin 1}{6}$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{\\sin 1}{6}$"
+  },
+  {
+   "id": "MAT3-V2-S10",
+   "exam": "2. Vize",
    "moduleId": "08",
    "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
-   "number": 7,
+   "number": 10,
    "title": "Üst yarım diskte $e^{-(x^2+y^2)}$",
    "topic": "Kutupsal koordinatlara geçiş",
    "difficulty": "Kolay",
@@ -895,11 +968,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$\\dfrac{\\pi}{2}\\left(1-e^{-1}\\right)$"
   },
   {
-   "id": "MAT3-V2-S8",
+   "id": "MAT3-V2-S11",
    "exam": "2. Vize",
    "moduleId": "08",
    "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
-   "number": 8,
+   "number": 11,
    "title": "Kartezyen sınırları kutupsala çevirme (dilim bölge)",
    "topic": "Kutupsal koordinatlara geçiş",
    "difficulty": "Orta",
@@ -918,11 +991,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$\\dfrac{\\pi(e-1)}{8}$"
   },
   {
-   "id": "MAT3-V2-S9",
+   "id": "MAT3-V2-S12",
    "exam": "2. Vize",
    "moduleId": "08",
    "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
-   "number": 9,
+   "number": 12,
    "title": "Diskin dörtte üçü üzerinde kutupsal integral",
    "topic": "Kutupsal integral, açı aralığını doğru belirleme",
    "difficulty": "Orta",
@@ -941,11 +1014,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$\\dfrac{3\\pi}{8}\\left(1-e^{-16}\\right)$ (kaynaktaki çözümle aynı)"
   },
   {
-   "id": "MAT3-V2-S10",
+   "id": "MAT3-V2-S13",
    "exam": "2. Vize",
    "moduleId": "08",
    "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
-   "number": 10,
+   "number": 13,
    "title": "Paralelkenarı birim kareye götürme",
    "topic": "Doğrusal dönüşüm, Jakobiyen, iki sırada kurma",
    "difficulty": "Orta",
@@ -966,11 +1039,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$\\dfrac{7}{12}$ (iki yöntem de aynı sonucu verir)"
   },
   {
-   "id": "MAT3-V2-S11",
+   "id": "MAT3-V2-S14",
    "exam": "2. Vize",
    "moduleId": "08",
    "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
-   "number": 11,
+   "number": 14,
    "title": "$x=u^2,\\ y=v^2$ ile üçgeni çeyrek diske açma",
    "topic": "Doğrusal olmayan değişken dönüşümü, Jakobiyen",
    "difficulty": "Zor",
@@ -988,6 +1061,31 @@ window.MAT3_ORNEK_SINAV = {
     "$\\iint 4\\,du\\,dv=4\\cdot(\\text{çeyrek disk alanı})=4\\cdot\\tfrac{\\pi}{4}$."
    ],
    "answer": "$\\pi$"
+  },
+  {
+   "id": "MAT3-V2-S15",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 15,
+   "title": "Jakobiyen ile Değişken Dönüşümü",
+   "topic": "İki katlı integralde Jakobiyen ile değişken dönüşümü",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Maryland · MATH 241, Güz 2020 Final, Soru 8",
+    "url": "https://www.math.umd.edu/~immortal/MATH241/exams/Final2020Fall_soln.pdf#page=9"
+   },
+   "prompt": "($0<G<H$ pozitif sabitlerdir; sınavda bu sabitler öğrenci numarasından üretiliyordu.)\n$R$, birinci bölgede şu dört eğri ile sınırlanan bölge olsun:\n$$y = Gx^2, \\qquad y = Hx^2, \\qquad y = \\frac{G}{x}, \\qquad y = \\frac{H}{x}$$\n$$\\iint_R xy\\,dA$$\nintegralini hesaplamak için $u = \\dfrac{y}{x^2}$ ve $v = xy$ değişken dönüşümünü kullanınız.",
+   "steps": [
+    "Verilen eğriler $u = \\frac{y}{x^2}$ ve $v = xy$ cinsinden $u = G$, $u = H$, $v = G$ ve $v = H$ doğrularına dönüşür. Dolayısıyla $uv$-düzlemindeki yeni bölge $S = [G, H] \\times [G, H]$ dikdörtgenidir ($0 < G < H$).",
+    "Ters dönüşümün Jakobiyenini bulmak için $\\frac{\\partial(u,v)}{\\partial(x,y)}$ determinantını hesaplayıp tersini alalım:\n$$\\frac{\\partial(u,v)}{\\partial(x,y)} = \\begin{vmatrix} -2x^{-3}y & x^{-2} \\\\ y & x \\end{vmatrix} = -2x^{-2}y - x^{-2}y = -3\\frac{y}{x^2} = -3u$$",
+    "Birinci bölgede $x,y > 0$ olduğundan $u > 0$'dır ve alan dönüşüm çarpanı:\n$$\\left|\\frac{\\partial(x,y)}{\\partial(u,v)}\\right| = \\frac{1}{|-3u|} = \\frac{1}{3u}$$",
+    "İntegrand $xy = v$ olduğundan yeni integrali hesaplayalım:\n$$\\int_G^H \\int_G^H v \\cdot \\frac{1}{3u}\\,dv\\,du = \\int_G^H \\left[\\frac{v^2}{6u}\\right]_G^H du = \\int_G^H \\frac{H^2 - G^2}{6u}\\,du = \\frac{H^2 - G^2}{6}\\Big[\\ln|u|\\Big]_G^H = \\frac{H^2 - G^2}{6}(\\ln H - \\ln G)$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{H^2 - G^2}{6}(\\ln H - \\ln G)$"
   },
   {
    "id": "MAT3-F-S1",
@@ -1132,9 +1230,241 @@ window.MAT3_ORNEK_SINAV = {
   {
    "id": "MAT3-F-S7",
    "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 7,
+   "title": "Küresel Koordinatlarda Üç Katlı İntegral Kurma",
+   "topic": "Üç katlı integraller (küresel koordinatlar)",
+   "difficulty": "Kolay",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "Ondokuz Mayıs Üniversitesi · MAT 212, 16.07.2024 Bütünleme, Soru 7",
+    "url": "https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/AnalizIV18072024.pdf#page=1"
+   },
+   "prompt": "$D = \\{(x,y,z) \\in \\mathbb{R}^3 \\mid x^2 + y^2 + z^2 \\le 4\\}$ olmak üzere\n$$\\iiint_D e^{\\sqrt{x^2+y^2+z^2}}\\,dV$$\nintegralini küresel koordinatlarda ifade ediniz.",
+   "steps": [
+    "Küresel koordinat dönüşümü $x = \\rho\\sin\\phi\\cos\\theta$, $y = \\rho\\sin\\phi\\sin\\theta$, $z = \\rho\\cos\\phi$ şeklinde tanımlanır.",
+    "$D$ bölgesi merkezi orijinde ve yarıçapı $2$ olan dolu küre olduğundan sınırlar $0 \\le \\rho \\le 2$, $0 \\le \\phi \\le \\pi$ ve $0 \\le \\theta \\le 2\\pi$ olur.",
+    "İntegrandda $\\sqrt{x^2+y^2+z^2} = \\rho$ ve hacim elemanı (Jakobiyen mutlak değeriyle) $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ olarak yazılır.",
+    "İntegral üç katlı ardışık integral biçiminde $\\int_0^{2\\pi} \\int_0^\\pi \\int_0^2 e^{\\rho}\\,\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ şeklinde elde edilir.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\displaystyle \\int_0^{2\\pi} \\int_0^\\pi \\int_0^2 e^{\\rho}\\,\\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$"
+  },
+  {
+   "id": "MAT3-F-S8",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 8,
+   "title": "Küresel Koordinat Dönüşümünün Jakobiyeni",
+   "topic": "Üç katlı integrallerde Jakobiyen (küresel koordinatlar)",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "Ondokuz Mayıs Üniversitesi · MAT 212, 2020-2021 Bütünleme, Soru 7b",
+    "url": "https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analiz%20IV%20b%C3%BCt%C3%BCnleme%20%C3%A7%C3%B6z%C3%BCmleri.pdf#page=1"
+   },
+   "prompt": "$x = r\\sin\\theta\\cos\\varphi$, $y = r\\sin\\theta\\sin\\varphi$, $z = r\\cos\\theta$ ise $\\dfrac{\\partial(x,y,z)}{\\partial(r,\\theta,\\varphi)}$ Jakobiyenini (Jakobyen matrisinin determinantı) bulunuz.",
+   "steps": [
+    "Kısmi türevlerden oluşan $3\\times 3$ Jakobyen matrisinin determinantını yazalım:\n$$\\frac{\\partial(x,y,z)}{\\partial(r,\\theta,\\varphi)} = \\begin{vmatrix} \\sin\\theta\\cos\\varphi & r\\cos\\theta\\cos\\varphi & -r\\sin\\theta\\sin\\varphi \\\\ \\sin\\theta\\sin\\varphi & r\\cos\\theta\\sin\\varphi & r\\sin\\theta\\cos\\varphi \\\\ \\cos\\theta & -r\\sin\\theta & 0 \\end{vmatrix}$$",
+    "Üçüncü satıra göre açılım yapalım:\n$$\\cos\\theta\\Big(r^2\\cos\\theta\\sin\\theta\\cos^2\\varphi + r^2\\cos\\theta\\sin\\theta\\sin^2\\varphi\\Big) - (-r\\sin\\theta)\\Big(r\\sin^2\\theta\\cos^2\\varphi + r\\sin^2\\theta\\sin^2\\varphi\\Big)$$",
+    "$\\cos^2\\varphi + \\sin^2\\varphi = 1$ özdeşliğini kullanalım:\n$$r^2\\cos^2\\theta\\sin\\theta + r^2\\sin^3\\theta = r^2\\sin\\theta(\\cos^2\\theta + \\sin^2\\theta) = r^2\\sin\\theta$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$r^2\\sin\\theta$"
+  },
+  {
+   "id": "MAT3-F-S9",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 9,
+   "title": "İki paraboloid arasındaki hacim (silindirik koordinatlar)",
+   "topic": "Üç katlı integraller — silindirik koordinatlar ve hacim",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Kentucky · MA 213, Güz 2018 Exam 3, Soru 3",
+    "url": "https://www.ms.uky.edu/~perry/213-s19/_assets/old-exams/MA213_F18_Exam_3_KEY.pdf#page=4"
+   },
+   "prompt": "Bu sorunun amacı, $y = x^2 + z^2$ ve $y = 8 - x^2 - z^2$ paraboloidleri tarafından çevrelenen cismin hacmini bulmaktır.\n\n(a) $x = r\\cos\\theta$, $z = r\\sin\\theta$ silindirik koordinatlarını kullanarak bölgeyi tanımlayınız.\n(b) Cismin hacmi için silindirik koordinatlarda bir üç katlı integral yazınız.\n(c) Üç katlı integrali hesaplayınız.",
+   "steps": [
+    "Verilen koordinatlarda $x^2 + z^2 = r^2$ olduğundan paraboloidler $y = r^2$ ve $y = 8 - r^2$ biçimini alır. İki yüzeyin kesişimini bulmak için $r^2 = 8 - r^2$ denklemini çözelim: $2r^2 = 8 \\implies r^2 = 4 \\implies r = 2$ ($r \\ge 0$).",
+    "Bölgenin $xz$-düzlemindeki izdüşümü $x^2 + z^2 \\le 4$ diski olduğundan $0 \\le r \\le 2$ ve $0 \\le \\theta \\le 2\\pi$ olur. Bu aralıkta $r^2 \\le 8 - r^2$ sağlandığından $y$ sınırları $r^2 \\le y \\le 8 - r^2$ şeklindedir.",
+    "Hacim elemanı $dV = r\\,dy\\,dr\\,d\\theta$ olmak üzere hacim integrali:\n$$V = \\int_0^{2\\pi} \\int_0^2 \\int_{r^2}^{8-r^2} r\\,dy\\,dr\\,d\\theta$$",
+    "En içteki $y$ integralini hesaplayalım:\n$$\\int_{r^2}^{8-r^2} r\\,dy = r(8 - r^2 - r^2) = (8 - 2r^2)r$$",
+    "$r$'ye göre integrali hesaplayalım:\n$$\\int_0^2 (8r - 2r^3)\\,dr = \\left[4r^2 - \\frac{1}{2}r^4\\right]_0^2 = 4(4) - \\frac{1}{2}(16) = 16 - 8 = 8$$",
+    "En dıştaki $\\theta$ integralini alalım:\n$$\\int_0^{2\\pi} 8\\,d\\theta = 16\\pi$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $0 \\le r \\le 2$, $0 \\le \\theta \\le 2\\pi$, $r^2 \\le y \\le 8 - r^2$; (b) $\\int_0^{2\\pi} \\int_0^2 \\int_{r^2}^{8-r^2} r\\,dy\\,dr\\,d\\theta$; (c) $16\\pi$"
+  },
+  {
+   "id": "MAT3-F-S10",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 10,
+   "title": "Silindir ve küre kesişiminin hacmi (silindirik koordinatlar)",
+   "topic": "Üç katlı integraller — silindirik koordinatlar ve hacim",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Kentucky · MA 213, Güz 2018 Exam 3, Soru 5",
+    "url": "https://www.ms.uky.edu/~perry/213-s19/_assets/old-exams/MA213_F18_Exam_3_KEY.pdf#page=6"
+   },
+   "prompt": "Bu sorunun amacı, hem $x^2 + y^2 = 1$ silindirinin hem de $x^2 + y^2 + z^2 = 4$ küresinin içinde kalan cismin hacmini bulmaktır.\n\n(a) Cismi silindirik koordinatlarda tanımlayarak $r$, $\\theta$ ve $z$ aralıklarını yazınız.\n(b) Hacim integralini silindirik koordinatlarda kurunuz.\n(c) İntegrali hesaplayınız.",
+   "steps": [
+    "Silindirik koordinatlarda $x^2 + y^2 = r^2$ olduğundan $x^2 + y^2 \\le 1$ koşulu $0 \\le r \\le 1$ ve $0 \\le \\theta \\le 2\\pi$ sınırlarını verir.",
+    "Küre denklemi $r^2 + z^2 = 4$ olur. Soru metnine göre tam cisim için $-\\sqrt{4 - r^2} \\le z \\le \\sqrt{4 - r^2}$ olur; kaynakta verilen şekil ise yalnızca üst yarıyı ($0 \\le z \\le \\sqrt{4 - r^2}$) göstermektedir (cevap anahtarı her iki yorumu da tutarlı olduğu sürece doğru kabul etmektedir).",
+    "Şekildeki üst yarı ($z \\ge 0$) için hacim integrali:\n$$V_{\\text{üst}} = \\int_0^{2\\pi} \\int_0^1 \\int_0^{\\sqrt{4-r^2}} r\\,dz\\,dr\\,d\\theta$$\n(Tam cisim için $z$ alt sınırı $-\\sqrt{4-r^2}$ alınır ve $V = 2V_{\\text{üst}}$ olur.)",
+    "Önce $z$ integralini alalım:\n$$\\int_0^{\\sqrt{4-r^2}} r\\,dz = r\\sqrt{4 - r^2}$$",
+    "$r$ integralinde $u = 4 - r^2$ değişken değiştirmesi yapalım ($du = -2r\\,dr$; $r=0 \\implies u=4$, $r=1 \\implies u=3$):\n$$\\int_0^1 r\\sqrt{4 - r^2}\\,dr = \\int_3^4 \\frac{\\sqrt{u}}{2}\\,du = \\left[\\frac{1}{3}u^{3/2}\\right]_3^4 = \\frac{1}{3}(4^{3/2} - 3^{3/2}) = \\frac{8 - 3\\sqrt{3}}{3}$$",
+    "$\\theta$ üzerinden $[0, 2\\pi]$ aralığında integral alınca $V_{\\text{üst}} = \\frac{2\\pi}{3}(8 - 3\\sqrt{3})$, tam cisim için $V = \\frac{4\\pi}{3}(8 - 3\\sqrt{3})$ bulunur.",
+    "Kaynaktaki cevapla aynı (kaynakta şekle göre $0 \\le z \\le \\sqrt{4-r^2}$ ile $\\frac{2\\pi}{3}(8-3\\sqrt{3})$ hesaplanmış, $-\\sqrt{4-r^2} \\le z \\le \\sqrt{4-r^2}$ sınırlarının da geçerli olduğu belirtilmiştir)."
+   ],
+   "answer": "Üst yarı şekline göre $0 \\le r \\le 1,\\ 0 \\le \\theta \\le 2\\pi,\\ 0 \\le z \\le \\sqrt{4-r^2}$ ve $\\frac{2\\pi}{3}(8 - 3\\sqrt{3})$ (metindeki tam cisim için $-\\sqrt{4-r^2} \\le z \\le \\sqrt{4-r^2}$ ve $\\frac{4\\pi}{3}(8 - 3\\sqrt{3})$)."
+  },
+  {
+   "id": "MAT3-F-S11",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 11,
+   "title": "Dikdörtgen koordinatlarda üç katlı integral ile kütle kurulumu",
+   "topic": "Üç katlı integraller — sınır kurma",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Maryland · MATH 241, Güz 2020 Exam 3, Soru 4",
+    "url": "https://www.math.umd.edu/~immortal/MATH241/exams/exam3fall2020soln.pdf#page=5"
+   },
+   "prompt": "$C\\ge 1$ bir sabit olsun (sınavda öğrenci numarasından üretiliyordu).\n\n$D$, aşağıdaki dört yüzeyle sınırlı katı cisim olsun:\n$$y = C^2 - x^2, \\quad y = x + C, \\quad z = y, \\quad z = 2y$$\nBir noktadaki yoğunluk $f(x, y, z) = z$ fonksiyonu ile veriliyorsa, $D$'nin kütlesi için dikdörtgen koordinatlarda katlı (iterated) üç katlı integrali kurunuz; ancak hesaplamayınız.\n*(Ortaya çıkan integrali hesaplamamalısınız!)*",
+   "steps": [
+    "$C \\ge 1$ olmak üzere, cismin $xy$-düzlemindeki izdüşüm bölgesi $R$'nin yan sınırları $y = C^2 - x^2$ parabolü ve $y = x + C$ doğrusudur. Kesişim noktalarını bulalım:\n$$C^2 - x^2 = x + C \\implies x^2 + x + (C - C^2) = 0 \\implies x^2 + x - C(C - 1) = 0$$",
+    "Çarpanlara ayıralım:\n$$(x + C)(x - (C - 1)) = 0 \\implies x = -C \\text{ ve } x = C - 1$$",
+    "$[-C, C - 1]$ aralığında $(C^2 - x^2) - (x + C) = -(x + C)(x - C + 1) \\ge 0$ olduğundan üst eğri $y = C^2 - x^2$, alt eğri $y = x + C$'dir. Ayrıca bu aralıkta $x \\ge -C \\implies y \\ge x + C \\ge 0$ olduğundan $y \\le 2y$ sağlanır; yani $y \\le z \\le 2y$ olur.",
+    "Yoğunluk $f(x, y, z) = z$ ve hacim elemanı $dV = dz\\,dy\\,dx$ ile kütle integrali kurulur:\n$$\\text{Kütle} = \\iiint_D z\\,dV = \\int_{-C}^{C-1} \\int_{x+C}^{C^2-x^2} \\int_y^{2y} z\\,dz\\,dy\\,dx$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\displaystyle \\int_{-C}^{C-1} \\int_{x+C}^{C^2-x^2} \\int_y^{2y} z\\,dz\\,dy\\,dx$"
+  },
+  {
+   "id": "MAT3-F-S12",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 12,
+   "title": "Paraboloid ve koni arasındaki cismin kütlesi (silindirik koordinatlar)",
+   "topic": "Üç katlı integraller — sınır kurma ve silindirik koordinatlar",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Maryland · MATH 241, Güz 2020 Exam 3, Soru 5",
+    "url": "https://www.math.umd.edu/~immortal/MATH241/exams/exam3fall2020soln.pdf#page=6"
+   },
+   "prompt": "$D$, birinci oktantta bulunan ve $z = x^2 + y^2$ paraboloidi ile $z = 2\\sqrt{x^2 + y^2}$ konisi arasında kalan katı cisim olsun.\n\nBir noktadaki yoğunluk $f(x, y, z) = x^2$ fonksiyonu ile veriliyorsa, $D$'nin kütlesi için silindirik koordinatlarda katlı (iterated) üç katlı integrali kurunuz; ancak hesaplamayınız.\n*(Ortaya çıkan integrali hesaplamamalısınız!)*",
+   "steps": [
+    "Silindirik koordinatlarda $x = r\\cos\\theta$, $y = r\\sin\\theta$, $x^2 + y^2 = r^2$ olduğundan paraboloid $z = r^2$, koni ise $z = 2r$ ($r \\ge 0$) olur.",
+    "İki yüzeyin kesişimini bulalım:\n$$r^2 = 2r \\implies r(r - 2) = 0 \\implies r = 0 \\ (z = 0) \\text{ ve } r = 2 \\ (z = 4)$$",
+    "$0 \\le r \\le 2$ için $r^2 \\le 2r$ olduğundan (örneğin $r = 1$ için $1 \\le 2$), $z$ sınırları $r^2 \\le z \\le 2r$ şeklindedir.",
+    "Cisim birinci oktantta ($x \\ge 0, y \\ge 0, z \\ge 0$) yer aldığından $xy$-düzlemindeki izdüşüm bölgesi $R$, yarıçapı $2$ olan birinci bölgedeki çeyrek disktir: $0 \\le r \\le 2$ ve $0 \\le \\theta \\le \\frac{\\pi}{2}$.",
+    "Yoğunluk $f(x, y, z) = x^2 = r^2\\cos^2\\theta$ ve $dV = r\\,dz\\,dr\\,d\\theta$ olduğundan kütle integrali:\n$$\\text{Kütle} = \\iiint_D x^2\\,dV = \\int_0^{\\pi/2} \\int_0^2 \\int_{r^2}^{2r} r^2\\cos^2\\theta \\cdot r\\,dz\\,dr\\,d\\theta$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\displaystyle \\int_0^{\\pi/2} \\int_0^2 \\int_{r^2}^{2r} r^2\\cos^2\\theta \\, r \\, dz \\, dr \\, d\\theta$"
+  },
+  {
+   "id": "MAT3-F-S13",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 13,
+   "title": "Küre içi, silindir dışı bölgenin hacmi (küresel koordinatlar)",
+   "topic": "Üç katlı integraller — küresel koordinatlar ve sınır kurma",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Maryland · MATH 241, Güz 2020 Exam 3, Soru 7",
+    "url": "https://www.math.umd.edu/~immortal/MATH241/exams/exam3fall2020soln.pdf#page=8"
+   },
+   "prompt": "$D$, $x^2 + y^2 + z^2 = 16$ küresinin içinde ve $x^2 + y^2 = 4$ silindirinin dışında kalan katı cisim olsun.\n\n$D$'nin hacmini veren, küresel koordinatlarda bir katlı (iterated) üç katlı integral yazınız.\n*(Ortaya çıkan integrali hesaplamamalısınız!)*",
+   "steps": [
+    "Küresel koordinatlarda $x^2 + y^2 + z^2 = \\rho^2$ ve $x^2 + y^2 = \\rho^2\\sin^2\\phi$'dir. Küre $\\rho = 4$, silindir ise $\\rho^2\\sin^2\\phi = 4 \\implies \\rho\\sin\\phi = 2$ ($\\rho \\ge 0,\\ \\sin\\phi \\ge 0$) yani $\\rho = 2\\csc\\phi$ denklemiyle verilir.",
+    "Küre içinde ($\\rho \\le 4$) ve silindir dışında ($\\rho\\sin\\phi \\ge 2 \\implies \\rho \\ge 2\\csc\\phi$) kalmak için $2\\csc\\phi \\le \\rho \\le 4$ olmalıdır.",
+    "Bu sınırların kesiştiği $\\phi$ açılarını bulalım:\n$$2\\csc\\phi = 4 \\implies \\sin\\phi = \\frac{1}{2} \\implies \\phi = \\frac{\\pi}{6} \\text{ ve } \\phi = \\frac{5\\pi}{6}$$\n(Not: Kaynak çözümünde ara adımda yazım hatasıyla $\\sin\\phi = 2$ yazılmış olsa da açılar $\\frac{\\pi}{6}$ ve $\\frac{5\\pi}{6}$ olarak doğru bulunmuştur.)",
+    "$\\phi \\in [\\frac{\\pi}{6}, \\frac{5\\pi}{6}]$ aralığında $2\\csc\\phi \\le 4$ sağlanır. Bölge $z$-ekseni etrafında tam dönme simetrisine sahip olduğundan $0 \\le \\theta \\le 2\\pi$ olur.",
+    "Hacim elemanı $dV = \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$ ile integral:\n$$V = \\iiint_D 1\\,dV = \\int_0^{2\\pi} \\int_{\\pi/6}^{5\\pi/6} \\int_{2\\csc\\phi}^{4} \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\displaystyle \\int_0^{2\\pi} \\int_{\\pi/6}^{5\\pi/6} \\int_{2\\csc\\phi}^{4} \\rho^2\\sin\\phi\\,d\\rho\\,d\\phi\\,d\\theta$"
+  },
+  {
+   "id": "MAT3-F-S14",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 14,
+   "title": "İki koni ve iki küre arasındaki bölgenin hacmi (küresel koordinatlar)",
+   "topic": "Üç katlı integraller — küresel koordinatlar ve hacim",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Örnek/pratik sınav",
+   "source": {
+    "label": "Harvard University · Math 21a, Güz 2009 Final Practice III, Soru 9",
+    "url": "https://legacy-www.math.harvard.edu/archive/21a_fall_09/final/solution3.pdf#page=11"
+   },
+   "prompt": "$\\mathbf{R}^3$ uzayındaki bir $W$ bölgesi aşağıdaki bağıntılarla verilmektedir:\n$$x^2 + y^2 \\le z^2 \\le 3(x^2 + y^2)$$\n$$1 \\le x^2 + y^2 + z^2 \\le 4$$\n$$x \\ge 0$$\n\n1. $W$ bölgesini çiziniz.\n2. $W$ bölgesinin hacmini bulunuz.",
+   "steps": [
+    "Küresel koordinatlarda $1 \\le \\rho^2 \\le 4$ koşulu $1 \\le \\rho \\le 2$ (yarıçapları $1$ ve $2$ olan iki küre arasındaki kabuk) anlamına gelir. $x \\ge 0$ koşulu ise $\\cos\\theta \\ge 0$ yani $-\\frac{\\pi}{2} \\le \\theta \\le \\frac{\\pi}{2}$ demektir.",
+    "Konik eşitsizlikte $x^2 + y^2 = \\rho^2\\sin^2\\phi$ ve $z^2 = \\rho^2\\cos^2\\phi$ yerine yazılırsa:\n$$\\sin^2\\phi \\le \\cos^2\\phi \\le 3\\sin^2\\phi$$\n$z \\ge 0$ ($\\phi \\in [0, \\frac{\\pi}{2}]$) için $\\tan\\phi \\le 1$ ve $\\tan\\phi \\ge \\frac{1}{\\sqrt{3}}$, dolayısıyla $\\frac{\\pi}{6} \\le \\phi \\le \\frac{\\pi}{4}$ bulunur.  \n$z \\le 0$ ($\\phi \\in [\\frac{\\pi}{2}, \\pi]$) için simetriyle $\\frac{3\\pi}{4} \\le \\phi \\le \\frac{5\\pi}{6}$ bulunur.",
+    "Geometrik olarak $W$, $x \\ge 0$ yarı uzayında, $1$ ve $2$ yarıçaplı iki eşmerkezli küre arasında ve $\\phi = \\frac{\\pi}{6}, \\frac{\\pi}{4}$ (ile alt yarıda $\\phi = \\frac{3\\pi}{4}, \\frac{5\\pi}{6}$) çift konilerinin arasında sıkışmış iki simetrik parçadan oluşan bölgedir.",
+    "Hacmi iki parçanın toplamı olarak yazalım:\n$$V = \\int_1^2 \\int_{\\pi/6}^{\\pi/4} \\int_{-\\pi/2}^{\\pi/2} \\rho^2\\sin\\phi\\,d\\theta\\,d\\phi\\,d\\rho + \\int_1^2 \\int_{3\\pi/4}^{5\\pi/6} \\int_{-\\pi/2}^{\\pi/2} \\rho^2\\sin\\phi\\,d\\theta\\,d\\phi\\,d\\rho$$",
+    "İki parça $\\phi = \\frac{\\pi}{2}$ düzlemine göre simetrik olduğundan değerleri eşittir. İlk integralin ayrılabilir çarpanlarını hesaplayalım:\n$$\\int_1^2 \\rho^2\\,d\\rho = \\left[\\frac{\\rho^3}{3}\\right]_1^2 = \\frac{8 - 1}{3} = \\frac{7}{3}, \\qquad \\int_{-\\pi/2}^{\\pi/2} d\\theta = \\pi$$\n$$\\int_{\\pi/6}^{\\pi/4} \\sin\\phi\\,d\\phi = [-\\cos\\phi]_{\\pi/6}^{\\pi/4} = -\\frac{\\sqrt{2}}{2} + \\frac{\\sqrt{3}}{2} = \\frac{\\sqrt{3} - \\sqrt{2}}{2}$$",
+    "Bir parçanın hacmi $\\frac{7}{3} \\cdot \\pi \\cdot \\frac{\\sqrt{3}-\\sqrt{2}}{2}$ olduğundan iki parçanın toplamı:\n$$V = 2 \\cdot \\frac{7\\pi(\\sqrt{3} - \\sqrt{2})}{6} = \\frac{7}{3}\\pi(\\sqrt{3} - \\sqrt{2})$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\displaystyle \\frac{7}{3}\\pi(\\sqrt{3} - \\sqrt{2})$"
+  },
+  {
+   "id": "MAT3-F-S15",
+   "exam": "Final",
+   "moduleId": "09",
+   "module": "Üç katlı integraller, silindirik ve küresel koordinatlar",
+   "number": 15,
+   "title": "Üç koordinat sisteminde üç katlı integral kurulumu",
+   "topic": "Üç katlı integraller — sınır kurma, silindirik ve küresel koordinatlar",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Örnek/pratik sınav",
+   "source": {
+    "label": "Harvard University · Math 21a, Güz 2009 Final Practice III, Soru 11",
+    "url": "https://legacy-www.math.harvard.edu/archive/21a_fall_09/final/solution3.pdf#page=13"
+   },
+   "prompt": "$f(x, y, z) = xyz$ fonksiyonunu, uzayda\n$$0 \\le z \\le \\sqrt{1 - x^2 - y^2}, \\quad x^2 + y^2 \\le 1, \\quad x - y \\ge 0, \\quad y \\ge 0$$\neşitsizlikleriyle tanımlanan katı cisim üzerinden integre etmek için sırasıyla dikdörtgen, silindirik ve küresel koordinatları kullanınız.",
+   "steps": [
+    "**Dikdörtgen koordinatlar:** $xy$-düzlemindeki izdüşüm bölgesi $x^2 + y^2 \\le 1$, $0 \\le y \\le x$ koşullarıyla birinci bölgede $y = 0$ ile $y = x$ doğruları arasında kalan $\\frac{\\pi}{4}$ açılı daire dilimidir. $y = x$ ile $x^2 + y^2 = 1$ çemberinin birinci bölgedeki kesişimi $2y^2 = 1 \\implies y = \\frac{1}{\\sqrt{2}}$ noktasındadır. Tek integral olarak yazmak için $dx\\,dy$ sırasını seçelim: $0 \\le y \\le \\frac{1}{\\sqrt{2}}$ iken $y \\le x \\le \\sqrt{1 - y^2}$ ve $0 \\le z \\le \\sqrt{1 - x^2 - y^2}$ olur:\n$$\\int_0^{1/\\sqrt{2}} \\int_y^{\\sqrt{1-y^2}} \\int_0^{\\sqrt{1-x^2-y^2}} xyz\\,dz\\,dx\\,dy$$",
+    "**Silindirik koordinatlar:** $xy$-düzlemindeki daire dilimi $0 \\le r \\le 1$ ve $0 \\le \\theta \\le \\frac{\\pi}{4}$ ile tanımlanır; $z$ sınırları $0 \\le z \\le \\sqrt{1 - r^2}$ olur. $xyz = (r\\cos\\theta)(r\\sin\\theta)z$ ve $dV = r\\,dz\\,d\\theta\\,dr$ ile:\n$$\\int_0^1 \\int_0^{\\pi/4} \\int_0^{\\sqrt{1-r^2}} r^3\\cos\\theta\\sin\\theta \\, z\\,dz\\,d\\theta\\,dr$$",
+    "**Küresel koordinatlar:** Üst yarım kürede $0 \\le \\rho \\le 1$ ve $0 \\le \\phi \\le \\frac{\\pi}{2}$, daire diliminde $0 \\le \\theta \\le \\frac{\\pi}{4}$ olur. $x = \\rho\\sin\\phi\\cos\\theta$, $y = \\rho\\sin\\phi\\sin\\theta$, $z = \\rho\\cos\\phi$ ve $dV = \\rho^2\\sin\\phi\\,d\\phi\\,d\\theta\\,d\\rho$ yerine yazılırsa:\n$$\\int_0^1 \\int_0^{\\pi/4} \\int_0^{\\pi/2} \\rho^3\\cos\\phi\\sin^2\\phi\\cos\\theta\\sin\\theta \\cdot \\rho^2\\sin\\phi\\,d\\phi\\,d\\theta\\,d\\rho$$",
+    "(İsteğe bağlı sayısal kontrol: Küresel integralden $\\left(\\int_0^1 \\rho^5\\,d\\rho\\right)\\left(\\int_0^{\\pi/4}\\cos\\theta\\sin\\theta\\,d\\theta\\right)\\left(\\int_0^{\\pi/2}\\sin^3\\phi\\cos\\phi\\,d\\phi\\right) = \\frac{1}{6}\\cdot\\frac{1}{4}\\cdot\\frac{1}{4} = \\frac{1}{96}$ bulunur.)",
+    "Kaynaktaki cevapla aynı (kaynakta her üç koordinat sistemindeki integral kurulumu verilmiş, sayısal değer ayrıca hesaplanmamıştır)."
+   ],
+   "answer": "Dikdörtgen: $\\displaystyle \\int_0^{1/\\sqrt{2}} \\int_y^{\\sqrt{1-y^2}} \\int_0^{\\sqrt{1-x^2-y^2}} xyz\\,dz\\,dx\\,dy$; Silindirik: $\\displaystyle \\int_0^1 \\int_0^{\\pi/4} \\int_0^{\\sqrt{1-r^2}} r^3\\cos\\theta\\sin\\theta \\, z\\,dz\\,d\\theta\\,dr$; Küresel: $\\displaystyle \\int_0^1 \\int_0^{\\pi/4} \\int_0^{\\pi/2} \\rho^5\\cos\\phi\\sin^3\\phi\\cos\\theta\\sin\\theta\\,d\\phi\\,d\\theta\\,d\\rho$ (sayısal değer: $\\frac{1}{96}$)."
+  },
+  {
+   "id": "MAT3-F-S16",
+   "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 7,
+   "number": 16,
    "title": "Parabol üzerinde skaler eğrisel integral",
    "topic": "Skaler eğrisel integral ($ds$)",
    "difficulty": "Orta",
@@ -1153,11 +1483,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$2\\left(17^{3/2}-1\\right)$ (kaynaktaki çözümle aynı)"
   },
   {
-   "id": "MAT3-F-S8",
+   "id": "MAT3-F-S17",
    "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 8,
+   "number": 17,
    "title": "Doğru parçası boyunca iş",
    "topic": "Vektörel eğrisel integral (parametrizasyon)",
    "difficulty": "Kolay",
@@ -1175,11 +1505,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$\\dfrac{152}{3}$"
   },
   {
-   "id": "MAT3-F-S9",
+   "id": "MAT3-F-S18",
    "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 9,
+   "number": 18,
    "title": "Korunumlu alan: karmaşık eğri, kolay hesap",
    "topic": "Potansiyel fonksiyon, eğrisel integraller için temel teorem",
    "difficulty": "Orta",
@@ -1199,11 +1529,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$\\pi^2-\\pi^3$"
   },
   {
-   "id": "MAT3-F-S10",
+   "id": "MAT3-F-S19",
    "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 10,
+   "number": 19,
    "title": "Saat yönünde üçgende Green teoremi",
    "topic": "Green teoremi, yönlendirme işareti",
    "difficulty": "Orta",
@@ -1223,11 +1553,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$42$"
   },
   {
-   "id": "MAT3-F-S11",
+   "id": "MAT3-F-S20",
    "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 11,
+   "number": 20,
    "title": "Yamuk sınırında Green teoremi",
    "topic": "Green teoremi (alanla ilişki)",
    "difficulty": "Kolay",
@@ -1246,11 +1576,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$3$"
   },
   {
-   "id": "MAT3-F-S12",
+   "id": "MAT3-F-S21",
    "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 12,
+   "number": 21,
    "title": "Rotasyoneli sıfır ama korunumlu mu?",
    "topic": "Korunumlu alan, yoldan bağımsızlık, tanım bölgesinin rolü",
    "difficulty": "Zor",
@@ -1270,11 +1600,11 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "(a) Evet, potansiyel $\\tfrac12\\ln(x^2+y^2)$. (b) Hayır, birim çember üzerindeki dolaşım $2\\pi\\neq0$ (kaynaktaki çözümle aynı)."
   },
   {
-   "id": "MAT3-F-S13",
+   "id": "MAT3-F-S22",
    "exam": "Final",
    "moduleId": "10",
    "module": "Eğrisel integraller ve Green teoremi",
-   "number": 13,
+   "number": 22,
    "title": "Bir alanın korunumlu olmadığını gösterme",
    "topic": "Korunumlu alan testi (rotasyonel)",
    "difficulty": "Kolay",
@@ -1291,6 +1621,258 @@ window.MAT3_ORNEK_SINAV = {
     "Rotasyoneli sıfır olmayan bir alan bir gradyan olamaz."
    ],
    "answer": "$\\nabla\\times\\mathbf F=(0,x,0)\\ne\\mathbf 0$ olduğundan $\\mathbf F$ korunumlu değildir."
+  },
+  {
+   "id": "MAT3-F-S23",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 23,
+   "title": "Üç Boyutta Doğru Parçası Üzerinde Vektörel Eğrisel İntegral",
+   "topic": "Vektörel eğrisel integral",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Louisiana State University · MATH 2057, Yaz 2006 Test 3, Soru 1",
+    "url": "https://www.math.lsu.edu/~rich/2057downloads/2057T3Su06_Solutions.pdf#page=1"
+   },
+   "prompt": "$\\vec{F}(x,y,z) = y\\,\\vec{i} + x\\,\\vec{j} + (x+y)\\,\\vec{k}$ ve $C$, $(1,0,2)$ noktasından $(4,4,7)$ noktasına giden doğru parçası ise $\\int_C \\vec{F}\\cdot d\\vec{r}$ integralini bulunuz. *(İpucu: Doğru parçasını parametreleştiriniz.)*",
+   "steps": [
+    "Doğrultu vektörü $(4-1,\\, 4-0,\\, 7-2) = (3, 4, 5)$ olduğundan $C$ doğru parçasını $0 \\le t \\le 1$ için\n$$\\vec{r}(t) = (1 + 3t,\\, 4t,\\, 2 + 5t)$$\nşeklinde parametreleştirelim. Türev vektörü $\\vec{r}'(t) = (3, 4, 5)$ olur.",
+    "$\\vec{F}$ alanını eğri üzerinde değerlendirelim:\n$$\\vec{F}(\\vec{r}(t)) = (4t,\\, 1+3t,\\, (1+3t)+4t) = (4t,\\, 1+3t,\\, 1+7t)$$",
+    "İç çarpımı alıp $0$'dan $1$'e integre edelim:\n$$\\int_C \\vec{F}\\cdot d\\vec{r} = \\int_0^1 \\big(4t(3) + (1+3t)(4) + (1+7t)(5)\\big)\\,dt = \\int_0^1 (59t + 9)\\,dt$$",
+    "Hesabı tamamlayalım:\n$$\\left[\\frac{59}{2}t^2 + 9t\\right]_0^1 = \\frac{59}{2} + 9 = \\frac{77}{2}$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{77}{2}$"
+  },
+  {
+   "id": "MAT3-F-S24",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 24,
+   "title": "Vektörel Eğrisel İntegral ve Green Teoremi (Dört Farklı Yöntem)",
+   "topic": "Vektörel eğrisel integral ve Green teoremi",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Oklahoma · MATH 2443, Bahar 2003 Final, Soru I",
+    "url": "https://math.ou.edu/~dmccullough/teaching/s03-2443-5/tests/finala.pdf#page=1"
+   },
+   "prompt": "$C$, $xy$-düzleminde saat yönünün tersine yönlendirilmiş $x^2 + y^2 = 1$ çemberi olsun. $C$'yi $0 \\le t \\le 2\\pi$ için $\\vec{r}(t) = \\cos(t)\\,\\vec{i} + \\sin(t)\\,\\vec{j}$ vektör değerli fonksiyonuyla parametrelendirilmiş olarak ele alınız. Hız vektörü $\\vec{r}'(t) = -\\sin(t)\\,\\vec{i} + \\cos(t)\\,\\vec{j} = -y\\,\\vec{i} + x\\,\\vec{j}$'nin uzunluğu $1$ olduğundan birim teğet vektör $\\vec{T}$'ye eşit olduğuna dikkat ediniz.\n1. $\\int_C (y\\,\\vec{i} - x\\,\\vec{j}) \\cdot d\\vec{r}$ integralini doğrudan bir vektör alanının eğrisel integrali tanımından hesaplayınız.\n2. $\\int_C (y\\,\\vec{i} - x\\,\\vec{j}) \\cdot d\\vec{r}$ integralini $\\int_C (P\\,\\vec{i} + Q\\,\\vec{j})\\cdot d\\vec{r} = \\int_C P\\,dx + Q\\,dy$ eşitliğini kullanarak doğrudan hesaplayınız.\n3. $\\int_C (y\\,\\vec{i} - x\\,\\vec{j}) \\cdot d\\vec{r}$ integralini, bir vektör alanının eğrisel integralinin $\\vec{F}\\cdot\\vec{T}$ ifadesini içeren yorumunu kullanarak hesaplayınız.\n4. $\\int_C (y\\,\\vec{i} - x\\,\\vec{j}) \\cdot d\\vec{r}$ integralini Green Teoremi'ni kullanarak hesaplayınız.",
+   "steps": [
+    "**Tanım ile:** $\\vec{F}(\\vec{r}(t)) = \\sin(t)\\,\\vec{i} - \\cos(t)\\,\\vec{j}$ ve $\\vec{r}'(t) = -\\sin(t)\\,\\vec{i} + \\cos(t)\\,\\vec{j}$ olduğundan:\n$$\\int_0^{2\\pi} \\vec{F}(\\vec{r}(t))\\cdot\\vec{r}'(t)\\,dt = \\int_0^{2\\pi} \\left(-\\sin^2 t - \\cos^2 t\\right)dt = \\int_0^{2\\pi} (-1)\\,dt = -2\\pi$$",
+    "**$P\\,dx + Q\\,dy$ biçimiyle:** $P = y$, $Q = -x$, $dx = -\\sin(t)\\,dt$, $dy = \\cos(t)\\,dt$ yazılırsa:\n$$\\int_C y\\,dx - x\\,dy = \\int_0^{2\\pi} \\big(\\sin(t)(-\\sin t) - \\cos(t)(\\cos t)\\big)\\,dt = \\int_0^{2\\pi} (-1)\\,dt = -2\\pi$$",
+    "**$\\vec{F}\\cdot\\vec{T}$ yorumuyla:** $\\vec{T} = -y\\,\\vec{i} + x\\,\\vec{j}$ olduğundan $C$ üzerinde $\\vec{F}\\cdot\\vec{T} = (y)(-y) + (-x)(x) = -(x^2 + y^2) = -1$ olur. Böylece:\n$$\\int_C \\vec{F}\\cdot\\vec{T}\\,ds = \\int_C (-1)\\,ds = -\\text{Uzunluk}(C) = -2\\pi(1) = -2\\pi$$",
+    "**Green Teoremi ile:** $D$ birim daire içi olmak üzere $P = y$, $Q = -x$ için $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = -1 - 1 = -2$ bulunur. $C$ pozitif yönlü olduğundan:\n$$\\oint_C y\\,dx - x\\,dy = \\iint_D (-2)\\,dA = -2\\cdot \\text{Alan}(D) = -2\\pi$$",
+    "Kaynakta cevap yok; çözüm bu not için yazıldı."
+   ],
+   "answer": "Her dört yöntemle de $-2\\pi$"
+  },
+  {
+   "id": "MAT3-F-S25",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 25,
+   "title": "Yoldan Bağımsızlık ve Potansiyel Fonksiyon Bulma",
+   "topic": "Yoldan bağımsızlık ve potansiyel fonksiyon",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Louisiana State University · MATH 2057, Yaz 2006 Test 3, Soru 2",
+    "url": "https://www.math.lsu.edu/~rich/2057downloads/2057T3Su06_Solutions.pdf#page=2"
+   },
+   "prompt": "$\\vec{F}(x,y) = 3x^2 y\\,\\vec{i} + (x^3 + y^2)\\,\\vec{j}$ olsun.\n(a) $\\int_{(0,0)}^{(2,3)} \\vec{F}\\cdot d\\vec{r}$ integralinin yoldan bağımsız olduğunu doğrulayan basit bir hesap gösteriniz.\n(b) $\\vec{F}$ için bir $f$ potansiyel fonksiyonu bulunuz.\n(c) $\\int_{(0,0)}^{(2,3)} \\vec{F}\\cdot d\\vec{r}$ integralini hesaplayınız.",
+   "steps": [
+    "**(a) Yoldan bağımsızlık:** $M(x,y) = 3x^2 y$ ve $N(x,y) = x^3 + y^2$ tüm $\\mathbb{R}^2$ (basit bağlantılı bölge) üzerinde sürekli kısmi türevlere sahiptir ve\n$$\\frac{\\partial M}{\\partial y} = 3x^2 = \\frac{\\partial N}{\\partial x}$$\nolduğundan $\\vec{F}$ korunumludur ve eğrisel integral yoldan bağımsızdır.",
+    "**(b) Potansiyel fonksiyon:** $\\frac{\\partial f}{\\partial x} = 3x^2 y$ eşitliğini $x$'e göre integre edelim: $f(x,y) = x^3 y + h(y)$. Şimdi $y$'ye göre türev alıp $N$'ye eşitleyelim:\n$$\\frac{\\partial f}{\\partial y} = x^3 + h'(y) = x^3 + y^2 \\implies h'(y) = y^2 \\implies h(y) = \\frac{y^3}{3} + C$$\n$C = 0$ seçersek $f(x,y) = x^3 y + \\frac{y^3}{3}$ bir potansiyel fonksiyondur.",
+    "**(c) İntegral değeri:** Eğrisel İntegrallerin Temel Teoremi ile:\n$$\\int_{(0,0)}^{(2,3)} \\vec{F}\\cdot d\\vec{r} = f(2,3) - f(0,0) = \\left(2^3 \\cdot 3 + \\frac{3^3}{3}\\right) - 0 = 24 + 9 = 33$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $\\frac{\\partial M}{\\partial y} = 3x^2 = \\frac{\\partial N}{\\partial x}$, (b) $f(x,y) = x^3 y + \\frac{y^3}{3}$, (c) $33$"
+  },
+  {
+   "id": "MAT3-F-S26",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 26,
+   "title": "Yoldan Bağımsızlık Koşulunu Sağlayan Vektör Alanı Oluşturma",
+   "topic": "Korunumlu alan / yoldan bağımsızlık",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Oklahoma · MATH 2443, Bahar 2003 Final, Soru VII",
+    "url": "https://math.ou.edu/~dmccullough/teaching/s03-2443-5/tests/finala.pdf#page=4"
+   },
+   "prompt": "Düzlemde öyle bir $\\vec{F}$ vektör alanı bulunuz ki, $C$ düzlemde $P$ noktasında başlayıp $Q$ noktasında biten herhangi bir yol olduğunda, $\\int_C \\vec{F}\\cdot d\\vec{r}$ integrali $Q$'nun $x$ ve $y$ koordinatlarının çarpımından $P$'nin $x$ ve $y$ koordinatlarının çarpımının çıkarılmasına eşit olsun.",
+   "steps": [
+    "$P = (x_1, y_1)$ ve $Q = (x_2, y_2)$ noktaları için istenen koşul $\\int_C \\vec{F}\\cdot d\\vec{r} = x_2 y_2 - x_1 y_1$ biçimindedir.",
+    "$f(x,y) = xy$ fonksiyonunu tanımlarsak koşul tüm $C$ yolları için $\\int_C \\vec{F}\\cdot d\\vec{r} = f(Q) - f(P)$ anlamına gelir.",
+    "Eğrisel İntegrallerin Temel Teoremi gereği, $\\vec{F}$ alanının $f(x,y) = xy$ potansiyel fonksiyonunun gradyanı olması yeterlidir (ve süreklilik altında gereklidir):\n$$\\vec{F}(x,y) = \\nabla f(x,y) = \\frac{\\partial(xy)}{\\partial x}\\,\\vec{i} + \\frac{\\partial(xy)}{\\partial y}\\,\\vec{j} = y\\,\\vec{i} + x\\,\\vec{j}$$",
+    "Sağlama: $\\int_C (y\\,dx + x\\,dy) = \\int_C d(xy) = x_2 y_2 - x_1 y_1$.",
+    "Kaynakta cevap yok; çözüm bu not için yazıldı."
+   ],
+   "answer": "$\\vec{F}(x,y) = y\\,\\vec{i} + x\\,\\vec{j}$"
+  },
+  {
+   "id": "MAT3-F-S27",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 27,
+   "title": "Açık Potansiyel Bulunamayan Korunumlu Alanda Değer Hesabı",
+   "topic": "Korunumlu alan ve yoldan bağımsızlık",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Oklahoma · MATH 2443, Bahar 2003 Final, Soru XIV",
+    "url": "https://math.ou.edu/~dmccullough/teaching/s03-2443-5/tests/finala.pdf#page=6"
+   },
+   "prompt": "Bir $f(x,y)$ fonksiyonunun gradyanı $e^{x^2}\\,\\vec{i} + y\\cos(y^2)\\,\\vec{j}$'dir. $(0,0)$ noktasındaki değeri $6$'dır. $(0,1)$ noktasındaki değerini bulunuz. *(Not: $e^{x^2}$ fonksiyonunun integralini alamazsınız; dolayısıyla $f(x,y)$ için açık bir ifade hesaplayamazsınız.)*",
+   "steps": [
+    "$\\nabla f(x,y) = e^{x^2}\\,\\vec{i} + y\\cos(y^2)\\,\\vec{j}$ tüm $\\mathbb{R}^2$'de sürekli bir gradyan alanıdır. Eğrisel İntegrallerin Temel Teoremi'ne göre $(0,0)$'dan $(0,1)$'e giden herhangi bir $C$ yolu için\n$$f(0,1) - f(0,0) = \\int_C \\nabla f \\cdot d\\vec{r}$$\ngeçerlidir.",
+    "$e^{x^2}$ teriminden kaçınmak için $x = 0$'ın sabit kaldığı dikey doğru parçasını seçelim: $0 \\le t \\le 1$ için $\\vec{r}(t) = (0, t)$, dolayısıyla $\\vec{r}'(t) = (0, 1)$.",
+    "Eğrisel integrali hesaplayalım:\n$$\\int_C \\nabla f \\cdot d\\vec{r} = \\int_0^1 \\Big(e^0 \\cdot 0 + t\\cos(t^2) \\cdot 1\\Big)\\,dt = \\int_0^1 t\\cos(t^2)\\,dt$$",
+    "$u = t^2$ koyarsak $du = 2t\\,dt$ olur ve\n$$\\int_0^1 t\\cos(t^2)\\,dt = \\frac{1}{2}\\Big[\\sin(t^2)\\Big]_0^1 = \\frac{1}{2}\\sin(1)$$\nbulunur.",
+    "$f(0,0) = 6$ olduğundan $f(0,1) = 6 + \\frac{1}{2}\\sin(1)$ elde edilir.",
+    "Kaynakta cevap yok; çözüm bu not için yazıldı."
+   ],
+   "answer": "$6 + \\dfrac{\\sin 1}{2}$"
+  },
+  {
+   "id": "MAT3-F-S28",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 28,
+   "title": "Üçgensel Bölge Üzerinde Green Teoremi",
+   "topic": "Green teoremi",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Louisiana State University · MATH 2057, Yaz 2006 Test 3, Soru 3",
+    "url": "https://www.math.lsu.edu/~rich/2057downloads/2057T3Su06_Solutions.pdf#page=2"
+   },
+   "prompt": "$C$, köşeleri $(0,0)$, $(1,0)$ ve $(1,2)$ olan üçgensel bölgenin pozitif yönlendirilmiş sınırı olmak üzere,\n$$\\oint_C \\left(e^{-x^2} - \\frac{y^2}{2}\\right)dx + \\left(xy + \\arctan\\sqrt{y}\\right)dy$$\nintegralini Green Teoremi'ni kullanarak hesaplayınız.",
+   "steps": [
+    "$P(x,y) = e^{-x^2} - \\frac{y^2}{2}$ ve $Q(x,y) = xy + \\arctan\\sqrt{y}$ olsun. Kısmi türevleri hesaplayalım:\n$$\\frac{\\partial Q}{\\partial x} = y, \\qquad \\frac{\\partial P}{\\partial y} = -y \\implies \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = y - (-y) = 2y$$",
+    "$(0,0)$, $(1,0)$ ve $(1,2)$ köşeli $D$ üçgeni $x = 0$, $x = 1$, $y = 0$ ve $y = 2x$ doğruları ile sınırlanır; yani $0 \\le x \\le 1$ ve $0 \\le y \\le 2x$.",
+    "Green Teoremi'ni uygulayalım:\n$$\\oint_C P\\,dx + Q\\,dy = \\iint_D 2y\\,dA = \\int_0^1 \\int_0^{2x} 2y\\,dy\\,dx = \\int_0^1 \\Big[y^2\\Big]_0^{2x}\\,dx = \\int_0^1 4x^2\\,dx$$",
+    "Dış integrali hesaplayalım:\n$$\\left[\\frac{4}{3}x^3\\right]_0^1 = \\frac{4}{3}$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{4}{3}$"
+  },
+  {
+   "id": "MAT3-F-S29",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 29,
+   "title": "Green Teoremi ile Parametrik Kapalı Eğrinin Alanı",
+   "topic": "Green teoremi ile alan hesabı",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Maryland · MATH 241, Güz 2020 Final, Soru 3",
+    "url": "https://www.math.umd.edu/~immortal/MATH241/exams/Final2020Fall_soln.pdf#page=4"
+   },
+   "prompt": "$C$, $0 \\le t \\le 1$ için $\\bar{r}(t) = (t - t^2)\\,\\hat{i} + (t^2 - t^3)\\,\\hat{j}$ ile parametrelendirilmiş ve saat yönünün tersine çizilen kapalı eğri olsun.\nGreen Teoremi bize saat yönünün tersine yönlendirilmiş $C$ kenarına sahip bir $R$ bölgesi için $\\int_C (M\\,\\hat{i} + N\\,\\hat{j})\\cdot d\\bar{r} = \\iint_R (N_x - M_y)\\,dA$ olduğunu söyler. Dolayısıyla özel olarak:\n$$\\int_C (0\\,\\hat{i} + x\\,\\hat{j})\\cdot d\\bar{r} = \\iint_R 1\\,dA = R\\text{'nin Alanı}$$\nolur. Eğrinin içindeki $R$ bölgesinin alanını hesaplamak için bu eğrisel integrali kullanınız.",
+   "steps": [
+    "$\\bar{r}(t) = (t - t^2)\\,\\hat{i} + (t^2 - t^3)\\,\\hat{j}$ için türev vektörünü bulalım:\n$$\\bar{r}'(t) = (1 - 2t)\\,\\hat{i} + (2t - 3t^2)\\,\\hat{j}$$",
+    "Eğri üzerinde $x = t - t^2$ olduğundan verilen eğrisel integrali yazalım:\n$$\\text{Alan} = \\int_C (0\\,\\hat{i} + x\\,\\hat{j})\\cdot d\\bar{r} = \\int_0^1 (t - t^2)(2t - 3t^2)\\,dt$$",
+    "Çarpımı açıp $t$'ye göre integre edelim:\n$$\\int_0^1 (2t^2 - 5t^3 + 3t^4)\\,dt = \\left[\\frac{2}{3}t^3 - \\frac{5}{4}t^4 + \\frac{3}{5}t^5\\right]_0^1 = \\frac{2}{3} - \\frac{5}{4} + \\frac{3}{5}$$",
+    "Payda eşitleyelim ($60$):\n$$\\frac{40 - 75 + 36}{60} = \\frac{1}{60}$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{1}{60}$"
+  },
+  {
+   "id": "MAT3-F-S30",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 30,
+   "title": "Eğrisel İntegrali İki Farklı Yolla (FTOLI ve Doğrudan) Hesaplama",
+   "topic": "Korunumlu alan (FTOLI) ve vektörel eğrisel integral",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "University of Maryland · MATH 241, Güz 2020 Final, Soru 5",
+    "url": "https://www.math.umd.edu/~immortal/MATH241/exams/Final2020Fall_soln.pdf#page=6"
+   },
+   "prompt": "$C$, $0 \\le t \\le \\dfrac{1}{12}$ için\n$$\\bar{r}(t) = 12t\\,\\hat{i} + \\cos(2\\pi t)\\,\\hat{j} + \\sin(2\\pi t)\\,\\hat{k}$$\nparametrelendirmesine sahip eğri olsun. Aşağıdaki eğrisel integral bildiğimiz iki yolla hesaplanabilir; her iki yolun da aynı sonucu verdiğini gösteriniz:\n$$\\int_C y\\,dx + x\\,dy + 3\\,dz$$",
+   "steps": [
+    "**1. Yol (Eğrisel İntegrallerin Temel Teoremi — FTOLI):** $\\vec{F}(x,y,z) = (y, x, 3)$ alanı $f(x,y,z) = xy + 3z$ potansiyel fonksiyonunun gradyanı olduğu için korunumludur. Başlangıç ve bitiş noktaları:\n$$\\bar{r}(0) = (0, 1, 0), \\qquad \\bar{r}\\!\\left(\\frac{1}{12}\\right) = \\left(1,\\, \\cos\\frac{\\pi}{6},\\, \\sin\\frac{\\pi}{6}\\right) = \\left(1,\\, \\frac{\\sqrt{3}}{2},\\, \\frac{1}{2}\\right)$$\nDolayısıyla integral:\n$$\\int_C y\\,dx + x\\,dy + 3\\,dz = f\\!\\left(1,\\, \\frac{\\sqrt{3}}{2},\\, \\frac{1}{2}\\right) - f(0, 1, 0) = \\left(\\frac{\\sqrt{3}}{2} + \\frac{3}{2}\\right) - 0 = \\frac{\\sqrt{3}}{2} + \\frac{3}{2}$$",
+    "**2. Yol (Doğrudan parametrizasyon):** $dx = 12\\,dt$, $dy = -2\\pi\\sin(2\\pi t)\\,dt$ ve $dz = 2\\pi\\cos(2\\pi t)\\,dt$ yerine yazılırsa:\n$$\\int_0^{1/12} \\Big(12\\cos(2\\pi t) - 24\\pi t\\sin(2\\pi t) + 6\\pi\\cos(2\\pi t)\\Big)\\,dt$$",
+    "Ortadaki $-24\\pi t\\sin(2\\pi t)$ terimi için kısmi integrasyon ($u = -24\\pi t$, $dv = \\sin(2\\pi t)\\,dt \\Rightarrow v = -\\frac{1}{2\\pi}\\cos(2\\pi t)$) uygulayalım:\n$$\\int (-24\\pi t\\sin(2\\pi t))\\,dt = 12t\\cos(2\\pi t) - \\int 12\\cos(2\\pi t)\\,dt = 12t\\cos(2\\pi t) - \\frac{6}{\\pi}\\sin(2\\pi t)$$",
+    "İlk terimin ilkelinin $\\frac{6}{\\pi}\\sin(2\\pi t)$ ve son terimin ilkelinin $3\\sin(2\\pi t)$ olmasıyla $\\pm\\frac{6}{\\pi}\\sin(2\\pi t)$ terimleri sadeleşir:\n$$\\Big[12t\\cos(2\\pi t) + 3\\sin(2\\pi t)\\Big]_0^{1/12} = \\left(1\\cdot\\frac{\\sqrt{3}}{2} + 3\\cdot\\frac{1}{2}\\right) - (0 + 0) = \\frac{\\sqrt{3}}{2} + \\frac{3}{2}$$",
+    "Her iki yol da aynı sonucu verir. Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\dfrac{\\sqrt{3}}{2} + \\dfrac{3}{2}$"
+  },
+  {
+   "id": "MAT3-F-S31",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 31,
+   "title": "Tekilliği olan vektör alanında Green teoremi ve eğrisel integral",
+   "topic": "Eğrisel integral (iş) ve Green teoremi",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Örnek/pratik sınav",
+   "source": {
+    "label": "Harvard University · Math 21a, Güz 2009 Final Practice III, Soru 10",
+    "url": "https://legacy-www.math.harvard.edu/archive/21a_fall_09/final/solution3.pdf#page=12"
+   },
+   "prompt": "Düzlemde orijin hariç her yerde tanımlı olan\n$$\\vec{F}(x, y) = \\left\\langle \\frac{-y}{x^2 + y^2}, \\frac{x}{x^2 + y^2} \\right\\rangle$$\nvektör alanını göz önüne alınız.\n\n(a) $C$, bir $D$ bölgesini sınırlayan herhangi bir kapalı eğri olsun. $(0, 0)$ noktasının $D$ içinde bulunmadığını ve $C$ üzerinde yer almadığını varsayınız. Neden\n$$\\int_C \\vec{F} \\cdot d\\vec{r} = 0$$\nolduğunu açıklayınız.\n\n(b) $C$, saat yönünün tersine yönlendirilmiş birim çember olsun. $\\int_C \\vec{F} \\cdot d\\vec{r}$ değeri nedir? Cevabınızın, her yerde $\\vec{F}(x, y) = \\nabla f(x, y)$ olacak biçimde bir $f$ fonksiyonunun bulunmadığını nasıl gösterdiğini açıklayınız.",
+   "steps": [
+    "$\\vec{F} = \\langle P, Q \\rangle$ için $P = \\frac{-y}{x^2+y^2}$ ve $Q = \\frac{x}{x^2+y^2}$ yazalım. $(0, 0)$ dışındaki her noktada kısmi türevler süreklidir:\n$$P_y = \\frac{-(x^2+y^2) - (-y)(2y)}{(x^2+y^2)^2} = \\frac{y^2 - x^2}{(x^2+y^2)^2}, \\qquad Q_x = \\frac{(x^2+y^2) - x(2x)}{(x^2+y^2)^2} = \\frac{y^2 - x^2}{(x^2+y^2)^2}$$\nDolayısıyla orijin dışındaki her noktada $Q_x - P_y = 0$ olur.",
+    "**(a)** $(0, 0)$ noktası $D$ bölgesinde ve $C$ sınırında yer almadığından $\\vec{F}$ bileşenleri $D \\cup C$ üzerinde sürekli türevlenebilirdir. Green teoremine göre (eğrinin yönüne bağlı olası bir işaret farkıyla):\n$$\\int_C \\vec{F} \\cdot d\\vec{r} = \\pm \\iint_D (Q_x - P_y)\\,dA = \\iint_D 0\\,dA = 0$$",
+    "**(b)** Saat yönünün tersine yönlendirilmiş birim çemberi $\\vec{r}(t) = \\langle \\cos t, \\sin t \\rangle$, $0 \\le t \\le 2\\pi$ ile parametrelendirelim. Bu durumda $\\vec{r}'(t) = \\langle -\\sin t, \\cos t \\rangle$ ve çember üzerinde $x^2 + y^2 = 1$ olduğundan $\\vec{F}(\\vec{r}(t)) = \\langle -\\sin t, \\cos t \\rangle$ olur.",
+    "Doğrudan hesapla:\n$$\\int_C \\vec{F} \\cdot d\\vec{r} = \\int_0^{2\\pi} \\langle -\\sin t, \\cos t \\rangle \\cdot \\langle -\\sin t, \\cos t \\rangle\\,dt = \\int_0^{2\\pi} (\\sin^2 t + \\cos^2 t)\\,dt = \\int_0^{2\\pi} 1\\,dt = 2\\pi$$",
+    "Eğer tüm düzlemde (veya $\\mathbf{R}^2 \\setminus \\{(0,0)\\}$ üzerinde) $\\vec{F} = \\nabla f$ sağlayan bir $f$ potansiyel fonksiyonu olsaydı, Eğrisel İntegrallerin Temel Teoremi gereği herhangi bir kapalı eğri boyunca $\\int_C \\vec{F} \\cdot d\\vec{r} = 0$ olmalıydı. Birim çember için sonucun $2\\pi \\ne 0$ çıkması bununla çelişir; dolayısıyla böyle bir $f$ yoktur.",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "(a) $(0,0) \\notin D \\cup C$ ve $Q_x - P_y = 0$ olduğundan Green teoremi gereği $0$; (b) $2\\pi$, bu değer $0$'dan farklı olduğundan $\\vec{F} = \\nabla f$ sağlayan bir potansiyel fonksiyonu $f$ yoktur."
+  },
+  {
+   "id": "MAT3-F-S32",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Eğrisel integraller ve Green teoremi",
+   "number": 32,
+   "title": "Yarım çember boyunca Green teoremi ile iş hesabı",
+   "topic": "Green teoremi ve eğrisel integral",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Örnek/pratik sınav",
+   "source": {
+    "label": "Harvard University · Math 21a, Güz 2009 Final Practice III, Soru 12",
+    "url": "https://legacy-www.math.harvard.edu/archive/21a_fall_09/final/solution3.pdf#page=14"
+   },
+   "prompt": "Düzlemde\n$$\\vec{F}(x, y) = \\left\\langle x^2 - 2xye^{-x^2} + 2y,\\ e^{-x^2} + \\frac{1}{\\sqrt{y^4 + 1}} \\right\\rangle$$\nformülüyle verilen bir $\\vec{F}(x, y)$ vektör alanı tanımlansın.\n\n$C$, $x^2 + y^2 = 1,\\ y \\ge 0$ yarım çemberi boyunca $(-1, 0)$ noktasından $(1, 0)$ noktasına giden yol ise $\\int_C \\vec{F} \\cdot d\\vec{r}$ integralini hesaplayınız.",
+   "steps": [
+    "$\\vec{F} = \\langle P, Q \\rangle$ bileşenlerinin skaler rotasyonelini ($Q_x - P_y$) hesaplayalım:\n$$\\frac{\\partial Q}{\\partial x} = -2xe^{-x^2}, \\qquad \\frac{\\partial P}{\\partial y} = -2xe^{-x^2} + 2$$\n$$\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = -2xe^{-x^2} - (-2xe^{-x^2} + 2) = -2$$",
+    "$D = \\{(x, y) : x^2 + y^2 \\le 1,\\ y \\ge 0\\}$ üst yarım diski olsun. $C$ yolu $(-1, 0)$'dan $(1, 0)$'a saat yönünde ilerlemektedir. $(-1, 0)$'dan $(1, 0)$'a $x$-ekseni üzerindeki doğru parçasını $C_2: \\vec{r}(t) = \\langle t, 0 \\rangle$ ($t \\in [-1, 1]$) olarak alırsak, $D$ bölgesinin saat yönünün tersine yönlendirilmiş sınırı $\\partial D = C_2 - C$ olur.",
+    "Green teoremini uygulayalım ($D$ yarıçapı $1$ olan bir yarım daire olduğundan $\\text{Alan}(D) = \\frac{\\pi}{2}$):\n$$-\\int_C \\vec{F} \\cdot d\\vec{r} + \\int_{C_2} \\vec{F} \\cdot d\\vec{r} = \\iint_D (-2)\\,dA = -2 \\cdot \\frac{\\pi}{2} = -\\pi$$",
+    "$C_2$ doğru parçası üzerindeki integrali hesaplayalım. $y = 0$, $\\vec{r}'(t) = \\langle 1, 0 \\rangle$ ve $\\vec{F}(t, 0) = \\langle t^2, e^{-t^2} + 1 \\rangle$ olduğundan:\n$$\\int_{C_2} \\vec{F} \\cdot d\\vec{r} = \\int_{-1}^{1} t^2\\,dt = \\left[\\frac{t^3}{3}\\right]_{-1}^{1} = \\frac{1}{3} - \\left(-\\frac{1}{3}\\right) = \\frac{2}{3}$$",
+    "Bulduğumuz değeri Green teoremi eşitliğinde yerine koyalım:\n$$-\\int_C \\vec{F} \\cdot d\\vec{r} + \\frac{2}{3} = -\\pi \\implies \\int_C \\vec{F} \\cdot d\\vec{r} = \\frac{2}{3} + \\pi$$",
+    "Kaynaktaki cevapla aynı."
+   ],
+   "answer": "$\\displaystyle \\frac{2}{3} + \\pi$"
   }
  ]
 };
