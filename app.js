@@ -22,6 +22,7 @@ const iconPaths = {
  search:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
  info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
  sources:'<path d="M5 3h11l3 3v15H5zM8 9h8m-8 4h8m-8 4h5"/>',
+ critical:'<path d="M5 3h14v18H5zM8 8h8m-8 4h8m-8 4h4"/>',
  map:'<circle cx="12" cy="12" r="3"/><circle cx="4" cy="4" r="2"/><circle cx="20" cy="4" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="20" cy="20" r="2"/><path d="m6 6 4 4m4 0 4-4M6 18l4-4m4 0 4 4"/>'
 };
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${iconPaths[name] || iconPaths.book}</svg>`;
@@ -37,11 +38,78 @@ const questionKey = q => `${q.module.id}:${q.id}`;
 const score = () => allQuestions.filter(q => state.answers[questionKey(q)] === q.correctIndex).length;
 const answered = () => allQuestions.filter(q => Number.isInteger(state.answers[questionKey(q)] )).length;
 const moduleSymbols={polar:'r, θ',vectors:'v⃗',limits:'lim',partials:'∂',gradient:'∇',extrema:'λ','double-integrals':'∬','polar-jacobian':'J','triple-integrals':'∭','line-integrals':'∮'};
-const navItems=[['dashboard','grid','Genel bakış'],['scope','sources','Sınav kapsamı'],['mindmap','map','Zihin haritası'],['topics','book','Konu anlatımları'],['questions','quiz','Soru bankası'],['hoca-cozumu','book','Hoca Çözümü Mat 3'],['ornek-sinav','quiz','Örnek sınav soruları'],['plan','calendar','Çalışma planı'],['youtube','book','YouTube rehberi'],['notes','spark','Bilmen gerekenler'],['sources','sources','Kaynaklar']];
+const navItems=[['dashboard','grid','Genel bakış'],['scope','sources','Sınav kapsamı'],['mindmap','map','Zihin haritası'],['topics','book','Konu anlatımları'],['critical-summary','critical','Kritik Özet'],['questions','quiz','Soru bankası'],['hoca-cozumu','book','Hoca Çözümü Mat 3'],['ornek-sinav','quiz','Örnek sınav soruları'],['plan','calendar','Çalışma planı'],['youtube','book','YouTube rehberi'],['notes','spark','Bilmen gerekenler'],['sources','sources','Kaynaklar']];
 let quizFilter='all', quizMode='all', quizDifficulty='all';
 const diffLabels={kolay:'Kolay',orta:'Orta',zor:'Zor'};
 const diffBadge=d=>diffLabels[d]?`<span class="diff-badge diff-${esc(d)}">${diffLabels[d]}</span>`:'';
 function scopeNote(){return `<div class="scope-note">${icon('info')}<span>${esc(content.scopeNote || "Kesin 1. vize kapsamı doğrulanmadı; hocanın açıkladığı kapsamı esas al.")}</span></div>`;}
+const criticalNotes=new Map((window.MAT3_CRITICAL||[]).map(note=>[note.id,note]));
+function criticalLink(id){return criticalNotes.has(id)?`<div class="plan-links" style="margin:0 0 18px"><a href="#critical-summary/${esc(id)}">Bu konunun kritik özeti →</a></div>`:'';}
+function criticalStudentNote(note){
+ if(!note)return '';
+ const {title,body,prompt,answer,formula,source,url,context}=note;
+ const safeUrl=/^https:\/\//.test(url||'')?url:'';
+ return `<div class="critical-student-note">
+  <p class="critical-student-label">Örnek sınav sorusundan uyarlama</p>
+  <h3>${esc(title)}</h3>
+  <p>${mathText(body)}</p>
+  <p class="critical-student-prompt">${mathText(prompt)}</p>
+  <details>
+   <summary>Çözümü göster</summary>
+   <p>${mathText(answer)}</p>
+   ${formula?`<div class="critical-formula">${renderLatex(formula)}</div>`:''}
+  </details>
+  <p class="critical-student-source">${esc(context)} · ${safeUrl?`<a href="${esc(safeUrl)}" target="_blank" rel="noopener">${esc(source)}</a>`:esc(source)}</p>
+ </div>`;
+}
+const criticalFormulas=window.MAT3_CRITICAL_FORMULAS||{};
+function criticalFormulaSheet(id,sections){
+ const items=criticalFormulas[id];
+ if(!items||!items.length)return '';
+ const groups=[];
+ items.forEach(item=>{const last=groups[groups.length-1];if(last&&last.s===item.s)last.items.push(item);else groups.push({s:item.s,items:[item]});});
+ return `<details class="critical-sheet" open>
+  <summary>Formül hatırlatıcı <span>${items.length} formül</span></summary>
+  ${groups.map(group=>`<div class="critical-sheet-group">
+   <h3><a href="#module/${esc(id)}/${Number(group.s)}">${esc(sections[group.s]?.title||'Konu')}</a></h3>
+   <div class="critical-sheet-grid">${group.items.map(item=>`<div class="critical-sheet-item">
+    <p class="critical-sheet-label">${esc(item.l)}</p>
+    <div class="critical-formula">${renderLatex(item.f)}</div>
+    ${item.n?`<p class="critical-sheet-note">${mathText(item.n)}</p>`:''}
+   </div>`).join('')}</div>
+  </div>`).join('')}
+ </details>`;
+}
+function criticalModule(module){
+ const {id,title}=module;
+ const {takeaway,points,trap,studentNote}=criticalNotes.get(id);
+ return `<section class="critical-module" aria-labelledby="critical-${esc(id)}">
+  <div class="critical-heading-row"><h2 id="critical-${esc(id)}">${esc(title)}</h2><a class="critical-module-link" href="#module/${esc(id)}">Konu anlatımına git →</a></div>
+  <p class="critical-takeaway">${mathText(takeaway)}</p>
+  <ul class="critical-points">
+   ${points.map(point=>`<li${point.examCritical?' class="is-exam-critical"':''}>
+    <h3><a href="#module/${esc(id)}/${Number(point.section)}">${esc(point.title)}</a>${point.examCritical?'<span class="critical-exam-badge">Sınavda kritik</span>':''}</h3>
+    <p>${mathText(point.body)}</p>
+    ${point.formula?`<div class="critical-formula">${renderLatex(point.formula)}</div>`:''}
+   </li>`).join('')}
+  </ul>
+  ${criticalFormulaSheet(id,module.sections||[])}
+  <div class="critical-trap"><strong>Sık yapılan hata</strong><p>${mathText(trap)}</p></div>
+  ${criticalStudentNote(studentNote)}
+ </section>`;
+}
+function criticalSummary(id){
+ const available=modules.filter(module=>criticalNotes.has(module.id));
+ if(!available.length)return heading('Kritik Özet','Özetler yüklenemedi.');
+ const selected=available.find(module=>module.id===id);
+ return `${heading('Kritik Özet','Temel kurallar, konu konu formül hatırlatıcı, sık yapılan hatalar ve örnek sınav sorularından uyarlanan çözümlü sorular.')}
+  <nav class="plan-links critical-topics" aria-label="Kritik özet konuları">
+   <a href="#critical-summary"${selected?'':' aria-current="page"'}>Tümü</a>
+   ${available.map(module=>`<a href="#critical-summary/${esc(module.id)}"${module===selected?' aria-current="page"':''}>${esc(module.shortTitle||module.title)}</a>`).join('')}
+  </nav>
+  <p class="critical-legend"><span class="critical-exam-badge" style="margin-left:0">Sınavda kritik</span> etiketli maddeler sınavda sık sorulan ya da sık puan kaybettiren kurallardır. Madde başlığına tıklayınca ilgili konu anlatımı açılır.</p>
+  ${(selected?[selected]:available).map(criticalModule).join('')}`;
+}
 function ornekSinav(id){return window.ORNEK_SINAV_VIEW?window.ORNEK_SINAV_VIEW.render(window.MAT3_ORNEK_SINAV,id):'<div class="empty-state" role="alert">Örnek sınav soruları yüklenemedi.</div>';}
 function updateNav(route){ document.getElementById('nav').innerHTML='<div class="nav-group-label">ÇALIŞMA MASAN</div>'+navItems.map(([id,ico,label],i)=>`${id==='sources'?'<div class="nav-separator"></div>':''}<a class="nav-link ${route===id || (route==='module' && id==='topics')?'active':''}" href="#${id}" ${route===id?'aria-current="page"':''}>${icon(ico)}<span>${label}</span>${id==='questions'?`<span class="nav-count">${allQuestions.length}</span>`:''}</a>`).join('');}
 function heading(title,description,badge=''){return `<div class="page-heading"><div><h1>${title}</h1><p>${description}</p></div>${badge?`<span class="small-badge">${icon('spark')}${badge}</span>`:''}</div>`;}
@@ -79,7 +147,7 @@ function lesson(id){
  const done=state.completed.includes(id);
  return `<a class="back-link" href="#topics">${icon('arrow')} Tüm konular</a>
  <div class="lesson-title"><span class="pill">MODÜL ${String(modules.indexOf(m)+1).padStart(2,'0')} · MAT2001</span><h1>${esc(m.title)}</h1><p>${esc(m.description)}</p></div>
- ${mindMapLink(id)}${learningIntro(m)}
+ ${mindMapLink(id)}${criticalLink(id)}${learningIntro(m)}
  ${id==='polar'?`${notesLink()}<div class="note-source">Bu modül için incelenen öğretim üyesi notları: <a href="ders-notlari/kutupsal-1.pdf" target="_blank" rel="noopener">1. kısım (PDF)</a> · <a href="ders-notlari/kutupsal-2.pdf" target="_blank" rel="noopener">2. kısım (PDF)</a></div>`:''}
  <div class="content-layout"><div>${(m.sections||[]).map((section,i)=>`<section class="lesson-section" id="section-${i}"><div class="section-number">${String(i+1).padStart(2,'0')} / KONU ANLATIMI</div><h2>${esc(section.title)}</h2><p>${mathText(section.body)}</p>${deepTheory(section)}${section.formula||section.formulaLatex?`<div class="formula notes-formula">${formulaHTML(section)}</div>`:''}${section.illustration?polarIllustration(section.illustration):''}${sectionGuide(section)}${deepWorked(section)}${section.tip?`<div class="tip"><strong>Aklında kalsın:</strong> ${mathText(section.tip)}</div>`:''}</section>`).join('')}
  ${videoPractice(id)}<h2 class="examples-title">Çözümü birlikte inceleyelim.</h2>
@@ -121,11 +189,37 @@ function plan(){
  return `${heading('Tüm dönem çalışma planı.','1. vize için 5 oturum, 2. vize ve final için 6 oturum.')}<div class="plan-intro"><div><h2>Hızlı bitirmek için değil,<br>gerçekten anlamak için.</h2><p>İlk 5 oturum 1–7. haftaların konularını; sonraki ${second.length} oturum ise 9–15. haftaların çok katlı ve eğrisel integral konularını kapsar. Her oturum yaklaşık 2 saat sürer.</p></div><strong>${(content.plan?.length||0)+second.length} <span>OTURUM / TOPLAM</span></strong></div><h2 class="examples-title">1. Aşama · 1. Vize (1–7. Haftalar)</h2><div class="plan-grid">${(content.plan||[]).map((d,i)=>`<section class="plan-day"><div class="plan-day-top"><span class="day-label">${i+1}. ÇALIŞMA GÜNÜ</span><span class="week-label">${i<2?'BU HAFTA':i<4?'GELECEK HAFTA':'SINAVDAN 2–3 GÜN ÖNCE'}</span></div><h2>${esc(d.title)}</h2><ul>${(d.tasks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="plan-links">${(d.moduleIds||[]).map(id=>{const m=modules.find(m=>m.id===id);return m?`<a href="#module/${esc(id)}">${esc(m.shortTitle||m.title)} →</a>`:'';}).join('')}${i===4?'<a href="#questions">Soru bankasına git →</a>':''}</div></section>`).join('')}</div>${second.length?`<h2 class="examples-title">2. Aşama · 2. Vize ve Final (9–15. Haftalar)</h2><div class="plan-grid">${second.map((d,i)=>`<section class="plan-day"><div class="plan-day-top"><span class="day-label">${i+6}. ÇALIŞMA GÜNÜ</span><span class="week-label">${i<3?'2. VİZE HAZIRLIĞI':'FİNAL HAZIRLIĞI'}</span></div><h2>${esc(d.title)}</h2><ul>${(d.tasks||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="plan-links">${(d.moduleIds||[]).map(id=>{const m=modules.find(m=>m.id===id);return m?`<a href="#module/${esc(id)}">${esc(m.shortTitle||m.title)} →</a>`:'';}).join('')}</div></section>`).join('')}</div>`:''}<a class="scope-link" href="#youtube">YouTube çalışma rehberini ve yapılacaklar listesini aç →</a>${obsidianPlan()}${scopeNote()}`;
 }
 function sources(){return `${heading('Bilginin geldiği yer.','Resmî ders bilgileri ve konu çalışırken yararlanabileceğin açık kaynaklar.')}<div class="source-grid">${(content.sources||[]).map((s,i)=>`<article class="source-card"><div class="source-index">KAYNAK ${String(i+1).padStart(2,'0')}</div><h2>${esc(s.title)}</h2><p>${esc(s.note)}</p><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Kaynağı aç ${icon('link')}</a></article>`).join('')}</div><section class="lesson-section" style="margin-top:24px"><h2>Bu içerik nasıl hazırlandı?</h2><p>Konu anlatımları, resmî YTÜ Bologna izlencesi ve açık kaynaklardan (OpenStax, ders notları) yararlanılarak özgün biçimde hazırlandı. Özgün alıştırmalar çalışma amacıyla oluşturuldu. BUders videolarından doğrulanan sorularda ayrıca kaynak etiketi bulunur; seçenekler ve açıklamalar bu site için hazırlanmıştır. Video bağlantısı kartları, soru metinlerinin aktarıldığı anlamına gelmez. Sorular çıkmış YTÜ sınav sorusu olarak sunulmaz. Obsidian kişisel notundaki soru kendi notundan alınmış olarak etiketlenmiştir. Bologna haftalık planında 1. ara sınav 8. haftada, 2. ara sınav 12. haftada, final 16. haftadadır; bu site 1–15. öğretim haftalarının tamamını kapsar. Ders hocanın duyurusu her zaman önceliklidir.</p></section>${scopeNote()}<button class="reset-btn" id="reset-all">Bu cihazdaki tüm ilerlemeyi sıfırla</button>`;}
-function quickNotes(){
+function integralNote(){
+ const data=window.MAT3_INTEGRAL_NOTES;
+ if(!data)return `<a class="back-link" href="#notes">${icon('arrow')} Bilmen gerekenler</a><div class="empty-state" role="alert">İntegral notu yüklenemedi.</div>`;
+ const steps=list=>`<ol class="integral-steps">${list.map(step=>`<li><p>${mathText(step.t)}</p>${step.f?`<div class="integral-step-formula">${renderLatex(step.f)}</div>`:''}</li>`).join('')}</ol>`;
+ return `<a class="back-link" href="#notes">${icon('arrow')} Bilmen gerekenler</a>
+ ${heading(esc(data.title),'Tek değişkenli integralin bütün kuralları, yöntemleri ve hazır sonuçları; MAT3 integrallerinin altyapısı.','Ayrıntılı not')}
+ <div class="notes-intro"><span class="pill">BAŞLAMADAN</span><p>${mathText(data.lead)}</p>
+  <nav class="plan-links" aria-label="İntegral notu bölümleri">${data.chapters.map(ch=>`<a href="#notes/integral" data-section="integral-${esc(ch.id)}">${esc(ch.title)}</a>`).join('')}</nav></div>
+ <section class="lesson-section integral-chooser"><h2>Hangi yöntem? Hızlı karar tablosu</h2>
+  <div class="notes-table-wrap"><table class="notes-table"><caption>İntegrali gördüğünde ilk bakacağın şey</caption><thead><tr><th scope="col">Görürsen</th><th scope="col">Dene</th></tr></thead><tbody>${data.chooser.map(row=>`<tr><td>${mathText(row.when)}</td><td><a href="#notes/integral" data-section="integral-${esc(row.id)}">${esc(row.then)} ↓</a></td></tr>`).join('')}</tbody></table></div>
+ </section>
+ ${data.chapters.map(ch=>`<section class="integral-chapter" id="integral-${esc(ch.id)}">
+  <h2 class="examples-title">${esc(ch.title)}</h2>
+  <p class="integral-intro">${mathText(ch.intro)}</p>
+  <div class="integral-formula-grid">${ch.formulas.map(item=>`<div class="integral-formula-card">
+   <p class="integral-formula-label">${esc(item.l)}</p>
+   <div class="integral-formula">${renderLatex(item.f)}</div>
+   ${item.n?`<p class="integral-formula-note">${mathText(item.n)}</p>`:''}
+  </div>`).join('')}</div>
+  ${ch.examples.length?`<h3 class="integral-subtitle">Adım adım örnekler</h3>${ch.examples.map((ex,i)=>`<details class="example"${i===0?' open':''}><summary>${esc(ex.title)}</summary><div class="example-content"><p class="example-question">${mathText(ex.q)}</p>${steps(ex.steps)}<div class="example-answer">Sonuç: ${mathText(ex.a)}</div></div></details>`).join('')}`:''}
+  ${ch.pitfalls.length?`<div class="critical-trap integral-trap"><strong>Dikkat</strong><ul>${ch.pitfalls.map(p=>`<li>${mathText(p)}</li>`).join('')}</ul></div>`:''}
+ </section>`).join('')}
+ <section class="lesson-section"><h2>Son kontrol listesi</h2><ul class="checklist">${data.checklist.map(c=>`<li>${mathText(c)}</li>`).join('')}</ul></section>
+ <a class="primary-btn" href="#notes">Bilmen gerekenlere dön ${icon('arrow')}</a>`;
+}
+function quickNotes(id){
+ if(id==='integral')return integralNote();
  const notes=content.quickNotes;
  const cards=(items)=>items.map(s=>`<section class="lesson-section"><h2>${esc(s.title)}</h2><p>${mathText(s.body)}</p><div class="formula notes-formula">${formulaHTML(s)}</div>${s.tip?`<div class="tip"><strong>Aklında kalsın:</strong> ${mathText(s.tip)}</div>`:''}</section>`).join('');
  const angles=[['0°','0','0','1','0'],['30°','π/6','1/2','√3/2','√3/3'],['45°','π/4','√2/2','√2/2','1'],['60°','π/3','√3/2','1/2','√3'],['90°','π/2','1','0','Tanımsız'],['180°','π','0','−1','0'],['270°','3π/2','−1','0','Tanımsız'],['360°','2π','0','1','0']];
- return `${heading('İntegral ve trigonometride bil','Kutupsal eğri, çok katlı integral ve eğrisel integral sorularından önce elinin altında bulunsun.')}<div class="notes-intro"><span class="pill">HIZLI HATIRLATMA</span><p>Önce özel açıları ve kare indirgeme formüllerini gözden geçir; ardından çok değişkenli ve çok katlı özet kartlarına bak.</p><div class="plan-links"><a href="#notes" data-section="notes-trig">Trigonometri ↓</a><a href="#notes" data-section="notes-integral">İntegral ↓</a>${notes.multivariable?.length?'<a href="#notes" data-section="notes-multi">Çok değişkenli &amp; İntegral ↓</a>':''}<a href="#notes" data-section="notes-examples">Uygulamalı örnekler ↓</a></div></div><h2 id="notes-trig" class="examples-title">Trigonometride bil</h2><section class="lesson-section"><h2>Özel açı tablosu</h2><div class="notes-table-wrap"><table class="notes-table"><caption>Sık kullanılan sinüs, kosinüs ve tanjant değerleri</caption><thead><tr>${['Derece','Radyan','sin θ','cos θ','tan θ'].map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${angles.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${v}</th>`:`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="tip"><strong>İşaret kontrolü:</strong> I. bölgede sin ve cos pozitif; II. bölgede sin pozitif, cos negatif; III. bölgede ikisi negatif; IV. bölgede sin negatif, cos pozitif.</div></section><div class="notes-grid">${cards(notes.trig)}</div><h2 id="notes-integral" class="examples-title">İntegralde bil</h2><div class="notes-grid">${cards(notes.integrals)}</div>${notes.multivariable?.length?`<h2 id="notes-multi" class="examples-title">Çok değişkenli ve çok katlı özet</h2><div class="notes-grid">${cards(notes.multivariable)}</div>`:''}<h2 id="notes-examples" class="examples-title">Formülleri birlikte kullanalım</h2>${notes.examples.map(e=>`<section class="lesson-section"><h2>${esc(e.title)}</h2><p class="example-question">${mathText(e.question)}</p><ol class="notes-steps">${e.steps.map(step=>`<li>${mathText(step)}</li>`).join('')}</ol>${e.formulaLatex?`<div class="guide-equation">${(Array.isArray(e.formulaLatex)?e.formulaLatex:[e.formulaLatex]).map(x=>renderLatex(x)).join('')}</div>`:''}<div class="example-answer">${mathText(e.answer)}</div></section>`).join('')}<a class="primary-btn" href="#module/polar">Kutupsal koordinatlara dön ${icon('arrow')}</a>`;
+ return `${heading('İntegral ve trigonometride bil','Kutupsal eğri, çok katlı integral ve eğrisel integral sorularından önce elinin altında bulunsun.')}<div class="notes-intro"><span class="pill">HIZLI HATIRLATMA</span><p>Önce özel açıları ve kare indirgeme formüllerini gözden geçir; ardından çok değişkenli ve çok katlı özet kartlarına bak.</p><div class="plan-links"><a href="#notes" data-section="notes-trig">Trigonometri ↓</a><a href="#notes" data-section="notes-integral">İntegral ↓</a><a href="#notes/integral"><strong>Detaylı integral notu →</strong></a>${notes.multivariable?.length?'<a href="#notes" data-section="notes-multi">Çok değişkenli &amp; İntegral ↓</a>':''}<a href="#notes" data-section="notes-examples">Uygulamalı örnekler ↓</a></div></div><h2 id="notes-trig" class="examples-title">Trigonometride bil</h2><section class="lesson-section"><h2>Özel açı tablosu</h2><div class="notes-table-wrap"><table class="notes-table"><caption>Sık kullanılan sinüs, kosinüs ve tanjant değerleri</caption><thead><tr>${['Derece','Radyan','sin θ','cos θ','tan θ'].map(t=>`<th scope="col">${t}</th>`).join('')}</tr></thead><tbody>${angles.map(row=>`<tr>${row.map((v,i)=>i===0?`<th scope="row">${v}</th>`:`<td>${v}</td>`).join('')}</tr>`).join('')}</tbody></table></div><div class="tip"><strong>İşaret kontrolü:</strong> I. bölgede sin ve cos pozitif; II. bölgede sin pozitif, cos negatif; III. bölgede ikisi negatif; IV. bölgede sin negatif, cos pozitif.</div></section><div class="notes-grid">${cards(notes.trig)}</div><h2 id="notes-integral" class="examples-title">İntegralde bil</h2>${window.MAT3_INTEGRAL_NOTES?`<a class="notes-callout" href="#notes/integral"><span>${icon('book')} <strong>Detaylı integral notu</strong></span><span>Alma kuralları, tablo, u-dönüşümü, kısmi integrasyon, trigonometrik ve üstel fonksiyonlar, kısmi kesirler ${icon('arrow')}</span></a>`:''}<div class="notes-grid">${cards(notes.integrals)}</div>${notes.multivariable?.length?`<h2 id="notes-multi" class="examples-title">Çok değişkenli ve çok katlı özet</h2><div class="notes-grid">${cards(notes.multivariable)}</div>`:''}<h2 id="notes-examples" class="examples-title">Formülleri birlikte kullanalım</h2>${notes.examples.map(e=>`<section class="lesson-section"><h2>${esc(e.title)}</h2><p class="example-question">${mathText(e.question)}</p><ol class="notes-steps">${e.steps.map(step=>`<li>${mathText(step)}</li>`).join('')}</ol>${e.formulaLatex?`<div class="guide-equation">${(Array.isArray(e.formulaLatex)?e.formulaLatex:[e.formulaLatex]).map(x=>renderLatex(x)).join('')}</div>`:''}<div class="example-answer">${mathText(e.answer)}</div></section>`).join('')}<a class="primary-btn" href="#module/polar">Kutupsal koordinatlara dön ${icon('arrow')}</a>`;
 }
 function notesLink(){return `<a class="notes-callout" href="#notes"><span>${icon('spark')} <strong>İntegral ve trigonometride bil</strong></span><span>Özel açılar, temel formüller ve kısa örnekler ${icon('arrow')}</span></a>`;}
 function guideText(value){
@@ -276,11 +370,11 @@ function route(keepScroll=false){
  if(page==='questions' && id){quizFilter=modules.some(m=>m.id===id)?id:'all';quizMode='all';}
  const showUniversityProblems=page==='hoca-cozumu' && id==='universiteler';
  const showAIProblems=page==='hoca-cozumu' && id==='ai';
- const titles={dashboard:'Genel bakış',topics:'Konu anlatımları',module:'Konu anlatımları',questions:'Soru bankası',plan:'Çalışma planı',sources:'Kaynaklar',notes:'Bilmen gerekenler',scope:'Sınav kapsamı',mindmap:'Zihin haritası',youtube:'YouTube rehberi','ornek-sinav':'Örnek sınav soruları','hoca-cozumu':showAIProblems?'AI alıştırmaları':showUniversityProblems?'Üniversite Soruları':'Hoca Çözümü Mat 3'};
+ const titles={dashboard:'Genel bakış',topics:'Konu anlatımları',module:'Konu anlatımları',questions:'Soru bankası',plan:'Çalışma planı',sources:'Kaynaklar',notes:'Bilmen gerekenler',scope:'Sınav kapsamı',mindmap:'Zihin haritası',youtube:'YouTube rehberi','ornek-sinav':'Örnek sınav soruları','critical-summary':'Kritik Özet','hoca-cozumu':showAIProblems?'AI alıştırmaları':showUniversityProblems?'Üniversite Soruları':'Hoca Çözümü Mat 3'};
  if(!titles[page])page='dashboard';
  updateNav(page);
  document.getElementById('breadcrumb').textContent=page==='module'?(modules.find(m=>m.id===id)?.shortTitle||'Konu anlatımı'):titles[page];
- main.innerHTML=page==='dashboard'?dashboard():page==='topics'?topics():page==='module'?lesson(id):page==='questions'?questions():page==='hoca-cozumu'?teacherSolutions(showUniversityProblems,showAIProblems):page==='plan'?plan():page==='youtube'?youtubeGuide():page==='notes'?quickNotes():page==='scope'?examScope():page==='mindmap'?mindMap(id):page==='ornek-sinav'?ornekSinav(id):sources();
+ main.innerHTML=page==='dashboard'?dashboard():page==='topics'?topics():page==='module'?lesson(id):page==='questions'?questions():page==='hoca-cozumu'?teacherSolutions(showUniversityProblems,showAIProblems):page==='plan'?plan():page==='youtube'?youtubeGuide():page==='notes'?quickNotes(id):page==='scope'?examScope():page==='mindmap'?mindMap(id):page==='ornek-sinav'?ornekSinav(id):page==='critical-summary'?criticalSummary(id):sources();
  document.title=`${page==='module'?(modules.find(m=>m.id===id)?.title||'Konu'):titles[page]} · mat3`;
  if(page==='youtube')updateGuideProgress();
  if(page==='hoca-cozumu')window.MAT3_TEACHER_SOLUTIONS?.drawPlots(main);

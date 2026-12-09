@@ -18,8 +18,11 @@ Ardından http://localhost:8033 adresini açın.
 
 - Obsidian notlarından eklenen seviye eğrisi/gradyan anlatımı, kaynak etiketiyle bir soru ve tüm dönemi kapsayan 12 günlük kısa tekrar rotası
 
+- **Kritik Özet** (`#critical-summary`, `critical-summary.js` + `critical-summary.css`): MAT1'deki gibi 10 modülün 61 bölümünün her biri için tek maddelik kural özeti, KaTeX formülü ve bölüme bağlantı; modül başına “Sınavda kritik” etiketli en çok 3 madde, bir “Sık yapılan hata” kutusu ve kasadaki örnek sınav sorularından uyarlanan çözümlü bir soru (kaynak bağlantısı kasadakiyle aynı). Her modülde ayrıca bölüm bölüm gruplanmış **Formül hatırlatıcı** (`critical-formulas.js`, toplam 108 formül) vardır: kurallar, hazır sonuçlar (kardiyoid alanı, Gauss integrali, küresel koni φ = π/4 vb.) ve ne zaman kullanılacağını söyleyen kısa notlar. Maddeler Gemini 4 Neon (High) ile taslak olarak yazıldı, matematik ve sonuçlar ayrıca elle denetlendi. Kontrol: `node tests/mat3-critical.test.js`
+
 - Zihin haritası: 10 ana dal, 61 alt konu, ön bilgiler, konu bağlantıları ve anlatımın ilgili bölümüne doğrudan geçiş
 
+- **Detaylı integral notu** (`#notes/integral`, `integral-notes.js` + `integral-notes.css`): Bilmen gerekenler sayfasından açılır. 11 bölüm (temel kurallar ve temel teorem, integral tablosu, üstel/logaritmik, u-dönüşümü, kısmi integrasyon/LAPTÜ, trigonometrik integraller, trigonometrik dönüşüm, kısmi kesirler, belirli integral kısayolları, genelleştirilmiş integraller, hiperbolik), 80 formül, 26 adım adım örnek, “hangi yöntem?” karar tablosu ve tuzak notları. Örnek sonuçları testte sayısal olarak doğrulanır: `node tests/mat3-integral-notes.test.js`
 - İntegral, trigonometri ve çok değişkenli/çok katlı hızlı başvuru notu (`notes.js`): özel açılar, 10 çok değişkenli/integral formül kartı ve 6 formüllü uygulamalı örnek
 - Tüm dönem çalışma ve video rehberi (`youtube-guide.js`): 1–7. hafta BUders videoları + 9–15. hafta OpenStax Vol. 3 / MIT OCW açık kaynakları, kontrol görevleri ve 15 oturumluk dağılım
 - AI alıştırmaları ve sınav tahminleri (`sinav-tahminleri.js`, `ai-sorulari.js`): 1–7. hafta (14) + 9–15. hafta (10) toplam 24 tahmin ve 14 benzer alıştırma (38 tam çözümlü soru)

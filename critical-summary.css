@@ -1,0 +1,268 @@
+/* Kritik Özet (MAT1 ile aynı görünüm; MAT3 için) */
+.critical-topics {
+  margin: 0 0 26px;
+}
+
+.critical-topics a {
+  padding: 8px 11px;
+  color: #435b48;
+  font-size: .8rem;
+  line-height: 1.3;
+}
+
+.critical-topics a[aria-current="page"] {
+  background: #e3ebda;
+  color: #29472d;
+  font-weight: 700;
+}
+
+.critical-module {
+  margin-bottom: 20px;
+  padding: clamp(16px, 3.2vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+}
+
+.critical-module h2 {
+  margin-bottom: 8px;
+  font-size: clamp(1.18rem, 2.4vw, 1.55rem);
+  line-height: 1.35;
+}
+
+.critical-module p {
+  margin: 0;
+  font-size: .875rem;
+  line-height: 1.75;
+}
+
+.critical-takeaway {
+  color: #435b48;
+}
+
+.critical-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 0 26px;
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.critical-points li {
+  min-width: 0;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+}
+
+.critical-points h3 {
+  margin: 0 0 6px;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.critical-points a {
+  color: #355e3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-formula {
+  margin-top: 9px;
+  padding: 1px 9px;
+  background: #f2f5ec;
+  border-radius: 5px;
+}
+
+.critical-formula .katex-display {
+  margin: .5em 0;
+  padding: .12em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.critical-formula .katex-display > .katex {
+  text-align: left;
+}
+
+.critical-trap {
+  padding: 10px 14px;
+  border-left: 3px solid #b97852;
+  border-radius: 4px;
+  color: #654632;
+  background: #f8efe6;
+}
+
+.critical-trap strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: .8rem;
+}
+
+.critical-student-note {
+  min-width: 0;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #f6f8f1;
+}
+
+.critical-student-note h3 {
+  margin: 2px 0 5px;
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.critical-student-note .critical-student-label {
+  color: #435b48;
+  font-size: .8rem;
+  font-weight: 700;
+}
+
+.critical-student-note .critical-student-prompt {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.critical-student-note details {
+  margin: 4px 0 10px;
+}
+
+.critical-student-note summary {
+  width: fit-content;
+  padding: 4px 0;
+  color: #355e3d;
+  font-size: .875rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.critical-student-note summary:focus-visible {
+  outline: 2px solid #355e3d;
+  outline-offset: 3px;
+}
+
+.critical-student-note .critical-student-source {
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+  color: #435b48;
+  font-size: .78rem;
+  overflow-wrap: anywhere;
+}
+
+.critical-student-source a {
+  color: #355e3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.critical-module-link {
+  color: #355e3d;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-exam-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #faeee3;
+  color: #a35d38;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  vertical-align: 2px;
+}
+
+.critical-points li.is-exam-critical {
+  border-top-color: #e3b892;
+}
+
+.critical-legend {
+  margin: -12px 0 22px;
+  color: #6f7a6a;
+  font-size: .8rem;
+}
+
+/* Formül hatırlatıcı */
+.critical-sheet {
+  margin: 4px 0 18px;
+  padding: 12px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbf6;
+}
+
+.critical-sheet > summary {
+  cursor: pointer;
+  padding: 2px 0 8px;
+  color: #29472d;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.critical-sheet > summary span {
+  margin-left: 6px;
+  color: #7d827a;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.critical-sheet-group {
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.critical-sheet-group h3 {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  letter-spacing: -.2px;
+}
+
+.critical-sheet-group h3 a {
+  color: #355e3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 8px 18px;
+}
+
+.critical-sheet-item {
+  min-width: 0;
+}
+
+.critical-module .critical-sheet-label {
+  margin: 0;
+  color: #435b48;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.critical-sheet-item .critical-formula {
+  margin-top: 4px;
+}
+
+.critical-module .critical-sheet-note {
+  margin: 4px 0 0;
+  color: #6f7a6a;
+  font-size: .78rem;
+  line-height: 1.6;
+}

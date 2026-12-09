@@ -65,7 +65,7 @@ function boot(seed = {}, disabled = false) {
     'learning-guide.js', 'bologna-scope.js', 'study-scope.js', 'detailed-explanations.js',
     'mind-map.js', 'obsidian-content.js', 'mat3-extensions.js', 'mat3-integrals.js',
     'mat3-question-bank.js', 'youtube-guide.js', 'hoca-cozumu.js', 'universite-sorulari.js', 'ai-sorulari.js',
-    'sinav-tahminleri.js', 'app.js'
+    'sinav-tahminleri.js', 'critical-summary.js', 'critical-formulas.js', 'integral-notes.js', 'app.js'
   ];
   for (const f of files) {
     vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), context, { filename: f });
@@ -93,6 +93,31 @@ for (const m of modules) {
   assert.ok(a.elements.main.innerHTML.includes(a.context.window.MAT3_MIND_MAP[m.id].label), `Mindmap eksik: ${m.id}`);
   assert.ok(!a.elements.main.innerHTML.includes('>undefined<'), `Mindmap undefined: ${m.id}`);
 }
+
+// Kritik Özet: tüm modüller, tek modül filtresi, konu sayfasından bağlantı
+a.go('#critical-summary');
+for (const m of modules) assert.ok(a.elements.main.innerHTML.includes(`id="critical-${m.id}"`), `Kritik özet eksik: ${m.id}`);
+assert.match(a.elements.main.innerHTML, /Sınavda kritik/);
+assert.match(a.elements.main.innerHTML, /Örnek sınav sorusundan uyarlama/);
+assert.equal((a.elements.main.innerHTML.match(/class="critical-sheet"/g) || []).length, modules.length, 'Her modülde formül hatırlatıcı olmalı');
+assert.ok(!a.elements.main.innerHTML.includes('undefined'), 'Kritik özette undefined var');
+assert.ok(!a.elements.main.innerHTML.includes('katex-error'), 'Kritik özette KaTeX hatası var');
+assert.match(a.elements.nav.innerHTML, /aria-current="page"[^>]*>[\s\S]*?Kritik Özet/);
+a.go('#critical-summary/line-integrals');
+assert.ok(a.elements.main.innerHTML.includes('id="critical-line-integrals"'));
+assert.ok(!a.elements.main.innerHTML.includes('id="critical-polar"'), 'Filtre tek modül göstermeli');
+assert.ok(a.elements.main.innerHTML.includes('href="#module/line-integrals/4"'), 'Madde bölüm bağlantısı eksik');
+a.go('#module/polar');
+assert.ok(a.elements.main.innerHTML.includes('href="#critical-summary/polar"'), 'Konu sayfasında kritik özet bağlantısı eksik');
+
+// Detaylı integral notu
+a.go('#notes');
+assert.ok(a.elements.main.innerHTML.includes('href="#notes/integral"'), 'Bilmen gerekenler sayfasında integral notu bağlantısı olmalı');
+a.go('#notes/integral');
+for (const ch of a.context.window.MAT3_INTEGRAL_NOTES.chapters) assert.ok(a.elements.main.innerHTML.includes(`id="integral-${ch.id}"`), `İntegral notu bölümü eksik: ${ch.id}`);
+assert.match(a.elements.main.innerHTML, /Hangi yöntem\?/);
+assert.ok(!a.elements.main.innerHTML.includes('undefined'), 'İntegral notunda undefined var');
+assert.equal(a.elements.breadcrumb.textContent, 'Bilmen gerekenler');
 
 // Arama kontrolü (yeni konular dâhil)
 a.go('#topics');
