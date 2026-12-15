@@ -4,7 +4,7 @@
   'use strict';
   const EXAM_SLUGS = {v1: '1. Vize', v2: '2. Vize', final: 'Final'};
   const DIFFS = ['Kolay', 'Orta', 'Zor'];
-  const NOTICE = 'Diğer üniversitelerin sınavlarından seçildi; YTÜ çıkmış sorusu değildir. Sınav kapsamı için hocanın duyurusu esastır.';
+  const NOTICE = 'Diğer üniversitelerin sınavlarından seçildi; YTÜ çıkmış sorusu değildir. “YTÜ · Ders içi örnek” etiketliler hocanın derste çözdüğü örneklerdir. Sınav kapsamı için hocanın duyurusu esastır.';
   const esc = x => String(x ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
   const safeURL = x => { try { const u = new URL(x); return ['https:', 'http:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
   const tex = (latex, display) => {

@@ -734,6 +734,32 @@ window.MAT3_ORNEK_SINAV = {
    "answer": "$3\\times3\\times\\tfrac32$ boyutlarında, $V_{\\max}=\\tfrac{27}{2}\\ \\text{m}^3$. (Kaynakta $h$ yok edilerek iki değişkenli kritik nokta yoluyla aynı sonuç bulunuyor.)"
   },
   {
+   "id": "MAT3-V1-S30",
+   "exam": "1. Vize",
+   "moduleId": "06",
+   "module": "Maksimum, minimum ve Lagrange",
+   "number": 30,
+   "title": "Kritik noktaları bulma ve sınıflandırma",
+   "topic": "Yerel ekstremum ve ikinci türev testi",
+   "difficulty": "Orta",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "$f(x,y) = x(x^2 + y^2 - 1)$ fonksiyonunun kritik noktalarını bulunuz ve sınıflandırınız.",
+   "steps": [
+    "**Yöntemi seç ve ifadeyi aç** — $f$ tüm $\\mathbb{R}^2$ üzerinde pürüzsüz bir polinom olduğundan yerel ekstremum adayları yalnızca birinci kısmi türevlerin aynı anda sıfırlandığı kritik noktalarda çıkar; bu noktaları sınıflandırmak için ikinci türev testi uygulanır. Önce parantezi açarak türev almayı sadeleştir.\n$$f(x,y) = x^3 + xy^2 - x$$",
+    "**Birinci kısmi türevleri sıfıra eşitleyip kritik noktaları bul** — Teğet düzlemin yatay olduğu adayları bulmak için $f_x = 0$ ve $f_y = 0$ sistemini kur; çarpım halindeki $f_y = 2xy = 0$ denkleminden başlamak çözümü $x = 0$ ve $y = 0$ olarak iki temiz dala ayırır.\n$$f_x(x,y) = 3x^2 + y^2 - 1 = 0, \\qquad f_y(x,y) = 2xy = 0$$\n$$x = 0 \\implies y^2 - 1 = 0 \\implies (0,-1),\\ (0,1)$$\n$$y = 0 \\implies 3x^2 - 1 = 0 \\implies \\left(-\\frac{1}{\\sqrt{3}}, 0\\right),\\ \\left(\\frac{1}{\\sqrt{3}}, 0\\right)$$",
+    "**İkinci kısmi türevleri hesapla** — Her kritik noktanın civarında yüzeyin yukarı mı, aşağı mı, yoksa iki yönde zıt mı büküldüğünü ölçmek için $A = f_{xx}$, $B = f_{xy}$ ve $C = f_{yy}$ ifadelerini çıkar.\n$$A = f_{xx} = 6x, \\qquad B = f_{xy} = 2y, \\qquad C = f_{yy} = 2x$$",
+    "**Her kritik noktada $B^2 - AC$ işaretini inceleyip sınıflandır** — $B^2 - AC > 0$ eyer noktası, $B^2 - AC < 0$ ise yerel ekstremum verir; ekstremumun maksimum mu minimum mu olduğunu $A = f_{xx}$ işareti belirler.\n$$(0,\\pm 1): \\ A = 0,\\ B = \\pm 2,\\ C = 0 \\implies B^2 - AC = 4 > 0$$\n$$\\left(-\\frac{1}{\\sqrt{3}}, 0\\right): \\ A = -\\frac{6}{\\sqrt{3}},\\ B = 0,\\ C = -\\frac{2}{\\sqrt{3}} \\implies B^2 - AC = 0 - \\frac{12}{3} = -4 < 0,\\quad A < 0$$\n$$\\left(\\frac{1}{\\sqrt{3}}, 0\\right): \\ A = \\frac{6}{\\sqrt{3}},\\ B = 0,\\ C = \\frac{2}{\\sqrt{3}} \\implies B^2 - AC = 0 - \\frac{12}{3} = -4 < 0,\\quad A > 0$$",
+    "**Neden böyle?** — Birinci kısmi türevlerin sıfırlanması yalnızca yüzeyin o noktada yatay teğet düzleme sahip olduğunu gösterir, tepede mi çukurda mı yoksa geçitte mi olduğumuzu söylemez. İkinci türevlerden kurulan $B^2 - AC$ ifadesi (Hessian determinantının eksilisi) eğriliklerin yönünü ölçer: $B^2 - AC < 0$ tüm yönlerde aynı tarafa bükülen bir çanak, $B^2 - AC > 0$ ise bir yönde yukarı diğer yönde aşağı bükülen bir eyer geometrisi demektir.",
+    "**Sık yapılan hata** — $2xy = 0$ denkleminden yalnızca bir dalı ($x = 0$ veya $y = 0$) çözüp dört kritik noktadan ikisini kaçırmak çok yaygındır. Ayrıca ders notundaki $B^2 - AC$ kuralı ile bazı kitaplardaki $AC - B^2$ kuralının işaretlerini karıştırıp eyer noktasıyla yerel ekstremumu ters yazmamaya dikkat et."
+   ],
+   "answer": "$(0,-1)$ ve $(0,1)$ eyer noktası; $\\left(-\\frac{1}{\\sqrt{3}}, 0\\right)$ yerel maksimum; $\\left(\\frac{1}{\\sqrt{3}}, 0\\right)$ yerel minimumdur."
+  },
+  {
    "id": "MAT3-V2-S1",
    "exam": "2. Vize",
    "moduleId": "07",
@@ -988,6 +1014,166 @@ window.MAT3_ORNEK_SINAV = {
     "$\\iint 4\\,du\\,dv=4\\cdot(\\text{çeyrek disk alanı})=4\\cdot\\tfrac{\\pi}{4}$."
    ],
    "answer": "$\\pi$"
+  },
+  {
+   "id": "MAT3-V2-S12",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 12,
+   "title": "Jakobiyen ile fonksiyonel bağımlılık",
+   "topic": "Jakobiyen ve fonksiyonel bağımlılık",
+   "difficulty": "Zor",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "$x = \\ln u - \\ln v$ ve $y = \\dfrac{u^2 - v^2 + uv}{u^2 - 2uv + v^2}$ fonksiyonlarının Jakobiyen determinantının sıfır olduğunu göstererek fonksiyonel bağımlı olduklarını belirleyiniz ve $y$'yi $x$ cinsinden yazınız.",
+   "steps": [
+    "**Yöntemi seç** — İki fonksiyon arasında değişkenlerden bağımsız bir $F(x,y) = 0$ ilişkisi olup olmadığını göstermenin doğrudan testi Jakobiyen determinantını hesaplamaktır; determinant özdeş olarak sıfırsa fonksiyonlar bağımlıdır. İkinci kısım için $x = \\ln u - \\ln v = \\ln(u/v)$ yapısından $u/v$ oranını çekip $y$'de yerine koyacağız.",
+    "**$x$'in kısmi türevlerini al** — Jakobiyen matrisinin ilk satırını oluşturmak için $x = \\ln u - \\ln v$ ifadesinin $u$ ve $v$'ye göre kısmi türevlerini hesapla.\n$$x_u = \\frac{1}{u}, \\qquad x_v = -\\frac{1}{v}$$",
+    "**Paydayı tam kare yazıp $y$'nin kısmi türevlerini hesapla** — Paydadaki $u^2 - 2uv + v^2$ ifadesini $(u - v)^2$ biçiminde yazmak bölüm türevinde ortak $(u - v)$ çarpanını hemen sadeleştirmeni sağlar.\n$$y_u = \\frac{(2u+v)(u-v)^2 - 2(u-v)(u^2-v^2+uv)}{(u-v)^4} = \\frac{(2u^2 - uv - v^2) - (2u^2 - 2v^2 + 2uv)}{(u-v)^3} = \\frac{v^2 - 3uv}{(u-v)^3}$$\n$$y_v = \\frac{(-2v+u)(u-v)^2 + 2(u-v)(u^2-v^2+uv)}{(u-v)^4} = \\frac{(u^2 - 3uv + 2v^2) + (2u^2 - 2v^2 + 2uv)}{(u-v)^3} = \\frac{3u^2 - uv}{(u-v)^3}$$",
+    "**Jakobiyen determinantını hesaplayıp bağımlılığı doğrula** — İki satırı $2 \\times 2$ determinantta birleştir; köşegen çarpımlarda $1/u$ ve $1/v$ çarpanları paylardaki $u$ ve $v$'yi götürünce iki terim birbirini sıfırlar.\n$$\\frac{\\partial(x,y)}{\\partial(u,v)} = \\begin{vmatrix} \\frac{1}{u} & -\\frac{1}{v} \\\\ \\frac{v^2 - 3uv}{(u-v)^3} & \\frac{3u^2 - uv}{(u-v)^3} \\end{vmatrix} = \\frac{3u - v}{(u-v)^3} + \\frac{v - 3u}{(u-v)^3} = 0$$",
+    "**$u$'yu $v$ ve $x$ cinsinden çekip $y$'yi $x$'e bağlı yaz** — Jakobiyen sıfır çıktığına göre $y$ yalnızca $x$'e bağlı yazılabilir; $x = \\ln(u/v)$ eşitliğinden $u = ve^x$ çekip $y$'de yerine koyduğunda $v^2$ çarpanları sadeleşir.\n$$x = \\ln\\left(\\frac{u}{v}\\right) \\implies \\frac{u}{v} = e^x \\implies u = ve^x$$\n$$y = \\frac{(ve^x)^2 - v^2 + (ve^x)v}{(ve^x - v)^2} = \\frac{v^2(e^{2x} + e^x - 1)}{v^2(e^x - 1)^2} = \\frac{e^{2x} + e^x - 1}{(e^x - 1)^2}$$",
+    "**Neden böyle?** — Jakobiyen determinantı $\\nabla x$ ve $\\nabla y$ gradyan vektörlerinin doğrusal bağımlı olup olmadığını ölçer; her noktada sıfır olması bu iki fonksiyonun seviye eğrilerinin çakıştığını, yani $x$ sabitlenince $y$'nin de sabitlendiğini gösterir. Burada hem $x$ hem $y$ yalnızca $u/v$ oranına bağlı olduğundan iki değişkenli ifade aslında tek parametreye indirgenir.",
+    "**Sık yapılan hata** — $y_v$ alınırken paydadaki $(u - v)^2$ türevinden gelen zincir kuralı eksisini ($-2(u - v)$) atlamak bölüm türevindeki artı işaretini bozar ve determinant sıfır çıkmaz. Bir diğer yaygın hata da Jakobiyen'i sıfır gösterip sorunun istediği $y(x)$ bağıntısını açıkça yazmayı unutmaktır."
+   ],
+   "answer": "$\\dfrac{\\partial(x,y)}{\\partial(u,v)} = 0$ olduğundan $x$ ve $y$ fonksiyonel bağımlıdır; $y = \\dfrac{e^{2x} + e^x - 1}{(e^x - 1)^2}$."
+  },
+  {
+   "id": "MAT3-V2-S13",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 13,
+   "title": "Yarım diskte kutupsal koordinatlarla iki katlı integral",
+   "topic": "Kutupsal koordinatlarda iki katlı integral",
+   "difficulty": "Kolay",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "$D$ bölgesi $y = 0$ ve $y = \\sqrt{1 - x^2}$ eğrileriyle sınırlı olmak üzere aşağıdaki iki katlı integrali kutupsal koordinatlar kullanarak hesaplayınız:\n\n$$\\iint_D e^{x^2 + y^2}\\,dy\\,dx$$",
+   "steps": [
+    "**Yöntemi seç** — İntegrandda $x^2 + y^2$ toplamı var (üstelik $e^{x^2}$'nin kartezyende ilkel fonksiyonu yok) ve $y = \\sqrt{1 - x^2}$ sınırı orijin merkezli bir çember yayıdır; bu iki özellik doğrudan kutupsal koordinatlara ($x = r\\cos\\theta$, $y = r\\sin\\theta$) geçmemizi işaret eder.",
+    "**$D$ bölgesini kutupsal sınırlara çevir** — $y = \\sqrt{1 - x^2}$ eğrisi $x^2 + y^2 = 1$ birim çemberinin $y \\ge 0$ üst yarısını verir; bu nedenle yarıçap $0$'dan $1$'e, açı ise üst yarı düzlemi tarayacak biçimde $0$'dan $\\pi$'ye uzanır.\n$$0 \\le r \\le 1, \\qquad 0 \\le \\theta \\le \\pi$$",
+    "**İntegrandı ve alan elemanını kutupsal forma yaz** — $x^2 + y^2 = r^2$ dönüşümünü uygula ve alan elemanını Jakobiyen çarpanıyla birlikte $dy\\,dx = r\\,dr\\,d\\theta$ olarak güncelle.\n$$\\iint_D e^{x^2 + y^2}\\,dy\\,dx = \\int_0^\\pi \\int_0^1 e^{r^2} r\\,dr\\,d\\theta$$",
+    "**İç ve dış integralleri sırayla hesapla** — Jakobiyen'den gelen $r$ çarpanı sayesinde $e^{r^2}r$ ifadesinin $r$'ye göre ilkeli doğrudan $\\frac{1}{2}e^{r^2}$ olur; ardından sabit kalan sonucu $\\theta \\in [0,\\pi]$ üzerinde entegre et.\n$$\\int_0^1 e^{r^2} r\\,dr = \\left[\\frac{1}{2}e^{r^2}\\right]_0^1 = \\frac{e - 1}{2}$$\n$$\\int_0^\\pi \\frac{e - 1}{2}\\,d\\theta = \\left[\\frac{e - 1}{2}\\theta\\right]_0^\\pi = \\frac{\\pi(e - 1)}{2}$$",
+    "**Neden böyle?** — Kutupsal koordinatlarda bir $(r,\\theta)$ hücresinin açı yönündeki kenarı $d\\theta$ değil $r\\,d\\theta$ yay uzunluğuna eşittir; dolayısıyla alan elemanı $dA = r\\,dr\\,d\\theta$ olur ve bu $r$ çarpanı kutupsal dönüşümün Jakobiyen'idir. Burada o $r$ çarpanı yalnızca alanı düzeltmekle kalmaz, kartezyende çözülemeyen $e^{x^2+y^2}$ integralini basit bir zincir kuralı tersine çevirir.",
+    "**Sık yapılan hata** — Alan elemanındaki $r$ çarpanını unutup $\\int_0^1 e^{r^2}\\,dr$ integralinde takılmak, ya da üst yarım disk için $\\theta$ sınırını $[0,\\pi]$ yerine tam disk gibi $[0,2\\pi]$ veya çeyrek disk gibi $[0,\\pi/2]$ yazmak."
+   ],
+   "answer": "$\\dfrac{\\pi(e - 1)}{2}$"
+  },
+  {
+   "id": "MAT3-V2-S14",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 14,
+   "title": "Çeyrek diskte kutupsal koordinatlarla iki katlı integral",
+   "topic": "Kutupsal koordinatlarda iki katlı integral",
+   "difficulty": "Kolay",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "Aşağıdaki iki katlı integrali kutupsal koordinatlara geçerek hesaplayınız:\n\n$$\\int_0^1 \\int_0^{\\sqrt{1 - x^2}} (x^2 + y^2)\\,dy\\,dx$$",
+   "steps": [
+    "**Yöntemi seç** — Üst sınırda $\\sqrt{1 - x^2}$ çember yayı, integrandda ise $x^2 + y^2$ toplamı yer alıyor; kutupsal koordinatlar köklü sınırı sabit sınırlara çevirirken integrandı da tek terimli bir kuvvete indirger.",
+    "**Verilen sınırlardan bölgeyi okuyup $(r,\\theta)$ aralığını belirle** — $0 \\le x \\le 1$ ve $0 \\le y \\le \\sqrt{1 - x^2}$ eşitsizlikleri her iki koordinatın da negatif olmadığını gösterir; yani bölge birim diskin yalnızca birinci bölgedeki çeyrek parçasıdır.\n$$0 \\le r \\le 1, \\qquad 0 \\le \\theta \\le \\frac{\\pi}{2}$$",
+    "**İntegrandı ve alan elemanını kutupsal koordinatlara aktar** — $x^2 + y^2 = r^2$ ve $dy\\,dx = r\\,dr\\,d\\theta$ yazarak iki $r$ çarpanını $r^3$ şeklinde birleştir.\n$$\\int_0^1 \\int_0^{\\sqrt{1 - x^2}} (x^2 + y^2)\\,dy\\,dx = \\int_0^{\\pi/2} \\int_0^1 r^2 \\cdot r\\,dr\\,d\\theta = \\int_0^{\\pi/2} \\int_0^1 r^3\\,dr\\,d\\theta$$",
+    "**Önce $r$, ardından $\\theta$ üzerinden integralleri hesapla** — İç integral sabit bir sayı üretir; bunu $[0, \\pi/2]$ aralığı boyunca entegre ederek sonuca ulaş.\n$$\\int_0^{\\pi/2} \\left[\\frac{r^4}{4}\\right]_0^1 d\\theta = \\int_0^{\\pi/2} \\frac{1}{4}\\,d\\theta = \\left[\\frac{\\theta}{4}\\right]_0^{\\pi/2} = \\frac{\\pi}{8}$$",
+    "**Neden böyle?** — Dairesel simetride kutupsal dönüşüm $x$ ile $y$ arasındaki köklü bağımlılığı koparıp bölgeyi $r \\in [0,1]$, $\\theta \\in [0,\\pi/2]$ dikdörtgenine dönüştürür. Jakobiyen'den gelen $r$ çarpanı, orijinden uzaklaştıkça aynı $d\\theta$ açısının daha geniş bir alan taramasını ($dA = r\\,dr\\,d\\theta$) doğru biçimde hesaba katar.",
+    "**Sık yapılan hata** — İntegranddan gelen $r^2$ terimini yazıp $dA = r\\,dr\\,d\\theta$ içindeki ek $r$ çarpanını unutarak $r^3$ yerine $r^2$ entegre etmek, ya da $0 \\le x \\le 1$ alt sınırına dikkat etmeyip bölgeyi üst yarım disk ($0 \\le \\theta \\le \\pi$) almak."
+   ],
+   "answer": "$\\dfrac{\\pi}{8}$"
+  },
+  {
+   "id": "MAT3-V2-S15",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 15,
+   "title": "Üçgen bölgede değişken dönüşümüyle iki katlı integral",
+   "topic": "İki katlı integrallerde değişken dönüşümü",
+   "difficulty": "Orta",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "$D$ bölgesi $x = 0$, $y = 0$ ve $x + y = 1$ doğrularıyla sınırlı olmak üzere $u = x$, $v = x + y$ dönüşümünü kullanarak aşağıdaki integrali hesaplayınız:\n\n$$\\iint_D e^{\\frac{x}{x + y}}\\,dx\\,dy$$",
+   "steps": [
+    "**Yöntemi seç** — İntegranddaki $e^{\\frac{x}{x+y}}$ üssünde paydada $x + y$ toplamı olduğu için kartezyende doğrudan ilkel fonksiyon alınamaz; $u = x$ ve $v = x + y$ dönüşümü üssü $u/v$ haline getirip $v$ sabitken $u$'ya göre temel bir üstel integral oluşturur.",
+    "**Ters dönüşümü yaz ve Jakobiyen determinantını bul** — Alan elemanını $dx\\,dy = |J(u,v)|\\,du\\,dv$ olarak güncellemek için önce $x$ ve $y$'yi $(u,v)$ cinsinden çöz, sonra $2 \\times 2$ Jakobiyen determinantını hesapla.\n$$x = u, \\qquad y = v - u$$\n$$J(u,v) = \\frac{\\partial(x,y)}{\\partial(u,v)} = \\begin{vmatrix} 1 & 0 \\\\ -1 & 1 \\end{vmatrix} = 1 \\implies |J(u,v)| = 1$$",
+    "**$D$ sınırlarını $uv$-düzlemine aktar** — Üçgenin her kenar denklemini $u$ ve $v$ cinsinden yeniden yazarak yeni $G$ bölgesinin sınırlarını çıkar.\n$$x = 0 \\implies u = 0, \\qquad y = 0 \\implies v = u, \\qquad x + y = 1 \\implies v = 1$$\n$$G = \\{(u,v) : 0 \\le v \\le 1,\\ 0 \\le u \\le v\\}$$",
+    "**İntegrali $(u,v)$ değişkenlerinde kur ve iç integrali $u$'ya göre al** — $e^{u/v}$ üssünde $u$ payda değil pay kısmında olduğundan iç integral $u$'ya göre alınmalıdır; $v$ sabit tutulurken $e^{u/v}$'nin $u$'ya göre ilkeli $v e^{u/v}$ olur.\n$$\\iint_D e^{\\frac{x}{x + y}}\\,dx\\,dy = \\int_0^1 \\int_0^v e^{u/v} \\cdot 1\\,du\\,dv = \\int_0^1 \\left[v e^{u/v}\\right]_0^v dv = \\int_0^1 v(e - 1)\\,dv$$",
+    "**Dış integrali $v$ üzerinden tamamla** — $(e - 1)$ sabitini integral dışına alıp basit kuvvet integralini hesapla.\n$$(e - 1)\\int_0^1 v\\,dv = (e - 1)\\left[\\frac{v^2}{2}\\right]_0^1 = \\frac{e - 1}{2}$$",
+    "**Neden böyle?** — Bu dönüşüm geometrik olarak bir kesme (shear) hareketidir; üçgenin taban ve yüksekliğini koruduğu için alan değişmez ve Jakobiyen $|J| = 1$ çıkar. Dönüşümün asıl gücü bölgeyi dikdörtgen yapmak değil, paydadaki $x + y$'yi tek bir dış değişkene ($v$) atayıp iç integrali $e^{u/v}$ şeklinde çözülebilir kılmaktır.",
+    "**Sık yapılan hata** — İntegrasyon sırasını $dv\\,du$ alıp $\\int_u^1 e^{u/v}\\,dv$ gibi kapalı formu olmayan bir iç integralle uğraşmak, ya da $e^{u/v}$'nin $u$'ya göre ilkelinde $v$ çarpanı yerine yanlışlıkla $\\frac{1}{v}$ yazmak."
+   ],
+   "answer": "$\\dfrac{e - 1}{2}$"
+  },
+  {
+   "id": "MAT3-V2-S16",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 16,
+   "title": "Paralelkenar bölgede değişken dönüşümüyle iki katlı integral",
+   "topic": "İki katlı integrallerde değişken dönüşümü",
+   "difficulty": "Orta",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "$u = \\dfrac{2x - y}{2}$ ve $v = \\dfrac{y}{2}$ dönüşümünü uygulayarak aşağıdaki integrali hesaplayınız:\n\n$$\\int_0^4 \\int_{y/2}^{y/2 + 1} \\frac{2x - y}{2}\\,dx\\,dy$$",
+   "steps": [
+    "**Yöntemi seç** — İç sınırlar $x - \\frac{y}{2} = 0$ ve $x - \\frac{y}{2} = 1$ paralel doğrularını tanımlıyor, integrand da aynı $\\frac{2x - y}{2} = x - \\frac{y}{2}$ kombinasyonudur; $u = \\frac{2x - y}{2}$ ve $v = \\frac{y}{2}$ dönüşümü bu paralelkenarı sabit sınırlı bir dikdörtgene dönüştürür.",
+    "**Ters dönüşümü bul ve Jakobiyen'i hesapla** — Alan ölçek çarpanını görmek için $x$ ve $y$'yi $(u,v)$ cinsinden yazıp $\\frac{\\partial(x,y)}{\\partial(u,v)}$ determinantını hesapla.\n$$v = \\frac{y}{2} \\implies y = 2v, \\qquad u = x - v \\implies x = u + v$$\n$$J(u,v) = \\frac{\\partial(x,y)}{\\partial(u,v)} = \\begin{vmatrix} 1 & 1 \\\\ 0 & 2 \\end{vmatrix} = 2 \\implies |J(u,v)| = 2$$",
+    "**Dört sınır doğrusunu $uv$-düzlemine taşı** — Verilen integraldeki alt ve üst sınırları $u$ ve $v$ cinsinden ifade et; tüm sınırlar sabit sayıya döndüğünden yeni $G$ bölgesi bir dikdörtgen olur.\n$$y = 0 \\implies v = 0, \\qquad y = 4 \\implies v = 2$$\n$$x = \\frac{y}{2} \\implies u = 0, \\qquad x = \\frac{y}{2} + 1 \\implies u = 1 \\implies G = [0,1] \\times [0,2]$$",
+    "**İntegrali $|J(u,v)| = 2$ çarpanıyla yeni değişkenlerde kur** — İntegrandı $u$ olarak, alan elemanını da $dx\\,dy = 2\\,dv\\,du$ olarak yazıp $G$ dikdörtgeni üzerinde düzenle.\n$$\\int_0^4 \\int_{y/2}^{y/2 + 1} \\frac{2x - y}{2}\\,dx\\,dy = \\int_0^1 \\int_0^2 u \\cdot 2\\,dv\\,du = \\int_0^1 \\int_0^2 2u\\,dv\\,du$$",
+    "**İç ve dış integralleri hesapla** — Sınırlar sabit olduğundan önce $v \\in [0,2]$, sonra $u \\in [0,1]$ integralini sırayla al.\n$$\\int_0^1 \\left[2uv\\right]_0^2 du = \\int_0^1 4u\\,du = \\left[2u^2\\right]_0^1 = 2$$",
+    "**Neden böyle?** — Doğrusal dönüşüm $xy$-düzlemindeki eğik paralelkenarı $uv$-düzleminde eksenlere paralel bir dikdörtgene düzleştirirken alanını sabit bir oranda değiştirir. Orijinal paralelkenarın alanı $1 \\times 4 = 4$, yeni $G = [0,1] \\times [0,2]$ dikdörtgeninin alanı ise $2$'dir; Jakobiyen'in $|J| = 2$ çıkması tam olarak bu alan sıkışmasını geri ölçekler.",
+    "**Sık yapılan hata** — $\\frac{\\partial(u,v)}{\\partial(x,y)} = \\frac{1}{2}$ ile $\\frac{\\partial(x,y)}{\\partial(u,v)} = 2$ determinantlarını karıştırıp integrali $2$ yerine $\\frac{1}{2}$ ile çarpmak, ya da $v = \\frac{y}{2}$ değişimini unutup $v$ sınırlarını $y$ gibi $[0,4]$ bırakmak."
+   ],
+   "answer": "$2$"
+  },
+  {
+   "id": "MAT3-V2-S17",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Kutupsal iki katlı integral ve değişken dönüşümü",
+   "number": 17,
+   "title": "Doğrusal dönüşümle iki katlı integral",
+   "topic": "İki katlı integrallerde değişken dönüşümü",
+   "difficulty": "Zor",
+   "origin": "YTÜ",
+   "kind": "Ders içi örnek (tahta)",
+   "source": {
+    "label": "YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü",
+    "url": null
+   },
+   "prompt": "$u = x + y$ ve $v = y - 2x$ dönüşümünü kullanarak aşağıdaki iki katlı integrali hesaplayınız:\n\n$$\\int_0^1 \\int_0^{1 - x} \\sqrt{x + y}\\,(y - 2x)^2\\,dy\\,dx$$",
+   "steps": [
+    "**Yöntemi seç** — İntegrandda $\\sqrt{x + y}$ ve $(y - 2x)^2$ kombinasyonları çarpım halinde, üst sınırda da $x + y = 1$ doğrusu var; $u = x + y$ ve $v = y - 2x$ dönüşümü karekök içini tek değişkene indirip integrandı $u^{1/2}v^2$ çarpımına ayırır.",
+    "**Ters dönüşümü çöz ve Jakobiyen determinantını hesapla** — Verilen iki doğrusal denklemden $x$ ve $y$'yi çekerek hem sınırları taşımaya hem de $|J(u,v)|$ alan çarpanını bulmaya hazırlan.\n$$u - v = 3x \\implies x = \\frac{u - v}{3}, \\qquad 2u + v = 3y \\implies y = \\frac{2u + v}{3}$$\n$$J(u,v) = \\frac{\\partial(x,y)}{\\partial(u,v)} = \\begin{vmatrix} \\frac{1}{3} & -\\frac{1}{3} \\\\ \\frac{2}{3} & \\frac{1}{3} \\end{vmatrix} = \\frac{1}{9} + \\frac{2}{9} = \\frac{1}{3}$$",
+    "**$D$ üçgeninin sınırlarını $uv$-düzlemine aktar** — Orijinal üçgenin $x = 0$, $y = 0$ ve $y = 1 - x$ kenarlarını ters dönüşümle $u$ ve $v$ cinsinden yaz; $x \\ge 0$ ve $y \\ge 0$ koşulları $v$'nin $-2u$ ile $u$ arasında kaldığını verir.\n$$x = 0 \\implies v = u, \\qquad y = 0 \\implies v = -2u, \\qquad y = 1 - x \\implies u = 1$$\n$$G = \\{(u,v) : 0 \\le u \\le 1,\\ -2u \\le v \\le u\\}$$",
+    "**İntegrali dönüştür ve iç integrali $v$'ye göre hesapla** — $\\sqrt{x + y} = u^{1/2}$, $(y - 2x)^2 = v^2$ ve $|J| = \\frac{1}{3}$ çarpanını yerleştirip önce $v \\in [-2u, u]$ integralini al; alt sınırdaki $(-2u)^3 = -8u^3$ işaretine dikkat et.\n$$I = \\frac{1}{3}\\int_0^1 \\int_{-2u}^u u^{1/2} v^2\\,dv\\,du = \\frac{1}{3}\\int_0^1 u^{1/2}\\left[\\frac{v^3}{3}\\right]_{-2u}^u du = \\frac{1}{3}\\int_0^1 u^{1/2}\\left(\\frac{u^3}{3} + \\frac{8u^3}{3}\\right)du$$",
+    "**Üsleri birleştirip $u$ üzerinden dış integrali hesapla** — Parantez içi $\\frac{9u^3}{3} = 3u^3$ olur ve baştaki $\\frac{1}{3}$ ile sadeleşir; kalan tek kuvvet integralini tamamla.\n$$I = \\frac{1}{3}\\int_0^1 3u^{7/2}\\,du = \\int_0^1 u^{7/2}\\,du = \\left[\\frac{2}{9}u^{9/2}\\right]_0^1 = \\frac{2}{9}$$",
+    "**Neden böyle?** — Doğrusal dönüşüm yalnızca eğik $x + y = 1$ sınırını dikey $u = 1$ doğrusuna çevirmekle kalmaz, integrandı da iç ve dış değişkenlerde ayrılabilir $u^{1/2}v^2$ kuvvetlerine dönüştürür. $uv$-düzlemindeki yeni $G$ üçgeninin alanı orijinal $D$ üçgeninin $3$ katı olduğu için $|J| = \\frac{1}{3}$ çarpanı bu genişlemeyi telafi ederek gerçek integral değerini korur.",
+    "**Sık yapılan hata** — Alt sınır $v = -2u$ yerine koyulurken $(-2u)^3 = -8u^3$ eksisini çıkarma işlemiyle birleştirmeyi unutup $\\frac{u^3}{3} - \\frac{8u^3}{3}$ yazmak, ya da $v$'nin alt ve üst sınırını ters koyup ($\\int_u^{-2u}$) pozitif bir integranddan negatif sonuç elde etmek."
+   ],
+   "answer": "$\\dfrac{2}{9}$"
   },
   {
    "id": "MAT3-F-S1",

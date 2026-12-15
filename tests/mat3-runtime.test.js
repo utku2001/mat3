@@ -150,7 +150,7 @@ a.click({ dataset: { retry: qk } });
 assert.equal(JSON.parse(a.storage['mat3-progress-v1']).answers[qk], undefined);
 
 // Tüm diğer rotalar
-for (const route of ['#scope', '#hoca-cozumu', '#hoca-cozumu/universiteler', '#hoca-cozumu/ai', '#plan', '#youtube', '#notes', '#sources']) {
+for (const route of ['#scope', '#hoca-cozumu', '#hoca-cozumu/universiteler', '#hoca-cozumu/ai', '#hoca-cozumu/defter-2', '#plan', '#youtube', '#notes', '#sources']) {
   a.go(route);
   assert.ok(a.elements.main.innerHTML.length > 200, `Boş sayfa: ${route}`);
 }

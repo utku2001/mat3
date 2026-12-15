@@ -7,16 +7,16 @@ olusturma: 2026-12-01
 # MAT3 1. Vize Örnek Sınav Soruları
 
 > [!note] Bu sorular nereden geliyor?
-> Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
+> Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** "YTÜ · Ders içi örnek" etiketli sorular hocanın derste tahtada çözdüğü örneklerdir; kaynak bağlantısı yoktur. Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
 > Önce kendin dene; çözümler katlı. Çözdüğün soruları [[Çözülen Sorular]] tablosuna ekle. Tüm liste: [[Örnek Sınav Soruları]]
 
-**Toplam 29 soru**
+**Toplam 30 soru**
 - [[MAT3-01 Kutupsal koordinatlar]]: 6 soru
 - [[MAT3-02 Vektörler ve uzay geometrisi]]: 5 soru
 - [[MAT3-03 Çok değişkenli limit]]: 5 soru
 - [[MAT3-04 Kısmi türev ve zincir kuralı]]: 5 soru
 - [[MAT3-05 Gradyan ve teğet düzlem]]: 4 soru
-- [[MAT3-06 Maksimum, minimum ve Lagrange]]: 4 soru
+- [[MAT3-06 Maksimum, minimum ve Lagrange]]: 5 soru
 
 ## 01 Kutupsal koordinatlar
 
@@ -552,6 +552,32 @@ Kapağı olmayan (5 yüzlü) dikdörtgenler prizması biçiminde bir kutu $27\ \
 > 5. Kısıtta yerine yazınca $l^2+l^2+l^2=27$, yani $l=w=3$ ve $h=\tfrac32$ olur. Hacim $V=\tfrac{27}{2}$'dir. Kenarlar sıfıra giderken $V\to0$ olduğundan bu değer maksimumdur.
 >
 > **Cevap:** $3\times3\times\tfrac32$ boyutlarında, $V_{\max}=\tfrac{27}{2}\ \text{m}^3$. (Kaynakta $h$ yok edilerek iki değişkenli kritik nokta yoluyla aynı sonuç bulunuyor.)
+
+---
+
+### S30. Kritik noktaları bulma ve sınıflandırma
+_Konu: Yerel ekstremum ve ikinci türev testi · Zorluk: Orta_  
+YTÜ · Ders içi örnek (tahta) · YTÜ MAT3 dersi, 11 Aralık 2026 tahta çözümü
+
+$f(x,y) = x(x^2 + y^2 - 1)$ fonksiyonunun kritik noktalarını bulunuz ve sınıflandırınız.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Yöntemi seç ve ifadeyi aç** — $f$ tüm $\mathbb{R}^2$ üzerinde pürüzsüz bir polinom olduğundan yerel ekstremum adayları yalnızca birinci kısmi türevlerin aynı anda sıfırlandığı kritik noktalarda çıkar; bu noktaları sınıflandırmak için ikinci türev testi uygulanır. Önce parantezi açarak türev almayı sadeleştir.
+> $$f(x,y) = x^3 + xy^2 - x$$
+> 2. **Birinci kısmi türevleri sıfıra eşitleyip kritik noktaları bul** — Teğet düzlemin yatay olduğu adayları bulmak için $f_x = 0$ ve $f_y = 0$ sistemini kur; çarpım halindeki $f_y = 2xy = 0$ denkleminden başlamak çözümü $x = 0$ ve $y = 0$ olarak iki temiz dala ayırır.
+> $$f_x(x,y) = 3x^2 + y^2 - 1 = 0, \qquad f_y(x,y) = 2xy = 0$$
+> $$x = 0 \implies y^2 - 1 = 0 \implies (0,-1),\ (0,1)$$
+> $$y = 0 \implies 3x^2 - 1 = 0 \implies \left(-\frac{1}{\sqrt{3}}, 0\right),\ \left(\frac{1}{\sqrt{3}}, 0\right)$$
+> 3. **İkinci kısmi türevleri hesapla** — Her kritik noktanın civarında yüzeyin yukarı mı, aşağı mı, yoksa iki yönde zıt mı büküldüğünü ölçmek için $A = f_{xx}$, $B = f_{xy}$ ve $C = f_{yy}$ ifadelerini çıkar.
+> $$A = f_{xx} = 6x, \qquad B = f_{xy} = 2y, \qquad C = f_{yy} = 2x$$
+> 4. **Her kritik noktada $B^2 - AC$ işaretini inceleyip sınıflandır** — $B^2 - AC > 0$ eyer noktası, $B^2 - AC < 0$ ise yerel ekstremum verir; ekstremumun maksimum mu minimum mu olduğunu $A = f_{xx}$ işareti belirler.
+> $$(0,\pm 1): \ A = 0,\ B = \pm 2,\ C = 0 \implies B^2 - AC = 4 > 0$$
+> $$\left(-\frac{1}{\sqrt{3}}, 0\right): \ A = -\frac{6}{\sqrt{3}},\ B = 0,\ C = -\frac{2}{\sqrt{3}} \implies B^2 - AC = 0 - \frac{12}{3} = -4 < 0,\quad A < 0$$
+> $$\left(\frac{1}{\sqrt{3}}, 0\right): \ A = \frac{6}{\sqrt{3}},\ B = 0,\ C = \frac{2}{\sqrt{3}} \implies B^2 - AC = 0 - \frac{12}{3} = -4 < 0,\quad A > 0$$
+> 5. **Neden böyle?** — Birinci kısmi türevlerin sıfırlanması yalnızca yüzeyin o noktada yatay teğet düzleme sahip olduğunu gösterir, tepede mi çukurda mı yoksa geçitte mi olduğumuzu söylemez. İkinci türevlerden kurulan $B^2 - AC$ ifadesi (Hessian determinantının eksilisi) eğriliklerin yönünü ölçer: $B^2 - AC < 0$ tüm yönlerde aynı tarafa bükülen bir çanak, $B^2 - AC > 0$ ise bir yönde yukarı diğer yönde aşağı bükülen bir eyer geometrisi demektir.
+> 6. **Sık yapılan hata** — $2xy = 0$ denkleminden yalnızca bir dalı ($x = 0$ veya $y = 0$) çözüp dört kritik noktadan ikisini kaçırmak çok yaygındır. Ayrıca ders notundaki $B^2 - AC$ kuralı ile bazı kitaplardaki $AC - B^2$ kuralının işaretlerini karıştırıp eyer noktasıyla yerel ekstremumu ters yazmamaya dikkat et.
+>
+> **Cevap:** $(0,-1)$ ve $(0,1)$ eyer noktası; $\left(-\frac{1}{\sqrt{3}}, 0\right)$ yerel maksimum; $\left(\frac{1}{\sqrt{3}}, 0\right)$ yerel minimumdur.
 
 ---
 

@@ -1,0 +1,1325 @@
+/* MAT3 "Soru ile Öğren" — 3 aşamalı rehberli problem çözme stilleri.
+   Mevcut MAT3 renk değişkenlerini (--paper, --card, --ink, --muted, --line, --orange, --dark, --green, --serif)
+   ve yardımcı sınıfları (.page-heading, .stats, .filters, .filter-btn, .diff-badge, .quiz-options, .option, .feedback) kullanır. */
+
+/* Ana sayfa ve modül sayfaları yönlendirme kartları */
+.sio-dash-callout,
+.sio-module-cta {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 16px 20px;
+  margin: 0 0 18px;
+  border: 1px solid #e4d4c2;
+  border-radius: 9px;
+  background: #f7efe5;
+  color: #5c3f2a;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+
+.sio-dash-callout:hover,
+.sio-module-cta:hover {
+  background: #f2e6d8;
+  border-color: #d6b695;
+  transform: translateY(-1px);
+}
+
+.sio-dash-callout > svg,
+.sio-module-cta > svg {
+  width: 21px;
+  height: 21px;
+  flex: none;
+  color: #b86942;
+}
+
+.sio-dash-callout > svg:last-child,
+.sio-module-cta > svg:last-child {
+  margin-left: auto;
+  width: 16px;
+}
+
+.sio-dash-callout > span,
+.sio-module-cta > span {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.sio-dash-callout strong,
+.sio-module-cta strong {
+  font-size: 13px;
+  color: #462f1e;
+}
+
+.sio-dash-callout span span,
+.sio-module-cta span span {
+  font-size: 11px;
+  color: #775a42;
+}
+
+/* Sayfa giriş banner'ı */
+.sio-page {
+  min-width: 0;
+}
+
+.sio-intro-banner {
+  background: #eaece0;
+  border: 1px solid #dee4d4;
+  border-radius: 12px;
+  padding: clamp(18px, 3vw, 26px);
+  margin: 0 0 22px;
+  display: grid;
+  gap: 18px;
+}
+
+.sio-intro-copy .eyebrow {
+  color: #5e7356;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sio-intro-copy p {
+  margin: 0;
+  max-width: 820px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #45564a;
+}
+
+.sio-method-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sio-method-steps li {
+  background: #f6f7f0;
+  border: 1px solid #dde3d2;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 4px;
+}
+
+.sio-method-steps strong {
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  color: var(--dark);
+}
+
+.sio-method-steps span {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #637263;
+}
+
+/* İstatistik kartı ikonları */
+.sio-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 24px;
+}
+
+.sio-stats .stat {
+  min-width: 0;
+}
+
+.sio-stats .stat-icon {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* 4 Modül yolu kartları */
+.sio-module-section {
+  margin: 0 0 18px;
+}
+
+.sio-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sio-module-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  min-width: 0;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+
+.sio-module-card:hover {
+  border-color: #a9b89c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(25, 46, 45, 0.06);
+}
+
+.sio-module-card.is-active {
+  border: 2px solid #456b40;
+  padding: 15px;
+  background: #fbfcf7;
+  box-shadow: 0 0 0 3px #e3ebda;
+}
+
+.sio-mod-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sio-mod-symbol {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  font-family: var(--serif);
+  font-size: 19px;
+  flex: none;
+}
+
+.sio-mod-tone-1 .sio-mod-symbol { background: #f6eae0; color: #b76f45; }
+.sio-mod-tone-2 .sio-mod-symbol { background: #e9eee6; color: #567357; }
+.sio-mod-tone-3 .sio-mod-symbol { background: #eceaf3; color: #73698e; }
+.sio-mod-tone-4 .sio-mod-symbol { background: #e7eef0; color: #52737c; }
+
+.sio-mod-week {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #778272;
+  background: #f1f3ea;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: normal;
+  line-height: 1.35;
+  max-width: 100%;
+}
+
+.sio-mod-title {
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.sio-mod-intro {
+  font-size: 11.5px;
+  line-height: 1.6;
+  color: #6b7668;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sio-mod-foot {
+  margin-top: auto;
+  width: 100%;
+}
+
+.sio-mod-progress-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #4f694e;
+}
+
+.sio-mod-foot .progress-track {
+  margin-top: 6px;
+}
+
+/* Filtre çubuğu */
+.sio-filter-bar {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 22px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.sio-filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.sio-filter-label {
+  flex: 0 0 56px;
+  padding-top: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #828a7e;
+}
+
+.sio-filter-row .filters {
+  min-width: 0;
+}
+
+.sio-chip {
+  min-height: 30px;
+}
+
+.sio-chip span {
+  margin-left: 4px;
+  opacity: .65;
+}
+
+.sio-filter-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.sio-count {
+  margin: 0;
+  font-size: 11.5px;
+  color: #687365;
+}
+
+.sio-reset-all-btn {
+  font-size: 11px;
+  color: #8c6a53;
+}
+
+.sio-reset-all-btn:hover {
+  color: #b55432;
+}
+
+/* Odaklı çalışma alanı: sol yol haritası + sağ aktif ders */
+.sio-workspace {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.sio-roadmap-panel {
+  position: sticky;
+  top: 20px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #c8d1be transparent;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 12px;
+  min-width: 0;
+}
+
+.sio-roadmap-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.sio-roadmap-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sio-roadmap-panel::-webkit-scrollbar-thumb {
+  background: #cdd5c4;
+  border-radius: 999px;
+}
+
+.sio-roadmap-panel::-webkit-scrollbar-thumb:hover {
+  background: #adb8a3;
+}
+
+.sio-roadmap-top {
+  display: grid;
+  gap: 3px;
+  padding: 0 4px 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+
+.sio-roadmap-hint {
+  font-size: 11.5px;
+  color: #747e70;
+}
+
+.sio-road-group + .sio-road-group {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.sio-road-group-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px 6px;
+}
+
+.sio-road-group-head h3 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.1px;
+  color: #465b4a;
+}
+
+.sio-road-group-head span {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #74836e;
+}
+
+.sio-road-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.sio-road-series {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 2px 1px;
+  pointer-events: none;
+  user-select: none;
+  min-width: 0;
+}
+
+.sio-road-series::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e6ebe0;
+}
+
+.sio-road-series-deep {
+  margin-top: 6px;
+}
+
+.sio-road-series-deep::after {
+  background: #eaded0;
+}
+
+.sio-road-series-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .75px;
+  text-transform: uppercase;
+  color: #4d604b;
+  background: #f0f2e8;
+  border: 1px solid #e1e6d7;
+  border-radius: 20px;
+  padding: 2px 8px;
+  line-height: 1.4;
+  white-space: normal;
+  max-width: 100%;
+}
+
+.sio-road-series-deep .sio-road-series-label {
+  color: #664a32;
+  background: #f6efe6;
+  border-color: #e6d7c6;
+}
+
+.sio-road-li {
+  min-width: 0;
+}
+
+.sio-road-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid #e8eae0;
+  border-left: 3px solid transparent;
+  border-radius: 8px;
+  background: #fdfcf7;
+  transition: background .15s, border-color .15s;
+}
+
+.sio-road-item:hover {
+  background: #f4f6ec;
+  border-color: #d2dcc7;
+}
+
+.sio-road-item.is-active {
+  background: #edf3e5;
+  border-color: #c5d6b7;
+  border-left-color: var(--dark);
+}
+
+.sio-road-num {
+  flex: none;
+  min-width: 32px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 6px;
+  background: #ecefe4;
+  color: #4c634c;
+  font-family: 'Manrope', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: grid;
+  place-items: center;
+}
+
+.sio-road-num.is-done {
+  background: #5b8259;
+  color: #fffefa;
+}
+
+.sio-road-body {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sio-road-title {
+  display: block;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.sio-road-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 10px;
+}
+
+.sio-road-min {
+  color: #7c8576;
+}
+
+.sio-road-done-pill {
+  color: #2f5b38;
+  font-weight: 700;
+}
+
+.sio-road-section {
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: #768071;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.sio-road-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.sio-mini-pill {
+  font-size: 9.5px;
+  padding: 1.5px 6px;
+  line-height: 1.4;
+  border-radius: 4px;
+  background: #eff1e8;
+  color: #717b6d;
+}
+
+.sio-mini-pill.is-done {
+  background: #e1eed9;
+  color: #2e5934;
+  font-weight: 600;
+}
+
+.sio-mini-pill.is-partial {
+  background: #f5ebd8;
+  color: #78542a;
+  font-weight: 600;
+}
+
+.sio-mini-pill.is-warn {
+  background: #fae8de;
+  color: #8f472d;
+  font-weight: 600;
+}
+
+/* Aktif rehberli ders kartı */
+.sio-lesson-panel {
+  min-width: 0;
+}
+
+.sio-lesson {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: clamp(18px, 3.2vw, 30px);
+  scroll-margin-top: 24px;
+  min-width: 0;
+}
+
+.sio-lesson-header {
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.sio-lesson-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sio-mod-tag {
+  font-size: 11px;
+  color: #5c6e59;
+  background: #f0f3e8;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.sio-time-tag {
+  font-size: 11px;
+  color: #788274;
+}
+
+.sio-done-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #e2f0db;
+  border: 1px solid #b5cfa9;
+  color: #26502d;
+  font-size: 11px;
+  font-weight: 700;
+  margin-left: auto;
+}
+
+.sio-lesson-header h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.sio-lesson-header h2:focus {
+  outline: none;
+}
+
+.sio-lesson-header h2:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.sio-prereq {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #f5f5ec;
+  border: 1px solid #e6e7db;
+  border-radius: 7px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #556355;
+}
+
+.sio-prereq-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: #7c8573;
+}
+
+/* "Bu soruda ne öğreneceksin?" kutusu */
+.sio-concept-box {
+  margin: 18px 0;
+  padding: 16px 18px;
+  background: #f1f4ea;
+  border: 1px solid #dce4d2;
+  border-left: 3px solid var(--green);
+  border-radius: 0 8px 8px 0;
+}
+
+.sio-callout-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .9px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: #466549;
+}
+
+.sio-concept-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #2f4236;
+}
+
+.sio-theory-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #dde4d3;
+}
+
+.sio-theory-link,
+.sio-related-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 11px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: background .15s;
+}
+
+.sio-theory-link {
+  background: #e2ebd8;
+  color: #294c2f;
+}
+
+.sio-theory-link:hover {
+  background: #d5e3c7;
+}
+
+.sio-related-link {
+  background: #f9faf4;
+  border: 1px solid #d7dfcc;
+  color: #4a614d;
+}
+
+.sio-related-link:hover {
+  background: #eef2e6;
+}
+
+/* 3 Aşama durum şeridi */
+.sio-stage-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+.sio-stage-strip li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fafaf4;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #6d776a;
+}
+
+.sio-stage-strip li span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #e6eadc;
+  color: #556854;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.sio-stage-strip li.is-current {
+  border-color: #c7d4bb;
+  background: #f2f5eb;
+  color: var(--dark);
+}
+
+.sio-stage-strip li.is-current span {
+  background: var(--dark);
+  color: #fffefa;
+}
+
+.sio-stage-strip li.is-done {
+  border-color: #b7cfa9;
+  background: #ebf3e4;
+  color: #28512f;
+}
+
+.sio-stage-strip li.is-done span {
+  background: #557e55;
+  color: #fffefa;
+}
+
+.sio-stage-strip li.is-warn {
+  border-color: #e4bfa6;
+  background: #faf0e7;
+  color: #7c492d;
+}
+
+.sio-stage-strip li.is-warn span {
+  background: #c5784d;
+  color: #fffefa;
+}
+
+/* Problem kutusu */
+.sio-problem-box {
+  background: #f6f6ee;
+  border: 1px solid #e2e5d7;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin: 0 0 22px;
+}
+
+.sio-problem-box .eyebrow {
+  color: #7a8571;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sio-problem-prompt {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.sio-source-tag {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: #7b8475;
+}
+
+/* Yatay kaydırılabilir KaTeX blok formül alanı */
+.sio-math {
+  margin: 12px 0;
+  padding: 6px 12px;
+  background: #f2f5ec;
+  border: 1px solid #e2e7d8;
+  border-radius: 7px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sio-math .katex-display {
+  margin: .45em 0;
+  padding: .12em 0;
+}
+
+.sio-math .katex {
+  font-size: 1.08em;
+}
+
+.sio-math-fallback {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: #465748;
+  word-break: break-word;
+}
+
+/* 3 Aşama bölümleri */
+.sio-stage {
+  margin-top: 22px;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+
+.sio-stage-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sio-stage-head > div {
+  min-width: 0;
+}
+
+.sio-stage-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--dark);
+  color: #fffefa;
+  font-family: 'Manrope', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex: none;
+  margin-top: 1px;
+}
+
+.sio-stage-badge.is-done {
+  background: #4f7b51;
+}
+
+.sio-stage-head h3 {
+  margin: 0 0 3px;
+  font-size: 16px;
+  letter-spacing: -.3px;
+  color: var(--ink);
+}
+
+.sio-stage-sub {
+  margin: 0;
+  font-size: 12px;
+  color: #737e6f;
+}
+
+.sio-stage-counter {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: #eff2e8;
+  color: #4e634c;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sio-stage-prompt {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.8;
+  color: var(--ink);
+}
+
+/* Seçenekler ve geri bildirim */
+.sio-options {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: 12px;
+}
+
+.sio-option {
+  min-width: 0;
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.65;
+  white-space: normal;
+  align-items: flex-start;
+  padding: 13px 14px;
+}
+
+.sio-option .option-letter {
+  margin-top: 1px;
+}
+
+.sio-option-text {
+  min-width: 0;
+  max-width: 100%;
+  flex: 1;
+  overflow-x: auto;
+  overflow-wrap: anywhere;
+}
+
+/* Uzun satır içi KaTeX ifadelerinde yatay taşmayı önle */
+.sio-problem-prompt,
+.sio-stage-prompt,
+.sio-feedback,
+.sio-step-why,
+.sio-step-rule,
+.sio-step-pitfall,
+.sio-concept-box,
+.sio-takeaway-box,
+.sio-prereq {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.sio-feedback {
+  margin-top: 14px;
+  font-size: 13.5px;
+  line-height: 1.8;
+  color: #2e4e33;
+}
+
+.sio-feedback.wrong {
+  color: #6b462e;
+}
+
+.sio-feedback p {
+  margin: 4px 0 0;
+}
+
+.sio-stage-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Aşama 2: Kademeli adım kartları */
+.sio-steps-empty {
+  padding: 16px 18px;
+  background: #f8f9f3;
+  border: 1px dashed #d4dcc9;
+  border-radius: 9px;
+  color: #61705e;
+  font-size: 13px;
+  line-height: 1.75;
+}
+
+.sio-steps-empty p {
+  margin: 0;
+}
+
+.sio-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.sio-step-card {
+  background: #fcfcf8;
+  border: 1px solid #e2e6d9;
+  border-radius: 10px;
+  padding: 18px 20px;
+  min-width: 0;
+}
+
+.sio-step-head {
+  margin-bottom: 10px;
+}
+
+.sio-step-kicker {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #8a9581;
+  margin-bottom: 4px;
+}
+
+.sio-step-head h4 {
+  margin: 0;
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.sio-step-why {
+  margin-top: 12px;
+}
+
+.sio-step-why .sio-callout-label {
+  color: #5b6d5a;
+}
+
+.sio-step-why p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #36453e;
+}
+
+.sio-step-rule {
+  margin-top: 12px;
+  padding: 12px 15px;
+  background: #edf4e6;
+  border-left: 3px solid #68866c;
+  border-radius: 0 6px 6px 0;
+  color: #2b4d31;
+}
+
+.sio-step-rule .sio-callout-label {
+  color: #355e3d;
+}
+
+.sio-step-rule p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.sio-step-pitfall {
+  margin-top: 10px;
+  padding: 12px 15px;
+  background: #f8efe6;
+  border-left: 3px solid #b97852;
+  border-radius: 0 6px 6px 0;
+  color: #654632;
+}
+
+.sio-step-pitfall .sio-callout-label {
+  color: #965733;
+}
+
+.sio-step-pitfall p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.75;
+}
+
+.sio-step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.sio-step-controls .text-btn {
+  margin-left: auto;
+  font-size: 11.5px;
+}
+
+/* Final sonuç ve çıkarım */
+.sio-answer-box {
+  margin-top: 18px;
+  padding: 16px 18px;
+  background: #edf4e6;
+  border: 1px solid #cde0c1;
+  border-left: 4px solid #59805a;
+  border-radius: 0 8px 8px 0;
+}
+
+.sio-answer-box .sio-math {
+  background: #f7faf3;
+  border-color: #d6e4cc;
+  margin-bottom: 0;
+}
+
+.sio-takeaway-box {
+  margin-top: 12px;
+  padding: 16px 18px;
+  background: #f4f5ec;
+  border: 1px solid #dfe3d4;
+  border-radius: 8px;
+}
+
+.sio-takeaway-box p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: #2f4038;
+}
+
+/* Aşama 3: Pekiştirme ve tamamlama */
+.sio-followup-teaser {
+  padding: 16px 18px;
+  background: #f7f8f1;
+  border: 1px dashed #d3dcc8;
+  border-radius: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.sio-followup-teaser p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: #5c6c5a;
+  flex: 1 1 260px;
+}
+
+.sio-complete-banner {
+  margin-top: 16px;
+  padding: 16px 18px;
+  background: #e5f1dd;
+  border: 1px solid #b5cfa9;
+  border-radius: 9px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  color: #23492a;
+}
+
+.sio-complete-banner strong {
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 2px;
+}
+
+.sio-complete-banner span {
+  font-size: 12px;
+  color: #3c6443;
+}
+
+/* Ders alt gezinme ve sıfırlama */
+.sio-lesson-footer {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.sio-reset-lesson-btn {
+  font-size: 11.5px;
+  color: #7c8577;
+}
+
+.sio-empty p {
+  margin: 0 0 12px;
+  font-size: 13.5px;
+}
+
+/* Duyarlı kırılma noktaları */
+@media (max-width: 1150px) {
+  .sio-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .sio-workspace {
+    grid-template-columns: 275px minmax(0, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sio-method-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .sio-workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .sio-roadmap-panel {
+    position: static;
+    max-height: 360px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 14px 0 12px;
+    scroll-padding-bottom: 24px;
+    border-color: #d6ddd0;
+    border-bottom: 2px solid #bfcab7;
+    box-shadow: inset 0 -12px 12px -12px rgba(25, 46, 45, 0.18);
+  }
+
+  .sio-roadmap-panel::after {
+    content: '';
+    display: block;
+    position: sticky;
+    bottom: 0;
+    height: 20px;
+    margin: 4px -14px 0 -12px;
+    pointer-events: none;
+    background: linear-gradient(to bottom, rgba(255, 254, 250, 0), rgba(255, 254, 250, 0.94) 75%, var(--card));
+  }
+
+  .sio-stage-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .sio-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .sio-module-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sio-filter-bar {
+    padding: 14px;
+  }
+
+  .sio-filter-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .sio-filter-label {
+    flex: none;
+    padding-top: 0;
+  }
+
+  .sio-lesson {
+    padding: 16px;
+    scroll-margin-top: 130px;
+  }
+
+  .sio-step-card {
+    padding: 14px;
+  }
+
+  .sio-problem-box {
+    padding: 14px;
+  }
+
+  .sio-stage-counter {
+    margin-left: 0;
+  }
+
+  .sio-stage-head {
+    flex-wrap: wrap;
+  }
+
+  .sio-step-controls .text-btn {
+    margin-left: 0;
+  }
+
+  .sio-lesson-footer {
+    justify-content: center;
+  }
+
+  .sio-dash-callout,
+  .sio-module-cta {
+    padding: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sio-module-card,
+  .sio-road-item,
+  .sio-dash-callout,
+  .sio-module-cta {
+    transition: none;
+    transform: none;
+  }
+}

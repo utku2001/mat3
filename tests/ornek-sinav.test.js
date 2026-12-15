@@ -8,7 +8,7 @@ const katex = require('../vendor/katex/katex.min.js');
 const SUITES = {
   MAT1: {dir: 'mat1', global: 'MAT1_ORNEK_SINAV', total: 115, exams: {'1. Vize': 59, '2. Vize': 38, 'Final': 18},
     files: ['mat1/data.js', 'mat1/content.js', 'mat1/youtube-guide.js', 'mat1/ornek-sinav-sorulari.js', 'ornek-sinav-view.js', 'mat1/app.js'], store: 'mat1-progress-v1'},
-  MAT3: {dir: '.', global: 'MAT3_ORNEK_SINAV', total: 53, exams: {'1. Vize': 29, '2. Vize': 11, 'Final': 13},
+  MAT3: {dir: '.', global: 'MAT3_ORNEK_SINAV', total: 60, exams: {'1. Vize': 30, '2. Vize': 17, 'Final': 13},
     files: ['content.js', 'notes.js', 'videos.js', 'polar-notes.js', 'math-format.js', 'learning-guide.js', 'bologna-scope.js', 'study-scope.js', 'detailed-explanations.js', 'mind-map.js', 'obsidian-content.js', 'mat3-extensions.js', 'mat3-integrals.js', 'mat3-question-bank.js', 'youtube-guide.js', 'hoca-cozumu.js', 'universite-sorulari.js', 'ai-sorulari.js', 'sinav-tahminleri.js', 'ornek-sinav-sorulari.js', 'ornek-sinav-view.js', 'app.js'], store: 'mat3-progress-v1'}
 };
 
@@ -29,7 +29,7 @@ function boot(suite, seed = {}) {
   return {context, elements, storage, handlers, go(h) { context.location.hash = h; windowHandlers.hashchange(); }, click(d) { handlers.click({target: {closest: () => ({dataset: d})}}); }};
 }
 
-const notice = 'Diğer üniversitelerin sınavlarından seçildi; YTÜ çıkmış sorusu değildir. Sınav kapsamı için hocanın duyurusu esastır.';
+const notice = 'Diğer üniversitelerin sınavlarından seçildi; YTÜ çıkmış sorusu değildir. “YTÜ · Ders içi örnek” etiketliler hocanın derste çözdüğü örneklerdir. Sınav kapsamı için hocanın duyurusu esastır.';
 const count = html => (html.match(/class="os-question"/g) || []).length;
 
 for (const [name, s] of Object.entries(SUITES)) {
@@ -43,8 +43,9 @@ for (const [name, s] of Object.entries(SUITES)) {
   for (const q of data.questions) {
     assert.ok(!ids.has(q.id), `tekrarlanan id ${q.id}`); ids.add(q.id);
     assert.ok(['Kolay', 'Orta', 'Zor'].includes(q.difficulty), q.id);
-    assert.ok(['Türkiye', 'Yabancı'].includes(q.origin) && q.kind, q.id);
-    assert.match(q.source.url, /^https?:\/\//, q.id);
+    assert.ok(['Türkiye', 'Yabancı', 'YTÜ'].includes(q.origin) && q.kind, q.id);
+    if (q.origin === 'YTÜ') assert.equal(q.source.url, null, q.id);
+    else assert.match(q.source.url, /^https?:\/\//, q.id);
     assert.ok(q.prompt && q.steps.length && q.answer && q.module && q.topic, `${q.id} eksik alan`);
   }
   assert.ok(data.questions.some(q => /#page=\d+/.test(q.source.url)), 'sayfa bağlantısı korunmalı');
