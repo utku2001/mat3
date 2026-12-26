@@ -31,7 +31,7 @@ for (const order of [sioDataFiles, [...sioDataFiles].reverse()]) {
     vm.runInNewContext(fs.readFileSync(path.join(root, f), 'utf8'), minCtx, { filename: f });
   }
   assert.equal(Object.keys(minCtx.window.MAT3_SORU_ILE_OGREN.modules).length, 4);
-  assert.equal(minCtx.window.MAT3_SORU_ILE_OGREN.items.length, 56);
+  assert.equal(minCtx.window.MAT3_SORU_ILE_OGREN.items.length, 84);
   assert.equal(minCtx.window.MAT3_SORU_ILE_OGREN_VIEW.STORAGE_KEY, 'mat3-soru-ogren-v1');
 }
 
@@ -135,6 +135,7 @@ const countRoadmapItems = html => (html.match(/class="sio-road-item/g) || []).le
 const countSeriesDividers = html => (html.match(/<li class="sio-road-series\b[^"]*" role="presentation">/g) || []).length;
 const countCoreDividers = html => (html.match(/Temel Seri \(1–7\)/g) || []).length;
 const countDeepDividers = html => (html.match(/Derinleştirme Serisi \(8–14\)/g) || []).length;
+const countExamDividers = html => (html.match(/Sınav Provası Serisi \(15–21\)/g) || []).length;
 const countAriaCurrentTrue = html => (html.match(/aria-current="true"/g) || []).length;
 const countStepCards = html => (html.match(/class="sio-step-card"/g) || []).length;
 
@@ -180,9 +181,9 @@ const mat3Modules = a.context.window.MAT3_CONTENT.modules;
 // Dashboard callout & pre-existing defter-2 regression check
 assert.ok(a.elements.main.innerHTML.includes('class="sio-dash-callout"'), 'Dashboard must show SIO callout');
 assert.ok(a.elements.main.innerHTML.includes('href="#soru-ile-ogren"'));
-assert.ok(a.elements.main.innerHTML.includes('56 rehberli problem'), 'Dashboard callout must report 56 rehberli problem');
+assert.ok(a.elements.main.innerHTML.includes('84 rehberli problem'), 'Dashboard callout must report 84 rehberli problem');
 a.go('#hoca-cozumu/defter-2');
-assert.match(a.elements.main.innerHTML, /Defter soruları 2/, 'Pre-existing #hoca-cozumu/defter-2 must remain intact');
+assert.match(a.elements.main.innerHTML, /11 Aralık tahtası \(Defter 2\)/, 'Old #hoca-cozumu/defter-2 link must still show the 11 Aralık board questions (merged into Vize 2)');
 
 // 5. Module-page CTA appears ONLY on Weeks 9-15 modules, NOT on Weeks 1-7 modules
 const weeks9to15 = ['double-integrals', 'polar-jacobian', 'triple-integrals', 'line-integrals'];
@@ -208,15 +209,16 @@ a.go('#soru-ile-ogren');
   assert.equal(a.elements.breadcrumb.textContent, 'Soru ile Öğren');
   assert.match(a.context.document.title, /Soru ile Öğren · mat3/);
   assert.match(a.elements.nav.innerHTML, /href="#soru-ile-ogren"[^>]*aria-current="page"/);
-  assert.equal(countRoadmapItems(html), 56, 'Default view must list all 56 lessons');
-  assert.equal(countSeriesDividers(html), 8, 'All-modules view must render 8 series dividers (2 per module)');
+  assert.equal(countRoadmapItems(html), 84, 'Default view must list all 84 lessons');
+  assert.equal(countSeriesDividers(html), 12, 'All-modules view must render 12 series dividers (3 per module)');
   assert.equal(countCoreDividers(html), 4, 'All-modules view must render 4 Temel Seri (1–7) dividers');
   assert.equal(countDeepDividers(html), 4, 'All-modules view must render 4 Derinleştirme Serisi (8–14) dividers');
+  assert.equal(countExamDividers(html), 4, 'All-modules view must render 4 Sınav Provası Serisi (15–21) dividers');
   assert.equal(countAriaCurrentTrue(html), 1, 'Exactly one roadmap item should have aria-current="true"');
   assert.ok(html.includes('id="sio-dbl-01"'), 'Default active lesson should be dbl-01');
-  assert.ok(html.includes('0<small>/ 56</small>'), 'Stats must display 0 / 56');
-  assert.equal((html.match(/0\/14 tamamlandı/g) || []).length, 4, 'All 4 module cards must show 0/14 tamamlandı');
-  assert.ok(html.includes('56 ders gösteriliyor · 0 tamamlandı'));
+  assert.ok(html.includes('0<small>/ 84</small>'), 'Stats must display 0 / 56');
+  assert.equal((html.match(/0\/21 tamamlandı/g) || []).length, 4, 'All 4 module cards must show 0/21 tamamlandı');
+  assert.ok(html.includes('84 ders gösteriliyor · 0 tamamlandı'));
   const activeBtnMatch = html.match(/<button[^>]*data-sio-open="dbl-01"[^>]*>/);
   assert.ok(activeBtnMatch, 'Active roadmap button for dbl-01 must render');
   assert.ok(activeBtnMatch[0].includes('aria-expanded="true"'), 'Active roadmap button must have aria-expanded="true"');
@@ -231,10 +233,11 @@ assert.ok(a.elements.main.innerHTML.includes('Bu filtre kombinasyonuyla eşleşe
 a.go('#soru-ile-ogren/polar-jacobian');
 {
   const html = a.elements.main.innerHTML;
-  assert.equal(countRoadmapItems(html), 14, 'Module deep link should reset stale status/difficulty filters and show all 14 lessons');
-  assert.equal(countSeriesDividers(html), 2, 'Single-module view spanning 1..14 must render 2 series dividers');
+  assert.equal(countRoadmapItems(html), 21, 'Module deep link should reset stale status/difficulty filters and show all 21 lessons');
+  assert.equal(countSeriesDividers(html), 3, 'Single-module view spanning 1..21 must render 3 series dividers');
   assert.equal(countCoreDividers(html), 1);
   assert.equal(countDeepDividers(html), 1);
+  assert.equal(countExamDividers(html), 1);
   assert.equal(countAriaCurrentTrue(html), 1);
   assert.ok(html.includes('id="sio-plr-01"'), 'polar-jacobian deep link should open plr-01');
   assert.match(html, /data-sio-module="polar-jacobian"[^>]*aria-pressed="true"/);
@@ -244,6 +247,10 @@ a.go('#soru-ile-ogren/polar-jacobian');
   const deepPos = html.indexOf('Derinleştirme Serisi (8–14)');
   const plr08Pos = html.indexOf('data-sio-open="plr-08"');
   assert.ok(corePos > 0 && corePos < plr01Pos && plr07Pos < deepPos && deepPos < plr08Pos, 'Series dividers must sit before #1 and between #7 and #8');
+  const examPos = html.indexOf('Sınav Provası Serisi (15–21)');
+  const plr14Pos = html.indexOf('data-sio-open="plr-14"');
+  const plr15Pos = html.indexOf('data-sio-open="plr-15"');
+  assert.ok(plr14Pos < examPos && examPos < plr15Pos, 'Exam series divider must sit between #14 and #15');
 }
 
 // Deep link to Wave-1 lesson (#soru-ile-ogren/line-integrals/lin-07) + focus/scroll target
@@ -252,8 +259,8 @@ a.scrollIntoViewCalls.length = 0;
 a.go('#soru-ile-ogren/line-integrals/lin-07');
 {
   const html = a.elements.main.innerHTML;
-  assert.equal(countRoadmapItems(html), 14);
-  assert.equal(countSeriesDividers(html), 2);
+  assert.equal(countRoadmapItems(html), 21);
+  assert.equal(countSeriesDividers(html), 3);
   assert.equal(countAriaCurrentTrue(html), 1);
   assert.ok(html.includes('id="sio-lin-07"'), 'Deep link should activate lin-07');
   assert.ok(a.scrollIntoViewCalls.some(c => c.id === 'sio-lin-07'), 'Route should scroll to #sio-lin-07');
@@ -264,7 +271,7 @@ a.go('#soru-ile-ogren/line-integrals/lin-07');
 a.focusCalls.length = 0;
 a.scrollIntoViewCalls.length = 0;
 a.go('#soru-ile-ogren/trp-05');
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 14);
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 21);
 assert.ok(a.elements.main.innerHTML.includes('id="sio-trp-05"'), '2-segment lesson route should activate trp-05');
 assert.ok(a.scrollIntoViewCalls.some(c => c.id === 'sio-trp-05'), '2-segment lesson route should scroll to #sio-trp-05');
 assert.ok(a.focusCalls.some(c => c.id === 'sio-trp-05'), '2-segment lesson route should focus #sio-trp-05 heading');
@@ -275,13 +282,13 @@ a.scrollIntoViewCalls.length = 0;
 a.go('#soru-ile-ogren/double-integrals/dbl-14');
 {
   const html = a.elements.main.innerHTML;
-  assert.equal(countRoadmapItems(html), 14);
-  assert.equal(countSeriesDividers(html), 2);
+  assert.equal(countRoadmapItems(html), 21);
+  assert.equal(countSeriesDividers(html), 3);
   assert.equal(countAriaCurrentTrue(html), 1);
   assert.ok(html.includes('id="sio-dbl-14"'), '3-segment Wave-2 deep link should activate dbl-14');
   assert.ok(html.includes('DERS 14'), 'Wave-2 lesson header should show DERS 14');
   assert.ok(html.includes('data-sio-open="dbl-13"') && html.includes('← Önceki soru'), 'dbl-14 should link back to dbl-13');
-  assert.ok(!html.includes('Sonraki soru →'), 'dbl-14 is last in double-integrals module view');
+  assert.ok(html.includes('data-sio-open="dbl-15"') && html.includes('Sonraki soru →'), 'dbl-14 should link next to Wave-3 dbl-15');
   const activeBtn = html.match(/<button[^>]*data-sio-open="dbl-14"[^>]*>/);
   assert.ok(activeBtn && activeBtn[0].includes('aria-current="true"'), 'dbl-14 roadmap item must carry aria-current="true"');
   assert.ok(a.scrollIntoViewCalls.some(c => c.id === 'sio-dbl-14'), 'Wave-2 route should scroll to #sio-dbl-14');
@@ -294,8 +301,8 @@ a.scrollIntoViewCalls.length = 0;
 a.go('#soru-ile-ogren/lin-13');
 {
   const html = a.elements.main.innerHTML;
-  assert.equal(countRoadmapItems(html), 14, '2-segment Wave-2 link should scope roadmap to line-integrals (14 lessons)');
-  assert.equal(countSeriesDividers(html), 2);
+  assert.equal(countRoadmapItems(html), 21, '2-segment Wave-2 link should scope roadmap to line-integrals (21 lessons)');
+  assert.equal(countSeriesDividers(html), 3);
   assert.equal(countAriaCurrentTrue(html), 1);
   assert.ok(html.includes('id="sio-lin-13"'), '2-segment Wave-2 route should activate lin-13');
   assert.ok(html.includes('DERS 13'));
@@ -306,15 +313,15 @@ a.go('#soru-ile-ogren/lin-13');
 
 // Invalid hash fallbacks
 a.go('#soru-ile-ogren/gecersiz-modul-id');
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 56, 'Invalid module route should fall back to all 56 lessons');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 84, 'Invalid module route should fall back to all 84 lessons');
 assert.ok(a.elements.main.innerHTML.includes('class="sio-lesson"'));
 
 a.go('#soru-ile-ogren/polar-jacobian/gecersiz-ders-id');
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 14, 'Invalid item under valid module should keep all 14 module lessons');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 21, 'Invalid item under valid module should keep all 21 module lessons');
 assert.ok(a.elements.main.innerHTML.includes('id="sio-plr-01"'), 'Invalid item under another module should fall back to first uncompleted lesson in that module');
 
 a.go('#soru-ile-ogren/line-integrals/gecersiz-ders-id');
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 14, 'Invalid item under line-integrals should keep all 14 module lessons');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 21, 'Invalid item under line-integrals should keep all 21 module lessons');
 assert.ok(a.elements.main.innerHTML.includes('id="sio-lin-01"'));
 
 a.go('#tamamen-gecersiz-sayfa');
@@ -322,37 +329,37 @@ assert.match(a.elements.main.innerHTML, /MAT2001/, 'Unknown top-level route shou
 
 // 7. All Filters (Module, Difficulty, Status, Combined Empty State + Filter Reset)
 a.go('#soru-ile-ogren/all');
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 56);
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 84);
 
 for (const modId of weeks9to15) {
   a.click({ sioModule: modId });
-  assert.equal(countRoadmapItems(a.elements.main.innerHTML), 14, `Module filter ${modId} should show 14 lessons`);
-  assert.equal(countSeriesDividers(a.elements.main.innerHTML), 2, `Module filter ${modId} should show 2 series dividers`);
+  assert.equal(countRoadmapItems(a.elements.main.innerHTML), 21, `Module filter ${modId} should show 21 lessons`);
+  assert.equal(countSeriesDividers(a.elements.main.innerHTML), 3, `Module filter ${modId} should show 3 series dividers`);
 }
 a.click({ sioModule: 'all' });
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 56);
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 84);
 
 a.click({ sioDiff: 'kolay' });
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 16, 'kolay should match 16 lessons (4 per module)');
-assert.equal(countSeriesDividers(a.elements.main.innerHTML), 8, 'kolay spans both 1..7 and 8..14 in all 4 modules');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 24, 'kolay should match 24 lessons (6 per module)');
+assert.equal(countSeriesDividers(a.elements.main.innerHTML), 12, 'kolay spans all three series in all 4 modules');
 a.click({ sioDiff: 'orta' });
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 24, 'orta should match 24 lessons (6 per module)');
-assert.equal(countSeriesDividers(a.elements.main.innerHTML), 8, 'orta spans both 1..7 and 8..14 in all 4 modules');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 36, 'orta should match 36 lessons (9 per module)');
+assert.equal(countSeriesDividers(a.elements.main.innerHTML), 12, 'orta spans all three series in all 4 modules');
 a.click({ sioDiff: 'zor' });
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 16, 'zor should match 16 lessons (4 per module)');
-assert.equal(countSeriesDividers(a.elements.main.innerHTML), 8, 'zor spans both 1..7 and 8..14 in all 4 modules');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 24, 'zor should match 24 lessons (6 per module)');
+assert.equal(countSeriesDividers(a.elements.main.innerHTML), 12, 'zor spans all three series in all 4 modules');
 
 // Combined module + difficulty + status empty state + clear filters
 a.click({ sioModule: 'polar-jacobian' });
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 4, 'polar-jacobian + zor should match 4 lessons');
-assert.equal(countSeriesDividers(a.elements.main.innerHTML), 2, 'polar-jacobian + zor spans both series (#6,#7 and #13,#14)');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 6, 'polar-jacobian + zor should match 6 lessons');
+assert.equal(countSeriesDividers(a.elements.main.innerHTML), 3, 'polar-jacobian + zor spans all series (#6,#7, #13,#14 and #20,#21)');
 a.click({ sioStatus: 'done' });
 assert.equal(countRoadmapItems(a.elements.main.innerHTML), 0);
 assert.equal(countSeriesDividers(a.elements.main.innerHTML), 0);
 assert.ok(a.elements.main.innerHTML.includes('class="empty-state sio-empty"'));
 assert.ok(a.elements.main.innerHTML.includes('data-sio-clear-filters="1"'));
 a.click({ sioClearFilters: '1' });
-assert.equal(countRoadmapItems(a.elements.main.innerHTML), 56, 'Clear filters should restore all 56 lessons');
+assert.equal(countRoadmapItems(a.elements.main.innerHTML), 84, 'Clear filters should restore all 84 lessons');
 
 // 8. Full 3-Stage Interactive Flow across Wave-1 AND Wave-2 lessons
 function runFull3StageFlow(lessonId, nextExpectedId) {
@@ -466,7 +473,7 @@ a.click({ sioStatus: 'done' });
 a.click({ sioStatus: 'all' });
 
 // Wave-2 flows (dbl-14, plr-13, trp-11, lin-13)
-runFull3StageFlow('dbl-14', null);
+runFull3StageFlow('dbl-14', 'dbl-15');
 runFull3StageFlow('plr-13', 'plr-14');
 runFull3StageFlow('trp-11', 'trp-12');
 runFull3StageFlow('lin-13', 'lin-14');
@@ -475,8 +482,8 @@ runFull3StageFlow('lin-13', 'lin-14');
 a.go('#soru-ile-ogren/all');
 {
   const html = a.elements.main.innerHTML;
-  assert.ok(html.includes('8<small>/ 56</small>'), 'Stats must reflect 8 completed lessons out of 56');
-  assert.equal((html.match(/2\/14 tamamlandı/g) || []).length, 4, 'Each module card must show 2/14 tamamlandı');
+  assert.ok(html.includes('8<small>/ 84</small>'), 'Stats must reflect 8 completed lessons out of 84');
+  assert.equal((html.match(/2\/21 tamamlandı/g) || []).length, 4, 'Each module card must show 2/21 tamamlandı');
   assert.ok(html.includes('Tamamlandı ✓'));
   a.click({ sioStatus: 'done' });
   const doneHtml = a.elements.main.innerHTML;
@@ -484,7 +491,7 @@ a.go('#soru-ile-ogren/all');
   assert.equal(countSeriesDividers(doneHtml), 8, 'When all 4 modules have both Wave-1 and Wave-2 done, all 8 series dividers render');
   assert.equal(countAriaCurrentTrue(doneHtml), 1);
   a.click({ sioStatus: 'todo' });
-  assert.equal(countRoadmapItems(a.elements.main.innerHTML), 48, 'Status todo filter should show 48 lessons');
+  assert.equal(countRoadmapItems(a.elements.main.innerHTML), 76, 'Status todo filter should show 76 lessons');
   a.click({ sioStatus: 'all' });
 }
 
@@ -541,7 +548,7 @@ assert.ok(a.elements.main.innerHTML.includes('Sonraki soru →') && a.elements.m
 
   const reloaded = boot(a.storage);
   reloaded.go('#soru-ile-ogren/double-integrals/dbl-01');
-  assert.ok(reloaded.elements.main.innerHTML.includes('8<small>/ 56</small>'), 'Progress must survive reload');
+  assert.ok(reloaded.elements.main.innerHTML.includes('8<small>/ 84</small>'), 'Progress must survive reload');
   assert.ok(reloaded.elements.main.innerHTML.includes('class="sio-done-badge"'));
   assert.equal(countStepCards(reloaded.elements.main.innerHTML), sioData.items.find(it => it.id === 'dbl-01').steps.length);
 
@@ -578,11 +585,11 @@ assert.ok(a.elements.main.innerHTML.includes('Sonraki soru →') && a.elements.m
   legacyBoot.go('#soru-ile-ogren/double-integrals');
   {
     const html = legacyBoot.elements.main.innerHTML;
-    assert.ok(html.includes('8<small>/ 56</small>'), 'Legacy 01..07 progress must carry over as 8 / 56');
-    assert.ok(html.includes('7/14 tamamlandı'), 'double-integrals module card must reflect 7/14 legacy completed');
-    assert.ok(html.includes('1/14 tamamlandı'), 'polar-jacobian module card must reflect 1/14 legacy completed');
+    assert.ok(html.includes('8<small>/ 84</small>'), 'Legacy 01..07 progress must carry over as 8 / 84');
+    assert.ok(html.includes('7/21 tamamlandı'), 'double-integrals module card must reflect 7/21 legacy completed');
+    assert.ok(html.includes('1/21 tamamlandı'), 'polar-jacobian module card must reflect 1/21 legacy completed');
     assert.ok(html.includes('id="sio-dbl-08"'), 'When dbl-01..07 are already done, module view should auto-focus first Wave-2 lesson dbl-08');
-    assert.equal(countSeriesDividers(html), 2);
+    assert.equal(countSeriesDividers(html), 3);
   }
   legacyBoot.go('#soru-ile-ogren/triple-integrals/trp-02');
   assert.equal(countStepCards(legacyBoot.elements.main.innerHTML), 2, 'Legacy partial revealedSteps on trp-02 must be preserved');
@@ -602,7 +609,7 @@ a.click({ sioResetLesson: 'dbl-01' });
 assert.equal(JSON.parse(a.storage['mat3-soru-ogren-v1']).lessons['dbl-01'], undefined, 'Per-lesson reset should clear dbl-01');
 assert.equal(JSON.parse(a.storage['mat3-soru-ogren-v1']).lessons['plr-04'].completed, true, 'Per-lesson reset must keep other Wave-1 lessons');
 assert.equal(JSON.parse(a.storage['mat3-soru-ogren-v1']).lessons['dbl-14'].completed, true, 'Per-lesson reset must keep Wave-2 lessons');
-assert.ok(a.elements.main.innerHTML.includes('7<small>/ 56</small>'));
+assert.ok(a.elements.main.innerHTML.includes('7<small>/ 84</small>'));
 
 // Check mixed-series dividers under status=done now: double-integrals has ONLY dbl-14 (0 dividers), while polar/triple/line each have 1 Wave-1 + 1 Wave-2 (2 dividers each = 6 total)
 a.go('#soru-ile-ogren/all');
@@ -640,8 +647,8 @@ assert.ok(a.elements.main.innerHTML.includes('data-sio-followup-open="dbl-14"'),
 {
   const corrupt1 = boot({ 'mat3-soru-ogren-v1': '{broken-json' });
   corrupt1.go('#soru-ile-ogren');
-  assert.equal(countRoadmapItems(corrupt1.elements.main.innerHTML), 56);
-  assert.ok(corrupt1.elements.main.innerHTML.includes('0<small>/ 56</small>'));
+  assert.equal(countRoadmapItems(corrupt1.elements.main.innerHTML), 84);
+  assert.ok(corrupt1.elements.main.innerHTML.includes('0<small>/ 84</small>'));
 
   const corrupt2 = boot({
     'mat3-soru-ogren-v1': JSON.stringify({
@@ -746,8 +753,8 @@ assert.ok(a.elements.main.innerHTML.includes('data-sio-followup-open="dbl-14"'),
       runner.go(`#soru-ile-ogren/${item.moduleId}/${item.id}`);
       const html = runner.elements.main.innerHTML;
       assert.ok(html.includes(`id="sio-${item.id}"`), `${label}: ${item.id} did not render`);
-      assert.equal(countRoadmapItems(html), 14, `${label}: ${item.id} module roadmap must list 14 lessons`);
-      assert.equal(countSeriesDividers(html), 2, `${label}: ${item.id} module roadmap must show 2 series dividers`);
+      assert.equal(countRoadmapItems(html), 21, `${label}: ${item.id} module roadmap must list 21 lessons`);
+      assert.equal(countSeriesDividers(html), 3, `${label}: ${item.id} module roadmap must show 3 series dividers`);
       assert.equal(countAriaCurrentTrue(html), 1, `${label}: ${item.id} must have exactly 1 aria-current="true"`);
       assert.ok(!html.includes('katex-error'), `${label}: katex-error in ${item.id}`);
       assert.ok(!html.includes('sio-math-fallback'), `${label}: sio-math-fallback in ${item.id}`);
@@ -780,7 +787,7 @@ assert.ok(a.elements.main.innerHTML.includes('data-sio-followup-open="dbl-14"'),
   assert.equal(resolvedDeepLinks.size, 20, 'All 20 sections across the 4 Weeks 9-15 modules should be linked');
 }
 
-// 16. Inline-KaTeX unbreakable-chunk width scan across all 56 lessons (mobile overflow safety)
+// 16. Inline-KaTeX unbreakable-chunk width scan across all 84 lessons (mobile overflow safety)
 let maxNarrowBaseChars = 0;
 let maxBodyBaseChars = 0;
 let inlineMathTotal = 0;
@@ -890,16 +897,16 @@ let inlineMathTotal = 0;
 // 18. README.md documentation accuracy & preservation of pre-existing edits
 {
   const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
-  assert.ok(readme.includes('56 rehberli örnek-ders'), 'README must document 56 rehberli örnek-ders');
-  assert.ok(readme.includes('modül başına 14 ders: Temel Seri 1–7 + Derinleştirme Serisi 8–14'), 'README must document 14 lessons/module & 2 series');
+  assert.ok(readme.includes('84 rehberli örnek-ders'), 'README must document 84 rehberli örnek-ders');
+  assert.ok(readme.includes('modül başına 21 ders: Temel Seri 1–7 + Derinleştirme Serisi 8–14 + Sınav Provası Serisi 15–21'), 'README must document 21 lessons/module & 3 series');
   assert.ok(readme.includes('mat3-soru-ogren-v1'), 'README must document isolated storage key');
   assert.ok(readme.includes('node tests/soru-ile-ogren-content.test.js'), 'README must reference content test');
   assert.ok(readme.includes('node tests/soru-ile-ogren-runtime.test.js'), 'README must reference runtime test');
   assert.ok(readme.includes('soru-ile-ogren-{double,polar,triple,line}.js'), 'README must list all SIO data files');
-  assert.ok(readme.includes('Obsidian kasasındaki 175 soru (MAT3 60, MAT1 115'), 'README must preserve pre-existing 175-question edit');
+  assert.ok(readme.includes('Obsidian kasasındaki 212 soru (MAT3 60, MAT1 152'), 'README must document current 212-question count');
   assert.ok(readme.includes('7 tahta örneği'), 'README must preserve pre-existing 7 tahta örneği edit');
 }
 
 console.log(
-  `Soru ile Öğren runtime: 56 lessons (14/module, 112 renders), Wave-1 & Wave-2 routing/3-stage flows, series dividers, legacy 01..07 compat, isolation, XSS, deep links (20/20 sections), inline KaTeX width (${inlineMathTotal} exprs, max narrow=${maxNarrowBaseChars}ch, max body=${maxBodyBaseChars}ch), CSS safety & README: OK`
+  `Soru ile Öğren runtime: 84 lessons (21/module, 168 renders), Wave-1, Wave-2 & Wave-3 routing/3-stage flows, series dividers, legacy 01..07 compat, isolation, XSS, deep links (20/20 sections), inline KaTeX width (${inlineMathTotal} exprs, max narrow=${maxNarrowBaseChars}ch, max body=${maxBodyBaseChars}ch), CSS safety & README: OK`
 );

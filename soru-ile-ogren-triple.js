@@ -1131,6 +1131,487 @@ I &= \left(\int_{0}^{2\pi} d\theta\right) \int_{0}^{\pi/3} \left(\cos\phi - \fra
         explanation: R`Orijinden çıkan ışın koni içinde ($0 \le \phi \le \frac{\pi}{4}$) $\rho = 0$'da başlar ve üst kapak olan $z = 1 \iff \rho = \sec\phi$ düzleminden çıkar! Hacim: $V = 2\pi\int_0^{\pi/4}\left[\frac{\rho^3}{3}\right]_0^{\sec\phi}\sin\phi\,d\phi = \frac{2\pi}{3}\int_0^{\pi/4}\frac{\sin\phi}{\cos^3\phi}\,d\phi = \frac{2\pi}{3}\int_{1/\sqrt{2}}^1 u^{-3}\,du = \frac{2\pi}{3}\left[-\frac{1}{2u^2}\right]_{1/\sqrt{2}}^1 = \frac{2\pi}{3}\left(-\frac{1}{2} + 1\right) = \frac{\pi}{3}$ ($R = 1, h = 1$ dik konisinin $\frac{1}{3}\pi R^2 h = \frac{\pi}{3}$ hacmiyle birebir tutar!).`
       },
       sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 13. hafta'
+    },
+
+    {
+      id: 'trp-15',
+      moduleId: 'triple-integrals',
+      order: 15,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 0,
+        sectionTitle: 'Dik koordinatlarda üç katlı integral ve izdüşüm'
+      },
+      title: R`Eğik Tavanlı Üçgen Prizma: İçten Dışa Üç Katlı İntegral`,
+      difficulty: 'kolay',
+      estimatedMinutes: 6,
+      prerequisiteConcept: R`İç içe integral, Tip I bölge ve $\int (x + y)^n\,dy = \frac{(x+y)^{n+1}}{n+1}$.`,
+      conceptSummary: R`Üç katlı integral, en içten başlayarak üç tek katlı integralin art arda alınmasıdır. Bu derste tavanı $z = x + y$ düzlemi olan bir cisimde integrali adım adım açacak ve her aşamada hangi değişkenin sabit kaldığını takip edeceksin.`,
+      prompt: R`$E = \{(x,y,z) : 0 \le x \le 1,\ 0 \le y \le x,\ 0 \le z \le x + y\}$ olmak üzere aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\iiint_E z\,dV, \qquad E = \left\{(x,y,z) : 0 \le x \le 1,\ 0 \le y \le x,\ 0 \le z \le x + y\right\}`,
+      strategyCheck: {
+        prompt: R`İlk (en iç) integral sonucunda ne elde edilir?`,
+        options: [
+          R`$\int_0^{x+y} z\,dz = x + y$`,
+          R`$\int_0^{x+y} z\,dz = \frac{(x+y)^2}{2}$`,
+          R`$\int_0^{x} z\,dz = \frac{x^2}{2}$`,
+          R`$\int_0^{1} z\,dz = \frac{1}{2}$`
+        ],
+        correctIndex: 1,
+        explanation: R`En içte $z$, $0$'dan tavan $x + y$'ye gider: $\left[\frac{z^2}{2}\right]_0^{x+y} = \frac{(x+y)^2}{2}$. İlk seçenek integrandı $1$ sanır (hacim hesabı), diğerleri ise $z$'nin sınırlarını yanlış değişkenden okur.`
+      },
+      steps: [
+        {
+          title: R`1. En iç integral: $z$ boyunca`,
+          math: R`\int_0^{x+y} z\,dz = \left[\frac{z^2}{2}\right]_0^{x+y} = \frac{(x+y)^2}{2}`,
+          why: R`İç integralde $x$ ve $y$ sabittir; $z$ tabandan ($z = 0$) tavana ($z = x + y$) taranır.`,
+          rule: R`Üç katlı integralde en iç sınır diğer iki değişkene, orta sınır yalnızca dıştaki değişkene bağlı olabilir.`,
+          pitfall: R`İntegrand $z$ iken iç integrali $\int dz = x + y$ diye almak, integrali hacme çevirir.`
+        },
+        {
+          title: R`2. Orta integral: $y$ boyunca`,
+          math: R`\int_0^x \frac{(x+y)^2}{2}\,dy = \left[\frac{(x+y)^3}{6}\right]_{y=0}^{y=x} = \frac{(2x)^3 - x^3}{6} = \frac{7x^3}{6}`,
+          why: R`$x$ sabitken $(x + y)^2$'nin $y$'ye göre ilkeli $\frac{(x+y)^3}{3}$'tür. $y = x$ koyunca $(2x)^3 = 8x^3$ gelir.`,
+          rule: R`Parantezi açmak yerine $(x + y)^n$ bloğunu doğrudan integre etmek hızlı ve güvenlidir.`,
+          pitfall: R`Alt sınır $y = 0$'da $(x + 0)^3 = x^3$ terimini sıfır sanmak sonucu $\frac{8x^3}{6}$ yapar.`
+        },
+        {
+          title: R`3. Dış integral: $x$ boyunca`,
+          math: R`\int_0^1 \frac{7x^3}{6}\,dx = \frac{7}{6}\cdot\frac{1}{4} = \frac{7}{24}`,
+          why: R`Geriye yalnızca $x$'e bağlı bir polinom kalır.`,
+          rule: R`Dış integralin sınırları her zaman sabit sayılardır.`
+        }
+      ],
+      answerLatex: R`\iiint_E z\,dV = \frac{7}{24}`,
+      takeaway: R`Üç katlı integralde içten dışa ilerle ve her adımda "şu an hangi değişken sabit?" sorusunu sor. Blokları ($x + y$ gibi) açmadan integre etmek zamandan kazandırır.`,
+      followUpCheck: {
+        prompt: R`$x, y, z \ge 0$ ve $x + y + z \le 1$ dörtyüzlüsünün hacmi $\int_0^1\int_0^{1-x}\int_0^{1-x-y} dz\,dy\,dx$ kaçtır?`,
+        options: [
+          R`$\dfrac{1}{3}$`,
+          R`$\dfrac{1}{2}$`,
+          R`$\dfrac{1}{24}$`,
+          R`$\dfrac{1}{6}$`
+        ],
+        correctIndex: 3,
+        explanation: R`İç integral $1 - x - y$, orta integral $\frac{(1-x)^2}{2}$, dış integral $\frac{1}{6}$. Bu, kenarları $1$ olan dik dörtyüzlü için $\frac{1}{6}abc$ formülüyle de tutar. $\frac{1}{2}$ taban üçgeninin alanıdır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 12. hafta'
+    },
+
+    {
+      id: 'trp-16',
+      moduleId: 'triple-integrals',
+      order: 16,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 2,
+        sectionTitle: 'Silindirik koordinatlarda üç katlı integral'
+      },
+      relatedSections: [1],
+      title: R`Dolu Silindirde $x^2 + y^2$ İntegrali ve $dV = r\,dz\,dr\,d\theta$`,
+      difficulty: 'kolay',
+      estimatedMinutes: 5,
+      prerequisiteConcept: R`Silindirik koordinatlar $x = r\cos\theta$, $y = r\sin\theta$, $z = z$ ve kutupsal alan elemanı.`,
+      conceptSummary: R`Silindirik koordinatlar, kutupsal koordinatlara bir $z$ ekseni eklemektir. Dik dairesel bir silindir bu koordinatlarda sabit sınırlı bir "kutu" olur; hacim elemanı $dV = r\,dz\,dr\,d\theta$'dır.`,
+      prompt: R`$E$, $x^2 + y^2 \le 4$ ve $0 \le z \le 3$ ile verilen dolu silindir olmak üzere aşağıdaki integrali silindirik koordinatlarla hesaplayınız.`,
+      promptLatex: R`\iiint_E \left(x^2 + y^2\right)dV, \qquad E = \left\{(x,y,z) : x^2 + y^2 \le 4,\ 0 \le z \le 3\right\}`,
+      strategyCheck: {
+        prompt: R`Doğru silindirik kurulum hangisidir?`,
+        options: [
+          R`$\int_0^{2\pi}\int_0^2\int_0^3 r^2\,dz\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^4\int_0^3 r^3\,dz\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^2\int_0^3 r^3\,dz\,dr\,d\theta$`,
+          R`$\int_0^{\pi}\int_0^2\int_0^3 r^3\,dz\,dr\,d\theta$`
+        ],
+        correctIndex: 2,
+        explanation: R`$x^2 + y^2 = r^2$ ve $dV = r\,dz\,dr\,d\theta$ olduğundan integrand $r^2\cdot r = r^3$. İlk seçenek $r$ çarpanını, ikincisi $r^2 \le 4$'ün karekökünü, sonuncusu tam turu unutur.`
+      },
+      steps: [
+        {
+          title: '1. Bölgeyi silindirik sınırlarla yaz',
+          math: R`0 \le r \le 2,\qquad 0 \le \theta \le 2\pi,\qquad 0 \le z \le 3`,
+          why: R`Silindirin tabanı yarıçapı $2$ olan tam disktir; yüksekliği $3$'tür. Üç sınır da sabittir.`,
+          rule: R`$z$-eksenine oturan dik silindirler silindirik koordinatlarda kutu biçimindedir.`,
+          pitfall: R`$x^2 + y^2 \le 4$'ten $r \le 4$ yazmak hacmi ve integrali büyük ölçüde şişirir.`
+        },
+        {
+          title: '2. İntegrandı ve hacim elemanını dönüştür',
+          math: R`\iiint_E (x^2 + y^2)\,dV = \int_0^{2\pi}\int_0^2\int_0^3 r^2\cdot r\,dz\,dr\,d\theta`,
+          why: R`Silindirik hacim elemanı, kutupsal alan elemanı $r\,dr\,d\theta$ ile $dz$'nin çarpımıdır.`,
+          rule: R`$dV = r\,dz\,dr\,d\theta$.`,
+          pitfall: R`$dV = dz\,dr\,d\theta$ yazmak (yani $r$'yi unutmak) silindirik koordinatlarda en sık yapılan hatadır.`
+        },
+        {
+          title: '3. Ayrılabilir integrali hesapla',
+          math: R`\left(\int_0^{2\pi} d\theta\right)\left(\int_0^2 r^3\,dr\right)\left(\int_0^3 dz\right) = 2\pi\cdot 4\cdot 3 = 24\pi`,
+          why: R`Sınırlar sabit ve integrand yalnızca $r$'ye bağlı olduğundan üç ayrı integralin çarpımı alınır: $\int_0^2 r^3\,dr = \frac{16}{4} = 4$.`,
+          rule: R`Sabit sınırlı, çarpım biçimli integrandlar için Fubini ayrışımı geçerlidir.`
+        }
+      ],
+      answerLatex: R`\iiint_E \left(x^2 + y^2\right)dV = 24\pi`,
+      takeaway: R`$z$-eksenine göre dönel simetri ve $x^2 + y^2$ gördüğünde silindirik koordinat kullan; $dV = r\,dz\,dr\,d\theta$'yı ilk satırda yaz.`,
+      followUpCheck: {
+        prompt: R`Aynı silindirin hacmi silindirik koordinatlarla hesaplandığında hangi integral yazılır?`,
+        options: [
+          R`$\int_0^{2\pi}\int_0^2\int_0^3 r\,dz\,dr\,d\theta = 12\pi$`,
+          R`$\int_0^{2\pi}\int_0^4\int_0^3 r\,dz\,dr\,d\theta = 48\pi$`,
+          R`$\int_0^{2\pi}\int_0^2\int_0^3 r^2\,dz\,dr\,d\theta = 16\pi$`,
+          R`$\int_0^{2\pi}\int_0^2\int_0^3 r\,dz\,dr\,d\theta = 6\pi$`
+        ],
+        correctIndex: 0,
+        explanation: R`$V = 2\pi\cdot\frac{2^2}{2}\cdot 3 = 12\pi = \pi r^2 h$. İkinci seçenek $r^2 \le 4$'ten $r \le 4$ yazar; son seçenek $\int_0^2 r\,dr$'yi $1$ alır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 13. hafta'
+    },
+
+    {
+      id: 'trp-17',
+      moduleId: 'triple-integrals',
+      order: 17,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 1,
+        sectionTitle: 'Üç katlı integral uygulamaları: hacim, kütle ve ağırlık merkezi'
+      },
+      relatedSections: [3],
+      title: R`Dolu Yarım Kürenin Ağırlık Merkezi: $\bar{z} = \frac{3a}{8}$ Sonucunu Türetmek`,
+      difficulty: 'orta',
+      estimatedMinutes: 8,
+      prerequisiteConcept: R`$\bar{z} = \frac{1}{V}\iiint_E z\,dV$, küresel koordinatlar ve simetri.`,
+      conceptSummary: R`Homojen bir cismin ağırlık merkezi geometrik bir özelliktir. Simetri $\bar{x} = \bar{y} = 0$'ı bedavaya verir; $\bar{z}$ için yalnızca $M_{xy} = \iiint z\,dV$ momentini ve hacmi bulman gerekir.`,
+      prompt: R`Homojen (sabit yoğunluklu) $E = \{x^2 + y^2 + z^2 \le 4,\ z \ge 0\}$ yarım küresinin ağırlık merkezini bulunuz.`,
+      promptLatex: R`(\bar{x}, \bar{y}, \bar{z}) = \left(\frac{M_{yz}}{V},\ \frac{M_{xz}}{V},\ \frac{M_{xy}}{V}\right), \qquad E:\ x^2 + y^2 + z^2 \le 4,\ z \ge 0`,
+      strategyCheck: {
+        prompt: R`Hesaplamaya başlamadan önce hangi bilgiler simetriden doğrudan okunur?`,
+        options: [
+          R`$\bar{x} = \bar{y} = 0$; yalnızca $\bar{z}$ hesaplanmalı.`,
+          R`$\bar{x} = \bar{y} = \bar{z} = 0$; cisim kürenin parçası olduğu için merkez orijindir.`,
+          R`$\bar{z} = 1$; yüksekliğin yarısıdır.`,
+          R`Hiçbir bilgi okunamaz; üç moment de ayrı ayrı hesaplanmalı.`
+        ],
+        correctIndex: 0,
+        explanation: R`Yarım küre $xz$- ve $yz$-düzlemlerine göre simetriktir, bu yüzden $\bar{x} = \bar{y} = 0$. Ancak $xy$-düzlemine göre simetrik değildir (yalnızca $z \ge 0$), dolayısıyla $\bar{z} > 0$ olmalıdır. $\bar{z} = 1$ tahmini kütlenin tabana yakın yoğunlaştığını hesaba katmaz.`
+      },
+      steps: [
+        {
+          title: '1. Hacmi bul',
+          math: R`V = \frac{1}{2}\cdot\frac{4}{3}\pi\cdot 2^3 = \frac{16\pi}{3}`,
+          why: R`Yarım kürenin hacmi bilinen formülle yazılabilir; integralle bulmak da aynı sonucu verir.`,
+          rule: R`Bilinen hacimleri formülden yazmak zaman kazandırır; integral yalnızca momentler için gerekir.`
+        },
+        {
+          title: R`2. $M_{xy}$ momentini küresel koordinatlarla kur`,
+          math: R`M_{xy} = \iiint_E z\,dV = \int_0^{2\pi}\int_0^{\pi/2}\int_0^2 (\rho\cos\phi)\,\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`,
+          why: R`$z = \rho\cos\phi$, $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$. Üst yarı küre $0 \le \phi \le \frac{\pi}{2}$ demektir.`,
+          rule: R`Küresel koordinatlarda $z \ge 0$ koşulu $0 \le \phi \le \frac{\pi}{2}$'ye karşılık gelir.`,
+          pitfall: R`$\phi$'yi $[0, \pi]$ almak tam küreyi tarar ve $\int_0^\pi \cos\phi\sin\phi\,d\phi = 0$ olduğundan $M_{xy} = 0$ çıkar.`
+        },
+        {
+          title: '3. Momenti hesapla',
+          math: R`M_{xy} = 2\pi\cdot\left[\frac{\sin^2\phi}{2}\right]_0^{\pi/2}\cdot\left[\frac{\rho^4}{4}\right]_0^2 = 2\pi\cdot\frac{1}{2}\cdot 4 = 4\pi`,
+          why: R`İntegral üç bağımsız çarpana ayrılır: $\theta$'dan $2\pi$, $\phi$'den $\frac{1}{2}$, $\rho$'dan $\frac{16}{4} = 4$.`,
+          rule: R`$\int_0^{\pi/2}\sin\phi\cos\phi\,d\phi = \frac{1}{2}$.`,
+          pitfall: R`$\rho^2\sin\phi$ yerine $\rho\sin\phi$ kullanmak $\rho$-integralini $\frac{8}{3}$ yapar ve sonucu bozar.`
+        },
+        {
+          title: R`4. $\bar{z}$'yi bul ve genel formülle karşılaştır`,
+          math: R`\bar{z} = \frac{M_{xy}}{V} = \frac{4\pi}{16\pi/3} = \frac{3}{4} = \frac{3a}{8}\Big|_{a = 2}`,
+          why: R`$\bar{z} = \frac{3}{4} < 1$: ağırlık merkezi yüksekliğin yarısından aşağıdadır, çünkü yarım kürenin geniş tabanı daha fazla hacim taşır.`,
+          rule: R`Yarıçapı $a$ olan homojen yarım kürede $\bar{z} = \frac{3a}{8}$.`,
+          pitfall: R`Momenti hacme değil yüzey alanına bölmek ya da $V$'yi tam kürenin hacmi almak $\bar{z}$'yi yarıya düşürür.`
+        }
+      ],
+      answerLatex: R`(\bar{x}, \bar{y}, \bar{z}) = \left(0,\ 0,\ \frac{3}{4}\right)`,
+      takeaway: R`Ağırlık merkezi sorusunda önce simetri ile sıfır olan koordinatları ele, sonra yalnızca gereken momenti hesapla ve hacme (veya kütleye) böl.`,
+      followUpCheck: {
+        prompt: R`Yarıçapı $4$ olan homojen dolu yarım kürenin ($z \ge 0$) $\bar{z}$ değeri kaçtır?`,
+        options: [
+          R`$2$`,
+          R`$\dfrac{3}{2}$`,
+          R`$\dfrac{3}{4}$`,
+          R`$\dfrac{4}{3}$`
+        ],
+        correctIndex: 1,
+        explanation: R`$\bar{z} = \frac{3a}{8} = \frac{3\cdot 4}{8} = \frac{3}{2}$. $2$ yüksekliğin yarısıdır; $\frac{3}{4}$ yarıçapı $2$ olan yarım küre içindir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 13. hafta'
+    },
+
+    {
+      id: 'trp-18',
+      moduleId: 'triple-integrals',
+      order: 18,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 3,
+        sectionTitle: 'Küresel koordinatlar ve dV = ρ² sin φ dρ dφ dθ'
+      },
+      title: R`Birinci Sekizde Küresel Kabuk Üzerinde $z$ İntegrali`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`Küresel koordinatlar, $z = \rho\cos\phi$ ve birinci sekiz için açı aralıkları.`,
+      conceptSummary: R`İki eş merkezli küre arasındaki kabuk küresel koordinatlarda $a \le \rho \le b$ sabit aralığıdır. Birinci sekiz ise hem $\theta$'yı hem $\phi$'yi $[0, \frac{\pi}{2}]$'ye sınırlar.`,
+      prompt: R`$E = \{1 \le x^2 + y^2 + z^2 \le 4,\ x \ge 0,\ y \ge 0,\ z \ge 0\}$ kabuk parçası üzerinde aşağıdaki integrali küresel koordinatlarla hesaplayınız.`,
+      promptLatex: R`\iiint_E z\,dV, \qquad E = \left\{(x,y,z) : 1 \le x^2 + y^2 + z^2 \le 4,\ x, y, z \ge 0\right\}`,
+      strategyCheck: {
+        prompt: R`Doğru küresel sınırlar hangisidir?`,
+        options: [
+          R`$1 \le \rho \le 4$, $0 \le \phi \le \frac{\pi}{2}$, $0 \le \theta \le \frac{\pi}{2}$`,
+          R`$1 \le \rho \le 2$, $0 \le \phi \le \pi$, $0 \le \theta \le \frac{\pi}{2}$`,
+          R`$0 \le \rho \le 2$, $0 \le \phi \le \frac{\pi}{2}$, $0 \le \theta \le \frac{\pi}{2}$`,
+          R`$1 \le \rho \le 2$, $0 \le \phi \le \frac{\pi}{2}$, $0 \le \theta \le \frac{\pi}{2}$`
+        ],
+        correctIndex: 3,
+        explanation: R`$1 \le \rho^2 \le 4 \implies 1 \le \rho \le 2$. $z \ge 0 \iff \phi \le \frac{\pi}{2}$; $x, y \ge 0 \iff 0 \le \theta \le \frac{\pi}{2}$. İlk seçenek karekök almayı unutur, ikincisi $z < 0$ bölgesini de alır, üçüncüsü iç boşluğu doldurur.`
+      },
+      steps: [
+        {
+          title: '1. Sınırları küresel koordinatlarla yaz',
+          math: R`1 \le \rho \le 2,\qquad 0 \le \phi \le \frac{\pi}{2},\qquad 0 \le \theta \le \frac{\pi}{2}`,
+          why: R`İki küre arası $\rho$'yu, $z \ge 0$ koşulu $\phi$'yi, $x, y \ge 0$ koşulu ise $\theta$'yı sınırlar.`,
+          rule: R`$\phi$ pozitif $z$-ekseninden ölçülür: $\phi \in [0, \frac{\pi}{2}]$ üst yarı uzay, $\phi \in [\frac{\pi}{2}, \pi]$ alt yarı uzaydır.`,
+          pitfall: R`$\phi$ ile $\theta$'nın rollerini karıştırmak; $\theta$ $xy$-düzlemindeki açıdır, $\phi$ ise $z$-ekseninden sapmadır.`
+        },
+        {
+          title: '2. İntegrali kur',
+          math: R`\iiint_E z\,dV = \int_0^{\pi/2}\int_0^{\pi/2}\int_1^2 \rho\cos\phi\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta`,
+          why: R`$z = \rho\cos\phi$ ve $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$. İntegrand $\rho^3\cdot\cos\phi\sin\phi$ biçiminde ayrılır.`,
+          rule: R`$dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$.`,
+          pitfall: R`$\sin\phi$ çarpanını unutmak $\phi$-integralini $\int_0^{\pi/2}\cos\phi\,d\phi = 1$ yapar ve sonucu iki katına çıkarır.`
+        },
+        {
+          title: '3. Üç çarpanı ayrı ayrı hesapla',
+          math: R`\left(\int_0^{\pi/2} d\theta\right)\left(\int_0^{\pi/2}\cos\phi\sin\phi\,d\phi\right)\left(\int_1^2 \rho^3\,d\rho\right) = \frac{\pi}{2}\cdot\frac{1}{2}\cdot\frac{16 - 1}{4} = \frac{15\pi}{16}`,
+          why: R`$\int_1^2 \rho^3\,d\rho = \frac{2^4 - 1^4}{4} = \frac{15}{4}$; açı çarpanları $\frac{\pi}{2}$ ve $\frac{1}{2}$.`,
+          rule: R`Kabuk integralinde $\rho$-integralinin alt sınırı sıfır değildir: $\frac{b^4 - a^4}{4}$.`
+        }
+      ],
+      answerLatex: R`\iiint_E z\,dV = \frac{15\pi}{16}`,
+      takeaway: R`Kabuk = $a \le \rho \le b$; sekiz veya yarı uzay kısıtları $\theta$ ve $\phi$'ye ayrı ayrı çevrilir. Çarpım biçimli integrandlarda üç integrali ayrı al.`,
+      followUpCheck: {
+        prompt: R`Birim top ($\rho \le 1$) üzerinde $\iiint (x^2 + y^2 + z^2)\,dV$ kaçtır?`,
+        options: [
+          R`$\dfrac{4\pi}{5}$`,
+          R`$\dfrac{4\pi}{3}$`,
+          R`$\pi$`,
+          R`$\dfrac{2\pi}{5}$`
+        ],
+        correctIndex: 0,
+        explanation: R`$\int_0^{2\pi}\int_0^\pi\int_0^1 \rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 2\pi\cdot 2\cdot\frac{1}{5} = \frac{4\pi}{5}$. $\frac{4\pi}{3}$ topun hacmidir; $\frac{2\pi}{5}$ ise $\int_0^\pi\sin\phi\,d\phi = 2$'yi $1$ alır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 13. hafta'
+    },
+
+    {
+      id: 'trp-19',
+      moduleId: 'triple-integrals',
+      order: 19,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 4,
+        sectionTitle: 'Küre ve koni bölgelerinde doğru koordinat seçimi'
+      },
+      relatedSections: [2],
+      title: R`Kartezyen Sınırlardan Koniyi Tanıyıp Silindirik Koordinata Geçmek`,
+      difficulty: 'orta',
+      estimatedMinutes: 8,
+      prerequisiteConcept: R`Kartezyen sınırlardan bölgeyi okuma, $z = \sqrt{x^2 + y^2}$ konisi ve silindirik koordinatlar.`,
+      conceptSummary: R`Sınavda integral çoğu zaman köklü Kartezyen sınırlarla verilir. Önce sınırlardan cismi tanırsın; $x^2 + y^2$ yapısı ve $z$ yönündeki basit sınırlar silindirik koordinatı işaret eder.`,
+      prompt: R`Aşağıdaki integrali, bölgeyi tanıyarak uygun koordinat sistemine geçip hesaplayınız.`,
+      promptLatex: R`\int_{-1}^{1}\int_{-\sqrt{1 - x^2}}^{\sqrt{1 - x^2}}\int_{\sqrt{x^2 + y^2}}^{1} \left(x^2 + y^2\right)dz\,dy\,dx`,
+      strategyCheck: {
+        prompt: R`Bölge ve en uygun kurulum hangisidir?`,
+        options: [
+          R`Birim yarım küre; $\int_0^{2\pi}\int_0^{\pi/2}\int_0^1 \rho^4\sin^3\phi\,d\rho\,d\phi\,d\theta$`,
+          R`Koni ($z = r$) ile $z = 1$ düzlemi arası; $\int_0^{2\pi}\int_0^1\int_r^1 r^3\,dz\,dr\,d\theta$`,
+          R`Silindir $r \le 1$, $0 \le z \le 1$; $\int_0^{2\pi}\int_0^1\int_0^1 r^3\,dz\,dr\,d\theta$`,
+          R`Koni ile $z = 1$ arası; $\int_0^{2\pi}\int_0^1\int_r^1 r^2\,dz\,dr\,d\theta$`
+        ],
+        correctIndex: 1,
+        explanation: R`$z$, koni $\sqrt{x^2 + y^2} = r$'den düzlem $z = 1$'e gider; gölge birim disk. İntegrand $r^2$, $dV = r\,dz\,dr\,d\theta$, toplam $r^3$. Son seçenek $r$ çarpanını unutur, üçüncüsü koninin altındaki boşluğu da doldurur.`
+      },
+      steps: [
+        {
+          title: '1. Sınırlardan cismi tanı',
+          math: R`-1 \le x \le 1,\ |y| \le \sqrt{1 - x^2} \implies x^2 + y^2 \le 1; \qquad \sqrt{x^2 + y^2} \le z \le 1`,
+          why: R`Dış iki sınır birim diski tarar. $z$ ise $z = \sqrt{x^2 + y^2}$ konisinden $z = 1$ düzlemine gider: tepesi orijinde, ters dönmüş bir dondurma külahı.`,
+          rule: R`$\pm\sqrt{a^2 - x^2}$ sınırları bir disk, $\sqrt{x^2 + y^2}$ ise bir koni yüzeyidir.`,
+          pitfall: R`$z$'nin alt sınırını $0$ sanıp silindirin tamamını almak, koninin altındaki boşluğu cisme ekler.`
+        },
+        {
+          title: '2. Silindirik koordinata çevir',
+          math: R`\int_0^{2\pi}\int_0^1\int_r^1 r^2\cdot r\,dz\,dr\,d\theta`,
+          why: R`$x^2 + y^2 = r^2$, koni $z = r$, gölge $0 \le r \le 1$. Silindirikte $z$ sınırları basit kalır.`,
+          rule: R`Gölge disk, $z$ sınırları $r$'ye bağlı yüzeylerse silindirik koordinat en doğal seçimdir.`,
+          pitfall: R`$dV$'deki $r$'yi unutup integrandı $r^2$ bırakmak sonucu $\frac{\pi}{6}$ yapar.`
+        },
+        {
+          title: '3. Hesapla',
+          math: R`\int_0^{2\pi}\int_0^1 r^3(1 - r)\,dr\,d\theta = 2\pi\left(\frac{1}{4} - \frac{1}{5}\right) = 2\pi\cdot\frac{1}{20} = \frac{\pi}{10}`,
+          why: R`İç integral $\int_r^1 dz = 1 - r$; ardından $\int_0^1 (r^3 - r^4)\,dr = \frac{1}{20}$.`,
+          rule: R`Koni içi integrallerde $(1 - r)$ gibi yükseklik çarpanları çıkar; polinomu açıp terim terim integre et.`
+        }
+      ],
+      answerLatex: R`\int_{-1}^{1}\int_{-\sqrt{1 - x^2}}^{\sqrt{1 - x^2}}\int_{\sqrt{x^2 + y^2}}^{1} \left(x^2 + y^2\right)dz\,dy\,dx = \frac{\pi}{10}`,
+      takeaway: R`Kartezyen sınırları önce geometrik bir cisme çevir (disk mi, koni mi, küre mi?), sonra o cisme en uygun koordinatı seç.`,
+      followUpCheck: {
+        prompt: R`Aynı koni bölgesinin ($r \le z \le 1$) hacmi kaçtır?`,
+        options: [
+          R`$\pi$`,
+          R`$\dfrac{2\pi}{3}$`,
+          R`$\dfrac{\pi}{3}$`,
+          R`$\dfrac{\pi}{6}$`
+        ],
+        correctIndex: 2,
+        explanation: R`$\int_0^{2\pi}\int_0^1 r(1 - r)\,dr\,d\theta = 2\pi\cdot\frac{1}{6} = \frac{\pi}{3} = \frac{1}{3}\pi r^2 h$. $\pi$ silindirin, $\frac{2\pi}{3}$ ise silindir eksi koninin hacmidir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 13. hafta'
+    },
+
+    {
+      id: 'trp-20',
+      moduleId: 'triple-integrals',
+      order: 20,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 3,
+        sectionTitle: 'Küresel koordinatlar ve dV = ρ² sin φ dρ dφ dθ'
+      },
+      relatedSections: [4],
+      title: R`Kaydırılmış Küre ($\rho = 4\cos\phi$) ile Koni Arasında Hacim`,
+      difficulty: 'zor',
+      estimatedMinutes: 10,
+      prerequisiteConcept: R`Orijinden geçen kürelerin küresel denklemi, $\phi$ ile verilen koniler ve $u = \cos\phi$ yerine koyması.`,
+      conceptSummary: R`$x^2 + y^2 + z^2 = 4z$ küresi orijinden geçer ve küresel koordinatlarda $\rho = 4\cos\phi$ olur. Koni $\phi = \frac{\pi}{4}$ ile birleşince bölge $0 \le \rho \le 4\cos\phi$, $0 \le \phi \le \frac{\pi}{4}$ biçiminde temiz bir küresel kurulum verir.`,
+      prompt: R`$x^2 + y^2 + z^2 = 4z$ küresinin içinde ve $z = \sqrt{x^2 + y^2}$ konisinin üstünde kalan cismin hacmini bulunuz.`,
+      promptLatex: R`V = \iiint_E dV, \qquad E = \left\{(x,y,z) : x^2 + y^2 + z^2 \le 4z,\ z \ge \sqrt{x^2 + y^2}\right\}`,
+      strategyCheck: {
+        prompt: R`Küresel koordinatlarda doğru kurulum hangisidir?`,
+        options: [
+          R`$\int_0^{2\pi}\int_0^{\pi/4}\int_0^{4\cos\phi} \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^{\pi/4}\int_0^{2} \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^{\pi/2}\int_0^{4\cos\phi} \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^{\pi/4}\int_0^{4\cos\phi} \rho\sin\phi\,d\rho\,d\phi\,d\theta$`
+        ],
+        correctIndex: 0,
+        explanation: R`$\rho^2 \le 4\rho\cos\phi \implies \rho \le 4\cos\phi$; koninin içi $\phi \le \frac{\pi}{4}$. İkinci seçenek küreyi orijin merkezli sanır, üçüncüsü koni koşulunu unutup tüm küreyi alır, sonuncusu $\rho^2$ yerine $\rho$ yazar.`
+      },
+      steps: [
+        {
+          title: '1. Küreyi ve koniyi küresel koordinata çevir',
+          math: R`\rho^2 = 4\rho\cos\phi \implies \rho = 4\cos\phi; \qquad z = \sqrt{x^2 + y^2} \iff \rho\cos\phi = \rho\sin\phi \iff \phi = \frac{\pi}{4}`,
+          why: R`Küre merkezi $(0,0,2)$, yarıçapı $2$ olan ve orijinden geçen küredir. Koni ise $z$-ekseniyle $45°$ açı yapar.`,
+          rule: R`$x^2 + y^2 + z^2 = 2az \iff \rho = 2a\cos\phi$.`,
+          pitfall: R`Kaydırılmış küreyi orijin merkezli sanıp $\rho \le 2$ yazmak cismin geometrisini tamamen değiştirir.`
+        },
+        {
+          title: '2. Sınırları belirle',
+          math: R`0 \le \theta \le 2\pi,\qquad 0 \le \phi \le \frac{\pi}{4},\qquad 0 \le \rho \le 4\cos\phi`,
+          why: R`Koninin üstü (içi) $\phi \le \frac{\pi}{4}$ demektir. Bu açılarda orijinden çıkan her ışın küreden $\rho = 4\cos\phi$'de çıkar.`,
+          rule: R`Bir sınır $\phi$'ye bağlıysa sıralama $d\rho$ içte, $d\phi$ ortada olmalıdır.`,
+          pitfall: R`Koni koşulunu $\phi \ge \frac{\pi}{4}$ diye ters yazmak, koninin dışındaki halka biçimli parçayı hesaplar.`
+        },
+        {
+          title: R`3. $\rho$-integrali`,
+          math: R`V = \int_0^{2\pi}\int_0^{\pi/4} \frac{(4\cos\phi)^3}{3}\sin\phi\,d\phi\,d\theta = \frac{64}{3}\cdot 2\pi\int_0^{\pi/4}\cos^3\phi\sin\phi\,d\phi`,
+          why: R`$\int_0^{4\cos\phi}\rho^2\,d\rho = \frac{64\cos^3\phi}{3}$. $\theta$-integrali $2\pi$ verir.`,
+          rule: R`Değişken $\rho$ sınırında $\frac{\rho^3}{3}$ ifadesine $\rho = g(\phi)$ yaz ve sonra $\phi$'ye göre integre et.`
+        },
+        {
+          title: R`4. $u = \cos\phi$ ile bitir`,
+          math: R`\int_0^{\pi/4}\cos^3\phi\sin\phi\,d\phi = \left[-\frac{\cos^4\phi}{4}\right]_0^{\pi/4} = \frac{1}{4}\left(1 - \frac{1}{4}\right) = \frac{3}{16} \implies V = \frac{128\pi}{3}\cdot\frac{3}{16} = 8\pi`,
+          why: R`$\cos\frac{\pi}{4} = \frac{\sqrt{2}}{2}$, dördüncü kuvveti $\frac{1}{4}$. Sonuç $8\pi \approx 25{,}1$, kürenin tüm hacmi olan $\frac{32\pi}{3} \approx 33{,}5$'ten küçüktür.`,
+          rule: R`$\int \cos^n\phi\sin\phi\,d\phi = -\frac{\cos^{n+1}\phi}{n+1} + C$.`,
+          pitfall: R`$\left(\frac{\sqrt{2}}{2}\right)^4$'ü $\frac{1}{2}$ almak sonucu $\frac{16\pi}{3}$ yapar.`
+        }
+      ],
+      answerLatex: R`V = 8\pi`,
+      takeaway: R`Orijinden geçen küre $\rho = 2a\cos\phi$, $z$-eksenli koni $\phi = \text{sabit}$ olur. İkisi bir aradaysa küresel koordinat en temiz yoldur.`,
+      followUpCheck: {
+        prompt: R`$\rho \le 4\cos\phi$ topunun tamamının hacmi küresel integralle hesaplanırsa sonuç nedir?`,
+        options: [
+          R`$\dfrac{256\pi}{3}$`,
+          R`$8\pi$`,
+          R`$\dfrac{32\pi}{3}$`,
+          R`$16\pi$`
+        ],
+        correctIndex: 2,
+        explanation: R`$\phi \in [0, \frac{\pi}{2}]$: $\frac{128\pi}{3}\cdot\frac{1}{4} = \frac{32\pi}{3} = \frac{4}{3}\pi\cdot 2^3$. Dikkat: bu küre için $\phi$ yalnızca $\frac{\pi}{2}$'ye kadar gider, çünkü küre $z \ge 0$ tarafındadır. $\frac{256\pi}{3}$ yarıçapı $4$ olan küredir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 13. hafta'
+    },
+
+    {
+      id: 'trp-21',
+      moduleId: 'triple-integrals',
+      order: 21,
+      sectionRef: {
+        moduleId: 'triple-integrals',
+        sectionIndex: 0,
+        sectionTitle: 'Dik koordinatlarda üç katlı integral ve izdüşüm'
+      },
+      relatedSections: [1],
+      title: R`Üç Katlı İntegralde Sırayı $dx\,dy\,dz$'ye Çevirme ve Hacim Sağlaması`,
+      difficulty: 'zor',
+      estimatedMinutes: 11,
+      prerequisiteConcept: R`Üç katlı integralde izdüşüm, eşitsizlik sisteminden sınır okuma ve iki katlı sıra değiştirme.`,
+      conceptSummary: R`Üç katlı integralin sırasını değiştirmek için önce bölgeyi eşitsizliklerle yaz, sonra hangi değişken en dışta kalacaksa onun aralığını, ardından diğerlerini sırayla çöz. Bu derste $dz\,dy\,dx$ sırasındaki bir integrali $dx\,dy\,dz$ sırasına çevirip hacmi iki yoldan bulacaksın.`,
+      prompt: R`Aşağıdaki integralin bölgesini $E$ ile gösterelim. İntegrali $dx\,dy\,dz$ sırasında yeniden yazınız ve $E$'nin hacmini hesaplayınız.`,
+      promptLatex: R`V = \int_0^1 \int_{\sqrt{x}}^{1} \int_0^{1 - y} dz\,dy\,dx`,
+      strategyCheck: {
+        prompt: R`$E$ bölgesinin $dx\,dy\,dz$ sırasındaki doğru yazılışı hangisidir?`,
+        options: [
+          R`$\int_0^1\int_0^{1-z}\int_{\sqrt{y}}^{1} dx\,dy\,dz$`,
+          R`$\int_0^1\int_0^{1}\int_0^{y^2} dx\,dy\,dz$`,
+          R`$\int_0^1\int_0^{1-z}\int_0^{y^2} dx\,dy\,dz$`,
+          R`$\int_0^1\int_z^{1}\int_0^{y^2} dx\,dy\,dz$`
+        ],
+        correctIndex: 2,
+        explanation: R`Eşitsizlikler: $0 \le x \le y^2$, $0 \le y \le 1$, $0 \le z \le 1 - y$. $z \le 1 - y \iff y \le 1 - z$. Dolayısıyla $0 \le z \le 1$, $0 \le y \le 1 - z$, $0 \le x \le y^2$. İkinci seçenek $z$-$y$ bağını unutur, dördüncüsü $y \le 1 - z$ yerine $y \ge z$ yazar, ilki $x$ ile $y$'nin rollerini karıştırır.`
+      },
+      steps: [
+        {
+          title: '1. Bölgeyi eşitsizlik sistemiyle yaz',
+          math: R`E:\ 0 \le x \le 1,\quad \sqrt{x} \le y \le 1,\quad 0 \le z \le 1 - y`,
+          why: R`Verilen sınırlar doğrudan bir eşitsizlik sistemidir. $y \ge \sqrt{x}$ ve $x \ge 0$ birlikte $x \le y^2$ demektir.`,
+          rule: R`Üç katlı sıra değiştirmede önce tüm sınırları tek bir eşitsizlik sistemi olarak yaz; sıra bilgisini unut.`,
+          pitfall: R`$y \ge \sqrt{x}$'i $x \ge y^2$ diye çevirmek eşitsizliğin yönünü ters çevirir.`
+        },
+        {
+          title: R`2. Değişkenleri $x$'ten bağımsız hâle getir`,
+          math: R`0 \le y \le 1,\quad 0 \le x \le y^2,\quad 0 \le z \le 1 - y`,
+          why: R`$x$ en içe gideceği için önce $y$ ve $z$ arasındaki ilişkiyi bulmalıyız. $x$ yalnızca $y$'ye bağlıdır ($x \le y^2$), $z$ de yalnızca $y$'ye bağlıdır.`,
+          rule: R`En içe gidecek değişkeni sona bırak; dıştaki iki değişkenin ortak bölgesini ($yz$-izdüşümü) ayrıca çiz.`
+        },
+        {
+          title: R`3. $yz$-izdüşümünü $z$ dışta olacak şekilde yaz`,
+          math: R`D_{yz}:\ 0 \le y \le 1,\ 0 \le z \le 1 - y \iff 0 \le z \le 1,\ 0 \le y \le 1 - z \implies V = \int_0^1\int_0^{1-z}\int_0^{y^2} dx\,dy\,dz`,
+          why: R`$yz$-düzlemindeki gölge, $(0,0)$, $(1,0)$, $(0,1)$ köşeli üçgendir. Bu üçgeni $z$ dışta olacak biçimde yazınca $y$ en fazla $1 - z$ olur.`,
+          rule: R`İki katlı sıra değiştirme kuralı, üç katlıda dış iki değişkenin izdüşüm bölgesine uygulanır.`,
+          pitfall: R`$y$ için $0 \le y \le 1$ yazıp $z$ bağını unutmak, $z = 1 - y$ tavanını aşan noktaları da bölgeye katar.`
+        },
+        {
+          title: '4. Hacmi iki yoldan hesapla',
+          math: R`\int_0^1\int_0^{1-z} y^2\,dy\,dz = \int_0^1 \frac{(1-z)^3}{3}\,dz = \frac{1}{12}; \qquad \int_0^1 y^2(1 - y)\,dy = \frac{1}{3} - \frac{1}{4} = \frac{1}{12}`,
+          why: R`Yeni sıradaki hesap ile asıl integrali ($y$ dışta yazarak) hesaplamak aynı sonucu verir; bu da sıra değişikliğinin doğruluğunu kanıtlar.`,
+          rule: R`Sıra değiştirdikten sonra hacmi (integrand $1$) iki sırada da hesaplamak en güvenilir kontroldür.`,
+          pitfall: R`İkinci yolda $\int_0^1\int_{\sqrt{x}}^1 (1 - y)\,dy\,dx$'i doğrudan hesaplamaya çalışırken $\sqrt{x}$ sınırında cebir hatası yapmak; önce sırayı $dx\,dy$'ye çevirmek işi kolaylaştırır.`
+        }
+      ],
+      answerLatex: R`V = \int_0^1\int_0^{1-z}\int_0^{y^2} dx\,dy\,dz = \frac{1}{12}`,
+      takeaway: R`Üç katlı sıra değişikliği = eşitsizlik sistemi + en içe gidecek değişkeni ayır + kalan iki değişkenin gölgesinde iki katlı sıra değişikliği.`,
+      followUpCheck: {
+        prompt: R`Aynı $E$ bölgesi $dz\,dx\,dy$ sırasında nasıl yazılır?`,
+        options: [
+          R`$\int_0^1\int_{\sqrt{y}}^{1}\int_0^{1-y} dz\,dx\,dy$`,
+          R`$\int_0^1\int_0^{y^2}\int_0^{1-y} dz\,dx\,dy$`,
+          R`$\int_0^1\int_0^{1-y}\int_0^{y^2} dz\,dx\,dy$`,
+          R`$\int_0^1\int_0^{y^2}\int_0^{1-x} dz\,dx\,dy$`
+        ],
+        correctIndex: 1,
+        explanation: R`$z$ en içte ($0 \le z \le 1 - y$), gölge $xy$-düzleminde $0 \le y \le 1$, $0 \le x \le y^2$. Üçüncü seçenek $x$ ve $z$ sınırlarını yer değiştirir, sonuncusu tavanı $1 - x$ sanır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 12. hafta'
     }
   );
 })();

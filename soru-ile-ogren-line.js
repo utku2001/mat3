@@ -1237,6 +1237,506 @@ C_3:\ (0,0)\to(2,0)\ (y=0,dy=0) &\implies \int_{C_3} \mathbf{F}\cdot d\mathbf{r}
         explanation: R`(I) $P_y = 2x = Q_x$ tüm $\mathbb{R}^2$'de sağlanır; potansiyel $f(x,y) = x^2 y$ ile spiral ne kadar karmaşık olursa olsun $f(1,2) - f(0,0) = 1^2\cdot 2 - 0 = 2$ (Temel Teorem). (II) Kapalı CCW ve içeride $C^1$ olduğundan Green teoremi $3\cdot \pi(3^2) = 27\pi$ verir ($r=3$, alan $9\pi$). (III) Açık, konservatif değil ($Q_x - P_y = -2$) ve basit polinom olduğundan doğrudan $x = t, y = t^2$ ($0 \le t \le 1$) yazılır: $\int_0^1 (t^2 - t\cdot 2t)\,dt = \int_0^1 (-t^2)\,dt = -\frac{1}{3}$. (IV) Kapalı CCW elips $(0,0)$ tekilliğini içine aldığı için standart Green ($0$) geçersizdir; genişletilmiş Green / eğri deformasyonu ile değer $2\pi$ bulunur.`
       },
       sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 14–15. hafta'
+    },
+
+    {
+      id: 'lin-15',
+      moduleId: 'line-integrals',
+      order: 15,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 0,
+        sectionTitle: 'Eğrilerin parametrizasyonu ve skaler eğrisel integral'
+      },
+      title: R`Doğru Parçası Üzerinde Skaler İntegral: $\mathbf{r}(t) = (1 - t)A + tB$ Kalıbı`,
+      difficulty: 'kolay',
+      estimatedMinutes: 5,
+      prerequisiteConcept: R`Doğru parçasının parametrizasyonu, $ds = |\mathbf{r}'(t)|\,dt$ ve vektör uzunluğu.`,
+      conceptSummary: R`Skaler eğrisel integralde eğriyi parametrize eder, integrandı $t$ cinsinden yazar ve $ds$ yerine **sürat** $|\mathbf{r}'(t)|\,dt$ koyarsın. Doğru parçasında sürat sabittir ve parçanın uzunluğuna eşittir ($t \in [0,1]$ ise).`,
+      prompt: R`$C$, $(0,0)$ noktasından $(3,4)$ noktasına giden doğru parçası olmak üzere aşağıdaki skaler eğrisel integrali hesaplayınız.`,
+      promptLatex: R`\int_C (x + y)\,ds, \qquad C:\ (0,0) \to (3,4) \text{ doğru parçası}`,
+      strategyCheck: {
+        prompt: R`Doğru parametrizasyon ve $ds$ hangisidir?`,
+        options: [
+          R`$\mathbf{r}(t) = (3t, 4t)$, $0 \le t \le 1$, $ds = dt$`,
+          R`$\mathbf{r}(t) = (3t, 4t)$, $0 \le t \le 1$, $ds = 7\,dt$`,
+          R`$\mathbf{r}(t) = (3t, 4t)$, $0 \le t \le 1$, $ds = 5\,dt$`,
+          R`$\mathbf{r}(t) = (t, 4t)$, $0 \le t \le 3$, $ds = \sqrt{17}\,dt$`
+        ],
+        correctIndex: 2,
+        explanation: R`$\mathbf{r}'(t) = (3,4)$, $|\mathbf{r}'(t)| = \sqrt{9 + 16} = 5$. İlk seçenek süratı unutur, ikincisi bileşenleri toplar, sonuncusu $(3,12)$ noktasına giden yanlış bir doğru çizer.`
+      },
+      steps: [
+        {
+          title: '1. Doğru parçasını parametrize et',
+          math: R`\mathbf{r}(t) = (1 - t)(0,0) + t(3,4) = (3t,\ 4t),\qquad 0 \le t \le 1`,
+          why: R`$t = 0$'da başlangıç, $t = 1$'de bitiş noktasına ulaşan doğrusal parametrizasyon en güvenli kalıptır.`,
+          rule: R`$A$'dan $B$'ye doğru parçası: $\mathbf{r}(t) = A + t(B - A)$, $0 \le t \le 1$.`
+        },
+        {
+          title: R`2. Sürati bul: $ds = |\mathbf{r}'(t)|\,dt$`,
+          math: R`\mathbf{r}'(t) = (3,\ 4),\qquad |\mathbf{r}'(t)| = \sqrt{3^2 + 4^2} = 5 \implies ds = 5\,dt`,
+          why: R`$ds$ yay uzunluğu elemanıdır; parametre $dt$ kadar ilerlediğinde eğri üzerinde $|\mathbf{r}'|\,dt$ kadar yol alınır.`,
+          rule: R`Skaler eğrisel integralde $ds = \sqrt{x'(t)^2 + y'(t)^2}\,dt$.`,
+          pitfall: R`$ds$ yerine $dt$ yazmak sonucu $5$ kat küçültür; parçanın uzunluğu $5$ olduğu için bu fark büyüktür.`
+        },
+        {
+          title: '3. İntegrali hesapla',
+          math: R`\int_C (x + y)\,ds = \int_0^1 (3t + 4t)\cdot 5\,dt = 35\int_0^1 t\,dt = \frac{35}{2}`,
+          why: R`İntegrand $x + y = 7t$; süratle çarpıp $[0,1]$ üzerinde integre ederiz.`,
+          rule: R`$\int_C f\,ds = \int_a^b f(\mathbf{r}(t))\,|\mathbf{r}'(t)|\,dt$.`,
+          pitfall: R`Skaler integralde $ds$ yerine $dx$ ve $dy$ kullanıp $\int (x + y)(dx + dy)$ hesaplamak, vektör integraliyle karıştırmaktır.`
+        },
+        {
+          title: '4. Ortalama değer ile sağla',
+          math: R`f_{\text{ort}} = \frac{1}{L}\int_C f\,ds = \frac{35/2}{5} = \frac{7}{2} = f\left(\tfrac{3}{2}, 2\right)`,
+          why: R`Doğrusal bir fonksiyonun doğru parçası üzerindeki ortalaması orta noktadaki değeridir: $\frac{3}{2} + 2 = \frac{7}{2}$.`,
+          rule: R`$\int_C f\,ds = f_{\text{ort}}\cdot L$; doğrusal $f$ için $f_{\text{ort}}$ orta noktadaki değerdir.`
+        }
+      ],
+      answerLatex: R`\int_C (x + y)\,ds = \frac{35}{2}`,
+      takeaway: R`Skaler eğrisel integral = parametrize et + integrandı $t$ ile yaz + sürat ile çarp. Doğru parçasında sürat, parça uzunluğudur.`,
+      followUpCheck: {
+        prompt: R`$\mathbf{r}(t) = (\cos t,\ \sin t,\ t)$, $0 \le t \le 2\pi$ helisinin uzunluğu kaçtır?`,
+        options: [
+          R`$2\pi$`,
+          R`$2\pi\sqrt{2}$`,
+          R`$4\pi$`,
+          R`$\sqrt{1 + 4\pi^2}$`
+        ],
+        correctIndex: 1,
+        explanation: R`$|\mathbf{r}'(t)| = \sqrt{\sin^2 t + \cos^2 t + 1} = \sqrt{2}$, uzunluk $\int_0^{2\pi}\sqrt{2}\,dt = 2\pi\sqrt{2}$. $2\pi$ yalnızca çemberin çevresidir; $z$-bileşeni unutulmuştur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 14. hafta'
+    },
+
+    {
+      id: 'lin-16',
+      moduleId: 'line-integrals',
+      order: 16,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 1,
+        sectionTitle: 'Vektör alanları ve vektör eğrisel integrali'
+      },
+      title: R`Parabol Boyunca İş: $\int_C y\,dx + x^2\,dy$ ve Yön Değişince İşaret`,
+      difficulty: 'kolay',
+      estimatedMinutes: 5,
+      prerequisiteConcept: R`Vektör eğrisel integrali $\int_C P\,dx + Q\,dy$, $dx = x'(t)\,dt$ ve $dy = y'(t)\,dt$.`,
+      conceptSummary: R`Vektör eğrisel integralinde $ds$ yoktur; $dx$ ve $dy$ parametrizasyonun türevlerinden gelir. Bu integral eğrinin **yönüne** bağlıdır: yön ters çevrilirse işaret değişir.`,
+      prompt: R`$C$, $y = x^2$ parabolü üzerinde $(0,0)$'dan $(1,1)$'e giden yay olmak üzere aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\int_C \left(y\,dx + x^2\,dy\right), \qquad C:\ y = x^2,\ (0,0) \to (1,1)`,
+      strategyCheck: {
+        prompt: R`$x = t$, $y = t^2$ parametrizasyonu ile integral neye dönüşür?`,
+        options: [
+          R`$\int_0^1 \left(t^2 + 2t^3\right)dt$`,
+          R`$\int_0^1 \left(t^2 + t^2\right)dt$`,
+          R`$\int_0^1 \left(t^2 + t^2\right)\sqrt{1 + 4t^2}\,dt$`,
+          R`$\int_0^1 \left(t + 2t^3\right)dt$`
+        ],
+        correctIndex: 0,
+        explanation: R`$dx = dt$, $dy = 2t\,dt$: $y\,dx = t^2\,dt$, $x^2\,dy = t^2\cdot 2t\,dt$. İkinci seçenek $dy$'yi $dt$ sanır, üçüncüsü skaler integralin $ds$ çarpanını karıştırır, dördüncüsü $y = t^2$ yerine $y = t$ yazar.`
+      },
+      steps: [
+        {
+          title: '1. Eğriyi yönüyle birlikte parametrize et',
+          math: R`x = t,\quad y = t^2,\qquad 0 \le t \le 1 \quad (t: 0 \to 1)`,
+          why: R`$y = f(x)$ biçimli eğrilerde $x = t$ seçmek en doğrudan yoldur. $t$ artarken eğri $(0,0)$'dan $(1,1)$'e gider; yön doğrudur.`,
+          rule: R`Vektör eğrisel integralinde parametrenin artış yönü, eğrinin verilen yönüyle aynı olmalıdır.`
+        },
+        {
+          title: R`2. $dx$ ve $dy$'yi yaz`,
+          math: R`dx = dt,\qquad dy = 2t\,dt \implies y\,dx + x^2\,dy = t^2\,dt + t^2\cdot 2t\,dt`,
+          why: R`$dx$ ve $dy$, $x(t)$ ve $y(t)$'nin diferansiyelleridir. İntegrandı tamamen $t$ cinsinden yazarız.`,
+          rule: R`$\int_C P\,dx + Q\,dy = \int_a^b \bigl[P(\mathbf{r}(t))x'(t) + Q(\mathbf{r}(t))y'(t)\bigr]dt$.`,
+          pitfall: R`$dy$'yi $dt$ olarak bırakmak ($y'(t) = 2t$ çarpanını unutmak) sonucu $\frac{2}{3}$ yapar.`
+        },
+        {
+          title: '3. Hesapla',
+          math: R`\int_0^1 \left(t^2 + 2t^3\right)dt = \frac{1}{3} + \frac{1}{2} = \frac{5}{6}`,
+          why: R`Basit polinom integrali.`,
+          rule: R`Vektör eğrisel integralinde $ds$ ya da sürat çarpanı **yoktur**.`,
+          pitfall: R`Skaler integral alışkanlığıyla $\sqrt{1 + 4t^2}$ süratini eklemek, iş integralinde yanlıştır.`
+        }
+      ],
+      answerLatex: R`\int_C \left(y\,dx + x^2\,dy\right) = \frac{5}{6}`,
+      takeaway: R`Vektör integralinde $dx = x'\,dt$, $dy = y'\,dt$ yaz; sürat çarpanı ekleme ve yönün parametreyle uyumlu olduğunu kontrol et.`,
+      followUpCheck: {
+        prompt: R`Aynı parabol $(1,1)$'den $(0,0)$'a doğru ($-C$) dolaşılırsa integral kaç olur?`,
+        options: [
+          R`$\dfrac{5}{6}$`,
+          R`$0$`,
+          R`$-\dfrac{5}{6}$`,
+          R`$\dfrac{6}{5}$`
+        ],
+        correctIndex: 2,
+        explanation: R`Vektör eğrisel integralinde $\int_{-C} = -\int_C$ olduğundan sonuç $-\frac{5}{6}$'dır. Skaler integral ($ds$ ile) ise yönden bağımsızdır; bu fark sınavlarda sıkça sorulur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 14. hafta'
+    },
+
+    {
+      id: 'lin-17',
+      moduleId: 'line-integrals',
+      order: 17,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 2,
+        sectionTitle: 'Eğrisel integrallerin temel teoremi ve yoldan bağımsızlık'
+      },
+      relatedSections: [3],
+      title: R`Karmaşık Uzay Eğrisini Atlamak: 3B Gradyan Alanında Uç Nokta Farkı`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`Eğrisel integrallerin temel teoremi $\int_C \nabla f\cdot d\mathbf{r} = f(B) - f(A)$ ve 3B potansiyel bulma.`,
+      conceptSummary: R`Alan bir gradyan alanıysa eğri ne kadar karmaşık olursa olsun integral yalnızca uç noktalara bağlıdır. Bu derste parametrizasyonla hesaplanması çok zahmetli bir eğriyi potansiyel fonksiyonla tek satırda geçeceksin.`,
+      prompt: R`$C$, $\mathbf{r}(t) = \left(t^2,\ \sin\frac{\pi t}{2},\ t^3\right)$, $0 \le t \le 1$ eğrisi olmak üzere aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\int_C \mathbf{F}\cdot d\mathbf{r}, \qquad \mathbf{F}(x,y,z) = \left(y^2 + z e^x,\ 2xy,\ e^x\right), \qquad \mathbf{r}(t) = \left(t^2,\ \sin\tfrac{\pi t}{2},\ t^3\right)`,
+      strategyCheck: {
+        prompt: R`Bu integrale en verimli yaklaşım hangisidir?`,
+        options: [
+          R`Parametrizasyonu doğrudan yerine koyup $\int_0^1$ integralini hesaplamak.`,
+          R`Green teoremini uygulamak.`,
+          R`$\nabla\times\mathbf{F} = \mathbf{0}$ olduğunu gösterip potansiyel $f$ bulmak ve $f(B) - f(A)$ hesaplamak.`,
+          R`Eğrinin uzunluğunu bulup ortalama kuvvetle çarpmak.`
+        ],
+        correctIndex: 2,
+        explanation: R`Doğrudan yerine koyma $e^{t^2}t^3$ ve $\sin^2$ içeren zor integraller üretir. Green teoremi düzlemde kapalı eğriler içindir; burada eğri 3B ve açıktır. Alan konservatif olduğu için temel teorem en kısa yoldur.`
+      },
+      steps: [
+        {
+          title: '1. Konservatiflik testi',
+          math: R`\nabla\times\mathbf{F} = \left(R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\right) = \left(0 - 0,\ e^x - e^x,\ 2y - 2y\right) = \mathbf{0}`,
+          why: R`$\mathbf{F}$ tüm $\mathbb{R}^3$'te tanımlı ve sürekli türevlidir; rotasyonel sıfır olduğu için alan konservatiftir.`,
+          rule: R`$\mathbb{R}^3$ gibi basit bağlantılı bölgede $\nabla\times\mathbf{F} = \mathbf{0} \iff \mathbf{F} = \nabla f$.`,
+          pitfall: R`Yalnızca $Q_x = P_y$ kontrolü yapıp diğer iki bileşeni atlamak 3B'de yetersizdir.`
+        },
+        {
+          title: R`2. Potansiyel $f$'yi bul`,
+          math: R`f = \int \left(y^2 + z e^x\right)dx = xy^2 + z e^x + g(y,z); \quad f_y = 2xy + g_y = 2xy \implies g_y = 0; \quad f_z = e^x + g_z = e^x \implies g = C`,
+          why: R`Önce $P$'yi $x$'e göre integre eder, sonra $f_y = Q$ ve $f_z = R$ eşleştirmeleriyle eksik parçayı buluruz.`,
+          rule: R`Potansiyel bulurken her adımda "integral sabiti" diğer değişkenlerin fonksiyonudur.`,
+          pitfall: R`$z e^x$ terimini $x$'e göre integre ederken $z$'yi değişken sanıp $\frac{z^2}{2}e^x$ yazmak.`
+        },
+        {
+          title: '3. Uç noktaları bul',
+          math: R`A = \mathbf{r}(0) = (0,\ 0,\ 0),\qquad B = \mathbf{r}(1) = \left(1,\ \sin\tfrac{\pi}{2},\ 1\right) = (1,\ 1,\ 1)`,
+          why: R`Temel teorem yalnızca başlangıç ve bitiş noktalarını ister; aradaki yolun şekli önemsizdir.`,
+          rule: R`$A = \mathbf{r}(a)$, $B = \mathbf{r}(b)$.`
+        },
+        {
+          title: '4. Sonucu yaz',
+          math: R`\int_C \mathbf{F}\cdot d\mathbf{r} = f(1,1,1) - f(0,0,0) = \left(1 + e\right) - \left(0 + 0\right) = 1 + e`,
+          why: R`$f(1,1,1) = 1\cdot 1^2 + 1\cdot e^1 = 1 + e$; $f(0,0,0) = 0 + 0\cdot e^0 = 0$.`,
+          rule: R`$\int_C \nabla f\cdot d\mathbf{r} = f(B) - f(A)$.`,
+          pitfall: R`$f(0,0,0)$ hesaplanırken $z e^x$ teriminde $e^0 = 1$ görüp $1$ yazmak; $z = 0$ olduğu için terim sıfırdır.`
+        }
+      ],
+      answerLatex: R`\int_C \mathbf{F}\cdot d\mathbf{r} = 1 + e`,
+      takeaway: R`Karmaşık bir eğri görünce önce konservatiflik testini yap: alan gradyan ise eğriyi unut, uç noktalardaki potansiyel farkını al.`,
+      followUpCheck: {
+        prompt: R`Aynı $\mathbf{F}$ alanında herhangi bir kapalı eğri boyunca $\oint_C \mathbf{F}\cdot d\mathbf{r}$ kaçtır?`,
+        options: [
+          R`$0$`,
+          R`$1 + e$`,
+          R`$2\pi$`,
+          R`Eğriye bağlıdır; hesaplanmadan bilinemez.`
+        ],
+        correctIndex: 0,
+        explanation: R`Kapalı eğride $A = B$ olduğundan $f(B) - f(A) = 0$. Bu, $\mathbb{R}^3$'te tanımlı konservatif alanların temel özelliğidir. $2\pi$ gibi değerler ancak tanım kümesinde delik (tekillik) olan alanlarda ortaya çıkar.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 14. hafta'
+    },
+
+    {
+      id: 'lin-18',
+      moduleId: 'line-integrals',
+      order: 18,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 3,
+        sectionTitle: 'Konservatif alan testi ve potansiyel fonksiyon bulma'
+      },
+      relatedSections: [2],
+      title: R`Trigonometrik–Polinom Karışık Alanda Potansiyel İnşası ve İş`,
+      difficulty: 'orta',
+      estimatedMinutes: 8,
+      prerequisiteConcept: R`$P_y = Q_x$ testi, kısmi integral ile potansiyel bulma ve temel teorem.`,
+      conceptSummary: R`2B'de $P_y = Q_x$ ise alan konservatiftir. Potansiyeli bulurken $P$'yi $x$'e göre integre eder, $y$'ye bağlı eksik parçayı $Q$ ile eşleştirerek tamamlarsın. Unutulan tek bir terim (burada $+3$) cevabı bozar.`,
+      prompt: R`$\mathbf{F}(x,y) = \left(2x\cos y - y^2,\ -x^2\sin y - 2xy + 3\right)$ alanının konservatif olduğunu gösteriniz, potansiyel fonksiyonunu bulunuz ve $(0,0)$'dan $(2,\pi)$'ye herhangi bir eğri boyunca yapılan işi hesaplayınız.`,
+      promptLatex: R`\mathbf{F}(x,y) = \left(2x\cos y - y^2,\ -x^2\sin y - 2xy + 3\right), \qquad W = \int_{(0,0)}^{(2,\pi)} \mathbf{F}\cdot d\mathbf{r}`,
+      strategyCheck: {
+        prompt: R`Potansiyel fonksiyon hangisidir?`,
+        options: [
+          R`$f(x,y) = x^2\cos y - xy^2$`,
+          R`$f(x,y) = x^2\cos y - xy^2 + 3x$`,
+          R`$f(x,y) = x^2\sin y - xy^2 + 3y$`,
+          R`$f(x,y) = x^2\cos y - xy^2 + 3y$`
+        ],
+        correctIndex: 3,
+        explanation: R`$f_x = 2x\cos y - y^2$ ve $f_y = -x^2\sin y - 2xy + 3$ olmalı. İlk seçenek $+3y$'yi unutur, ikincisi $3$'ü yanlış değişkenle integre eder, üçüncüsü $\cos y$ ile $\sin y$'yi karıştırır.`
+      },
+      steps: [
+        {
+          title: R`1. $P_y = Q_x$ testi`,
+          math: R`P_y = -2x\sin y - 2y,\qquad Q_x = -2x\sin y - 2y \implies P_y = Q_x`,
+          why: R`Alan tüm $\mathbb{R}^2$'de tanımlı ve türevleri sürekli; karışık türevler eşit olduğu için alan konservatiftir.`,
+          rule: R`Basit bağlantılı bölgede $P_y = Q_x \iff \mathbf{F} = \nabla f$.`,
+          pitfall: R`$P_x$ ile $Q_y$'yi karşılaştırmak yanlış testtir; doğru olan çapraz türevlerdir.`
+        },
+        {
+          title: R`2. $P$'yi $x$'e göre integre et`,
+          math: R`f(x,y) = \int \left(2x\cos y - y^2\right)dx = x^2\cos y - xy^2 + g(y)`,
+          why: R`$y$ sabit tutularak integral alınır; integral sabiti $y$'nin bir fonksiyonu olabilir.`,
+          rule: R`$f = \int P\,dx + g(y)$.`
+        },
+        {
+          title: R`3. $g(y)$'yi $Q$ ile eşleştir`,
+          math: R`f_y = -x^2\sin y - 2xy + g'(y) \stackrel{!}{=} -x^2\sin y - 2xy + 3 \implies g'(y) = 3 \implies g(y) = 3y`,
+          why: R`$Q$'daki yalnızca $y$'ye bağlı (veya sabit) terimler $g'(y)$'den gelir.`,
+          rule: R`Eşleştirme adımı atlanırsa potansiyel eksik kalır.`,
+          pitfall: R`$g(y)$'yi sıfır kabul edip $+3y$'yi unutmak işi $3\pi$ eksik hesaplar.`
+        },
+        {
+          title: '4. İşi hesapla',
+          math: R`W = f(2,\pi) - f(0,0) = \left(4\cos\pi - 2\pi^2 + 3\pi\right) - 0 = 3\pi - 2\pi^2 - 4`,
+          why: R`$\cos\pi = -1$ olduğundan $4\cos\pi = -4$. Sonuç yaklaşık $-14{,}31$'dir; negatif iş, alanın hareketin büyük kısmında yola karşı koyduğunu gösterir.`,
+          rule: R`Konservatif alanda iş $= f(B) - f(A)$; yol seçimi gereksizdir.`,
+          pitfall: R`$\cos\pi$'yi $+1$ almak sonucu $3\pi - 2\pi^2 + 4$ yapar.`
+        }
+      ],
+      answerLatex: R`f(x,y) = x^2\cos y - xy^2 + 3y, \qquad W = 3\pi - 2\pi^2 - 4`,
+      takeaway: R`Potansiyel bulurken üç adımı atlamadan yap: test et, $P$'yi integre et, $g(y)$'yi $Q$ ile eşleştir. Sonra yalnızca uç noktaları kullan.`,
+      followUpCheck: {
+        prompt: R`$\mathbf{F}(x,y) = \left(ay + 2x,\ 3x\right)$ alanı hangi $a$ değeri için konservatiftir?`,
+        options: [
+          R`$a = 2$`,
+          R`$a = 0$`,
+          R`$a = -3$`,
+          R`$a = 3$`
+        ],
+        correctIndex: 3,
+        explanation: R`$P_y = a$, $Q_x = 3$; eşit olmaları için $a = 3$. Bu durumda $f = 3xy + x^2$.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 14. hafta'
+    },
+
+    {
+      id: 'lin-19',
+      moduleId: 'line-integrals',
+      order: 19,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 4,
+        sectionTitle: 'Green teoremi ve kapalı eğriyle alan hesabı'
+      },
+      relatedSections: [1],
+      title: R`Üç Parçalı Üçgen Sınır Yerine Tek Green İntegrali`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`Green teoremi $\oint_C P\,dx + Q\,dy = \iint_D (Q_x - P_y)\,dA$, pozitif yön ve Tip I bölge.`,
+      conceptSummary: R`Kapalı eğri üç doğru parçasından oluşuyorsa doğrudan hesap üç ayrı parametrizasyon ister. Green teoremi bunu tek bir iki katlı integrale indirir; tek şart eğrinin pozitif (saat yönünün tersi) dolaşılmasıdır.`,
+      prompt: R`$C$, köşeleri $(0,0)$, $(1,0)$, $(1,2)$ olan üçgenin sınırı olup saat yönünün tersine dolaşılmaktadır. Aşağıdaki integrali Green teoremiyle hesaplayınız.`,
+      promptLatex: R`\oint_C \left(xy\,dx + x^2\,dy\right), \qquad C:\ (0,0) \to (1,0) \to (1,2) \to (0,0)`,
+      strategyCheck: {
+        prompt: R`Green teoremine göre integral hangi iki katlı integrale eşittir?`,
+        options: [
+          R`$\iint_D (2x + x)\,dA$`,
+          R`$\iint_D x\,dA$`,
+          R`$\iint_D (x - 2x)\,dA$`,
+          R`$\iint_D (2x - y)\,dA$`
+        ],
+        correctIndex: 1,
+        explanation: R`$Q_x - P_y = 2x - x = x$. İlk seçenek türevleri toplar, üçüncüsü sırayı ters çevirir ($P_y - Q_x$), sonuncusu $P_y$'yi yanlış hesaplar ($\frac{\partial}{\partial y}(xy) = x$, $y$ değil).`
+      },
+      steps: [
+        {
+          title: '1. Yönü ve koşulları kontrol et',
+          math: R`(0,0) \to (1,0) \to (1,2) \to (0,0): \text{saat yönünün tersi (pozitif yön)}`,
+          why: R`Üçgen bu sırayla dolaşılırken bölge her zaman solda kalır. $P = xy$ ve $Q = x^2$ polinomdur, her yerde sürekli türevlidir.`,
+          rule: R`Green teoremi: kapalı, basit, parçalı düzgün eğri + pozitif yön + bölgede $C^1$ alan.`,
+          pitfall: R`Yönü kontrol etmeden Green uygulamak; saat yönünde dolaşılsaydı sonucun işareti değişirdi.`
+        },
+        {
+          title: R`2. $Q_x - P_y$ hesapla`,
+          math: R`Q_x = \frac{\partial}{\partial x}\left(x^2\right) = 2x,\qquad P_y = \frac{\partial}{\partial y}(xy) = x \implies Q_x - P_y = x`,
+          why: R`Green teoremi bu farkı bölge üzerinde integre eder.`,
+          rule: R`Sıra her zaman $Q_x - P_y$'dir: "$Q$ $x$'e göre eksi $P$ $y$'ye göre".`,
+          pitfall: R`$P_y - Q_x$ yazmak sonucu $-\frac{2}{3}$ yapar.`
+        },
+        {
+          title: '3. Bölgeyi kur ve integre et',
+          math: R`D:\ 0 \le x \le 1,\ 0 \le y \le 2x \implies \iint_D x\,dA = \int_0^1 x\cdot 2x\,dx = \frac{2}{3}`,
+          why: R`Hipotenüs $(0,0)$ ile $(1,2)$ arasındaki $y = 2x$ doğrusudur; alt kenar $y = 0$, sağ kenar $x = 1$.`,
+          rule: R`Green'den sonra kalan iş sıradan bir iki katlı integraldir; Tip I/Tip II kuralları aynen geçerlidir.`
+        },
+        {
+          title: '4. Doğrudan hesapla sağla',
+          math: R`C_1:\ y = 0 \Rightarrow 0;\quad C_2:\ x = 1,\ y: 0 \to 2 \Rightarrow \int_0^2 1\,dy = 2;\quad C_3:\ (t, 2t),\ t: 1 \to 0 \Rightarrow \int_1^0 \left(2t^2 + 2t^2\right)dt = -\frac{4}{3}`,
+          why: R`Üç parçanın toplamı $0 + 2 - \frac{4}{3} = \frac{2}{3}$; Green sonucuyla birebir aynı. Green, üç parametrizasyonu tek bir integrale indirerek zaman kazandırır.`,
+          rule: R`Dönüş parçasında parametre aralığını ters yaz ($t: 1 \to 0$) ya da $\int_{-C} = -\int_C$ kullan.`,
+          pitfall: R`$C_3$'ü $t: 0 \to 1$ yönünde hesaplayıp işareti çevirmeyi unutmak toplamı $\frac{10}{3}$ yapar.`
+        }
+      ],
+      answerLatex: R`\oint_C \left(xy\,dx + x^2\,dy\right) = \frac{2}{3}`,
+      takeaway: R`Çok parçalı kapalı eğri gördüğünde Green teoremini düşün: $Q_x - P_y$'yi hesapla, yönü kontrol et, bölge üzerinde integre et.`,
+      followUpCheck: {
+        prompt: R`Green teoreminin alan formülü $A = \frac{1}{2}\oint_C (x\,dy - y\,dx)$ ile yarıçapı $3$ olan çemberin sınırladığı alan kaçtır?`,
+        options: [
+          R`$6\pi$`,
+          R`$3\pi$`,
+          R`$9\pi$`,
+          R`$18\pi$`
+        ],
+        correctIndex: 2,
+        explanation: R`$x = 3\cos t$, $y = 3\sin t$: $x\,dy - y\,dx = 9(\cos^2 t + \sin^2 t)\,dt = 9\,dt$; $\frac{1}{2}\int_0^{2\pi} 9\,dt = 9\pi$. $18\pi$ seçeneği $\frac{1}{2}$ çarpanını unutur, $6\pi$ ise çevreyi verir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 15. hafta'
+    },
+
+    {
+      id: 'lin-20',
+      moduleId: 'line-integrals',
+      order: 20,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 0,
+        sectionTitle: 'Eğrilerin parametrizasyonu ve skaler eğrisel integral'
+      },
+      title: R`Değişken Yoğunluklu Helis Tel: Kütle ve Simetriyi Bozan Ağırlık Merkezi`,
+      difficulty: 'zor',
+      estimatedMinutes: 11,
+      prerequisiteConcept: R`Skaler eğrisel integral, tel kütlesi $m = \int_C \delta\,ds$, moment integralleri ve $\int t\cos t\,dt$ kısmi integrali.`,
+      conceptSummary: R`Bir telin ağırlık merkezi yoğunluğa bağlıdır. Helisin geometrisi simetrik görünse de yoğunluk $z$ ile arttığında $\bar{y}$ sıfırdan farklı çıkabilir. Bu derste kütleyi ve üç momenti tek tek hesaplayıp "simetriden sıfır" önyargısını test edeceksin.`,
+      prompt: R`$C$: $\mathbf{r}(t) = (\cos t,\ \sin t,\ t)$, $0 \le t \le 2\pi$ helis biçimli tel ve yoğunluğu $\delta(x,y,z) = z$ olsun. Telin kütlesini ve ağırlık merkezini bulunuz.`,
+      promptLatex: R`m = \int_C z\,ds, \qquad (\bar{x}, \bar{y}, \bar{z}) = \frac{1}{m}\left(\int_C xz\,ds,\ \int_C yz\,ds,\ \int_C z^2\,ds\right), \qquad \mathbf{r}(t) = (\cos t,\ \sin t,\ t)`,
+      strategyCheck: {
+        prompt: R`Hesaplamaya başlamadan önce $\bar{x}$ ve $\bar{y}$ hakkında ne söylenebilir?`,
+        options: [
+          R`Helis $z$-ekseni etrafında simetrik sarıldığı için $\bar{x} = \bar{y} = 0$'dır.`,
+          R`Yalnızca $\bar{z}$ sıfırdan farklıdır, diğerleri hesaplanmadan sıfır alınabilir.`,
+          R`$\bar{x} = \bar{y}$ olmalıdır çünkü $\cos t$ ve $\sin t$ aynı aralıkta değişir.`,
+          R`Yoğunluk $t$ ile arttığından simetriye güvenilemez; $\int t\cos t\,dt$ ve $\int t\sin t\,dt$ ayrı ayrı hesaplanmalıdır.`
+        ],
+        correctIndex: 3,
+        explanation: R`$\int_0^{2\pi}\cos t\,dt = \int_0^{2\pi}\sin t\,dt = 0$ olsa da ağırlık $t$ ile çarpılınca durum değişir: $\int_0^{2\pi} t\cos t\,dt = 0$ ama $\int_0^{2\pi} t\sin t\,dt = -2\pi$. Simetri argümanı ancak yoğunluk da simetrikse geçerlidir.`
+      },
+      steps: [
+        {
+          title: R`1. Sürat ve $ds$`,
+          math: R`\mathbf{r}'(t) = (-\sin t,\ \cos t,\ 1),\qquad |\mathbf{r}'(t)| = \sqrt{\sin^2 t + \cos^2 t + 1} = \sqrt{2} \implies ds = \sqrt{2}\,dt`,
+          why: R`Helisin sürati sabittir; bu, tüm integralleri sadeleştirir.`,
+          rule: R`3B eğride $ds = \sqrt{x'^2 + y'^2 + z'^2}\,dt$.`,
+          pitfall: R`$z'(t) = 1$ bileşenini unutup $ds = dt$ yazmak tüm sonuçları $\sqrt{2}$ kat küçültür (oranlar değişmese de kütle yanlış çıkar).`
+        },
+        {
+          title: '2. Kütle',
+          math: R`m = \int_0^{2\pi} t\cdot\sqrt{2}\,dt = \sqrt{2}\cdot\frac{(2\pi)^2}{2} = 2\sqrt{2}\,\pi^2`,
+          why: R`Yoğunluk $\delta = z = t$; integral basit bir polinomdur.`,
+          rule: R`Tel kütlesi: $m = \int_C \delta\,ds$.`
+        },
+        {
+          title: R`3. $x$ ve $y$ momentleri (kısmi integral)`,
+          math: R`\int_C xz\,ds = \sqrt{2}\int_0^{2\pi} t\cos t\,dt = \sqrt{2}\Bigl[t\sin t + \cos t\Bigr]_0^{2\pi} = 0; \qquad \int_C yz\,ds = \sqrt{2}\int_0^{2\pi} t\sin t\,dt = \sqrt{2}\Bigl[-t\cos t + \sin t\Bigr]_0^{2\pi} = -2\sqrt{2}\,\pi`,
+          why: R`Kısmi integralle $\int t\cos t\,dt = t\sin t + \cos t$ ve $\int t\sin t\,dt = -t\cos t + \sin t$. $t = 2\pi$'de $\cos 2\pi = 1$ olduğundan ikinci integral $-2\pi$ verir.`,
+          rule: R`$\int u\,dv = uv - \int v\,du$; $u = t$ seç.`,
+          pitfall: R`"Helis simetrik" diye $\int_C yz\,ds$'yi hesaplamadan sıfır yazmak $\bar{y}$'yi kaçırır.`
+        },
+        {
+          title: R`4. $z$ momenti ve ağırlık merkezi`,
+          math: R`\int_C z^2\,ds = \sqrt{2}\cdot\frac{(2\pi)^3}{3} = \frac{8\sqrt{2}\,\pi^3}{3}; \qquad (\bar{x}, \bar{y}, \bar{z}) = \left(0,\ \frac{-2\sqrt{2}\,\pi}{2\sqrt{2}\,\pi^2},\ \frac{8\sqrt{2}\,\pi^3/3}{2\sqrt{2}\,\pi^2}\right) = \left(0,\ -\frac{1}{\pi},\ \frac{4\pi}{3}\right)`,
+          why: R`$\bar{z} = \frac{4\pi}{3} > \pi$: yoğunluk yukarıda daha büyük olduğu için ağırlık merkezi yüksekliğin ortasının ($\pi$) üstündedir. $\bar{y} < 0$: tel yükselirken $y < 0$ tarafında daha ağır kısımları bulunur.`,
+          rule: R`Ağırlık merkezi $= \frac{\text{moment}}{\text{kütle}}$; her bileşen ayrı moment integraliyle bulunur.`,
+          pitfall: R`$\bar{z}$'yi yüksekliğin ortası $\pi$ sanmak, yalnızca sabit yoğunlukta doğrudur.`
+        }
+      ],
+      answerLatex: R`m = 2\sqrt{2}\,\pi^2, \qquad (\bar{x}, \bar{y}, \bar{z}) = \left(0,\ -\frac{1}{\pi},\ \frac{4\pi}{3}\right)`,
+      takeaway: R`Simetri argümanını kullanmadan önce hem geometri hem yoğunluk simetrik mi diye kontrol et; değilse momentleri tek tek hesapla.`,
+      followUpCheck: {
+        prompt: R`$C$: $x^2 + y^2 = 2x$ çemberi (bir tam tur) olmak üzere $\int_C (x^2 + y^2)\,ds$ kaçtır?`,
+        options: [
+          R`$2\pi$`,
+          R`$4\pi$`,
+          R`$8\pi$`,
+          R`$0$`
+        ],
+        correctIndex: 1,
+        explanation: R`Eğri üzerinde $x^2 + y^2 = 2x$ olduğundan integrand $2x$'e indirgenir. $x = 1 + \cos t$, $y = \sin t$, $ds = dt$: $\int_0^{2\pi} (2 + 2\cos t)\,dt = 4\pi$. Eğri denklemini integranda kullanmak hesabı kısaltır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 14. hafta'
+    },
+
+    {
+      id: 'lin-21',
+      moduleId: 'line-integrals',
+      order: 21,
+      sectionRef: {
+        moduleId: 'line-integrals',
+        sectionIndex: 4,
+        sectionTitle: 'Green teoremi ve kapalı eğriyle alan hesabı'
+      },
+      relatedSections: [1],
+      title: R`Saat Yönünde Dolaşılan Elipste Green: Yön Tuzağı ve Eliptik Alan`,
+      difficulty: 'zor',
+      estimatedMinutes: 9,
+      prerequisiteConcept: R`Green teoremi, negatif yön için işaret değişimi ve elips alanı $\pi ab$.`,
+      conceptSummary: R`$\sin(x^2)$ ve $e^{y^2}$ gibi terimler doğrudan parametrizasyonu imkânsızlaştırır; Green teoremi bu terimleri $Q_x - P_y$ hesabında yok eder. Ancak eğri **saat yönünde** dolaşılıyorsa sonuç eksiyle çarpılmalıdır.`,
+      prompt: R`$C$, $\frac{x^2}{4} + y^2 = 1$ elipsi olup **saat yönünde** bir kez dolaşılmaktadır. Aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\oint_C \left[\left(2y + \sin(x^2)\right)dx + \left(5x - e^{y^2}\right)dy\right], \qquad C:\ \frac{x^2}{4} + y^2 = 1 \text{ (saat yönünde)}`,
+      strategyCheck: {
+        prompt: R`Doğru sonuca götüren kurulum hangisidir?`,
+        options: [
+          R`$\iint_D (5 - 2)\,dA = 3\cdot 2\pi = 6\pi$`,
+          R`$-\iint_D (5 - 2)\,dA = -3\cdot 2\pi = -6\pi$`,
+          R`$-\iint_D (5 + 2)\,dA = -14\pi$`,
+          R`$-\iint_D (5 - 2)\,dA = -3\cdot 4\pi = -12\pi$`
+        ],
+        correctIndex: 1,
+        explanation: R`$Q_x - P_y = 5 - 2 = 3$ ($\sin(x^2)$ ve $e^{y^2}$ türevde yok olur). Elips alanı $\pi\cdot 2\cdot 1 = 2\pi$. Saat yönü negatif yön olduğundan işaret eksidir. İlk seçenek yönü, üçüncüsü $P_y$'nin işaretini, sonuncusu elips alanını ($\pi a^2$ ile) yanlış alır.`
+      },
+      steps: [
+        {
+          title: R`1. $Q_x - P_y$ ile zor terimleri ele`,
+          math: R`Q_x = \frac{\partial}{\partial x}\left(5x - e^{y^2}\right) = 5,\qquad P_y = \frac{\partial}{\partial y}\left(2y + \sin(x^2)\right) = 2 \implies Q_x - P_y = 3`,
+          why: R`$e^{y^2}$ yalnızca $y$'ye, $\sin(x^2)$ yalnızca $x$'e bağlıdır; çapraz türevde ikisi de sıfır olur.`,
+          rule: R`$P$'deki yalnız-$x$ terimleri ve $Q$'daki yalnız-$y$ terimleri Green teoreminde katkı vermez.`,
+          pitfall: R`$\sin(x^2)$ terimini parametrizasyonla hesaplamaya çalışmak elementer olmayan integrallere yol açar; Green bu terimi zaten yok eder.`
+        },
+        {
+          title: '2. Yönü belirle',
+          math: R`C \text{ saat yönünde} \implies \oint_C = -\oint_{C^+} = -\iint_D \left(Q_x - P_y\right)dA`,
+          why: R`Green teoremi pozitif (saat yönünün tersi) yön için yazılmıştır. Ters yönde integral işaret değiştirir.`,
+          rule: R`$\oint_{-C} \mathbf{F}\cdot d\mathbf{r} = -\oint_C \mathbf{F}\cdot d\mathbf{r}$.`,
+          pitfall: R`Soru metnindeki "saat yönünde" ifadesini gözden kaçırıp $+6\pi$ yazmak; bu soru tipinin asıl tuzağıdır.`
+        },
+        {
+          title: '3. Elips alanını bul',
+          math: R`A(D) = \pi ab = \pi\cdot 2\cdot 1 = 2\pi \quad \left(x = 2r\cos\theta,\ y = r\sin\theta,\ |J| = 2r\right)`,
+          why: R`Yarı eksenler $a = 2$, $b = 1$. Eliptik kutupsal dönüşüm de $\int_0^{2\pi}\int_0^1 2r\,dr\,d\theta = 2\pi$ verir.`,
+          rule: R`$\frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1$ elipsinin alanı $\pi ab$.`,
+          pitfall: R`$\frac{x^2}{4}$'ten $a = 4$ okumak; yarı eksen paydanın karekökü olan $2$'dir.`
+        },
+        {
+          title: '4. Sonucu birleştir',
+          math: R`\oint_C \left[\left(2y + \sin(x^2)\right)dx + \left(5x - e^{y^2}\right)dy\right] = -3\cdot 2\pi = -6\pi`,
+          why: R`Sabit integrand $3$, alan $2\pi$, yön eksi. Saat yönündeki eğri için negatif sonuç beklenen şeydir.`,
+          rule: R`Green ile çözülen sorularda son kontrol listesi: $Q_x - P_y$, bölge alanı/integrali, **yön**.`
+        }
+      ],
+      answerLatex: R`\oint_C \left[\left(2y + \sin(x^2)\right)dx + \left(5x - e^{y^2}\right)dy\right] = -6\pi`,
+      takeaway: R`Green teoreminde üç şeyi ayrı ayrı kontrol et: türev farkı, bölge, yön. "Saat yönünde" ifadesi sonucun işaretini değiştirir.`,
+      followUpCheck: {
+        prompt: R`$\mathbf{r}(t) = (a\cos t,\ b\sin t)$, $0 \le t \le 2\pi$ için $A = \frac{1}{2}\oint_C (x\,dy - y\,dx)$ hangi sonucu verir?`,
+        options: [
+          R`$\pi(a + b)$`,
+          R`$\pi a^2 b^2$`,
+          R`$\pi ab$`,
+          R`$2\pi ab$`
+        ],
+        correctIndex: 2,
+        explanation: R`$x\,dy - y\,dx = ab\cos^2 t\,dt + ab\sin^2 t\,dt = ab\,dt$; $\frac{1}{2}\int_0^{2\pi} ab\,dt = \pi ab$. $2\pi ab$ seçeneği $\frac{1}{2}$ çarpanını unutur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 15. hafta'
     }
   );
 })();

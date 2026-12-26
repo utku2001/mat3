@@ -10,9 +10,9 @@ olusturma: 2026-12-01
 > Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
 > Önce kendin dene; çözümler katlı. Çözdüğün soruları [[Çözülen Sorular]] tablosuna ekle. Tüm liste: [[Örnek Sınav Soruları]]
 
-**Toplam 38 soru**
-- [[MAT1-08 Üstel, logaritmik ve ters fonksiyonlar]]: 16 soru
-- [[MAT1-09 Belirsizlikler, ekstremum ve teoremler]]: 22 soru
+**Toplam 59 soru**
+- [[MAT1-08 Üstel, logaritmik ve ters fonksiyonlar]]: 25 soru
+- [[MAT1-09 Belirsizlikler, ekstremum ve teoremler]]: 34 soru
 
 ## 08 Üstel, logaritmik ve ters fonksiyonlar
 
@@ -368,6 +368,201 @@ $\dfrac{du}{dt}=-3(u-5),\; u(0)=1$ koşulunu sağlayan $u(t)$ fonksiyonunu bulun
 > **Tuzak:** $u(0)=1$ koşulunu $u$ yerine $v=u-5$ için uygulayıp $v(0)=1$ almak; doğru başlangıç $v(0)=-4$. Ayrıca $e^{-3\ln2}$ yerine $e^{-3}\ln2$ yazmak.
 >
 > **Cevap:** $u(t)=5-4e^{-3t}$, $u(\ln2)=\dfrac92$.
+
+---
+
+### S39. $(1+x+\sin 2x)^{x^2+1}$ ve $\arcsin(3x-1)$: noktada türev
+_Konu: Logaritmik türev, arcsin türevi · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 1(a,b)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=1)
+
+a) $y=(1+x+\sin(2x))^{x^2+1}$ olmak üzere $\left.\dfrac{dy}{dx}\right|_{x=0}$ değerini bulun.  
+b) $y=\arcsin(3x-1)$ olmak üzere $\left.\dfrac{dy}{dx}\right|_{x=1/2}$ değerini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a) Yöntem seçimi:** Hem taban hem üs $x$'e bağlı. Kuvvet kuralı ($nx^{n-1}$) üs sabitken, üstel kural ($a^x\ln a$) taban sabitken geçerlidir; ikisi de tek başına çalışmaz. Bu yüzden logaritma alınır.
+> 2. $u=1+x+\sin 2x$ diyelim. $x=0$'da $u=1>0$ ve $u$ sürekli olduğundan $0$'ın yakınında $\ln u$ tanımlıdır:
+> $$\ln y=(x^2+1)\ln u\ \Longrightarrow\ \frac{y'}{y}=2x\ln u+(x^2+1)\frac{u'}{u},\qquad u'=1+2\cos 2x.$$
+> 3. $x=0$ koy: $u(0)=1$, $\ln u(0)=0$, $u'(0)=1+2=3$, $y(0)=1^1=1$. Genel türevi sadeleştirmeye gerek yok, değerleri doğrudan yerleştirmek daha hızlıdır:
+> $$y'(0)=1\cdot\left(0+1\cdot\frac31\right)=3.$$
+> 4. **(b)** Zincir kuralı, iç fonksiyon $u=3x-1$:
+> $$y'=\frac{3}{\sqrt{1-(3x-1)^2}}.$$
+> 5. $x=\frac12$ için $u=\frac12$ (yani $|u|<1$, türev var):
+> $$y'\!\left(\tfrac12\right)=\frac{3}{\sqrt{1-\frac14}}=\frac{3}{\sqrt3/2}=2\sqrt3.$$
+>
+> **Tuzak:** (a)'da $\frac{y'}{y}$ bulunca $y(0)$ ile çarpmayı unutmak. Burada $y(0)=1$ olduğu için hata gizlenir, başka noktada sonucu bozar. (b)'de ise içteki $3$ çarpanı sık atlanır.
+>
+> **Cevap:** (a) $3$; (b) $2\sqrt3$.
+
+---
+
+### S40. $x^x+(\ln x)^{\cosh x}$ fonksiyonunun türevi
+_Konu: Değişken taban–değişken üs, hiperbolik fonksiyon · Zorluk: Zor_  
+Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 1(a)](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=1)
+
+$f(x)=x^x+(\ln x)^{\cosh x}$ fonksiyonunun türevini bulun. (Sonucu sadeleştirmeniz gerekmez.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Tanım kümesi:** $(\ln x)^{\cosh x}$ için taban pozitif olmalı: $\ln x>0\Rightarrow x>1$. Bu aralıkta $x^x$ de tanımlıdır.
+> 2. **Toplam tuzağı:** $\ln\big(x^x+(\ln x)^{\cosh x}\big)$ ayrılamaz. Bu yüzden iki terimin türevi **ayrı ayrı** alınır. Her terimi $e^{v\ln u}$ biçiminde yazmak en güvenli yoldur:
+> $$x^x=e^{x\ln x},\qquad (\ln x)^{\cosh x}=e^{\cosh x\,\ln(\ln x)}.$$
+> 3. **Birinci terim:** $(x\ln x)'=\ln x+1$ olduğundan $(x^x)'=x^x(\ln x+1)$.
+> 4. **İkinci terim:** Üssün türevinde çarpım kuralı, $\ln(\ln x)$ için zincir kuralı gerekir:
+> $$\big(\cosh x\,\ln(\ln x)\big)'=\sinh x\,\ln(\ln x)+\cosh x\cdot\frac{1}{\ln x}\cdot\frac1x.$$
+> 5. İki parçayı topla:
+> $$f'(x)=x^x(\ln x+1)+(\ln x)^{\cosh x}\left(\sinh x\,\ln(\ln x)+\frac{\cosh x}{x\ln x}\right),\qquad x>1.$$
+>
+> **Tuzak:** $(\cosh x)'=+\sinh x$ olur; $\cos x$'e benzetip eksi yazma. Ayrıca toplamın logaritmasını toplamların logaritması gibi açma.
+>
+> **Cevap:** $f'(x)=x^x(\ln x+1)+(\ln x)^{\cosh x}\left(\sinh x\,\ln\ln x+\dfrac{\cosh x}{x\ln x}\right)$, $x>1$.
+
+---
+
+### S41. $g(x)=x^3-3x^2+5$ fonksiyonunun tersinin $(3,1)$ noktasındaki eğimi
+_Konu: Ters fonksiyonun türevi, doğru dalı seçme · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 1(d)](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=1)
+
+$g(x)=x^3-3x^2+5$ olmak üzere $1\le x\le 5$ için $f(x)=g^{-1}(x)$ olsun. $y=f(x)$ eğrisine $(3,1)$ noktasında çizilen teğetin eğimini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Ters hangi dalda?** $g'(x)=3x^2-6x=3x(x-2)$. $g$ tüm $\mathbb R$'de bire bir değildir, ama $(0,2)$'de $g'<0$ olduğundan $[0,2]$ üzerinde kesin azalandır. $g(0)=5$ ve $g(2)=1$, yani $g:[0,2]\to[1,5]$ bire bir ve örtendir. Soruda $f$'nin tanım kümesinin $[1,5]$ verilmesinin sebebi budur.
+> 2. **Noktayı kontrol et:** $g(1)=1-3+5=3$ ve $1\in[0,2]$. Demek ki $f(3)=1$; $(3,1)$ gerçekten grafiğin üstündedir.
+> 3. $g(f(x))=x$ eşitliğinin türevi $g'(f(x))\,f'(x)=1$ verir. Buradan:
+> $$f'(3)=\frac{1}{g'(f(3))}=\frac{1}{g'(1)}=\frac{1}{3-6}=-\frac13.$$
+> 4. **Kontrol:** Azalan bir fonksiyonun tersi de azalandır; eğimin negatif çıkması tutarlıdır.
+>
+> **Tuzak:** $\dfrac{1}{g'(3)}=\dfrac19$ yazmak. $g'$ fonksiyonu $3$'te değil, $f(3)=1$'de hesaplanır.
+>
+> **Cevap:** Eğim $-\dfrac13$.
+
+---
+
+### S42. $\ln(x^2y)=y^2+x$ eğrisinde kapalı türev
+_Konu: Logaritmalı kapalı türev · Zorluk: Orta_  
+Türkiye · Çıkmış final · [TOBB ETÜ · MAT 103 Genel Matematik I, 2016 Güz Dönem Sonu Sınavı (29 Aralık 2016), Soru 1(a)](https://matservis.etu.edu.tr/mat103/calismasorular/eskisinavlar/1617guz/1617guz-final.pdf#page=1)
+
+$\ln(x^2y)=y^2+x$ denklemiyle kapalı olarak verilen $y=f(x)$ fonksiyonunun türevini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Tanım:** $x^2y>0$ olmalı, yani $x\ne0$ ve $y>0$.
+> 2. **Önce logaritmayı aç, sonra türev al.** $y>0$ olduğundan
+> $$\ln(x^2)+\ln y=2\ln|x|+\ln y=y^2+x.$$
+> Bu adım, $\frac{(x^2y)'}{x^2y}$ kesriyle uğraşmaktan kurtarır.
+> 3. Her iki yanın $x$'e göre türevi ($y$'li her terim $y'$ üretir):
+> $$\frac2x+\frac{y'}{y}=2y\,y'+1.$$
+> 4. $y'$ içeren terimleri bir yanda topla:
+> $$y'\left(\frac1y-2y\right)=1-\frac2x\ \Longrightarrow\ y'\cdot\frac{1-2y^2}{y}=\frac{x-2}{x}.$$
+> 5. Sonuç:
+> $$y'=\frac{y(x-2)}{x(1-2y^2)},\qquad y\ne\frac1{\sqrt2}.$$
+>
+> **Tuzak:** $\ln(x^2)=2\ln x$ yazmak negatif $x$'leri kaybettirir; doğrusu $2\ln|x|$'tir (türevi yine $2/x$). Sağdaki $y^2$'nin türevinde $y'$ çarpanını unutma.
+>
+> **Cevap:** $y'=\dfrac{y(x-2)}{x(1-2y^2)}$.
+
+---
+
+### S43. $\frac54+\arctan x=\cosh(\ln 2)$ denklemi
+_Konu: Hiperbolik fonksiyonun üstel tanımı, arctan · Zorluk: Kolay_  
+Türkiye · Çıkmış bütünleme · [Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024), Soru 4](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf#page=1)
+
+$\dfrac54+\arctan x=\operatorname{ch}(\ln 2)$ eşitliğini sağlayan $x$ değerlerini varsa bulun. ($\operatorname{ch}$, $\cosh$ fonksiyonunun diğer yazılışıdır.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $\cosh$ değerini üstel tanımdan hesapla:
+> $$\cosh(\ln2)=\frac{e^{\ln2}+e^{-\ln2}}{2}=\frac{2+\frac12}{2}=\frac54.$$
+> Burada $e^{-\ln 2}=(e^{\ln2})^{-1}=\frac12$ kullanıldı.
+> 2. Denklem $\arctan x=0$ hâline gelir.
+> 3. $\arctan$ kesin artandır (türevi $\frac1{1+x^2}>0$), yani bire birdir. $\arctan 0=0$ olduğundan **tek** çözüm $x=0$'dır.
+>
+> **Tuzak:** $e^{-\ln2}=-2$ yazmak. Eksi işareti üstte olduğundan sonuç $\frac12$'dir. Ayrıca $\tan$ periyodik diye $x=k\pi$ gibi çözümler ekleme; $\arctan$ periyodik değildir.
+>
+> **Cevap:** Yalnız $x=0$.
+
+---
+
+### S44. $y=(4\arctan x)^x$ fonksiyonunun $(1,\pi)$ noktasındaki türevi
+_Konu: Logaritmik türev, arctan · Zorluk: Orta_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 3(b)](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=4)
+
+$y=(4\arctan x)^x$ eğrisi için $(x,y)=(1,\pi)$ noktasında $\dfrac{dy}{dx}$ değerini bulun ve sadeleştirin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Nokta kontrolü:** $\arctan1=\frac\pi4$, dolayısıyla $y(1)=(4\cdot\frac\pi4)^1=\pi$. ✓
+> 2. Taban ve üs birlikte değiştiği için logaritma al ($x>0$ iken $4\arctan x>0$):
+> $$\ln y=x\ln(4\arctan x).$$
+> 3. Çarpım ve zincir kuralıyla türev al:
+> $$\frac{y'}{y}=\ln(4\arctan x)+x\cdot\frac{1}{4\arctan x}\cdot\frac{4}{1+x^2}.$$
+> 4. $x=1$ koy: $4\arctan1=\pi$ ve $\dfrac{4}{1+1}=2$:
+> $$\frac{y'}{\pi}=\ln\pi+\frac{2}{\pi}.$$
+> 5. $y=\pi$ ile çarp: $y'=\pi\ln\pi+2$.
+>
+> **Tuzak:** $\pi$ ile yalnız ilk terimi çarpmak. Parantezin tamamı çarpılır: $\pi\cdot\frac2\pi=2$.
+>
+> **Cevap:** $\left.\dfrac{dy}{dx}\right|_{(1,\pi)}=\pi\ln\pi+2$.
+
+---
+
+### S45. $e^{2y}+x=y$: kapalı fonksiyonda $y'$ ve $y''$
+_Konu: Üstel kapalı türev, ikinci türev · Zorluk: Orta_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2016 Güz Term Test 2, Soru 4](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov16.pdf#page=5)
+
+$e^{2y}+x=y$ olsun. $(x,y)=(-1,0)$ noktasında
+
+a) $\dfrac{dy}{dx}$ değerini,  
+b) $\dfrac{d^2y}{dx^2}$ değerini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Nokta kontrolü: $e^0+(-1)=0$ ✓.
+> 2. **(a)** Kapalı türev ($y=y(x)$):
+> $$2e^{2y}y'+1=y'.\qquad(*)$$
+> 3. $y=0$ koy: $2y'+1=y'\Rightarrow y'=-1$.
+> 4. **(b)** $(*)$ eşitliğini **sayı koymadan önce** bir kez daha türevle. $2e^{2y}y'$ terimi, ikisi de $x$'e bağlı iki çarpandan oluşur:
+> $$\underbrace{4e^{2y}(y')^2}_{(2e^{2y})'\,\cdot\,y'}+2e^{2y}y''=y''.$$
+> 5. $y=0$, $y'=-1$ koy: $4+2y''=y''\Rightarrow y''=-4$.
+> 6. **Kontrol (açık formül):** $(*)$'dan $y'=\dfrac{1}{1-2e^{2y}}$. Bunun türevi $y''=\dfrac{4e^{2y}y'}{(1-2e^{2y})^2}$ olur ve noktada $\dfrac{4\cdot(-1)}{1}=-4$ verir. ✓
+>
+> **Tuzak:** $y'=-1$ sayısını bulup onun türevini almak ($0$ çıkar). İkinci türev için $(*)$ denklemi, değişkenler dururken türevlenmelidir. $(y')^2$ terimini unutmak da sık görülür.
+>
+> **Cevap:** (a) $-1$; (b) $-4$.
+
+---
+
+### S46. $f(x)=xe^x$ için $(f^{-1})'(e)$
+_Konu: Ters fonksiyonun türevi · Zorluk: Kolay_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 1(c)](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=2)
+
+$x\ge0$ için $f(x)=xe^x$ olsun. $(f^{-1})'(e)$ değerini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Ters var mı?** $f'(x)=e^x+xe^x=(1+x)e^x>0$ ($x\ge0$). $f$ kesin artandır, dolayısıyla tersi vardır.
+> 2. **$f^{-1}(e)$'yi bul:** $xe^x=e$ denklemini $x=1$ sağlar; $f$ bire bir olduğu için başka çözüm yoktur. $f^{-1}(e)=1$. Ters fonksiyonun formülünü bulmaya gerek yoktur (temel fonksiyonlarla yazılamaz zaten).
+> 3. Formül:
+> $$(f^{-1})'(e)=\frac{1}{f'(f^{-1}(e))}=\frac{1}{f'(1)}=\frac{1}{2e}.$$
+>
+> **Tuzak:** $\dfrac1{f'(e)}$ hesaplamak. $e$, $f$'nin **çıktısıdır**; $f'$ ise girdi olan $1$'de alınır.
+>
+> **Cevap:** $\dfrac{1}{2e}$.
+
+---
+
+### S47. Soğuyan cisim: sıcaklık ne zaman $50^\circ$C idi?
+_Konu: Üstel azalma, Newton soğuma yasası · Zorluk: Orta_  
+Yabancı · Çıkmış vize · [UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002), Soru 2](https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf#page=4)
+
+Sıcak bir cisim $10^\circ$C'lik serin bir odaya konuyor. Saat 14.00'te cismin sıcaklığı $30^\circ$C, 15.00'te $15^\circ$C'dir. Cismin sıcaklığı saat kaçta $50^\circ$C idi?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Model:** Newton soğuma yasası, soğuma hızının oda ile sıcaklık **farkıyla** orantılı olduğunu söyler: $T'=k(T-10)$. $u=T-10$ dersek $u'=ku$, yani $u=u_0e^{kt}$.
+> 2. $t$ saat, $t=0$ saat 14.00 olsun. $u(0)=30-10=20$:
+> $$T(t)=10+20e^{kt}.$$
+> 3. $T(1)=15$'ten $20e^{k}=5\Rightarrow e^k=\frac14$. $k$'yi ondalığa çevirmeye gerek yok: $e^{kt}=\left(\frac14\right)^t$.
+> $$T(t)=10+20\cdot4^{-t}.$$
+> 4. $T(t)=50$: $20\cdot4^{-t}=40\Rightarrow4^{-t}=2\Rightarrow2^{-2t}=2^1\Rightarrow t=-\frac12$.
+> 5. **Yorum:** $t=-\frac12$, 14.00'ten yarım saat **öncesi**, yani 13.30'dur.
+> 6. **Kontrol:** Fark her yarım saatte yarıya iner: $40\to20\to10\to5$. Bunlar 13.30, 14.00, 14.30 ve 15.00'e karşılık gelir ve $50,30,20,15$ derece verir. ✓
+>
+> **Tuzak:** $T=30e^{kt}$ yazmak. Üstel azalan şey sıcaklığın kendisi değil, oda ile **farkıdır**. Negatif $t$ çıkması da hata değildir; geçmiş bir anı gösterir.
+>
+> **Cevap:** Saat 13.30'da.
 
 ---
 
@@ -821,6 +1016,286 @@ $f$, $a\le x\le b$ aralığında sürekli olsun ve $a<x<b$ aralığının her no
 
 ---
 
+### S48. $\frac{5x}{3^{\sqrt x}}$ ve $(x+1)^{101/(e^x-1)}$ limitleri
+_Konu: Büyüme hızı, $1^\infty$ belirsizliği · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 3](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=3)
+
+Limitleri (varsa) hesaplayın.
+
+a) $\displaystyle\lim_{x\to\infty}\frac{5x}{3^{\sqrt x}}$  
+b) $\displaystyle\lim_{x\to0}(x+1)^{\frac{101}{e^x-1}}$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** Biçim $\frac\infty\infty$. Doğrudan türev almak yerine $t=\sqrt x$ ($x=t^2$, $t\to\infty$) koymak ifadeyi temizler:
+> $$\lim_{t\to\infty}\frac{5t^2}{3^t}.$$
+> 2. İki kez L'Hôpital uygula (her adımda biçim yine $\frac\infty\infty$):
+> $$\lim_{t\to\infty}\frac{10t}{3^t\ln3}=\lim_{t\to\infty}\frac{10}{3^t(\ln3)^2}=0.$$
+> 3. **(b)** $x\to0$ iken taban $\to1$, üs $\to\pm\infty$: biçim $1^\infty$. $y$ ifadenin kendisi olsun:
+> $$\ln y=\frac{101\ln(1+x)}{e^x-1}\qquad\left(\tfrac00\right).$$
+> 4. L'Hôpital:
+> $$\lim_{x\to0}\ln y=101\lim_{x\to0}\frac{\frac1{1+x}}{e^x}=101.$$
+> 5. Üstele geri dön: $\lim y=e^{101}$.
+> 6. **Kısa yol kontrolü:** $1^\infty$ biçiminde $\lim u^v=e^{\lim v(u-1)}$. Burada $v(u-1)=\dfrac{101x}{e^x-1}\to101$. ✓
+>
+> **Tuzak:** (b)'de "$1$'in her kuvveti $1$'dir" deyip $1$ yazmak. $1^\infty$ belirsizdir. Diğer hata, $101$'i bulup $e^{101}$'e geri dönmemektir.
+>
+> **Cevap:** (a) $0$; (b) $e^{101}$.
+
+---
+
+### S49. $\displaystyle\lim_{x\to\infty}(e^{6x}+11x)^{17/x}$
+_Konu: $\infty^0$ belirsizliği, baskın terim · Zorluk: Orta_  
+Türkiye · Çıkmış final · [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014), Soru 5(b)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf#page=4)
+
+$\displaystyle\lim_{x\to\infty}\left(e^{6x}+11x\right)^{\frac{17}{x}}$ limitini hesaplayın.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Taban $\to\infty$, üs $\to0$: biçim $\infty^0$, belirsiz. Logaritma al:
+> $$\ln y=\frac{17\ln(e^{6x}+11x)}{x}\qquad\left(\tfrac\infty\infty\right).$$
+> 2. **L'Hôpital yerine baskın terim:** Logaritmanın içinde $e^{6x}$'i paranteze al:
+> $$\ln(e^{6x}+11x)=\ln\!\big(e^{6x}(1+11xe^{-6x})\big)=6x+\ln(1+11xe^{-6x}).$$
+> 3. $xe^{-6x}\to0$ olduğundan ikinci terim $\ln1=0$'a gider. Buna göre
+> $$\ln y=17\cdot\frac{6x+\ln(1+11xe^{-6x})}{x}\to17\cdot6=102.$$
+> 4. $\lim y=e^{102}$.
+> 5. **L'Hôpital ile kontrol:** $17\cdot\dfrac{6e^{6x}+11}{e^{6x}+11x}$; pay ve paydayı $e^{6x}$'e böl: $17\cdot\dfrac{6+11e^{-6x}}{1+11xe^{-6x}}\to102$ ✓.
+>
+> **Tuzak:** $\ln(e^{6x}+11x)=6x+\ln(11x)$ yazmak. Toplamın logaritması ayrılmaz; önce ortak çarpan parantezine al.
+>
+> **Cevap:** $e^{102}$.
+
+---
+
+### S50. $\displaystyle\lim_{x\to0^+}\left(\frac{3x+1}{\sin x}-\frac1x\right)$
+_Konu: $\infty-\infty$ belirsizliği · Zorluk: Orta_  
+Türkiye · Çıkmış final · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz Final (19 Aralık 2013), Soru 5](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/final.pdf#page=4)
+
+$\displaystyle\lim_{x\to0^+}\left(\frac{3x+1}{\sin x}-\frac1x\right)$ limitini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. İki terim de $+\infty$'a gider: $\infty-\infty$. L'Hôpital yalnız bölüme uygulanır, bu yüzden payda eşitle:
+> $$\frac{(3x+1)x-\sin x}{x\sin x}=\frac{3x^2+x-\sin x}{x\sin x}\qquad\left(\tfrac00\right).$$
+> 2. Birinci L'Hôpital:
+> $$\lim_{x\to0^+}\frac{6x+1-\cos x}{\sin x+x\cos x}\qquad\left(\tfrac00\right).$$
+> 3. Biçim hâlâ $\frac00$, ikinci L'Hôpital:
+> $$\lim_{x\to0^+}\frac{6+\sin x}{2\cos x-x\sin x}=\frac{6}{2}=3.$$
+> 4. **Parçalayarak kontrol:** $\dfrac{3x+1}{\sin x}-\dfrac1x=3\cdot\dfrac{x}{\sin x}+\dfrac{x-\sin x}{x\sin x}$. İlk terim $3$'e, ikincisi $\dfrac{x^3/6}{x^2}\to0$'a gider. Toplam $3$ ✓.
+>
+> **Tuzak:** "$\infty-\infty=0$" demek. Ayrıca paydadaki $x\sin x$'in türevinde çarpım kuralı gerekir; $(x\sin x)'=\cos x$ değildir.
+>
+> **Cevap:** $3$.
+
+---
+
+### S51. $4x^4-2x-3$ polinomunun tam iki reel kökü olduğunu gösterme
+_Konu: Ara Değer Teoremi + Rolle, kök sayısı · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 2(b)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=2)
+
+$P(x)=4x^4-2x-3$ polinomunun tam olarak iki reel kökü olduğunu gösterin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **İspat planı:** "Tam iki" iki ayrı iddiadır: *en az iki* (Ara Değer Teoremi) ve *en çok iki* (Rolle).
+> 2. **En az iki kök:** $P$ polinom olduğu için her yerde süreklidir.
+> $$P(-1)=4+2-3=3>0,\quad P(0)=-3<0,\quad P(1)=-1<0,\quad P(2)=64-4-3=57>0.$$
+> İşaret $(-1,0)$'da ve $(1,2)$'de değişir. Ara Değer Teoremi'ne göre bu iki **ayrık** aralığın her birinde en az bir kök vardır.
+> 3. **En çok iki kök:** Çelişki için üç farklı kök $r_1<r_2<r_3$ olsun. $P$ her yerde türevlenebilir ve $P(r_1)=P(r_2)=P(r_3)=0$ olduğundan Rolle, $(r_1,r_2)$ ve $(r_2,r_3)$ aralıklarının her birinde $P'=0$ olan bir nokta verir. Yani $P'$'nin en az iki farklı kökü olmalıdır.
+> 4. Oysa $P'(x)=16x^3-2=0\iff x^3=\frac18\iff x=\frac12$; tek reel kök. Çelişki.
+> 5. Kök sayısı hem en az hem en çok $2$, yani tam $2$'dir. $\blacksquare$
+>
+> **Tuzak:** Yalnız işaret değişimini gösterip bırakmak. Bu "en az iki" demektir; soru "tam iki" istiyor. Rolle'yi kullanırken türevlenebilirliği de yaz.
+>
+> **Cevap:** Kökler $(-1,0)$ ve $(1,2)$ aralıklarındadır; $P'$'nin tek kökü olduğundan üçüncü kök olamaz.
+
+---
+
+### S52. $\displaystyle\lim_{x\to0}\frac{e^{-1/x^2}}{x^3}$
+_Konu: Değişken değiştirip L'Hôpital uygulama · Zorluk: Zor_  
+Türkiye · Çıkmış final · [Bilkent Üniversitesi · Math 113, 2005 Güz Final (28 Aralık 2005), Soru 2(a)](https://sertoz.bilkent.edu.tr/courses/math113/2005/final-sol.pdf#page=1)
+
+$\displaystyle\lim_{x\to0}\frac{e^{-1/x^2}}{x^3}$ limitini hesaplayın.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $x\to0$ iken $-\frac1{x^2}\to-\infty$, pay $\to0$; payda da $0$: biçim $\frac00$.
+> 2. **Neden doğrudan L'Hôpital olmaz?** Payın türevi $\frac{2}{x^3}e^{-1/x^2}$ olur ve ifade $\dfrac{2e^{-1/x^2}}{3x^5}$'e döner. Paydanın derecesi **artar**, ifade kötüleşir. Yöntemi değiştirmek gerekir.
+> 3. $t=\frac1x$ koy. $x\to0^\pm$ iken $t\to\pm\infty$ olur:
+> $$\frac{e^{-1/x^2}}{x^3}=t^3e^{-t^2}=\frac{t^3}{e^{t^2}}\qquad\left(\tfrac{\pm\infty}{\infty}\right).$$
+> 4. Şimdi L'Hôpital işe yarar:
+> $$\lim_{t\to\pm\infty}\frac{3t^2}{2te^{t^2}}=\lim_{t\to\pm\infty}\frac{3t}{2e^{t^2}}=\lim_{t\to\pm\infty}\frac{3}{4te^{t^2}}=0.$$
+> 5. İki tek taraflı limit de $0$ olduğundan limit $0$'dır.
+> 6. **Anlamı:** $e^{-1/x^2}$, $0$ yakınında $x$'in her kuvvetinden hızlı sıfıra gider. Aynı yöntem $\frac{e^{-1/x^2}}{x^n}\to0$ sonucunu her $n$ için verir.
+>
+> **Tuzak:** L'Hôpital'i kör biçimde tekrarlamak. İfade her adımda büyüyorsa dur, $t=\frac1x$ dene. $t\to-\infty$ yönünü de kontrol etmeyi unutma.
+>
+> **Cevap:** $0$.
+
+---
+
+### S53. Parçalı fonksiyonun $[0,8]$ üzerindeki mutlak ekstremumları
+_Konu: Kapalı aralık yöntemi, birleşme noktası · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 3](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=2)
+
+$$f(x)=\begin{cases}x^3-4x^2-3x+8,&0\le x\le5\\ x^2-14x+63,&5\le x\le8\end{cases}$$
+fonksiyonunun $[0,8]$ üzerindeki en küçük ve en büyük değerlerini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Süreklilik:** $x=5$'te birinci parça $125-100-15+8=18$, ikinci parça $25-70+63=18$ verir. $f$ sürekli, aralık kapalı; Ekstremum Değer Teoremi'ne göre maksimum ve minimum **vardır**.
+> 2. **$(0,5)$ içindeki kritik noktalar:** $f'(x)=3x^2-8x-3=(3x+1)(x-3)=0$. $x=-\frac13$ aralık dışında, $x=3$ içeride.
+> 3. **$(5,8)$ içindeki kritik noktalar:** $f'(x)=2x-14=0\Rightarrow x=7$.
+> 4. **Birleşme noktası:** $f'_-(5)=75-40-3=32$, $f'_+(5)=10-14=-4$. Eşit değiller, yani $f'(5)$ yok; $x=5$ de **kritik noktadır**.
+> 5. Aday listesi (uçlar + kritik noktalar):
+> $$f(0)=8,\quad f(3)=27-36-9+8=-10,\quad f(5)=18,\quad f(7)=49-98+63=14,\quad f(8)=64-112+63=15.$$
+> 6. En küçük $-10$, en büyük $18$.
+>
+> **Tuzak:** $x=5$'i listeye almamak. Burada maksimum tam olarak o köşede oluşuyor; atlayan $15$ bulur.
+>
+> **Cevap:** Mutlak minimum $f(3)=-10$; mutlak maksimum $f(5)=18$.
+
+---
+
+### S54. Parçalı fonksiyonda Ortalama Değer Teoremi
+_Konu: ODT koşulları ve $c$ değerleri · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 7](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=5)
+
+$$g(x)=\begin{cases}x^3,&-2\le x\le0\\ x^2,&0<x\le2\end{cases}$$
+
+a) $x=0$'daki sol ve sağ türevleri bulun.  
+b) $g$ bu aralıkta Ortalama Değer Teoremi'nin koşullarını sağlar mı? Açıklayın.  
+c) Teoremin sonucundaki $\dfrac{g(b)-g(a)}{b-a}=g'(c)$ eşitliğini sağlayan bütün $c$ değerlerini bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** $g(0)=0$. Tanımdan:
+> $$g'_-(0)=\lim_{h\to0^-}\frac{h^3-0}{h}=0,\qquad g'_+(0)=\lim_{h\to0^+}\frac{h^2-0}{h}=0.$$
+> Eşit olduklarından $g'(0)=0$ vardır.
+> 2. **(b)** $x\ne0$ noktalarında $g$ polinomdur, $0$'da (a)'ya göre türevlenebilir. Türevlenebilirlik sürekliliği gerektirir. Buna göre $g$, $[-2,2]$'de sürekli ve $(-2,2)$'de türevlenebilirdir; koşullar **sağlanır**.
+> 3. **(c)** Kirişin eğimi:
+> $$\frac{g(2)-g(-2)}{2-(-2)}=\frac{4-(-8)}{4}=3.$$
+> 4. **Sol parça** ($-2<c<0$): $3c^2=3\Rightarrow c=\pm1$; yalnız $c=-1$ bu parçada.
+> 5. **Sağ parça** ($0<c<2$): $2c=3\Rightarrow c=\frac32$, parçanın içinde.
+> 6. $c=0$: $g'(0)=0\ne3$. Sonuç: $c\in\{-1,\frac32\}$. Teorem "en az bir" der; burada iki tane var.
+>
+> **Tuzak:** Bulunan her kökü kabul etmek. $c=1$, $3c^2=3$'ü sağlar ama orada kural $x^3$ değil $x^2$'dir. Her kökü kendi parçasında kontrol et.
+>
+> **Cevap:** (a) ikisi de $0$; (b) evet; (c) $c=-1$ ve $c=\dfrac32$.
+
+---
+
+### S55. $\ln\cos x$ ve $\cot^2 2x$ içeren parçalı fonksiyonun sürekliliği
+_Konu: Belirsizlikle süreklilik inceleme · Zorluk: Orta_  
+Türkiye · Çıkmış bütünleme · [Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024), Soru 9](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf#page=1)
+
+$$f(x)=\begin{cases}(x+2)^2+\ln\cos x,&x\le0\\[4pt] \dfrac{e^x}{x^2\cot^2 2x},&x>0\end{cases}$$
+fonksiyonunun $x=0$ noktasındaki sürekliliğini inceleyin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Süreklilik için üç şey gerekir:** $f(0)$ tanımlı, iki tek taraflı limit var ve üçü de eşit.
+> 2. **Değer ve sol limit:** $x\le0$ kuralı $0$'da süreklidir ($\cos0=1>0$):
+> $$f(0)=\lim_{x\to0^-}f(x)=(0+2)^2+\ln1=4.$$
+> 3. **Sağ limit:** $x^2\cot^2 2x$ ifadesi $0\cdot\infty$ biçimindedir. $\cot=\frac1{\tan}$ yazmak belirsizliği tanıdık hâle getirir:
+> $$\frac{e^x}{x^2\cot^2 2x}=e^x\cdot\frac{\tan^2 2x}{x^2}=e^x\left(\frac{\tan 2x}{x}\right)^2.$$
+> 4. $\displaystyle\lim_{x\to0}\frac{\tan2x}{x}=\lim_{x\to0}2\cdot\frac{\tan 2x}{2x}=2$ (L'Hôpital ile de $\frac{2\sec^2 2x}{1}\to2$). Böylece
+> $$\lim_{x\to0^+}f(x)=1\cdot2^2=4.$$
+> 5. $f(0)=\lim_{x\to0^-}f=\lim_{x\to0^+}f=4$, yani $f$ $x=0$'da **süreklidir**.
+>
+> **Tuzak:** $\left(\frac{\tan2x}{x}\right)^2$ limitinde kareyi unutup $2$ yazmak; o zaman yanlışlıkla "süreksiz" denir.
+>
+> **Cevap:** Üç değer de $4$; $f$, $x=0$'da süreklidir.
+
+---
+
+### S56. $(e^{-x}+3x)^{2/x}$ ve arcsec–arctan limiti
+_Konu: $1^\infty$ ve sonsuzda $0/0$ · Zorluk: Zor_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2015 Güz Term Test 2, Soru 5](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov15.pdf#page=6)
+
+Her limitin hangi belirsizlik türünde olduğunu belirtin, sonra hesaplayın.
+
+a) $\displaystyle\lim_{x\to0^+}\left(e^{-x}+3x\right)^{2/x}$  
+b) $\displaystyle\lim_{x\to-\infty}\frac{\pi-2\operatorname{arcsec}(2x)}{\pi+2\arctan(3x)}$
+
+(Not: Sınavın soru ortalaması 5,93/10 olarak verilmiş. $\operatorname{arcsec}u=\arccos\frac1u$, $|u|\ge1$.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** Taban $\to1$, üs $\to\infty$: biçim $1^\infty$. Logaritma al, sonra L'Hôpital uygula:
+> $$\lim_{x\to0^+}\frac{2\ln(e^{-x}+3x)}{x}=2\lim_{x\to0^+}\frac{-e^{-x}+3}{e^{-x}+3x}=2\cdot\frac{-1+3}{1}=4.$$
+> 2. Limit $e^4$'tür.
+> 3. **(b)** $x\to-\infty$ iken $\operatorname{arcsec}(2x)=\arccos\frac1{2x}\to\arccos0=\frac\pi2$ ve $\arctan(3x)\to-\frac\pi2$. Pay ve payda $0$'a gider: $\frac00$.
+> 4. **Türevler:** $\operatorname{arcsec}(2x)=\arccos\frac{1}{2x}$ için zincir kuralı, $x<0$ iken
+> $$\frac{d}{dx}\operatorname{arcsec}(2x)=\frac{2}{|2x|\sqrt{4x^2-1}}=\frac{1}{|x|\sqrt{4x^2-1}},\qquad \frac{d}{dx}\arctan(3x)=\frac{3}{1+9x^2}.$$
+> 5. L'Hôpital:
+> $$\lim_{x\to-\infty}\frac{-\dfrac{2}{|x|\sqrt{4x^2-1}}}{\dfrac{6}{1+9x^2}}=-\frac13\lim_{x\to-\infty}\frac{1+9x^2}{|x|\sqrt{4x^2-1}}.$$
+> 6. $\sqrt{4x^2-1}=|x|\sqrt{4-\frac1{x^2}}$ olduğundan payda $x^2\sqrt{4-\frac1{x^2}}$ olur:
+> $$-\frac13\cdot\lim_{x\to-\infty}\frac{\frac1{x^2}+9}{\sqrt{4-\frac1{x^2}}}=-\frac13\cdot\frac92=-\frac32.$$
+> 7. Burada ikinci kez L'Hôpital uygulamak ifadeyi karmaşıklaştırır; en yüksek kuvvete bölmek yeterlidir.
+>
+> **Tuzak:** arcsec türevindeki mutlak değeri düşürmek. $x\to-\infty$ olduğu için $|x|=-x$'tir; mutlak değer unutulursa işaret ters çıkar ve $+\frac32$ bulunur.
+>
+> **Cevap:** (a) $1^\infty$, $e^4$; (b) $\frac00$, $-\dfrac32$.
+
+---
+
+### S57. $\frac{x}{\ln x}=4$ denkleminin kaç çözümü var?
+_Konu: Monotonlukla kök sayısı, parametreye genelleme · Zorluk: Zor_  
+Yabancı · Çıkmış final · [UBC · MATH 100, Aralık 2019 Final, Soru 12](https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2019/Question_12)
+
+$\dfrac{x}{\ln x}=4$ denkleminin kaç çözümü vardır? Cevabınızı gerekçelendirin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Tanım:** $x>0$ ve $x\ne1$. Payda sorununu kaldırmak için $x=4\ln x$ yaz ve $f(x)=x-4\ln x$ ($x>0$) tanımla. $f(1)=1\ne0$ olduğundan bu dönüşüm yeni kök eklemez; iki denklemin çözümleri aynıdır.
+> 2. **Monotonluk:** $f'(x)=1-\frac4x$. $(0,4)$'te $f'<0$ (azalan), $(4,\infty)$'da $f'>0$ (artan). $x=4$ mutlak minimumdur:
+> $$f(4)=4-4\ln4=4(1-\ln4)<0\qquad(4>e\Rightarrow\ln4>1).$$
+> 3. **Her kolda bir kök:** $f(1)=1>0$ ve $f(4)<0$, dolayısıyla Ara Değer Teoremi $(1,4)$'te bir kök verir. $f(16)=16-16\ln2=16(1-\ln2)>0$, dolayısıyla $(4,16)$'da da bir kök vardır.
+> 4. **Başka kök yok:** $f$, $(0,4)$ ve $(4,\infty)$ üzerinde kesin monoton olduğundan her kolda en çok bir kök bulunur. Toplam **iki** çözüm (yaklaşık $1{,}43$ ve $8{,}61$).
+> 5. **Genelleme ($\frac{x}{\ln x}=k$):** $h(x)=\frac x{\ln x}$ için $h'(x)=\dfrac{\ln x-1}{(\ln x)^2}$. $(1,\infty)$'da minimum $h(e)=e$; $(0,1)$'de ise $h$ azalır ve bütün negatif değerleri birer kez alır. Buna göre
+> $$k<0:\ 1\text{ çözüm},\qquad 0\le k<e:\ 0,\qquad k=e:\ 1,\qquad k>e:\ 2.$$
+> $4>e$ olduğundan iki çözüm bulunması bu tabloyla uyumludur.
+>
+> **Tuzak:** Yalnız "kritik nokta bir tane, demek ki bir kök var" demek. Kök sayısını **minimum değerin işareti** ile uç davranış belirler.
+>
+> **Cevap:** Tam iki çözüm; biri $(1,4)$, diğeri $(4,16)$ aralığında.
+
+---
+
+### S58. $2<f'(x)<5$ ve $f(4)=2$ ise $f(1)$ hangi değerleri alabilir?
+_Konu: ODT ile değer aralığı bulma · Zorluk: Orta_  
+Yabancı · Çıkmış vize · [UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002), Soru 3](https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf#page=5)
+
+$f$, $\mathbb R$ üzerinde türevlenebilir ve her $x$ için $2<f'(x)<5$ olsun. $f(4)=2$ ise $f(1)$'in alabileceği değerler nelerdir?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $f$ her yerde türevlenebilir, dolayısıyla $[1,4]$'te sürekli ve $(1,4)$'te türevlenebilir. ODT uygulanabilir: bir $c\in(1,4)$ için
+> $$\frac{f(4)-f(1)}{4-1}=f'(c).$$
+> 2. $2<f'(c)<5$ olduğundan
+> $$6<2-f(1)<15.$$
+> 3. $2$ çıkar ve $-1$ ile çarp (eşitsizlik yön değiştirir): $4<-f(1)<13\Rightarrow-13<f(1)<-4$.
+> 4. **Hepsi gerçekten alınır mı?** "Alabileceği değerler" sorulduğu için bunu da göstermek gerekir. $2<m<5$ olan her $m$ için $f(x)=2+m(x-4)$ koşulları sağlar ve $f(1)=2-3m$ olur. $m$, $(2,5)$'i tararken $2-3m$ tam olarak $(-13,-4)$'ü tarar.
+> 5. Bu yüzden cevap yalnız bir sınır değil, kümenin **tamamıdır**.
+>
+> **Tuzak:** $-1$ ile çarparken eşitsizlik yönünü çevirmemek ve uçları dahil etmek. $f'$ kesin eşitsizlik sağladığı için $-13$ ve $-4$ alınamaz.
+>
+> **Cevap:** $f(1)\in(-13,-4)$.
+
+---
+
+### S59. $\arctan x=2+7x$ denkleminin tam bir reel çözümü olduğunu gösterme
+_Konu: Ara Değer Teoremi + ODT, teklik · Zorluk: Orta_  
+Yabancı · Örnek sınav · [UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2, Soru 4](https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf#page=6)
+
+$\arctan x=2+7x$ denkleminin tam olarak bir reel çözümü olduğunu gösterin. Kullandığınız teoremleri açıkça belirtin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $h(x)=\arctan x-7x-2$ tanımla; denklemin çözümleri $h$'nin kökleridir. $h$ her yerde sürekli ve türevlenebilirdir.
+> 2. **Varlık (Ara Değer Teoremi):**
+> $$h(0)=-2<0,\qquad h(-1)=-\frac\pi4+7-2=5-\frac\pi4>0.$$
+> $h$, $[-1,0]$'da sürekli olduğundan $(-1,0)$'da en az bir kök vardır.
+> 3. **Teklik:** $a<b$ iki farklı kök olsaydı Rolle (ya da ODT) ile bir $c\in(a,b)$ için $h'(c)=0$ olurdu. Oysa
+> $$h'(x)=\frac{1}{1+x^2}-7\le1-7=-6<0\qquad(\forall x).$$
+> Çelişki; ikinci kök olamaz.
+> 4. Varlık ile teklik birlikte "tam bir çözüm" demektir. $\blacksquare$
+>
+> **Tuzak:** $\frac1{1+x^2}$ ifadesinin en büyük değerinin $1$ olduğunu yazmadan "$h'$ açıkça negatif" demek. Puan bu sınırlama adımındadır.
+>
+> **Cevap:** Kök $(-1,0)$ aralığındadır (yaklaşık $-0{,}33$) ve $h'\le-6$ olduğu için tektir.
+
+---
+
 ## Kaynak listesi
 
 - [UBC · MATH 100 Sec. 105, 2010 Güz Midterm (çözümlü)](https://personal.math.ubc.ca/~lior/teaching/1011/100_F10/100_MT2.soln.pdf)
@@ -847,3 +1322,18 @@ $f$, $a\le x\le b$ aralığında sürekli olsun ve $a<x<b$ aralığının her no
 - [McGill · MATH 201-NYA-05 · 20 Mayıs 2015 Final](https://www.math.mcgill.ca/rags/jacarc/exam15/201-NYA-05-may2015.pdf)
 - [McGill · MATH 201-NYA-05 · 2014 Aralık Final](https://www.math.mcgill.ca/rags/jacarc/exam14/201-NYA-05-dec2014.pdf)
 - [University of Toronto · Math 157 (Analysis I), 2001 Güz Exam 2 (çözümsüz)](https://www.math.utoronto.ca/drorbn/classes/0203/157AnalysisI/TermExam2/LastYear.pdf)
+- [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf)
+- [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005)](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf)
+- [TOBB ETÜ · MAT 103 Genel Matematik I, 2016 Güz Dönem Sonu Sınavı (29 Aralık 2016)](https://matservis.etu.edu.tr/mat103/calismasorular/eskisinavlar/1617guz/1617guz-final.pdf)
+- [Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024)](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf)
+- [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf)
+- [University of Toronto · MAT186H1F Calculus I, 2016 Güz Term Test 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov16.pdf)
+- [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf)
+- [UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002)](https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf)
+- [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf)
+- [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz Final (19 Aralık 2013)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/final.pdf)
+- [Bilkent Üniversitesi · Math 113, 2005 Güz Final (28 Aralık 2005)](https://sertoz.bilkent.edu.tr/courses/math113/2005/final-sol.pdf)
+- [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014)](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf)
+- [University of Toronto · MAT186H1F Calculus I, 2015 Güz Term Test 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov15.pdf)
+- [UBC · MATH 100, Aralık 2019 Final](https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2019/Question_12)
+- [UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2](https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf)

@@ -10,8 +10,8 @@ olusturma: 2026-12-01
 > Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
 > Önce kendin dene; çözümler katlı. Çözdüğün soruları [[Çözülen Sorular]] tablosuna ekle. Tüm liste: [[Örnek Sınav Soruları]]
 
-**Toplam 18 soru**
-- [[MAT1-10 Türev testleri ve eğri çizimi]]: 18 soru
+**Toplam 34 soru**
+- [[MAT1-10 Türev testleri ve eğri çizimi]]: 34 soru
 
 ## 10 Türev testleri ve eğri çizimi
 
@@ -425,6 +425,407 @@ $y=f(x)$ fonksiyonunun türevi $y'=(x-1)^2(x-2)(x-4)$ olsun. $f$'nin grafiği ha
 
 ---
 
+### S19. Koni içine çizilen en büyük hacimli silindir
+_Konu: Optimizasyon, benzer üçgen · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 4](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=3)
+
+Taban yarıçapı $3$ ve yüksekliği $15$ olan bir koni içerisine dairesel dik bir silindir çiziliyor. Böyle bir silindirin sahip olabileceği en büyük hacmi bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Değişkenler:** Silindirin yarıçapı $r$, yüksekliği $h$. Amaç $V=\pi r^2h$; iki değişken var, bir bağ gerekir.
+> 2. **Bağ (benzer üçgen):** Silindirin üstünde kalan küçük koninin yarıçapı $r$, yüksekliği $15-h$'dir ve büyük koniye benzer:
+> $$\frac{15-h}{r}=\frac{15}{3}=5\ \Longrightarrow\ h=15-5r.$$
+> 3. **Tek değişken ve aralık:** $0\le r\le3$ için
+> $$V(r)=\pi r^2(15-5r)=\pi(15r^2-5r^3).$$
+> 4. **Kritik nokta:** $V'(r)=\pi(30r-15r^2)=15\pi r(2-r)=0\Rightarrow r=0$ veya $r=2$.
+> 5. **Mutlak maksimum:** $V$ sürekli, aralık kapalı. $V(0)=0$, $V(3)=0$, $V(2)=\pi\cdot4\cdot5=20\pi$. En büyüğü $20\pi$.
+> 6. **Kontrol:** Genel sonuç $r=\frac23R$, $h=\frac13H$'dir; burada $r=2$, $h=5$ ✓.
+>
+> **Tuzak:** Benzerliği $\frac hr=5$ diye kurmak. Benzer olan, silindirin **üstünde** kalan konidir; onun yüksekliği $15-h$'dir.
+>
+> **Cevap:** $r=2$, $h=5$ için $V_{\max}=20\pi$.
+
+---
+
+### S20. 150 cm tel: kare ve çember alanları toplamının minimumu
+_Konu: Optimizasyon, uç nokta karşılaştırması · Zorluk: Orta_  
+Türkiye · Çıkmış final · [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014), Soru 2](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf#page=2)
+
+Uzunluğu $150$ cm olan bir tel iki parçaya ayrılıyor. Birinci parçadan bir kare, ikinci parçadan yarıçapı $r$ olan bir çember yapılıyor. Bu iki şeklin alanları toplamının minimum olması için parçaların uzunlukları ne olmalıdır? Türev yardımıyla bulun.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Kareye giden parça $x$ cm olsun, $0\le x\le150$. Karenin kenarı $\frac x4$. Çembere kalan $150-x=2\pi r$, yani $r=\frac{150-x}{2\pi}$.
+> 2. **Toplam alan:**
+> $$A(x)=\frac{x^2}{16}+\pi\left(\frac{150-x}{2\pi}\right)^2=\frac{x^2}{16}+\frac{(150-x)^2}{4\pi}.$$
+> 3. **Türev:**
+> $$A'(x)=\frac x8-\frac{150-x}{2\pi}=0\ \Longrightarrow\ \pi x=4(150-x)\ \Longrightarrow\ x=\frac{600}{\pi+4}\approx84{,}01.$$
+> 4. $A''(x)=\frac18+\frac1{2\pi}>0$ (her $x$): $A$ yukarı konkavdır ve tek kritik nokta **mutlak minimumdur**. Uçları ayrıca denemeye gerek kalmaz.
+> 5. Çembere kalan: $150-\dfrac{600}{\pi+4}=\dfrac{150\pi}{\pi+4}\approx65{,}99$ cm.
+> 6. **Kontrol:** Minimumda karenin kenarı $\frac{150}{\pi+4}$, çemberin yarıçapı $\frac{75}{\pi+4}$. Yani kenar $=2r$ (çemberin çapı) ✓; bu tür sorunun bilinen sonucudur.
+>
+> **Tuzak:** Soru **maksimumu** isteseydi kritik nokta cevap olmazdı. Yukarı konkav fonksiyonun maksimumu uçtadır ($x=0$, telin tamamı çember). Ne istendiğini oku.
+>
+> **Cevap:** Kare için $\dfrac{600}{\pi+4}\approx84{,}0$ cm, çember için $\dfrac{150\pi}{\pi+4}\approx66{,}0$ cm.
+
+---
+
+### S21. $y=\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tam grafik incelemesi
+_Konu: Tam eğri çizimi, asimptotlar · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 5](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=4)
+
+$y=\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tanım kümesini, artan–azalan olduğu aralıkları, varsa asimptotlarını, maksimum/minimum noktalarını ve bükeyliğini inceleyerek grafiğini çizin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Önce sadeleştir:** $y=\dfrac{(x^2-1)-3}{x^2-1}=1-\dfrac{3}{x^2-1}$. Türevler bu biçimde çok kısalır.
+> 2. **Tanım, simetri, kesişim:** $D=\mathbb R\setminus\{-1,1\}$. $y(-x)=y(x)$, çift fonksiyon. $x$-kesişimleri $(\pm2,0)$, $y$-kesişimi $(0,4)$.
+> 3. **Asimptotlar:** $x\to\pm\infty$ iken $y\to1$: yatay asimptot $y=1$. $x\to1^+$ iken $x^2-1\to0^+$, $y\to-\infty$; $x\to1^-$ iken $y\to+\infty$. Simetriden $x\to-1^-$: $-\infty$, $x\to-1^+$: $+\infty$. Düşey asimptotlar $x=\pm1$.
+> 4. **Birinci türev:**
+> $$y'=\frac{6x}{(x^2-1)^2}.$$
+> Payda pozitif, işareti $x$ belirler: $(-\infty,-1)$ ve $(-1,0)$'da azalan, $(0,1)$ ve $(1,\infty)$'da artan. $x=0$'da **yerel minimum** $y(0)=4$.
+> 5. **İkinci türev:**
+> $$y''=\frac{6(x^2-1)^2-6x\cdot4x(x^2-1)}{(x^2-1)^4}=\frac{-6(3x^2+1)}{(x^2-1)^3}.$$
+> $3x^2+1>0$ olduğundan işareti payda belirler: $|x|<1$'de $y''>0$ (yukarı bükey), $|x|>1$'de $y''<0$ (aşağı bükey).
+> 6. **Büküm yok:** Konkavlık $x=\pm1$'de değişir ama bu noktalar tanım kümesinde değildir.
+> 7. **Çizim:** Ortada, $x=\pm1$ arasında tabanı $(0,4)$ olan U biçimli kol. Dışarıda $x=\pm1$'de $-\infty$'dan başlayıp $(\pm2,0)$'dan geçerek $y=1$'e **alttan** yaklaşan iki kol ($1-\frac3{x^2-1}<1$).
+>
+> **Tuzak:** $y(0)=4$ yerel minimumdur ama mutlak değildir; dış kollar $-\infty$'a iner. Mutlak maksimum ve minimum yoktur.
+>
+> **Cevap:** DA: $x=\pm1$; YA: $y=1$; yerel min $(0,4)$; $(-1,1)$'de yukarı, $|x|>1$'de aşağı bükey; büküm noktası yok.
+
+---
+
+### S22. Verilen özelliklerden $f(x)=\dfrac{ax^3+b}{|x|^3+c}$ için $a,b,c$ bulma
+_Konu: Grafik özelliklerinden parametre belirleme · Zorluk: Zor_  
+Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 101, 2021 Güz Midterm, Soru 5 (Sertöz derlemesi)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=12)
+
+$(-\infty,\infty)$'da iki kez türevlenebilen $f$ şu koşulları sağlıyor:
+
+1. koşul: $f(-5)=0,\ f(-3)=A,\ f(0)=B,\ f(3)=C$ ve $2<A<C$.  
+2. koşul: $\displaystyle\lim_{x\to-\infty}f(x)=-2,\ \lim_{x\to\infty}f(x)=2$.  
+3. koşul: $x<0$ için $f'>0$; $x>0$ için $f'<0$.  
+4. koşul: $f''(0)=0$; $x<-3$ ve $x>3$ için $f''>0$; $-3<x<0$ ve $0<x<3$ için $f''<0$.
+
+a) $y=f(x)$ grafiğini kabaca çizin.  
+b) $f(x)=\dfrac{ax^3+b}{|x|^3+c}$ bu koşulları sağlıyorsa $a,b,c$ kaçtır?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a) Koşulları çevir:** $y=-2$ (solda) ve $y=2$ (sağda) yatay asimptot. $f$, $0$'a kadar artıp sonra azalır, dolayısıyla $x=0$'da mutlak maksimum $B$. $x=\pm3$'te konkavlık değişir: $(-3,A)$ ve $(3,C)$ büküm noktaları. $f''(0)=0$ olduğu hâlde $0$'da işaret değişmez (iki yanda da $-$), büküm yoktur.
+> 2. **Çizim:** Soldan $y=-2$'den yukarı konkav yükselir, $(-5,0)$'dan geçer, $(-3,A)$'da bükülür, aşağı konkav olarak $(0,B)$ tepesine çıkar, iner, $(3,C)$'de bükülür ve $y=2$'ye üstten yaklaşır.
+> 3. **(b) $a$:** $x\to\infty$ iken $f\to a$, buna göre $a=2$. ($x\to-\infty$'da $|x|^3=-x^3$ olur ve limit $-a=-2$ ✓.)
+> 4. **$b$:** $f(-5)=0\Rightarrow-125a+b=0\Rightarrow b=250$.
+> 5. **$c$ için büküm bilgisini kullan.** $x<0$'da $|x|^3=-x^3$:
+> $$f=\frac{2x^3+250}{c-x^3},\qquad f'=\frac{6x^2(c-x^3)+3x^2(2x^3+250)}{(c-x^3)^2}=\frac{(6c+750)x^2}{(c-x^3)^2}.$$
+> 6. Bir kez daha türev al ve ortak çarpanları topla:
+> $$f''=(6c+750)\,\frac{2x(c-x^3)+6x^4}{(c-x^3)^3}=(6c+750)\,\frac{2x\,(c+2x^3)}{(c-x^3)^3}.$$
+> 7. $f''$, $x=-3$'te işaret değiştirdiği ve orada sürekli olduğu için $f''(-3)=0$: $c+2(-27)=0\Rightarrow c=54$.
+> 8. **Sağ tarafı doğrula:** $x>0$'da $f'=\dfrac{(6c-750)x^2}{(x^3+c)^2}$. $c=54$ için $6c-750=-426<0$ ✓. $f''$'nün sıfırı $c-2x^3=0\Rightarrow x=3$ ✓.
+> 9. **Kalan koşul:** $A=f(-3)=\frac{196}{81}\approx2{,}42$ ve $C=f(3)=\frac{304}{81}\approx3{,}75$; $2<A<C$ ✓.
+>
+> **Tuzak:** $|x|^3$'ü iki yanda da $x^3$ almak. Sol limit $-2$ olmaz ve hesap çöker. Yalnız sağ taraftan gidilirse $c$ için ikinci dereceden denklem çıkar ($54$ veya $125$); $f'<0$ koşulu $c<125$ gerektirdiğinden $125$ elenir.
+>
+> **Cevap:** $a=2,\ b=250,\ c=54$.
+
+---
+
+### S23. $a+\dfrac{b}{x^2}+\dfrac{c}{x^5}$: asimptot, kök ve bükümden katsayı bulma
+_Konu: Grafik özelliklerinden parametre belirleme · Zorluk: Zor_  
+Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 101, 2026 Güz Midterm 2, Soru 1 (Sertöz derlemesi)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=26)
+
+$(-\infty,0)\cup(0,\infty)$'da iki kez türevlenebilen $f$ şu koşulları sağlıyor ($A,B,C$ pozitif sabitler):
+
+1. koşul: $f(-2)=0,\ f(A)=B,\ f(2)=C$.  
+2. koşul: $\displaystyle\lim_{x\to\infty}f(x)=3,\ \lim_{x\to-\infty}f(x)=3$.  
+3. koşul: $\displaystyle\lim_{x\to0^+}f(x)=\infty,\ \lim_{x\to0^-}f(x)=-\infty$.  
+4. koşul: $x<0$ ve $0<x<A$ için $f'<0$; $x>A$ için $f'>0$.  
+5. koşul: $x<0$ ve $x>2$ için $f''<0$; $0<x<2$ için $f''>0$.
+
+a) $y=f(x)$ grafiğini kabaca çizin.  
+b) $f(x)=a+\dfrac{b}{x^2}+\dfrac{c}{x^5}$ bu koşulları sağlıyorsa $a,b,c$ kaçtır?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** $y=3$ iki yönde yatay asimptot, $x=0$ düşey asimptot. **Sol kol:** $y=3$'ün altından başlar, hep azalır ve aşağı konkavdır, $(-2,0)$'dan geçip $-\infty$'a iner. **Sağ kol:** $+\infty$'dan iner, $(A,B)$'de yerel minimum yapar, artarken $(2,C)$'de bükülür ve $y=3$'e alttan yaklaşır.
+> 2. **(b) $a$:** $x\to\pm\infty$'da $\frac b{x^2},\frac c{x^5}\to0$, dolayısıyla $a=3$.
+> 3. **Kök koşulu:** $f(-2)=3+\dfrac b4-\dfrac c{32}=0$. Her iki yanı $32$ ile çarp: $8b-c=-96$.
+> 4. **Büküm koşulu:** $f'=-\dfrac{2b}{x^3}-\dfrac{5c}{x^6}$ ve $f''=\dfrac{6b}{x^4}+\dfrac{30c}{x^7}$. $f''$, $x=2$'de sürekli ve işaret değiştiriyor, dolayısıyla $f''(2)=0$:
+> $$\frac{6b}{16}+\frac{30c}{128}=0\ \Longrightarrow\ 48b+30c=0\ \Longrightarrow\ b=-\frac58c.$$
+> 5. Yerine koy: $-5c-c=-96\Rightarrow c=16$, $b=-10$.
+> 6. **Diğer koşulları doğrula:** $f(x)=3-\dfrac{10}{x^2}+\dfrac{16}{x^5}$ için
+> $$f'(x)=\frac{20}{x^3}-\frac{80}{x^6}=\frac{20(x^3-4)}{x^6}.$$
+> $A=\sqrt[3]4\approx1{,}59$; $x<A$'da $f'<0$, $x>A$'da $f'>0$ ✓. $B=f(\sqrt[3]4)\approx0{,}62>0$ ve $C=f(2)=1>0$ ✓. $0$ yakınında $\frac{16}{x^5}$ baskındır: sağda $+\infty$, solda $-\infty$ ✓.
+>
+> **Tuzak:** $(-2)^5=-32$ işaretini kaçırmak. Ayrıca bulunan katsayıları kullanılmayan koşullarla (burada $A,B,C>0$ ve $f'$ işareti) denetlemeden bırakma.
+>
+> **Cevap:** $a=3,\ b=-10,\ c=16$.
+
+---
+
+### S24. $\frac{P(x)}{P'(x)}$ grafiğinin eğik asimptotundan $P$'yi bulma
+_Konu: Eğik asimptot, kritik nokta ve kök sayısı · Zorluk: Zor_  
+Türkiye · Çıkmış final · [Bilkent Üniversitesi · Math 101, 2025 Güz Final, Soru 4(a–d) (Sertöz derlemesi)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=24)
+
+Her şıkta, koşulu sağlayan **en küçük dereceli** bir $P(x)$ polinomu örneği verin; böyle bir polinom yoksa "yoktur" yazın.
+
+a) $y=\frac12x+\frac34$ doğrusu $y=\dfrac{P(x)}{P'(x)}$ grafiğinin eğik asimptotudur.  
+b) $y=\frac34x+\frac12$ doğrusu $y=\dfrac{P(x)}{P'(x)}$ grafiğinin eğik asimptotudur.  
+c) $P$'nin tam iki kritik noktası vardır: $x=-2$ ve $x=1$.  
+d) $P$'nin tam üç kritik noktası ve tam iki reel kökü vardır.
+
+(Not: Sınavdaki e şıkkı genelleştirilmiş integral sorduğu için MAT1 kapsamı dışında kaldı, alınmadı.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Eğim neyi söyler?** $P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots$ olsun. $P'$ baş katsayısı $na_n$'dir, buna göre
+> $$\lim_{x\to\infty}\frac{P(x)}{xP'(x)}=\frac{a_n}{na_n}=\frac1n.$$
+> Demek ki eğim **her zaman** $\frac1n$ biçimindedir.
+> 2. **(a)** $\frac1n=\frac12\Rightarrow n=2$. $P=x^2+px+q$ al ve böl:
+> $$\frac{x^2+px+q}{2x+p}=\frac x2+\frac p4+\frac{q-p^2/4}{2x+p}.$$
+> $\frac p4=\frac34\Rightarrow p=3$. $q$ asimptotu etkilemez; $q=0$ seç: $P(x)=x^2+3x$.
+> 3. **(b)** $\frac1n=\frac34\Rightarrow n=\frac43$, tam sayı değil. Böyle bir polinom **yoktur**.
+> 4. **(c)** $P'$ yalnız $-2$ ve $1$'de sıfırlanmalı; en küçük dereceli seçim $P'(x)=(x+2)(x-1)=x^2+x-2$. Buradan (türevi bu olan bir polinom)
+> $$P(x)=\frac{x^3}3+\frac{x^2}2-2x.$$
+> 5. **(d)** Üç kritik nokta $P'$'nin üç farklı kökü demektir; $P'$ en az $3$., $P$ en az $4$. derecedendir. $P'(x)=4x^3-4x=4x(x-1)(x+1)$ dersek $P(x)=x^4-2x^2+k$ olur. Yerel maksimum $P(0)=k$, yerel minimumlar $P(\pm1)=k-1$.
+> 6. Tam iki kök için yerel maksimum bile eksenin altında kalmalı: $k<0$. $k=-1$ seç: $P(x)=x^4-2x^2-1$. ($u=x^2$ ile $u=1\pm\sqrt2$; yalnız $1+\sqrt2>0$, iki reel kök ✓.) Kaynağın örneği $x^4-x^2-1$ de aynı mantıkla doğrudur.
+>
+> **Tuzak:** (d)'de $k=1$ de iki kök verir ($x=\pm1$, çift katlı), ama $0<k<1$ dört, $k=0$ üç kök verir. "W biçimli grafiğin iki kökü vardır" diye ezberleme; yerel uç **değerlerine** bak.
+>
+> **Cevap:** (a) $x^2+3x$; (b) yoktur; (c) $\frac{x^3}3+\frac{x^2}2-2x$; (d) örneğin $x^4-2x^2-1$.
+
+---
+
+### S25. Yerel maksimumu $(0,0)$, yerel minimumu $(1,-1)$ olan kübik
+_Konu: Ekstremumdan katsayı bulma, ikinci türev testi · Zorluk: Kolay_  
+Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 1](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=1)
+
+$f(x)=ax^3+bx^2+cx+d$ fonksiyonunun $(0,0)$'da yerel maksimumu ve $(1,-1)$'de yerel minimumu olacak şekilde $a,b,c,d$ sabitlerini belirleyin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Her ekstremum noktası **iki** bilgi verir: nokta grafiğin üstündedir ve (polinom türevlenebilir olduğu için) orada $f'=0$'dır. Dört bilinmeyene dört denklem.
+> 2. $f(0)=0\Rightarrow d=0$; $f'(x)=3ax^2+2bx+c$, $f'(0)=0\Rightarrow c=0$.
+> 3. $f(1)=-1\Rightarrow a+b=-1$; $f'(1)=0\Rightarrow3a+2b=0$.
+> 4. $b=-\frac32a$ yaz: $a-\frac32a=-1\Rightarrow a=2$, $b=-3$. Yani $f(x)=2x^3-3x^2$.
+> 5. **Doğrulama şart:** $f'=0$ yalnız adaydır; tür istenen gibi mi bakılmalı. $f''(x)=12x-6$: $f''(0)=-6<0$ (yerel maks ✓), $f''(1)=6>0$ (yerel min ✓).
+>
+> **Tuzak:** Son adımı atlamak. Denklemler maksimum ile minimumu ayırt etmez; türlerin yer değiştirmediğini ikinci türev testi gösterir.
+>
+> **Cevap:** $a=2,\ b=-3,\ c=0,\ d=0$.
+
+---
+
+### S26. $\frac xa+\frac yb=1$ doğrusunun orijine en yakın noktası
+_Konu: Parametreli optimizasyon, uzaklığın karesi · Zorluk: Orta_  
+Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2019 Yaz İkinci Arasınav (16 Temmuz 2019), Soru 2(a)](https://users.okan.edu.tr/sezgin.sezer/Fall2019/Mat113f19/pastexams/113t2u19.pdf#page=2)
+
+$\dfrac xa+\dfrac yb=1$ doğrusu üzerindeki orijine en yakın noktayı optimizasyon problemi olarak bulun ($a,b\ne0$).
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Doğru üzerindeki nokta: $y=b-\frac bax$. Uzaklık $d=\sqrt{x^2+y^2}$.
+> 2. **Köktan kurtul:** $\sqrt{\cdot}$ kesin artan olduğundan $d$ ile $D=d^2$ aynı $x$'te minimum olur:
+> $$D(x)=x^2+\left(b-\frac bax\right)^2,\qquad x\in\mathbb R.$$
+> 3. **Türev** ($a,b$ sabit!):
+> $$D'(x)=2x-\frac{2b}{a}\left(b-\frac bax\right)=0\ \Longrightarrow\ x\left(1+\frac{b^2}{a^2}\right)=\frac{b^2}{a}\ \Longrightarrow\ x=\frac{ab^2}{a^2+b^2}.$$
+> 4. $y=b-\dfrac ba\cdot\dfrac{ab^2}{a^2+b^2}=\dfrac{b(a^2+b^2)-b^3}{a^2+b^2}=\dfrac{a^2b}{a^2+b^2}$.
+> 5. $D''(x)=2+\dfrac{2b^2}{a^2}>0$ (her $x$): tek kritik nokta mutlak minimumdur.
+> 6. **Geometrik kontrol:** Bulunan noktanın orijine bağlantı eğimi $\frac yx=\frac ab$; doğrunun eğimi $-\frac ba$. Çarpımları $-1$, yani dikme ayağı ✓. En kısa uzaklık $\dfrac{|ab|}{\sqrt{a^2+b^2}}$.
+>
+> **Tuzak:** $a$ ve $b$'yi değişken sanıp onlara göre de türev almak. Tek değişken $x$'tir.
+>
+> **Cevap:** $\left(\dfrac{ab^2}{a^2+b^2},\ \dfrac{a^2b}{a^2+b^2}\right)$.
+
+---
+
+### S27. $y=27-x^2$ parabolü altında tepesi orijinde ikizkenar üçgen
+_Konu: Optimizasyon, alan · Zorluk: Kolay_  
+Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 3](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=3)
+
+Bir ikizkenar üçgenin tepesi orijinde, tabanı $x$-eksenine paralel ve taban köşeleri $x$-ekseninin üstünde, $y=27-x^2$ eğrisi üzerindedir. Bu üçgenin alanı en çok kaç olabilir?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Sağ taban köşesi $(x,27-x^2)$ olsun. Simetriden taban uzunluğu $2x$, yükseklik $27-x^2$.
+> 2. Köşeler eksenin üstünde olmalı: $0<x<3\sqrt3$.
+> 3. **Alan:**
+> $$A(x)=\tfrac12(2x)(27-x^2)=27x-x^3.$$
+> 4. $A'(x)=27-3x^2=0\Rightarrow x=3$ ($x=-3$ aralık dışı).
+> 5. $A''(x)=-6x<0$ (aralığın tamamında): tek kritik nokta mutlak maksimumdur. $A(3)=81-27=54$.
+> 6. Uçlarda $A\to0$ olması da sonucu destekler.
+>
+> **Tuzak:** Tabanı $x$ almak; taban $2x$'tir. Bu hata alanı yarıya indirir.
+>
+> **Cevap:** En büyük alan $54$ birimkare (taban $6$, yükseklik $18$).
+
+---
+
+### S28. Kenar boşluklu posterde en büyük baskı alanı
+_Konu: Açık aralıkta optimizasyon · Zorluk: Orta_  
+Türkiye · Çıkmış final · [Marmara Üniversitesi · Calculus I, 2019 Güz Final (9 Ocak 2020), Soru 2](https://taylansengul.github.io/home/files/calc1%2019%20final.pdf#page=1)
+
+Toplam alanı $200$ inç² olan bir poster tasarlanacak. Yanlarda $1$'er inç, üstte $2$ inç ve altta $1{,}5$ inç boşluk bırakılacak. Boşluklar dışında kalan alanın en büyük olması için posterin genişliği kaç inç olmalıdır? Sonucunuzu gerekçelendirin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Genişlik $w$, yükseklik $h$; $wh=200\Rightarrow h=\frac{200}w$. Baskı alanının boyutları $w-2$ ve $h-3{,}5$'tir.
+> 2. **Aralık:** $w>2$ ve $h>3{,}5\Rightarrow w<\frac{200}{3{,}5}=\frac{400}7$. Yani $2<w<\frac{400}7$.
+> 3. **Amaç fonksiyonu:**
+> $$A(w)=(w-2)\left(\frac{200}w-3{,}5\right)=207-3{,}5w-\frac{400}w.$$
+> 4. **Türev:** $A'(w)=-3{,}5+\dfrac{400}{w^2}=0\Rightarrow w^2=\dfrac{400}{3{,}5}=\dfrac{800}7$, $w=\sqrt{\dfrac{800}7}\approx10{,}69$. Aralığın içinde ✓.
+> 5. **Neden mutlak maksimum?** Aralık açık olduğu için uç değer karşılaştırması yapılamaz. İşarete bakılır: $w$ bu değerden küçükken $A'>0$, büyükken $A'<0$. $A$ önce artıp sonra azaldığından tek kritik nokta mutlak maksimumdur. ($A''=-\frac{800}{w^3}<0$ da aynı sonucu verir.)
+> 6. Yükseklik $h=\frac{200}w\approx18{,}71$ inç.
+>
+> **Tuzak:** Yan boşlukları bir kez çıkarmak ($w-1$). Boşluk iki yandadır: $w-2$; dikeyde $2+1{,}5=3{,}5$.
+>
+> **Cevap:** $w=\sqrt{800/7}\approx10{,}69$ inç.
+
+---
+
+### S29. Dikdörtgenin tabanındaki noktadan görülen en büyük açı
+_Konu: Ters trigonometrik fonksiyonla optimizasyon · Zorluk: Zor_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 8](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=9)
+
+Genişliği $4$, yüksekliği $3$ olan bir dikdörtgenin alt kenarı üzerinde, sol alt köşeden $x$ uzaklıkta bir nokta alınıyor. Bu noktadan üst iki köşeye çizilen doğru parçaları arasındaki açı $\theta$ olsun. $\theta$'yı en büyük yapan $x$ değerini bulun ve çözümünüzü açıklayın.
+
+(Not: Kaynakta soru şekille verilmiş; şekil burada sözle anlatıldı.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Açıyı parçala:** Noktanın solundaki eğik parçanın tabanla yaptığı açı $\alpha$, sağındakinin $\beta$ olsun. $\alpha+\theta+\beta=\pi$ olduğundan $\theta$'yı büyütmek $\alpha+\beta$'yı küçültmektir.
+> 2. Dik üçgenlerden $\tan\alpha=\frac3x$, $\tan\beta=\frac3{4-x}$. $0<x<4$ için
+> $$\theta(x)=\pi-\arctan\frac3x-\arctan\frac3{4-x}.$$
+> 3. **Türev** ($\left(\arctan\frac3x\right)'=\frac{1}{1+9/x^2}\cdot\left(-\frac3{x^2}\right)=-\frac{3}{x^2+9}$):
+> $$\theta'(x)=\frac{3}{x^2+9}-\frac{3}{(4-x)^2+9}.$$
+> 4. $\theta'=0\iff x^2=(4-x)^2\iff x=2$.
+> 5. **İşaret:** $x<2$ iken $x^2<(4-x)^2$, ilk kesir büyüktür, $\theta'>0$; $x>2$'de $\theta'<0$. Tek kritik nokta, artandan azalana geçiş: **mutlak maksimum**.
+> 6. En büyük açı: $\theta(2)=\pi-2\arctan\frac32\approx1{,}176$ rad ($\approx67{,}4^\circ$). Uçlarda $\theta\to\frac\pi2-\arctan\frac34\approx0{,}927$ rad, daha küçük ✓.
+>
+> **Tuzak:** "Simetriden orta nokta" demek doğru **adayı** verir ama maksimum olduğunu kanıtlamaz; simetri noktası minimum da olabilirdi. İşaret incelemesi gerekir. Ayrıca $\arctan\frac3x$'in türevinde iç türev $-\frac3{x^2}$'yi unutma.
+>
+> **Cevap:** $x=2$.
+
+---
+
+### S30. $f(x)=\dfrac{30\ln x}{x^2}$ grafiği
+_Konu: Logaritmalı eğri çizimi · Zorluk: Orta_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=3)
+
+$f(x)=\dfrac{30\ln x}{x^2}$ için $f$'nin arttığı/azaldığı aralıkları, konkavlığını ve $\displaystyle\lim_{x\to\infty}f(x)$ limitini bulun. Kritik noktayı, büküm noktasını ve asimptotları işaretleyerek grafiği çizin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Tanım:** $x>0$. $x$-kesişimi $\ln x=0\Rightarrow(1,0)$.
+> 2. **Birinci türev** (bölüm kuralı, $x$ sadeleşir):
+> $$f'(x)=30\cdot\frac{\frac1x x^2-2x\ln x}{x^4}=\frac{30(1-2\ln x)}{x^3}.$$
+> $x^3>0$; işareti $1-2\ln x$ belirler. $\ln x<\frac12$, yani $0<x<\sqrt e$'de artan; $x>\sqrt e$'de azalan.
+> 3. **Maksimum:** $f(\sqrt e)=\dfrac{30\cdot\frac12}{e}=\dfrac{15}e\approx5{,}52$ (mutlak maksimum).
+> 4. **İkinci türev:**
+> $$f''(x)=30\cdot\frac{-\frac2x x^3-3x^2(1-2\ln x)}{x^6}=\frac{30(6\ln x-5)}{x^4}.$$
+> $0<x<e^{5/6}$'da aşağı, $x>e^{5/6}$'da yukarı konkav. **Büküm:** $\left(e^{5/6},\dfrac{30\cdot\frac56}{e^{5/3}}\right)=\left(e^{5/6},\dfrac{25}{e^{5/3}}\right)\approx(2{,}30;\ 4{,}72)$.
+> 5. **Asimptotlar:** $x\to\infty$'da L'Hôpital: $\dfrac{30/x}{2x}=\dfrac{15}{x^2}\to0$, yatay asimptot $y=0$. $x\to0^+$'da $\ln x\to-\infty$ ve $\frac1{x^2}\to\infty$, çarpım $-\infty$; düşey asimptot $x=0$.
+> 6. **Çizim:** $-\infty$'dan yükselir, $(1,0)$'ı keser, $(\sqrt e,\frac{15}e)$'de tepe yapar, $e^{5/6}$'da bükülür, $y=0$'a üstten yaklaşır.
+>
+> **Tuzak:** $x\to0^+$ limitinde L'Hôpital kullanmak. Biçim $\frac{-\infty}{0^+}$'dır, belirsiz değildir; sonuç doğrudan $-\infty$'dur.
+>
+> **Cevap:** $(0,\sqrt e)$'de artan, $(\sqrt e,\infty)$'da azalan; maks $(\sqrt e,\frac{15}e)$; büküm $(e^{5/6},\frac{25}{e^{5/3}})$; $\lim_{x\to\infty}f=0$; asimptotlar $x=0$, $y=0$.
+
+---
+
+### S31. $f(x)=\sqrt[3]{x^3+9x^2}-x$: sivri uç, düşey teğet ve yatay asimptot
+_Konu: Türevsiz kritik noktalar, tam eğri çizimi · Zorluk: Zor_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=3)
+
+$f(x)=(x^3+9x^2)^{1/3}-x$ için şunlar veriliyor:
+$$f'(x)=\frac{x+6}{x^{1/3}(x+9)^{2/3}}-1,\qquad f''(x)=\frac{-18}{x^{4/3}(x+9)^{5/3}}.$$
+
+a) $f'(-8)=0$ olduğunu gösterin. $x=-8$'in $f'(x)=0$'ın tek çözümü olduğu bilindiğine göre bütün kritik noktaları bulun.  
+b) $f'$ ve $f''$ işaret tablolarını yapın; büküm noktalarını bulun.  
+c) $\displaystyle\lim_{x\to\pm\infty}f(x)$ limitlerini bulun.  
+d) $f$'nin mutlak maksimum ve minimum değerleri nedir?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** $f'(-8)=\dfrac{-2}{(-8)^{1/3}\cdot1^{2/3}}-1=\dfrac{-2}{-2}-1=0$ ✓. $f'$, $x=0$ ve $x=-9$'da tanımsızdır ama $f$ bu noktalarda tanımlıdır; ikisi de **kritiktir**. Değerler:
+> $$f(-9)=0+9=9,\qquad f(-8)=\sqrt[3]{64}+8=12,\qquad f(0)=0.$$
+> 2. **(b) $f'$ işareti:** Test noktalarıyla $(-\infty,-9)$: $+$; $(-9,-8)$: $+$; $(-8,0)$: $-$; $(0,\infty)$: $+$. ($0^+$'da kesir $+\infty$, $0^-$'de $-\infty$'dur.)
+> 3. **$f''$ işareti:** $x^{4/3}\ge0$; işareti $-(x+9)^{5/3}$ belirler. $x<-9$: $+$; $(-9,0)$ ve $(0,\infty)$: $-$.
+> 4. **Noktaların türü:** $x=-9$: $f'$ işaret değiştirmez, $f''$ değiştirir; $(-9,9)$ düşey teğetli **büküm**. $x=-8$: $+\to-$, yerel maks. $x=0$: $-\to+$ ve $f'\to\mp\infty$, **sivri uçlu** yerel min. $x=0$'da $f''$ işaret değiştirmez, büküm değildir.
+> 5. **(c)** $x\ne0$ için $f(x)=x\left[\left(1+\frac9x\right)^{1/3}-1\right]$, biçim $\infty\cdot0$. $s=\frac1x\to0$ koy:
+> $$\lim_{s\to0}\frac{(1+9s)^{1/3}-1}{s}=\lim_{s\to0}\frac{\frac13(1+9s)^{-2/3}\cdot9}{1}=3.$$
+> $s\to0^+$ ve $s\to0^-$ aynı sonucu verir; $y=3$ iki yönde yatay asimptottur.
+> 6. **(d)** $f$ soldan $3$'ten başlayıp $12$'ye çıkar, $0$'a iner, tekrar $3$'e yükselir. Mutlak maksimum $f(-8)=12$, mutlak minimum $f(0)=0$.
+>
+> **Tuzak:** Yalnız $f'=0$'a bakıp $x=-9$ ve $x=0$'ı kaçırmak; mutlak minimum tam da türevin olmadığı $x=0$'dadır. $\lim f=0$ sanmak da yaygındır: $\sqrt[3]{x^3+9x^2}\approx x$ demek farkı yok saymaktır.
+>
+> **Cevap:** Kritik $x=-9,-8,0$; tek büküm $(-9,9)$; iki limit de $3$; mutlak maks $12$, mutlak min $0$.
+
+---
+
+### S32. İçine sığan en büyük dikdörtgenin alanı 18 olan yarım daire
+_Konu: Parametreli (ters) optimizasyon · Zorluk: Zor_  
+Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 7](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=9)
+
+Bir yarım dairenin içine, bir kenarı çap üzerinde olan dikdörtgenler çiziliyor. Bu dikdörtgenlerin **en büyüğünün** alanı $18$ olacak şekilde yarım dairenin $r$ yarıçapını belirleyin. Maksimumun gerçekten $18$ olduğunu gerekçelendirin.
+
+(Not: Sınavın soru ortalaması 3,5/10 olarak verilmiş; testin en zorlanılan sorusu.)
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Soruyu ters çevir:** $r$ sabit bir parametre. Önce maksimum alanı $r$ cinsinden bul, sonra $18$'e eşitle.
+> 2. Merkez orijinde, sağ üst köşe $(x,y)$, $y=\sqrt{r^2-x^2}$. Taban $2x$:
+> $$A(x)=2x\sqrt{r^2-x^2},\qquad0\le x\le r.$$
+> 3. **Kareyle kolaylaştır:** $A\ge0$ olduğundan $A$ ile $A^2$ aynı yerde maksimumdur.
+> $$Q(x)=A^2=4x^2(r^2-x^2)=4r^2x^2-4x^4,\qquad Q'(x)=8r^2x-16x^3=8x(r^2-2x^2).$$
+> 4. $(0,r)$ içindeki tek kritik nokta $x=\frac r{\sqrt2}$. Uçlarda $Q(0)=Q(r)=0$, içeride $Q>0$; kapalı aralıkta sürekli olduğundan mutlak maksimum buradadır.
+> 5. **Maksimum alan:**
+> $$A_{\max}=2\cdot\frac r{\sqrt2}\cdot\sqrt{r^2-\frac{r^2}2}=2\cdot\frac r{\sqrt2}\cdot\frac r{\sqrt2}=r^2.$$
+> 6. $r^2=18\Rightarrow r=3\sqrt2$. Dikdörtgenin boyutları $2x=6$ ve $y=3$; alan $18$ ✓.
+>
+> **Tuzak:** $18$'i en başta yerine koyup $2x\sqrt{r^2-x^2}=18$ denkleminden $r$'yi türevlemek. Bu, "alanı $18$ olan bir dikdörtgen" der; "**en büyüğü** $18$" demez. Türev $x$'e göre alınır, $r$ sabittir.
+>
+> **Cevap:** $r=3\sqrt2$.
+
+---
+
+### S33. $f'(x)=(x-4)^3(x+2)^{2/3}$ verilen $f$ için ekstremum ve büküm
+_Konu: Türev bilgisinden ekstremum ve büküm · Zorluk: Orta_  
+Yabancı · Çıkmış vize · [University of Michigan · Math 115, 2015 Güz Exam 2 (17 Kasım 2015), Soru 2](https://dhsp.math.lsa.umich.edu/exams/115/f15e2.pdf#page=3)
+
+Tüm reel sayılarda tanımlı $f$ için
+$$f'(x)=(x-4)^3(x+2)^{2/3},\qquad f''(x)=\frac{(11x+10)(x-4)^2}{3(x+2)^{1/3}}$$
+veriliyor.
+
+a) $f$'nin bütün kritik noktalarını ve yerel ekstremumlarının $x$ değerlerini bulun.  
+b) $f$'nin bütün büküm noktalarının $x$ değerlerini bulun.
+
+Yanıtlarınızı gerekçelendirin.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** $f'$ her yerde tanımlı; $f'=0\iff x=4$ veya $x=-2$. İki kritik nokta vardır.
+> 2. **İşaret:** $(x+2)^{2/3}\ge0$ (bir karenin küp kökü), işareti $(x-4)^3$ belirler:
+> $$x<-2:\ -,\qquad -2<x<4:\ -,\qquad x>4:\ +.$$
+> 3. $x=-2$'de işaret değişmez: ekstremum **yok**. $x=4$'te $-\to+$: **yerel minimum**. Yerel maksimum yoktur.
+> 4. **(b) Adaylar:** $f''=0\iff x=-\frac{10}{11}$ veya $x=4$; $f''$ tanımsız: $x=-2$. $f$ üçünde de süreklidir.
+> 5. **İşaret tablosu** ($(x-4)^2\ge0$; işaret $\frac{11x+10}{(x+2)^{1/3}}$'ten gelir):
+> $$x<-2:\ \tfrac{-}{-}=+,\qquad -2<x<-\tfrac{10}{11}:\ \tfrac{-}{+}=-,\qquad x>-\tfrac{10}{11}:\ +\ (x=4\text{'ün iki yanında da}).$$
+> 6. $x=-2$ ve $x=-\frac{10}{11}$'de işaret değişir: ikisi de **büküm**. $x=4$'te değişmez: büküm değil (zaten yerel minimum).
+>
+> **Tuzak:** $f''(-2)$ tanımsız diye $-2$'yi atlamak. $f$ orada tanımlı ve süreklidir, konkavlık değişir. Tersi de var: $f''(4)=0$ büküm garantisi değildir.
+>
+> **Cevap:** (a) Kritik $x=-2,4$; yerel min $x=4$; yerel maks yok. (b) Büküm $x=-2$ ve $x=-\dfrac{10}{11}$.
+
+---
+
+### S34. $x+y^2=4$ kısıtı altında $x+6y$'nin en büyük değeri
+_Konu: Kısıtlı optimizasyon, uç noktada maksimum · Zorluk: Orta_  
+Yabancı · Örnek sınav · [UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2, Soru 5](https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf#page=7)
+
+$x$ ve $y$ negatif olmayan reel sayılar ve $x+y^2=4$ olmak üzere $x+6y$ ifadesinin alabileceği en büyük değer nedir?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Hangi değişkeni yok etmeli?** $x=4-y^2$ kök içermez, onu seç:
+> $$g(y)=4-y^2+6y.$$
+> 2. **Aralık** (en kritik adım): $y\ge0$ ve $x=4-y^2\ge0\Rightarrow0\le y\le2$.
+> 3. $g'(y)=6-2y=0\Rightarrow y=3$. Bu nokta $[0,2]$ **dışındadır**; aralıkta kritik nokta yoktur.
+> 4. $[0,2]$'de $g'(y)\ge2>0$, $g$ artandır. Maksimum sağ uçta:
+> $$g(0)=4,\qquad g(2)=4-4+12=12.$$
+> 5. $y=2\Rightarrow x=0$; kısıt sağlanır ✓.
+>
+> **Tuzak:** $y=3$'ü kabul edip $g(3)=13$ yazmak. O zaman $x=4-9=-5<0$ olur ve koşul bozulur. Aralığı yazmadan türev alma.
+>
+> **Cevap:** En büyük değer $12$; $(x,y)=(0,2)$'de alınır.
+
+---
+
 ## Kaynak listesi
 
 - [University of Toronto · MAT186H1F, 2017 Güz Term Test 2 (çözümlü)](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov17.pdf)
@@ -442,3 +843,13 @@ $y=f(x)$ fonksiyonunun türevi $y'=(x-1)^2(x-2)(x-4)$ olsun. $f$'nin grafiği ha
 - [UT Austin · Albert A. Bennett Calculus Prize Exam, Mayıs 2017 (cevaplı)](https://www.ma.utexas.edu/users/rusin/Bennett/Ben-Spr17-ans.pdf)
 - [University of Michigan · Math 115, 2017 Güz Final, Soru 10 (çözümlü)](https://dhsp.math.lsa.umich.edu/exams/115exam3/f17/s10.pdf)
 - [Okan Üniversitesi · MAT 113, 2017 Güz Final (çözümlü)](https://users.okan.edu.tr/sezgin.sezer/Fall2017/Mat113/pastexams/113fxf17.pdf)
+- [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf)
+- [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf)
+- [Bilkent Üniversitesi · Math 101 sınav soruları derlemesi, 2017–2026 (Sertöz, çözümlü)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf)
+- [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014)](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf)
+- [Okan Üniversitesi · MAT 113, 2019 Yaz İkinci Arasınav (16 Temmuz 2019)](https://users.okan.edu.tr/sezgin.sezer/Fall2019/Mat113f19/pastexams/113t2u19.pdf)
+- [Marmara Üniversitesi · Calculus I, 2019 Güz Final (9 Ocak 2020)](https://taylansengul.github.io/home/files/calc1%2019%20final.pdf)
+- [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf)
+- [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf)
+- [University of Michigan · Math 115, 2015 Güz Exam 2 (17 Kasım 2015)](https://dhsp.math.lsa.umich.edu/exams/115/f15e2.pdf)
+- [UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2](https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf)

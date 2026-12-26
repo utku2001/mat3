@@ -19,6 +19,7 @@ const dataScripts = [
   'exam-prep.js',
   'critical-summary-first.js',
   'critical-summary-later.js',
+  'critical-formulas.js',
   'critical-student-notes.js'
 ];
 for (const f of dataScripts) {
@@ -199,11 +200,23 @@ for (const c of [...context.window.MAT1_CRITICAL_FIRST, ...context.window.MAT1_C
     assert.ok(Number.isInteger(pt.section) && pt.section >= 0 && pt.section < mod.sections.length, `Geçersiz kritik özet section indeksi: ${c.id}:${pt.section}`);
     assertNoDelimitedMath(pt.body, `crit:${c.id}:${pt.title}`);
     if (pt.formula) renderLatex(pt.formula, true);
+    if (pt.example) assertNoDelimitedMath(pt.example, `crit-ex:${c.id}:${pt.title}`);
+    if (pt.exampleFormula) renderLatex(pt.exampleFormula, true);
     critCovered.add(`${c.id}:${pt.section}`);
   }
 }
-for (const req of ['numbers:4','sequences:4','sequences:5','functions:4','limits:9','derivative-basics:4','derivative-basics:5','transcendentals:6','transcendentals:7']) {
+for (const req of ['numbers:4','sequences:4','sequences:5','functions:4','limits:9','derivative-basics:4','derivative-basics:5','transcendentals:4','transcendentals:6','transcendentals:7','lhopital-extrema:5','curve-analysis:5']) {
   assert.ok(critCovered.has(req), `MAT1 bölümü kritik özette eksik: ${req}`);
+}
+for (const [modId, items] of Object.entries(context.window.MAT1_CRITICAL_FORMULAS || {})) {
+  const mod = content.modules.find(m => m.id === modId);
+  assert.ok(mod, `Kritik formül modülü yok: ${modId}`);
+  for (const item of items) {
+    assert.ok(Number.isInteger(item.s) && item.s >= 0 && item.s < mod.sections.length, `Geçersiz formül section indeksi: ${modId}:${item.s}`);
+    assertNoDelimitedMath(item.l, `crit-f-l:${modId}:${item.l}`);
+    if (item.n) assertNoDelimitedMath(item.n, `crit-f-n:${modId}:${item.l}`);
+    renderLatex(item.f, true);
+  }
 }
 for (const note of Object.values(context.window.MAT1_CRITICAL_STUDENT_NOTES)) {
   if (note.formula) renderLatex(note.formula, true);
@@ -242,7 +255,7 @@ for (const m of content.modules) {
   go('#mindmap/' + m.id);
   assert.ok(elements.main.innerHTML.includes(mindMap[m.id].label));
 }
-for (const r of ['#dashboard', '#scope', '#topics', '#critical-summary', '#questions', '#exam-prep', '#plan', '#youtube', '#notes', '#sources']) {
+for (const r of ['#dashboard', '#scope', '#topics', '#critical-summary', '#critical-summary/vize2-final', '#questions', '#exam-prep', '#plan', '#youtube', '#notes', '#sources']) {
   go(r);
   assert.ok(elements.main.innerHTML.length > 200, `Boş rota: ${r}`);
 }

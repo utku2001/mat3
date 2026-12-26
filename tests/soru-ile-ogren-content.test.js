@@ -37,7 +37,7 @@ const MODULE_PREFIX = {
   const revReg = reverseCtx.window.MAT3_SORU_ILE_OGREN;
   assert.ok(revReg && revReg.version === 1, 'Ters sıra VM yüklemesi version: 1 üretmeli');
   assert.equal(Object.keys(revReg.modules).length, 4, 'Ters sıra VM yüklemesi 4 modül kaydetmeli');
-  assert.equal(revReg.items.length, 56, 'Ters sıra VM yüklemesi 56 ders kaydetmeli');
+  assert.equal(revReg.items.length, 84, 'Ters sıra VM yüklemesi 84 ders kaydetmeli');
 }
 
 // 1b. index.html betik sırasıyla tam VM yükleme (tests/mat3-critical.test.js ile aynı yalın bağlam)
@@ -85,7 +85,7 @@ for (const mod of orderedMods) {
   assert.ok(!/\b7\b/.test(mod.intro), `${mod.id}.intro içinde güncel olmayan "7" sayısı kalmamalı: ${mod.intro}`);
 }
 
-assert.equal(data.items.length, 56, 'Toplam 56 ders olmalı (4 modül × 14 ders)');
+assert.equal(data.items.length, 84, 'Toplam 84 ders olmalı (4 modül × 21 ders)');
 
 const seenIds = new Set();
 const byModule = Object.fromEntries(CANONICAL_MODULES.map(id => [id, []]));
@@ -103,25 +103,25 @@ for (const item of data.items) {
 
 const contentModMap = Object.fromEntries(contentModules.map(m => [m.id, m]));
 const WAVE_DIFFS = ['kolay', 'kolay', 'orta', 'orta', 'orta', 'zor', 'zor'];
-const EXPECTED_DIFFS = [...WAVE_DIFFS, ...WAVE_DIFFS];
-const EXPECTED_ORDERS = Array.from({ length: 14 }, (_, i) => i + 1);
+const EXPECTED_DIFFS = [...WAVE_DIFFS, ...WAVE_DIFFS, ...WAVE_DIFFS];
+const EXPECTED_ORDERS = Array.from({ length: 21 }, (_, i) => i + 1);
 const OUT_OF_SYLLABUS = /\\oiint\b|stokes|yüzey\s+integral|surface\s+integral|2b\s+akı|2d\s+flux/i;
 const totalDiffCounts = { kolay: 0, orta: 0, zor: 0 };
 
 for (const modId of CANONICAL_MODULES) {
   const list = byModule[modId].slice().sort((a, b) => a.order - b.order);
   const prefix = MODULE_PREFIX[modId];
-  assert.equal(list.length, 14, `${modId}: tam 14 ders olmalı`);
-  assert.deepEqual(list.map(it => it.order), EXPECTED_ORDERS, `${modId}: order 1..14 ardışık olmalı`);
+  assert.equal(list.length, 21, `${modId}: tam 21 ders olmalı`);
+  assert.deepEqual(list.map(it => it.order), EXPECTED_ORDERS, `${modId}: order 1..21 ardışık olmalı`);
   assert.deepEqual(
     list.map(it => it.id),
     EXPECTED_ORDERS.map(n => `${prefix}-${String(n).padStart(2, '0')}`),
-    `${modId}: kimlikler ${prefix}-01..14 olmalı`
+    `${modId}: kimlikler ${prefix}-01..21 olmalı`
   );
   assert.deepEqual(
     list.map(it => it.difficulty),
     EXPECTED_DIFFS,
-    `${modId}: zorluk dağılımı 2 dalgalı [kolay×2, orta×3, zor×2]×2 olmalı`
+    `${modId}: zorluk dağılımı 3 dalgalı [kolay×2, orta×3, zor×2]×3 olmalı`
   );
 
   const modDiffCounts = { kolay: 0, orta: 0, zor: 0 };
@@ -129,7 +129,7 @@ for (const modId of CANONICAL_MODULES) {
     modDiffCounts[it.difficulty]++;
     totalDiffCounts[it.difficulty]++;
   }
-  assert.deepEqual(modDiffCounts, { kolay: 4, orta: 6, zor: 4 }, `${modId}: 4 kolay, 6 orta, 4 zor olmalı`);
+  assert.deepEqual(modDiffCounts, { kolay: 6, orta: 9, zor: 6 }, `${modId}: 6 kolay, 9 orta, 6 zor olmalı`);
 
   const realMod = contentModMap[modId];
   assert.ok(realMod && Array.isArray(realMod.sections) && realMod.sections.length === 5, `${modId}: mat3-integrals.js içinde 5 bölüm bulunmalı`);
@@ -137,10 +137,13 @@ for (const modId of CANONICAL_MODULES) {
   const coveredSections = new Set();
   const wave1Sections = new Set();
   const wave2Sections = new Set();
+  const wave3Sections = new Set();
   const stratIndices = new Set();
   const followIndices = new Set();
   const wave2StratIndices = new Set();
   const wave2FollowIndices = new Set();
+  const wave3StratIndices = new Set();
+  const wave3FollowIndices = new Set();
 
   for (const item of list) {
     // sectionRef doğrulaması
@@ -158,7 +161,8 @@ for (const modId of CANONICAL_MODULES) {
     );
     coveredSections.add(item.sectionRef.sectionIndex);
     if (item.order <= 7) wave1Sections.add(item.sectionRef.sectionIndex);
-    else wave2Sections.add(item.sectionRef.sectionIndex);
+    else if (item.order <= 14) wave2Sections.add(item.sectionRef.sectionIndex);
+    else wave3Sections.add(item.sectionRef.sectionIndex);
 
     // Müfredat kapsamı (YTÜ MAT2001 9–15. hafta; yüzey/Stokes/2B akı YOK)
     for (const scopeField of [item.title, item.prompt, item.promptLatex || '', item.answerLatex]) {
@@ -216,9 +220,12 @@ for (const modId of CANONICAL_MODULES) {
     }
     stratIndices.add(item.strategyCheck.correctIndex);
     followIndices.add(item.followUpCheck.correctIndex);
-    if (item.order >= 8) {
+    if (item.order >= 8 && item.order <= 14) {
       wave2StratIndices.add(item.strategyCheck.correctIndex);
       wave2FollowIndices.add(item.followUpCheck.correctIndex);
+    } else if (item.order >= 15) {
+      wave3StratIndices.add(item.strategyCheck.correctIndex);
+      wave3FollowIndices.add(item.followUpCheck.correctIndex);
     }
 
     // steps doğrulaması
@@ -249,8 +256,11 @@ for (const modId of CANONICAL_MODULES) {
   assert.ok(followIndices.size >= 3, `${modId}: followUpCheck correctIndex değerleri çeşitlendirilmiş olmalı`);
   assert.equal(wave2StratIndices.size, 4, `${modId}: 08..14 strategyCheck correctIndex 0..3 tamamını kapsamalı`);
   assert.equal(wave2FollowIndices.size, 4, `${modId}: 08..14 followUpCheck correctIndex 0..3 tamamını kapsamalı`);
+  assert.deepEqual([...wave3Sections].sort((a, b) => a - b), [0, 1, 2, 3, 4], `${modId}: 15..21 dalgası 0..4 bölümlerinin tamamını kapsamalı`);
+  assert.equal(wave3StratIndices.size, 4, `${modId}: 15..21 strategyCheck correctIndex 0..3 tamamını kapsamalı`);
+  assert.equal(wave3FollowIndices.size, 4, `${modId}: 15..21 followUpCheck correctIndex 0..3 tamamını kapsamalı`);
 }
-assert.deepEqual(totalDiffCounts, { kolay: 16, orta: 24, zor: 16 }, 'Genel zorluk toplamı 16 kolay, 24 orta, 16 zor olmalı');
+assert.deepEqual(totalDiffCounts, { kolay: 24, orta: 36, zor: 24 }, 'Genel zorluk toplamı 24 kolay, 36 orta, 24 zor olmalı');
 
 // ============================================================================
 // 3. Sıkı KaTeX 0.16.22 Derleme & Zengin Metin Hijyeni
@@ -1671,6 +1681,193 @@ const { sin, cos, tan, atan, exp, log, sqrt, abs, PI, E } = Math;
   near('lin-14 followUp (IV) Genişletilmiş Green', t4, 2 * PI, 1e-6);
 }
 
+// ============================================================================
+// 5c. 3. Dalga (15..21 · Sınav Provası) Bağımsız Sayısal & Analitik Doğrulama
+// ============================================================================
+// --- Modül 1: double-integrals (dbl-15 .. dbl-21) ---
+{
+  near('dbl-15 (dy dx)', gl2D((x, y) => x / (1 + x * y), 0, 1, 0, 1), 2 * log(2) - 1);
+  near('dbl-15 (dx dy)', gl2D((y, x) => x / (1 + x * y), 0, 1, 0, 1), 2 * log(2) - 1);
+  assertAnswerContains('dbl-15', /2\\ln 2 - 1/);
+  near('dbl-15 followUp', gl2D((y, x) => y * cos(x * y), 0, PI / 2, 0, 1), 1);
+
+  near('dbl-16 Tip I', gl2D((x, y) => x * y, 0, 2, x => x * x, x => 2 * x), 8 / 3);
+  near('dbl-16 Tip II', gl2D((y, x) => x * y, 0, 4, y => y / 2, y => sqrt(y)), 8 / 3);
+  assertAnswerContains('dbl-16', /\\frac\{8\}\{3\}/);
+  near('dbl-16 followUp alan', gl2D(() => 1, 0, 2, x => x * x, x => 2 * x), 4 / 3);
+
+  const want17 = 2 * (2 * sqrt(2) - 1) / 9;
+  near('dbl-17 (sıra değişmiş)', gl2D((y, x) => sqrt(y ** 3 + 1), 0, 1, 0, y => y * y), want17);
+  near('dbl-17 (orijinal sıra)', gl2D((x, y) => sqrt(y ** 3 + 1), 0, 1, x => sqrt(x), 1, 32, 16), want17, 1e-5);
+  assertAnswerContains('dbl-17', /2\\sqrt\{2\} - 1/);
+  near('dbl-17 followUp', gl2D((y, x) => 1 / (y ** 3 + 1), 0, 2, 0, y => y * y), (2 / 3) * log(3));
+
+  near('dbl-18 hacim', gl2D((x, y) => 4 - x * x, 0, 2, 0, x => x), 4);
+  near('dbl-18 taban alanı', gl2D(() => 1, 0, 2, 0, x => x), 2);
+  assertAnswerContains('dbl-18', /V = 4.*z_\{\\text\{ort\}\} = 2/);
+  near('dbl-18 followUp ortalama', gl2D((x, y) => x * y, 0, 2, 0, 2) / 4, 1);
+
+  near('dbl-19 J(u,v)/(x,y)', numJacobian2D((x, y) => x - y, (x, y) => x + 2 * y, 0.3, 0.7), 3, 1e-6);
+  // Paralelkenarı x-dilimleriyle doğrudan tara: köşeler (0,0), (4/3,-2/3), (7/3,1/3), (1,1)
+  const lo19 = x => (x <= 4 / 3 ? -x / 2 : x - 2);
+  const hi19 = x => (x <= 1 ? x : (3 - x) / 2);
+  const f19 = (x, y) => (x + 2 * y) ** 2;
+  const dir19 = gl2D(f19, 0, 1, lo19, hi19) + gl2D(f19, 1, 4 / 3, lo19, hi19) + gl2D(f19, 4 / 3, 7 / 3, lo19, hi19);
+  near('dbl-19 (Kartezyen doğrudan)', dir19, 6, 1e-6);
+  near('dbl-19 (uv)', gl2D((u, v) => v * v / 3, 0, 2, 0, 3), 6);
+  assertAnswerContains('dbl-19', /= 6$/);
+  near('dbl-19 followUp J', numJacobian2D((x, y) => 2 * x + y, (x, y) => x - 3 * y, 0.2, 0.9), -7, 1e-6);
+
+  const want20 = (1 - cos(1)) / 12;
+  near('dbl-20 (orijinal sıra)', gl2D((x, y) => x ** 3 * sin(y ** 3), 0, 1, x => x * x, 1), want20, 1e-6);
+  near('dbl-20 (sıra değişmiş)', gl2D((y, x) => x ** 3 * sin(y ** 3), 0, 1, 0, y => sqrt(y), 32, 8), want20, 1e-6);
+  assertAnswerContains('dbl-20', /\\frac\{1 - \\cos 1\}\{12\}/);
+  near('dbl-20 followUp', gl2D((x, y) => exp(x ** 4), 0, 1, 0, x => x ** 3), (E - 1) / 4);
+
+  const u21 = (x, y) => (x + y) ** 2 - (x - y) ** 2;
+  const v21 = (x, y) => (x + y) * (x - y);
+  near('dbl-21 J@(2,1)', numJacobian2D(u21, v21, 2, 1), -40, 1e-6);
+  near('dbl-21 J@(0.5,-1.5)', numJacobian2D(u21, v21, 0.5, -1.5), -8 * (0.25 + 2.25), 1e-6);
+  const s0 = 3, t0 = 1;
+  const jST = numJacobian2D((s, t) => s * s - t * t, (s, t) => s * t, s0, t0);
+  near('dbl-21 zincir kuralı', jST * numJacobian2D((x, y) => x + y, (x, y) => x - y, 2, 1), -40, 1e-6);
+  assertAnswerContains('dbl-21', /-40/);
+}
+
+// --- Modül 2: polar-jacobian (plr-15 .. plr-21) ---
+{
+  near('plr-15 (kutupsal)', gl2D((t, r) => exp(-r * r) * r, 0, PI / 2, 0, 2), PI * (1 - exp(-4)) / 4);
+  near('plr-15 (Kartezyen)', gl2D((x, y) => exp(-(x * x + y * y)), 0, 2, 0, x => sqrt(4 - x * x), 32, 16), PI * (1 - exp(-4)) / 4, 1e-5);
+  assertAnswerContains('plr-15', /1 - e\^\{-4\}/);
+  near('plr-15 followUp', gl2D((t, r) => r ** 3, 0, 2 * PI, 0, 1), PI / 2);
+
+  near('plr-16 (kutupsal)', gl2D((t, r) => r * r * cos(t), -PI / 2, PI / 2, 0, t => 2 * cos(t)), PI);
+  assertAnswerContains('plr-16', /= \\pi$/);
+
+  const want17p = (4 * PI / 3) * (8 - 3 * sqrt(3));
+  near('plr-17 (kutupsal)', gl2D((t, r) => 2 * sqrt(4 - r * r) * r, 0, 2 * PI, 0, 1), want17p);
+  near('plr-17 (silindirik 3B)', gl3D((t, r) => r, 0, 2 * PI, 0, 1, (t, r) => -sqrt(4 - r * r), (t, r) => sqrt(4 - r * r)), want17p);
+  assertAnswerContains('plr-17', /8 - 3\\sqrt\{3\}/);
+  near('plr-17 followUp', gl1D(x => exp(-x * x), 0, 8, 32), sqrt(PI) / 2);
+
+  const want18p = (E - 1 / E) / 4;
+  near('plr-18 (uv)', gl2D((v, u) => exp(u / v) / 2, 0, 1, v => -v, v => v), want18p);
+  near('plr-18 (Kartezyen)', gl2D((x, y) => exp((x - y) / (x + y)), 0, 1, 0, x => 1 - x, 32, 16), want18p, 1e-5);
+  assertAnswerContains('plr-18', /\\frac\{e - e\^\{-1\}\}\{4\}/);
+
+  near('plr-19 (eliptik)', gl2D((t, r) => 4 * r * r * cos(t) ** 2 * 6 * r, 0, 2 * PI, 0, 1), 6 * PI);
+  near('plr-19 |J|', numJacobian2D((r, t) => 2 * r * cos(t), (r, t) => 3 * r * sin(t), 0.6, 1.1), 6 * 0.6, 1e-6);
+  assertAnswerContains('plr-19', /6\\pi/);
+  near('plr-19 followUp elips alanı', gl2D((t, r) => 10 * r, 0, 2 * PI, 0, 1), 10 * PI);
+
+  near('plr-20 alan', gl2D((t, r) => r, PI / 6, 5 * PI / 6, 1, t => 2 * sin(t)), PI / 3 + sqrt(3) / 2);
+  near('plr-20 kesişim', 2 * sin(PI / 6), 1);
+  assertAnswerContains('plr-20', /\\frac\{\\pi\}\{3\} \+ \\frac\{\\sqrt\{3\}\}\{2\}/);
+
+  const p21 = gl2D((t, r) => exp(-r * r / 2) * r / (2 * PI), 0, 2 * PI, 0, 1);
+  near('plr-21 (a) kutupsal', p21, 1 - exp(-0.5));
+  const phi = x => exp(-x * x / 2) / sqrt(2 * PI);
+  near('plr-21 (a) Kartezyen', gl2D((x, y) => phi(x) * phi(y), -1, 1, x => -sqrt(1 - x * x), x => sqrt(1 - x * x), 32, 16), 1 - exp(-0.5), 1e-5);
+  const R21 = sqrt(2 * log(2));
+  near('plr-21 (b) medyan', gl2D((t, r) => exp(-r * r / 2) * r / (2 * PI), 0, 2 * PI, 0, R21), 0.5);
+  assertAnswerContains('plr-21', /1 - e\^\{-1\/2\}.*\\sqrt\{2\\ln 2\}/);
+}
+
+// --- Modül 3: triple-integrals (trp-15 .. trp-21) ---
+{
+  near('trp-15', gl3D((x, y, z) => z, 0, 1, 0, x => x, 0, (x, y) => x + y), 7 / 24);
+  assertAnswerContains('trp-15', /\\frac\{7\}\{24\}/);
+  near('trp-15 followUp', gl3D(() => 1, 0, 1, 0, x => 1 - x, 0, (x, y) => 1 - x - y), 1 / 6);
+
+  near('trp-16', gl3D((t, r) => r ** 3, 0, 2 * PI, 0, 2, 0, 3), 24 * PI);
+  assertAnswerContains('trp-16', /24\\pi/);
+  near('trp-16 followUp', gl3D((t, r) => r, 0, 2 * PI, 0, 2, 0, 3), 12 * PI);
+
+  const Mxy17 = gl3D((t, p, r) => r * cos(p) * r * r * sin(p), 0, 2 * PI, 0, PI / 2, 0, 2);
+  const V17 = gl3D((t, p, r) => r * r * sin(p), 0, 2 * PI, 0, PI / 2, 0, 2);
+  near('trp-17 hacim', V17, 16 * PI / 3);
+  near('trp-17 Mxy', Mxy17, 4 * PI);
+  near('trp-17 z̄', Mxy17 / V17, 3 / 4);
+  near('trp-17 Myz (simetri)', gl3D((t, p, r) => r * sin(p) * cos(t) * r * r * sin(p), 0, 2 * PI, 0, PI / 2, 0, 2), 0, 1e-9);
+  assertAnswerContains('trp-17', /\\frac\{3\}\{4\}/);
+
+  near('trp-18', gl3D((t, p, r) => r * cos(p) * r * r * sin(p), 0, PI / 2, 0, PI / 2, 1, 2), 15 * PI / 16);
+  assertAnswerContains('trp-18', /\\frac\{15\\pi\}\{16\}/);
+  near('trp-18 followUp', gl3D((t, p, r) => r ** 4 * sin(p), 0, 2 * PI, 0, PI, 0, 1), 4 * PI / 5);
+
+  near('trp-19 (silindirik)', gl3D((t, r) => r ** 3, 0, 2 * PI, 0, 1, (t, r) => r, 1), PI / 10);
+  near('trp-19 (küresel)', gl3D((t, p, r) => (r * sin(p)) ** 2 * r * r * sin(p), 0, 2 * PI, 0, PI / 4, 0, (t, p) => 1 / cos(p)), PI / 10, 1e-6);
+  assertAnswerContains('trp-19', /\\frac\{\\pi\}\{10\}/);
+  near('trp-19 followUp koni hacmi', gl3D((t, r) => r, 0, 2 * PI, 0, 1, (t, r) => r, 1), PI / 3);
+
+  near('trp-20 (küresel)', gl3D((t, p, r) => r * r * sin(p), 0, 2 * PI, 0, PI / 4, 0, (t, p) => 4 * cos(p)), 8 * PI);
+  // Silindirik doğrulama: koni z=r ile kürenin üst yüzü z=2+sqrt(4-r²) arası (r ≤ 2), r ≤ 2'de koni kürenin içinde
+  near('trp-20 (silindirik)', gl3D((t, r) => r, 0, 2 * PI, 0, 2, (t, r) => r, (t, r) => 2 + sqrt(4 - r * r), 4, 32, 4), 8 * PI, 1e-5);
+  assertAnswerContains('trp-20', /8\\pi/);
+  near('trp-20 followUp tüm küre', gl3D((t, p, r) => r * r * sin(p), 0, 2 * PI, 0, PI / 2, 0, (t, p) => 4 * cos(p)), 32 * PI / 3);
+
+  near('trp-21 (orijinal sıra)', gl3D(() => 1, 0, 1, x => sqrt(x), 1, 0, (x, y) => 1 - y, 32, 8, 4), 1 / 12, 1e-5);
+  near('trp-21 (dx dy dz)', gl3D((z, y) => y * y, 0, 1, 0, z => 1 - z, 0, 1), 1 / 12);
+  near('trp-21 (dz dx dy)', gl3D(() => 1, 0, 1, y => 0, y => y * y, 0, (y) => 1 - y), 1 / 12);
+  assertAnswerContains('trp-21', /\\frac\{1\}\{12\}/);
+}
+
+// --- Modül 4: line-integrals (lin-15 .. lin-21) ---
+{
+  near('lin-15', lineScalar2D((x, y) => x + y, t => 3 * t, t => 4 * t, 0, 1), 35 / 2);
+  assertAnswerContains('lin-15', /\\frac\{35\}\{2\}/);
+  near('lin-15 followUp helis uzunluğu', gl1D(t => Math.hypot(-sin(t), cos(t), 1), 0, 2 * PI), 2 * PI * sqrt(2));
+
+  const P16 = (x, y) => y, Q16 = (x, y) => x * x;
+  near('lin-16', lineVector2D(P16, Q16, t => t, t => t * t, 0, 1), 5 / 6);
+  near('lin-16 followUp ters yön', lineVector2D(P16, Q16, t => 1 - t, t => (1 - t) ** 2, 0, 1), -5 / 6);
+  assertAnswerContains('lin-16', /\\frac\{5\}\{6\}/);
+
+  const P17 = (x, y, z) => y * y + z * exp(x), Q17 = (x, y) => 2 * x * y, R17 = x => exp(x);
+  const curl17 = numCurl3D(P17, Q17, R17, 0.4, -0.7, 1.3);
+  curl17.forEach((c, i) => near(`lin-17 rot[${i}]`, c, 0, 1e-6));
+  near('lin-17 doğrudan', lineVector3D(P17, Q17, R17, t => t * t, t => sin(PI * t / 2), t => t ** 3, 0, 1), 1 + E, 1e-6);
+  const f17 = (x, y, z) => x * y * y + z * exp(x);
+  const g17 = numGrad3D(f17, 0.4, -0.7, 1.3);
+  near('lin-17 ∇f_x', g17[0], P17(0.4, -0.7, 1.3), 1e-5);
+  assertAnswerContains('lin-17', /1 \+ e/);
+
+  const P18 = (x, y) => 2 * x * cos(y) - y * y, Q18 = (x, y) => -x * x * sin(y) - 2 * x * y + 3;
+  const f18 = (x, y) => x * x * cos(y) - x * y * y + 3 * y;
+  const g18 = numGrad2D(f18, 0.9, 1.7);
+  near('lin-18 ∇f_x', g18[0], P18(0.9, 1.7), 1e-6);
+  near('lin-18 ∇f_y', g18[1], Q18(0.9, 1.7), 1e-6);
+  near('lin-18 yol 1 (parabolik)', lineVector2D(P18, Q18, t => 2 * t, t => PI * t * t, 0, 1), 3 * PI - 2 * PI * PI - 4, 1e-6);
+  near('lin-18 yol 2 (doğru)', lineVector2D(P18, Q18, t => 2 * t, t => PI * t, 0, 1), 3 * PI - 2 * PI * PI - 4, 1e-6);
+  assertAnswerContains('lin-18', /3\\pi - 2\\pi\^2 - 4/);
+
+  const P19 = (x, y) => x * y, Q19 = (x) => x * x;
+  const c1 = lineVector2D(P19, Q19, t => t, t => 0, 0, 1);
+  const c2 = lineVector2D(P19, Q19, t => 1, t => t, 0, 2);
+  const c3 = lineVector2D(P19, Q19, t => t, t => 2 * t, 1, 0);
+  near('lin-19 C2', c2, 2);
+  near('lin-19 C3', c3, -4 / 3);
+  near('lin-19 doğrudan toplam', c1 + c2 + c3, 2 / 3);
+  near('lin-19 Green', gl2D(x => x, 0, 1, 0, x => 2 * x), 2 / 3);
+  assertAnswerContains('lin-19', /\\frac\{2\}\{3\}/);
+  near('lin-19 followUp alan', 0.5 * lineVector2D((x, y) => -y, x => x, t => 3 * cos(t), t => 3 * sin(t), 0, 2 * PI), 9 * PI);
+
+  const sp20 = sqrt(2);
+  const m20 = gl1D(t => t * sp20, 0, 2 * PI);
+  near('lin-20 kütle', m20, 2 * sqrt(2) * PI * PI);
+  near('lin-20 x̄', gl1D(t => cos(t) * t * sp20, 0, 2 * PI) / m20, 0, 1e-9);
+  near('lin-20 ȳ', gl1D(t => sin(t) * t * sp20, 0, 2 * PI) / m20, -1 / PI);
+  near('lin-20 z̄', gl1D(t => t * t * sp20, 0, 2 * PI) / m20, 4 * PI / 3);
+  assertAnswerContains('lin-20', /-\\frac\{1\}\{\\pi\}.*\\frac\{4\\pi\}\{3\}/);
+  near('lin-20 followUp', lineScalar2D((x, y) => x * x + y * y, t => 1 + cos(t), t => sin(t), 0, 2 * PI), 4 * PI);
+
+  const P21 = (x, y) => 2 * y + sin(x * x), Q21 = (x, y) => 5 * x - exp(y * y);
+  near('lin-21 doğrudan (saat yönü)', lineVector2D(P21, Q21, t => 2 * cos(t), t => -sin(t), 0, 2 * PI, 64), -6 * PI, 1e-6);
+  near('lin-21 tuzak (saat yönü tersi)', lineVector2D(P21, Q21, t => 2 * cos(t), t => sin(t), 0, 2 * PI, 64), 6 * PI, 1e-6);
+  assertAnswerContains('lin-21', /-6\\pi/);
+  near('lin-21 followUp πab (a=2,b=1)', 0.5 * lineVector2D((x, y) => -y, x => x, t => 2 * cos(t), t => sin(t), 0, 2 * PI), 2 * PI);
+}
+
 console.log(
-  `soru-ile-ogren-content: 4 modül, 56 ders, ${displayTexCount} display + ${inlineTexCount} satır içi KaTeX (${richFieldCount} metin alanı), ${mathChecks} sayısal/analitik matematik doğrulaması PASS`
+  `soru-ile-ogren-content: 4 modül, 84 ders, ${displayTexCount} display + ${inlineTexCount} satır içi KaTeX (${richFieldCount} metin alanı), ${mathChecks} sayısal/analitik matematik doğrulaması PASS`
 );

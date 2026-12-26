@@ -442,6 +442,20 @@
   border-color: #e6d7c6;
 }
 
+.sio-road-series-exam {
+  margin-top: 6px;
+}
+
+.sio-road-series-exam::after {
+  background: #d9e2ef;
+}
+
+.sio-road-series-exam .sio-road-series-label {
+  color: #34506e;
+  background: #eaf0f7;
+  border-color: #d3deeb;
+}
+
 .sio-road-li {
   min-width: 0;
 }

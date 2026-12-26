@@ -1233,6 +1233,517 @@ dV &= \left|\frac{\partial(x,y,z)}{\partial(\rho,\phi,\theta)}\right|\,d\rho\,d\
         explanation: R`Jakobiyen matrisinin 1. satırı $2$, 2. satırı $3$ ve 3. satırı $5$ ile çarpılmıştır. Determinant her satırda doğrusal olduğu için bu katsayılar dışarı **çarpım** olarak çıkar: $|J| = 2 \cdot 3 \cdot 5 \cdot \rho^2\sin\phi = 30\rho^2\sin\phi$. Birim kürenin ($0 \le \rho \le 1$) hacmi $\frac{4}{3}\pi$ olduğundan elipsoit hacmi $V = \int_0^{2\pi}\int_0^\pi\int_0^1 30\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 30 \cdot \frac{4}{3}\pi = 40\pi$ bulunur (klasik $V = \frac{4}{3}\pi abc$ formülüyle birebir aynı!). ($10$ şıkkı eksenleri çarpmak yerine toplamanın, $900$ şıkkı yarı eksenler $2,3,5$ yerine $a^2,b^2,c^2 = 4,9,25$ almanın, $30\rho\sin\phi$ şıkkı ise $\rho^2$'yi unutmanın tuzaklarıdır.)`
       },
       sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 9. hafta'
+    },
+
+    {
+      id: 'dbl-15',
+      moduleId: 'double-integrals',
+      order: 15,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 0,
+        sectionTitle: 'İki katlı integralin anlamı ve dikdörtgen bölgeler'
+      },
+      title: R`Dikdörtgende Doğru Sırayı Seçmek: $\frac{x}{1 + xy}$ ile Logaritmik Sonuç`,
+      difficulty: 'kolay',
+      estimatedMinutes: 5,
+      prerequisiteConcept: R`Fubini teoremi, $\int \frac{a}{1 + at}\,dt = \ln(1 + at)$ türü temel integral ve $\int \ln(1+x)\,dx$ kısmi integrali.`,
+      conceptSummary: R`Dikdörtgen bölgede iki sıra da teorik olarak aynı sonucu verir ama biri tek satırda biter, diğeri sayfalarca kısmi kesir ister. Bu derste integrandın **iç değişkene göre hazır bir türev kalıbı** taşıyıp taşımadığına bakarak sırayı seçmeyi öğreneceksin.`,
+      prompt: R`$R = [0,1] \times [0,1]$ karesi üzerinde aşağıdaki iki katlı integrali en kolay integrasyon sırasını seçerek hesaplayınız.`,
+      promptLatex: R`\iint_R \frac{x}{1 + xy}\,dA, \qquad R = [0, 1] \times [0, 1]`,
+      strategyCheck: {
+        prompt: R`$\iint_R \frac{x}{1+xy}\,dA$ için hangi ilk hamle integrali en hızlı açar?`,
+        options: [
+          R`Önce $x$'e göre integre etmek: $\int_0^1 \frac{x}{1+xy}\,dx$ hesaplanır, sonra $y$ integrali alınır.`,
+          R`Önce $y$'ye göre integre etmek: $x$ sabitken $\frac{x}{1+xy}$ ifadesi $\ln(1+xy)$'nin $y$-türevidir.`,
+          R`Kutupsal koordinata geçmek: $x = r\cos\theta$, $y = r\sin\theta$.`,
+          R`İntegrandı $g(x)h(y)$ çarpımına ayırıp iki tek katlı integralin çarpımını almak.`
+        ],
+        correctIndex: 1,
+        explanation: R`$x$ sabitken $\frac{\partial}{\partial y}\ln(1+xy) = \frac{x}{1+xy}$ olduğundan iç integral tek adımda biter. Önce $x$'e göre gitmek $\frac{x}{1+xy} = \frac{1}{y} - \frac{1}{y(1+xy)}$ gibi kesir ayrışımı ve ardından zor bir $y$ integrali ister. Bölge kare olduğu için kutupsal geçiş sınırları bozar; integrand da $g(x)h(y)$ biçiminde ayrılmaz.`
+      },
+      steps: [
+        {
+          title: R`1. İç integrali $y$'ye göre yaz ($x$ sabit)`,
+          math: R`\iint_R \frac{x}{1+xy}\,dA = \int_0^1 \left(\int_0^1 \frac{x}{1+xy}\,dy\right) dx`,
+          why: R`Dikdörtgen bölgede Fubini teoremi iki sırayı da serbest bırakır. Paydadaki $1 + xy$'nin $y$-türevi tam olarak paydaki $x$ olduğu için içte $y$ seçilir.`,
+          rule: R`İntegrand $\frac{g'(t)}{g(t)}$ kalıbını hangi değişkene göre veriyorsa **o değişkeni içe** koy.`,
+          pitfall: R`Önce $x$'e göre integre etmeye kalkmak $\frac{x}{1+xy}$ için $\frac{1}{y} - \frac{\ln(1+xy)}{y^2}$ türü ifadeler üretir ve ikinci integral ilkelsiz hâle gelir.`
+        },
+        {
+          title: '2. İç integrali logaritma ile kapat',
+          math: R`\int_0^1 \frac{x}{1+xy}\,dy = \Bigl[\ln(1+xy)\Bigr]_{y=0}^{y=1} = \ln(1+x) - \ln 1 = \ln(1+x)`,
+          why: R`$u = 1 + xy$ dersen $du = x\,dy$ olur; integral $\int \frac{du}{u} = \ln u$'ya dönüşür. $x \in [0,1]$ için $1 + xy > 0$ olduğundan mutlak değer gerekmez.`,
+          rule: R`$\int \frac{du}{u} = \ln|u| + C$; sınırlar yerine konurken $\ln 1 = 0$ olduğunu unutma.`,
+          pitfall: R`İç integrali alırken $x$'i değişken sanıp $\frac{x^2}{2}$ gibi bir ifade üretmek, Fubini'de iç integralde diğer değişkenin **sabit** olduğunu unutmaktır.`
+        },
+        {
+          title: R`3. Dış integral: $\int_0^1 \ln(1+x)\,dx$`,
+          math: R`\int_0^1 \ln(1+x)\,dx = \Bigl[(1+x)\ln(1+x) - (1+x)\Bigr]_0^1 = (2\ln 2 - 2) - (0 - 1) = 2\ln 2 - 1`,
+          why: R`$\int \ln u\,du = u\ln u - u$ kalıbı $u = 1 + x$ ile doğrudan uygulanır (kısmi integral: $\ln u$ türev, $du$ integral tarafı).`,
+          rule: R`$\int \ln u\,du = u\ln u - u + C$ temel formülünü ezbere bil; sınırlarda her iki terimi de yerine koy.`,
+          pitfall: R`Alt sınırda $-(1+x)$ teriminin $x=0$'da $-1$ verdiğini unutup sonucu $2\ln 2 - 2$ yazmak sık görülen bir işaret/sabit hatasıdır.`
+        },
+        {
+          title: '4. Mantık kontrolü',
+          math: R`0 \le \frac{x}{1+xy} \le x \implies 0 \le \iint_R \frac{x}{1+xy}\,dA \le \int_0^1 x\,dx = \frac{1}{2}, \qquad 2\ln 2 - 1 \approx 0{,}386`,
+          why: R`İntegrand bölgede pozitiftir ve $x$'ten büyük olamaz; bulduğumuz $0{,}386$ değeri $[0, \frac{1}{2}]$ aralığına düşer, yani mantıklıdır.`,
+          rule: R`Sonucu basit bir üst/alt sınırla karşılaştırmak hesap hatalarını hızlıca yakalar.`
+        }
+      ],
+      answerLatex: R`\iint_R \frac{x}{1 + xy}\,dA = 2\ln 2 - 1`,
+      takeaway: R`Dikdörtgen bölgede sıra serbesttir ama **kolay sıra** integrandın türev kalıbından okunur: paydaki çarpan paydanın hangi değişkene göre türeviyse o değişken içe gelir.`,
+      followUpCheck: {
+        prompt: R`Aynı fikirle aşağıdaki integralin değeri nedir?`,
+        math: R`\int_0^{\pi/2} \int_0^1 y\cos(xy)\,dx\,dy`,
+        options: [
+          R`$0$`,
+          R`$\dfrac{\pi}{2}$`,
+          R`$1$`,
+          R`$2$`
+        ],
+        correctIndex: 2,
+        explanation: R`İç integral $x$'e göre: $\int_0^1 y\cos(xy)\,dx = \bigl[\sin(xy)\bigr]_0^1 = \sin y$. Dış integral $\int_0^{\pi/2}\sin y\,dy = 1$. Burada sıra zaten doğru verilmiştir: $y$ çarpanı $\sin(xy)$'nin $x$-türevinden gelir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 9. hafta'
+    },
+
+    {
+      id: 'dbl-16',
+      moduleId: 'double-integrals',
+      order: 16,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 1,
+        sectionTitle: 'Genel bölgeler: Tip I ve Tip II'
+      },
+      relatedSections: [3],
+      title: R`Parabol ile Doğru Arasında Tip I Kurulum ve Tip II ile Sağlama`,
+      difficulty: 'kolay',
+      estimatedMinutes: 6,
+      prerequisiteConcept: R`Eğrilerin kesişim noktalarını bulma, üst/alt eğriyi belirleme ve Tip I / Tip II bölge tanımları.`,
+      conceptSummary: R`Bir bölgeyi iki eğri sınırladığında önce kesişimleri bulur, sonra hangi eğrinin üstte kaldığını bir test noktasıyla belirlersin. Bu derste aynı bölgeyi hem Tip I hem Tip II olarak kurup iki sonucun eşit çıktığını göreceksin.`,
+      prompt: R`$D$, $y = x^2$ parabolü ile $y = 2x$ doğrusu arasında kalan sınırlı bölge olmak üzere aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\iint_D xy\,dA, \qquad D:\ y = x^2 \text{ ile } y = 2x \text{ arasındaki bölge}`,
+      strategyCheck: {
+        prompt: R`$D$ bölgesinin Tip I kurulumu hangisidir?`,
+        options: [
+          R`$0 \le x \le 2,\quad 2x \le y \le x^2$`,
+          R`$0 \le x \le 4,\quad x^2 \le y \le 2x$`,
+          R`$0 \le y \le 2,\quad x^2 \le y \le 2x$`,
+          R`$0 \le x \le 2,\quad x^2 \le y \le 2x$`
+        ],
+        correctIndex: 3,
+        explanation: R`$x^2 = 2x \implies x(x-2) = 0$ olduğundan kesişimler $x = 0$ ve $x = 2$'dir. Test noktası $x = 1$'de $2x = 2 > 1 = x^2$, yani doğru üstte, parabol alttadır. İlk seçenek sırayı ters çevirir (negatif sonuç verir), ikinci seçenek $y$-değeri olan $4$'ü $x$-sınırı yapar, üçüncü seçenek ise dış sınırı yanlış değişkene yazar.`
+      },
+      steps: [
+        {
+          title: '1. Kesişimleri bul ve üst eğriyi belirle',
+          math: R`x^2 = 2x \implies x(x - 2) = 0 \implies x = 0,\ x = 2; \qquad x = 1:\ 2x = 2 > 1 = x^2`,
+          why: R`Bölgenin $x$-genişliği kesişim noktalarıyla belirlenir. Hangi eğrinin üstte olduğunu aralığın içinden tek bir test noktası söyler.`,
+          rule: R`Tip I: $a \le x \le b$, $g_{\text{alt}}(x) \le y \le g_{\text{üst}}(x)$; üst eğri her zaman bir test noktasıyla kontrol edilir.`,
+          pitfall: R`Grafiğe bakmadan $y = x^2$'yi üst eğri sanmak $[0,2]$ aralığında yanlıştır; parabol ancak $x > 2$'de doğrunun üstüne çıkar.`
+        },
+        {
+          title: '2. Tip I integralini kur ve iç integrali al',
+          math: R`\iint_D xy\,dA = \int_0^2 \int_{x^2}^{2x} xy\,dy\,dx = \int_0^2 x\left[\frac{y^2}{2}\right]_{x^2}^{2x} dx = \int_0^2 \frac{4x^3 - x^5}{2}\,dx`,
+          why: R`İç integralde $x$ sabittir; $\int y\,dy = \frac{y^2}{2}$ alınır ve üst sınırdan alt sınır çıkarılır: $\frac{(2x)^2 - (x^2)^2}{2} = \frac{4x^2 - x^4}{2}$, ardından dıştaki $x$ ile çarpılır.`,
+          rule: R`İç integralin sınırları dış değişkene bağlı olabilir; dış integralin sınırları **her zaman sabit sayı** olmalıdır.`,
+          pitfall: R`$(x^2)^2 = x^4$ yerine $x^3$ yazmak veya dıştaki $x$ çarpanını iç integralden sonra unutmak sonucu bozar.`
+        },
+        {
+          title: '3. Dış integrali hesapla',
+          math: R`\frac{1}{2}\int_0^2 \left(4x^3 - x^5\right)dx = \frac{1}{2}\left[x^4 - \frac{x^6}{6}\right]_0^2 = \frac{1}{2}\left(16 - \frac{64}{6}\right) = \frac{1}{2}\cdot\frac{16}{3} = \frac{8}{3}`,
+          why: R`Tek değişkenli polinom integrali; $2^6 = 64$ ve $\frac{64}{6} = \frac{32}{3}$ olduğundan $16 - \frac{32}{3} = \frac{16}{3}$ bulunur.`,
+          rule: R`Kesirleri ortak paydada toplayıp sadeleştirmeyi son adıma bırak.`
+        },
+        {
+          title: '4. Tip II ile sağlama',
+          math: R`0 \le y \le 4,\quad \frac{y}{2} \le x \le \sqrt{y}: \quad \int_0^4 y\left[\frac{x^2}{2}\right]_{y/2}^{\sqrt{y}} dy = \int_0^4 \left(\frac{y^2}{2} - \frac{y^3}{8}\right)dy = \frac{32}{3} - 8 = \frac{8}{3}`,
+          why: R`Aynı bölgeyi yatay şeritlerle tararsak sol sınır doğru ($x = \frac{y}{2}$), sağ sınır parabol ($x = \sqrt{y}$) olur. Sonuç birebir aynı çıkar.`,
+          rule: R`Tip II'de eğrileri $x = h(y)$ biçimine çevir; **sol** sınır alt, **sağ** sınır üst sınırdır.`,
+          pitfall: R`Tip II'ye geçerken $y$'nin üst sınırını $2$ yazmak (kesişimin $x$-değeri) tipik bir karışıklıktır; doğru değer $y = 2 \cdot 2 = 4$'tür.`
+        }
+      ],
+      answerLatex: R`\iint_D xy\,dA = \frac{8}{3}`,
+      takeaway: R`Kesişim → test noktası → Tip I kurulum sırasını alışkanlık hâline getir. Vaktin varsa Tip II ile ikinci kez kurmak, sınır hatalarını yakalamanın en güvenli yoludur.`,
+      followUpCheck: {
+        prompt: R`Aynı $D$ bölgesinin alanı kaçtır?`,
+        options: [
+          R`$\dfrac{4}{3}$`,
+          R`$\dfrac{8}{3}$`,
+          R`$\dfrac{2}{3}$`,
+          R`$4$`
+        ],
+        correctIndex: 0,
+        explanation: R`Alan $= \iint_D 1\,dA = \int_0^2 (2x - x^2)\,dx = 4 - \frac{8}{3} = \frac{4}{3}$. $\frac{8}{3}$ az önce bulduğumuz $xy$ integralidir; $4$ ise yalnızca doğrunun altındaki üçgenin alanıdır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 9. hafta'
+    },
+
+    {
+      id: 'dbl-17',
+      moduleId: 'double-integrals',
+      order: 17,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 2,
+        sectionTitle: 'İntegrasyon sırasını değiştirme'
+      },
+      relatedSections: [1],
+      title: R`Kök İçinde Küp: $\sqrt{y^3 + 1}$ İntegralini Sıra Değiştirerek Açma`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`Sınırlardan bölgeyi çizme, Tip I ↔ Tip II dönüşümü ve $u$-yerine koyma.`,
+      conceptSummary: R`$\int \sqrt{y^3+1}\,dy$ elementer bir ilkele sahip değildir. Sırayı değiştirince iç integralden gelen $y^2$ çarpanı tam olarak $u = y^3 + 1$ yerine koymasının ihtiyaç duyduğu türev olur.`,
+      prompt: R`İç integrali $\sqrt{y^3 + 1}$ yüzünden elementer olarak alınamayan aşağıdaki integrali, integrasyon sırasını değiştirerek hesaplayınız.`,
+      promptLatex: R`\int_0^1 \int_{\sqrt{x}}^{1} \sqrt{y^3 + 1}\,dy\,dx`,
+      strategyCheck: {
+        prompt: R`Sıra değiştirildiğinde doğru kurulum hangisidir?`,
+        options: [
+          R`$\int_0^1 \int_0^{y^2} \sqrt{y^3+1}\,dx\,dy$`,
+          R`$\int_0^1 \int_{y^2}^{1} \sqrt{y^3+1}\,dx\,dy$`,
+          R`$\int_0^1 \int_0^{\sqrt{y}} \sqrt{y^3+1}\,dx\,dy$`,
+          R`$\int_0^1 \int_{\sqrt{y}}^{1} \sqrt{y^3+1}\,dx\,dy$`
+        ],
+        correctIndex: 0,
+        explanation: R`Bölge: $0 \le x \le 1$, $\sqrt{x} \le y \le 1$. $y \ge \sqrt{x} \iff x \le y^2$ (çünkü $x, y \ge 0$). Yatay şeritte $x$, $0$'dan $y^2$'ye gider. İkinci seçenek bölgenin tümleyenini alır, üçüncü ve dördüncü seçenekler ise $y = \sqrt{x}$ eğrisini ters çevirmeyi yanlış yapar.`
+      },
+      steps: [
+        {
+          title: '1. Sınırlardan bölgeyi oku ve çiz',
+          math: R`D = \left\{(x,y) : 0 \le x \le 1,\ \sqrt{x} \le y \le 1\right\}`,
+          why: R`Bölge $y = \sqrt{x}$ eğrisinin üstünde, $y = 1$ doğrusunun altında ve $x \ge 0$ tarafında kalır. Köşeleri $(0,0)$, $(0,1)$ ve $(1,1)$'dir.`,
+          rule: R`Sıra değiştirmeden önce bölgeyi mutlaka çiz; sınırları kâğıt üzerinde görmeden çevirmeye çalışma.`,
+          pitfall: R`Bölgeyi $y = \sqrt{x}$ eğrisinin **altı** sanmak, sonuçta $\int_0^1\int_{y^2}^1$ gibi tümleyen bölgeyi kurmaya yol açar.`
+        },
+        {
+          title: '2. Tip II olarak yeniden yaz',
+          math: R`y \ge \sqrt{x} \iff x \le y^2 \implies D = \left\{(x,y) : 0 \le y \le 1,\ 0 \le x \le y^2\right\}`,
+          why: R`Yatay bir şerit sol kenarda $y$-ekseninden ($x = 0$) başlar, sağda parabol $x = y^2$'de biter. $y$ ise $0$'dan $1$'e taranır.`,
+          rule: R`Eğri $y = f(x)$ biçimindeyse ters çevirip $x = f^{-1}(y)$ yaz ve sol/sağ sınırları belirle.`
+        },
+        {
+          title: R`3. İç integral $y^2$ çarpanını üretir`,
+          math: R`\int_0^1 \int_0^{y^2} \sqrt{y^3+1}\,dx\,dy = \int_0^1 y^2\sqrt{y^3+1}\,dy`,
+          why: R`İntegrand $x$'e bağlı değildir; bu yüzden iç integral sadece şeridin uzunluğu olan $y^2$ ile çarpar. Bu çarpan, $u = y^3 + 1$ için gereken $du = 3y^2\,dy$ türevinin ta kendisidir.`,
+          rule: R`Sıra değiştirmenin amacı çoğu zaman tam olarak bu **eksik türev çarpanını** iç integralden kazanmaktır.`,
+          pitfall: R`İç integrali $\int_0^{y^2} dx = y$ gibi yanlış hesaplamak $u$-yerine koymayı bozar.`
+        },
+        {
+          title: R`4. $u = y^3 + 1$ ile bitir`,
+          math: R`\int_0^1 y^2\sqrt{y^3+1}\,dy = \frac{1}{3}\int_1^2 \sqrt{u}\,du = \frac{1}{3}\cdot\frac{2}{3}\Bigl[u^{3/2}\Bigr]_1^2 = \frac{2}{9}\left(2\sqrt{2} - 1\right)`,
+          why: R`$du = 3y^2\,dy$ olduğundan $y^2\,dy = \frac{du}{3}$; sınırlar $y=0 \to u=1$, $y=1 \to u=2$ olur. $2^{3/2} = 2\sqrt{2}$.`,
+          rule: R`Yerine koymada sınırları da yeni değişkene çevir; eski sınırlara geri dönmek zorunda kalmazsın.`,
+          pitfall: R`Sınırları değiştirmeyi unutup $u$ için hâlâ $0$ ve $1$ kullanmak $\frac{2}{9}$ gibi yanlış bir sonuç verir.`
+        }
+      ],
+      answerLatex: R`\int_0^1 \int_{\sqrt{x}}^{1} \sqrt{y^3 + 1}\,dy\,dx = \frac{2\left(2\sqrt{2} - 1\right)}{9}`,
+      takeaway: R`İç integralde ilkeli olmayan bir fonksiyon gördüğünde sırayı değiştir: diğer değişkene göre integral, eksik türev çarpanını hediye eder.`,
+      followUpCheck: {
+        prompt: R`Aynı teknikle aşağıdaki integralin değeri nedir?`,
+        math: R`\int_0^4 \int_{\sqrt{x}}^{2} \frac{1}{y^3 + 1}\,dy\,dx`,
+        options: [
+          R`$\ln 3$`,
+          R`$\dfrac{1}{3}\ln 3$`,
+          R`$\dfrac{1}{3}\ln 2$`,
+          R`$\dfrac{2}{3}\ln 3$`
+        ],
+        correctIndex: 3,
+        explanation: R`Bölge: $0 \le y \le 2$, $0 \le x \le y^2$. İntegral $\int_0^2 \frac{y^2}{y^3+1}\,dy = \frac{1}{3}\bigl[\ln(y^3+1)\bigr]_0^2 = \frac{1}{3}\ln 9 = \frac{2}{3}\ln 3$. $\frac{1}{3}\ln 3$ seçeneği $\ln 9 = 2\ln 3$ adımını kaçırır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 9. hafta'
+    },
+
+    {
+      id: 'dbl-18',
+      moduleId: 'double-integrals',
+      order: 18,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 3,
+        sectionTitle: 'İki katlı integralle alan, hacim ve ortalama değer'
+      },
+      relatedSections: [1],
+      title: R`Parabolik Silindir Altında Üçgen Tabanlı Hacim ve Ortalama Yükseklik`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`$V = \iint_D f(x,y)\,dA$ hacim yorumu, Tip I bölge ve $f_{\text{ort}} = \frac{1}{A(D)}\iint_D f\,dA$.`,
+      conceptSummary: R`Bir 3B cismin hacmini bulmak için önce onun $xy$-düzlemine düşen **gölgesini** (taban bölgesi $D$) bulursun. Bu derste düzlemlerle kesilen bir parabolik silindirin tabanını çıkaracak, hacmi ve ortalama yüksekliği hesaplayacaksın.`,
+      prompt: R`Birinci sekizde ($x, y, z \ge 0$), üstten $z = 4 - x^2$ parabolik silindiri, yanlardan $y = 0$ ve $y = x$ düzlemleri, alttan $z = 0$ ile sınırlanan cismin hacmini ve tabanı üzerindeki ortalama yüksekliğini bulunuz.`,
+      promptLatex: R`V = \iint_D \left(4 - x^2\right)dA, \qquad 0 \le y \le x, \quad z = 4 - x^2 \ge 0`,
+      strategyCheck: {
+        prompt: R`Taban bölgesi $D$ hangisidir?`,
+        options: [
+          R`$0 \le x \le 4,\quad 0 \le y \le x$`,
+          R`$-2 \le x \le 2,\quad 0 \le y \le x$`,
+          R`$0 \le x \le 2,\quad 0 \le y \le x$`,
+          R`$0 \le x \le 2,\quad x \le y \le 2$`
+        ],
+        correctIndex: 2,
+        explanation: R`Tavan $z = 4 - x^2$ ancak $x \le 2$ iken $z \ge 0$'dır; birinci sekiz koşulu $x \ge 0$ verir. $y$, $0$ ile $x$ arasındadır. $x \le 4$ seçeneği $z = 0$ kesişimini yanlış çözer, $[-2,2]$ birinci sekiz koşulunu unutur, son seçenek ise $y = x$ düzleminin diğer tarafını alır.`
+      },
+      steps: [
+        {
+          title: R`1. Tavanın tabana değdiği yeri bul: $z = 0$`,
+          math: R`4 - x^2 = 0 \implies x = 2 \quad (x \ge 0), \qquad D = \{(x,y) : 0 \le x \le 2,\ 0 \le y \le x\}`,
+          why: R`Cisim tavanın $z = 0$'ın üstünde kaldığı yerde vardır. Yan düzlemler $y = 0$ ve $y = x$ ise üçgen biçimli bir taban oluşturur.`,
+          rule: R`Taban bölgesi: yan yüzeylerin $xy$-izleri + tavanın $z = 0$ ile kesişimi.`,
+          pitfall: R`Birinci sekiz koşulunu atlayıp $-2 \le x \le 0$ tarafını da eklemek ($y$, $x$ ile $0$ arasında) hacmi iki katına çıkarır.`
+        },
+        {
+          title: '2. Hacim integralini kur',
+          math: R`V = \int_0^2 \int_0^x \left(4 - x^2\right)dy\,dx = \int_0^2 x\left(4 - x^2\right)dx`,
+          why: R`Yükseklik $4 - x^2$ yalnızca $x$'e bağlı olduğundan iç integral sadece şerit uzunluğu $x$ ile çarpar.`,
+          rule: R`$V = \iint_D (z_{\text{üst}} - z_{\text{alt}})\,dA$; burada $z_{\text{alt}} = 0$.`
+        },
+        {
+          title: '3. Hacmi hesapla',
+          math: R`V = \int_0^2 \left(4x - x^3\right)dx = \left[2x^2 - \frac{x^4}{4}\right]_0^2 = 8 - 4 = 4`,
+          why: R`Basit polinom integrali. Sonuç pozitif çıkıyor; hacim için beklenen budur.`,
+          rule: R`Hacim negatif çıkarsa üst/alt yüzeyleri ya da sınırları ters yazmışsındır.`,
+          pitfall: R`$\int_0^2\int_0^x (4-x^2)\,dy\,dx$ yerine iç integrali $\int_0^2$ diye sabit sınırla almak, üçgen yerine kareyi tarar ve $V = \frac{32}{3}$ verir.`
+        },
+        {
+          title: '4. Ortalama yükseklik',
+          math: R`A(D) = \int_0^2 x\,dx = 2, \qquad z_{\text{ort}} = \frac{1}{A(D)}\iint_D \left(4 - x^2\right)dA = \frac{4}{2} = 2`,
+          why: R`Ortalama değer, hacmi taban alanına bölmektir: aynı tabana sahip ve aynı hacimli düz bir prizmanın yüksekliği.`,
+          rule: R`$f_{\text{ort}} = \frac{1}{A(D)}\iint_D f\,dA$; payda bölgenin **alanıdır**, hacmi değil.`,
+          pitfall: R`Ortalama değeri bulurken $\frac{1}{4}$ (en büyük yükseklik) ya da $\frac{1}{2}$ gibi rastgele bir sayıya bölmek; payda her zaman $A(D)$ olmalıdır.`
+        }
+      ],
+      answerLatex: R`V = 4, \qquad z_{\text{ort}} = 2`,
+      takeaway: R`Hacim sorusunda üç soru sor: Tavan ne? Taban ne? Gölge ($D$) nerede biter? Ortalama değer için sonucu $D$'nin alanına bölmeyi unutma.`,
+      followUpCheck: {
+        prompt: R`$f(x,y) = xy$ fonksiyonunun $R = [0,2] \times [0,2]$ karesi üzerindeki ortalama değeri kaçtır?`,
+        options: [
+          R`$4$`,
+          R`$1$`,
+          R`$2$`,
+          R`$\dfrac{1}{2}$`
+        ],
+        correctIndex: 1,
+        explanation: R`$\iint_R xy\,dA = \left(\int_0^2 x\,dx\right)\left(\int_0^2 y\,dy\right) = 2\cdot 2 = 4$, alan $= 4$, ortalama $= \frac{4}{4} = 1$. $4$ seçeneği alana bölmeyi unutur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 9. hafta'
+    },
+
+    {
+      id: 'dbl-19',
+      moduleId: 'double-integrals',
+      order: 19,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 4,
+        sectionTitle: 'Fonksiyonel determinant (Jakobiyen) kavramı'
+      },
+      title: R`Ters Jakobiyen Kuralıyla Paralelkenarda Hızlı Hesap`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`$2 \times 2$ determinant, $\frac{\partial(x,y)}{\partial(u,v)} = 1 \big/ \frac{\partial(u,v)}{\partial(x,y)}$ kuralı ve $dA = |J|\,du\,dv$.`,
+      conceptSummary: R`Bölge dört doğru ile verildiğinde $u$ ve $v$'yi doğrudan doğru denklemlerinden seçersin. $x$ ve $y$'yi çözmek zorunda değilsin: Jakobiyeni $(u,v)$'nin $(x,y)$'ye göre türevlerinden bulup tersini alman yeter.`,
+      prompt: R`$R$, $x - y = 0$, $x - y = 2$, $x + 2y = 0$ ve $x + 2y = 3$ doğrularıyla sınırlanan paralelkenar olmak üzere aşağıdaki integrali uygun bir değişken dönüşümüyle hesaplayınız.`,
+      promptLatex: R`\iint_R \left(x + 2y\right)^2\,dA, \qquad 0 \le x - y \le 2, \quad 0 \le x + 2y \le 3`,
+      strategyCheck: {
+        prompt: R`$u = x - y$, $v = x + 2y$ seçilirse alan elemanı $dA$ neye dönüşür?`,
+        options: [
+          R`$dA = 3\,du\,dv$`,
+          R`$dA = \frac{1}{3}\,du\,dv$`,
+          R`$dA = -\frac{1}{3}\,du\,dv$`,
+          R`$dA = du\,dv$`
+        ],
+        correctIndex: 1,
+        explanation: R`$\frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} 1 & -1 \\ 1 & 2 \end{vmatrix} = 2 + 1 = 3$. Bu yüzden $\frac{\partial(x,y)}{\partial(u,v)} = \frac{1}{3}$ ve $dA = \frac{1}{3}\,du\,dv$. $3$ seçeneği tersini almayı unutur; alan elemanında daima **mutlak değer** kullanıldığı için negatif seçenek de yanlıştır.`
+      },
+      steps: [
+        {
+          title: R`1. $u$ ve $v$'yi doğru denklemlerinden seç`,
+          math: R`u = x - y,\quad v = x + 2y \implies R' = \{(u,v) : 0 \le u \le 2,\ 0 \le v \le 3\}`,
+          why: R`Paralelkenarın karşılıklı kenarları paralel doğru çiftleridir. Her çifti bir yeni değişkene atarsak bölge $uv$-düzleminde dikdörtgene dönüşür.`,
+          rule: R`Bölge $a \le \alpha x + \beta y \le b$ türü kuşaklarla veriliyorsa bu ifadeleri doğrudan $u$ ve $v$ yap.`,
+          pitfall: R`$u = x - y$ ve $v = x + 2y$ yerine $x$ ve $y$'yi $u, v$ cinsinden çözmeye çalışmak gereksiz cebir yükü getirir ve hata riskini artırır.`
+        },
+        {
+          title: '2. Ters yönde Jakobiyeni hesapla ve tersini al',
+          math: R`\frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} 1 & -1 \\ 1 & 2 \end{vmatrix} = 3 \implies \left|\frac{\partial(x,y)}{\partial(u,v)}\right| = \frac{1}{3}`,
+          why: R`İki dönüşüm birbirinin tersi olduğundan Jakobiyen matrisleri de birbirinin tersidir; determinantları çarpılınca $1$ eder.`,
+          rule: R`$\frac{\partial(x,y)}{\partial(u,v)} \cdot \frac{\partial(u,v)}{\partial(x,y)} = 1$; integralde daima $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ kullanılır.`,
+          pitfall: R`Hesaplanan $3$'ü doğrudan $dA = 3\,du\,dv$ olarak yazmak en sık yapılan Jakobiyen hatasıdır; sonuç $9$ kat büyük çıkar.`
+        },
+        {
+          title: R`3. İntegrali $uv$-dikdörtgeninde yaz ve hesapla`,
+          math: R`\iint_R (x+2y)^2\,dA = \int_0^3 \int_0^2 v^2 \cdot \frac{1}{3}\,du\,dv = \frac{1}{3}\cdot 2 \cdot \left[\frac{v^3}{3}\right]_0^3 = \frac{1}{3}\cdot 2 \cdot 9 = 6`,
+          why: R`İntegrand yalnızca $v$'ye bağlı, bölge dikdörtgen; $u$ integrali sadece genişlik $2$ ile çarpar.`,
+          rule: R`Dönüşümden sonra integrand, sınırlar ve $|J|$ üçlüsünün hepsini yeni değişkenlere çevirmiş olmalısın.`
+        },
+        {
+          title: '4. Alan sağlaması',
+          math: R`A(R) = \iint_{R'} \frac{1}{3}\,du\,dv = \frac{1}{3}\cdot 2 \cdot 3 = 2`,
+          why: R`Köşeleri bulalım: $(u,v) = (0,0) \to (0,0)$, $(2,0) \to (\frac{4}{3}, -\frac{2}{3})$ ve $(0,3) \to (1,1)$. Bu vektörlerle paralelkenar alanı $\left|\frac{4}{3}\cdot 1 - (-\frac{2}{3})\cdot 1\right| = 2$ çıkar; Jakobiyenle bulunan alanla aynıdır.`,
+          rule: R`Doğrusal dönüşümde $|J|$, alanların ölçek oranıdır: $A(R) = |J| \cdot A(R')$.`,
+          pitfall: R`$|J| = 3$ alınsaydı alan $18$ çıkardı; köşe noktalarından yapılan basit kontrol bu hatayı hemen ortaya çıkarır.`
+        }
+      ],
+      answerLatex: R`\iint_R \left(x + 2y\right)^2\,dA = 6`,
+      takeaway: R`Paralelkenar bölgede $u, v$'yi kenar denklemlerinden seç, $\frac{\partial(u,v)}{\partial(x,y)}$'yi hesapla ve **tersini** al. $x, y$'yi çözmek gerekmez.`,
+      followUpCheck: {
+        prompt: R`$u = 2x + y$, $v = x - 3y$ dönüşümünde $dA = dx\,dy$ neye eşittir?`,
+        options: [
+          R`$7\,du\,dv$`,
+          R`$-\frac{1}{7}\,du\,dv$`,
+          R`$\frac{1}{5}\,du\,dv$`,
+          R`$\frac{1}{7}\,du\,dv$`
+        ],
+        correctIndex: 3,
+        explanation: R`$\frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} 2 & 1 \\ 1 & -3 \end{vmatrix} = -6 - 1 = -7$. Tersi $-\frac{1}{7}$, mutlak değeri $\frac{1}{7}$; yani $dA = \frac{1}{7}\,du\,dv$. Negatif işaretli seçenek mutlak değeri unutur, $\frac{1}{5}$ ise determinantı $-6 + 1$ diye yanlış hesaplar.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
+    },
+
+    {
+      id: 'dbl-20',
+      moduleId: 'double-integrals',
+      order: 20,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 2,
+        sectionTitle: 'İntegrasyon sırasını değiştirme'
+      },
+      relatedSections: [1],
+      title: R`$\sin(y^3)$ Kilidi: Sıra Değiştirip $x^3$ ile $u$-Yerine Koyma`,
+      difficulty: 'zor',
+      estimatedMinutes: 9,
+      prerequisiteConcept: R`Sıra değiştirme, $\int x^3\,dx = \frac{x^4}{4}$ ve $u = y^3$ yerine koyması.`,
+      conceptSummary: R`Bu soruda hem iç integral ($\sin(y^3)$) ilkelsizdir hem de dıştaki $x^3$ çarpanı ilk bakışta işe yaramaz görünür. Sıra değiştirince $x^3$'ün integrali $\frac{y^2}{4}$ üretir ve bu çarpan $u = y^3$ yerine koymasını mümkün kılar.`,
+      prompt: R`İç integrali $\sin(y^3)$ içerdiği için doğrudan alınamayan aşağıdaki integrali, bölgeyi çizip integrasyon sırasını değiştirerek hesaplayınız.`,
+      promptLatex: R`\int_0^1 \int_{x^2}^{1} x^3 \sin\left(y^3\right)dy\,dx`,
+      strategyCheck: {
+        prompt: R`Sıra değiştirildiğinde ortaya çıkan $y$-integrali hangisidir?`,
+        options: [
+          R`$\int_0^1 \frac{y^4}{4}\sin(y^3)\,dy$`,
+          R`$\int_0^1 \frac{y}{4}\sin(y^3)\,dy$`,
+          R`$\int_0^1 \frac{y^2}{4}\sin(y^3)\,dy$`,
+          R`$\int_0^1 \frac{1 - y^2}{4}\sin(y^3)\,dy$`
+        ],
+        correctIndex: 2,
+        explanation: R`Bölge: $0 \le y \le 1$, $0 \le x \le \sqrt{y}$. İç integral $\int_0^{\sqrt{y}} x^3\,dx = \frac{(\sqrt{y})^4}{4} = \frac{y^2}{4}$. $\frac{y^4}{4}$ seçeneği üst sınırı $y$ alır, $\frac{y}{4}$ ise $(\sqrt{y})^4 = y^2$ üssünü yanlış hesaplar. Son seçenek bölgenin tümleyenini tarar.`
+      },
+      steps: [
+        {
+          title: '1. Bölgeyi çiz ve Tip II olarak yaz',
+          math: R`D = \{0 \le x \le 1,\ x^2 \le y \le 1\} = \{0 \le y \le 1,\ 0 \le x \le \sqrt{y}\}`,
+          why: R`Bölge $y = x^2$ parabolünün üstünde, $y = 1$'in altında ve $x \ge 0$ tarafındadır. Yatay bir şerit $x = 0$'dan başlayıp $x = \sqrt{y}$'de biter.`,
+          rule: R`$y \ge x^2$ ve $x \ge 0$ ise $x \le \sqrt{y}$; negatif kök birinci bölgede atılır.`,
+          pitfall: R`$x$'in alt sınırını $-\sqrt{y}$ almak birinci bölge koşulunu ihlal eder ve tek fonksiyon $x^3$ yüzünden sonucu sıfıra düşürür.`
+        },
+        {
+          title: R`2. İç integral: $\int_0^{\sqrt{y}} x^3\,dx$`,
+          math: R`\int_0^1 \sin(y^3)\left(\int_0^{\sqrt{y}} x^3\,dx\right)dy = \int_0^1 \sin(y^3)\cdot\frac{y^2}{4}\,dy`,
+          why: R`$\sin(y^3)$ iç integralde sabit olduğundan dışarı çıkar. $\frac{x^4}{4}$ ifadesine $x = \sqrt{y}$ koyunca $\frac{y^2}{4}$ gelir.`,
+          rule: R`İç değişkene bağlı olmayan çarpanları iç integralin dışına al.`,
+          pitfall: R`$(\sqrt{y})^4$ ifadesini $y^4$ veya $y$ sanmak; doğrusu $(y^{1/2})^4 = y^2$'dir.`
+        },
+        {
+          title: R`3. $u = y^3$ yerine koyması`,
+          math: R`u = y^3,\ du = 3y^2\,dy: \quad \frac{1}{4}\int_0^1 y^2\sin(y^3)\,dy = \frac{1}{12}\int_0^1 \sin u\,du = \frac{1}{12}\Bigl[-\cos u\Bigr]_0^1 = \frac{1 - \cos 1}{12}`,
+          why: R`$y^2\,dy = \frac{du}{3}$ olduğundan katsayı $\frac{1}{4}\cdot\frac{1}{3} = \frac{1}{12}$ olur. Sınırlar $0 \to 0$, $1 \to 1$ değişmez.`,
+          rule: R`$\int_0^1 \sin u\,du = 1 - \cos 1$ (radyan cinsinden).`
+        },
+        {
+          title: '4. Mantık kontrolü',
+          math: R`\frac{1 - \cos 1}{12} \approx \frac{1 - 0{,}5403}{12} \approx 0{,}0383 > 0`,
+          why: R`Bölgede $x^3 \ge 0$ ve $y^3 \in [0,1]$ olduğundan $\sin(y^3) \ge 0$; sonuç pozitif ve küçük olmalıdır (bölge alanı $\frac{2}{3}$, integrand $\le 1$).`,
+          rule: R`Trigonometrik sonuçlarda hesap makinesini radyan modunda kullan.`,
+          pitfall: R`$\cos 1$'i derece cinsinden ($\approx 0{,}9998$) almak sonucu neredeyse sıfıra indirir.`
+        }
+      ],
+      answerLatex: R`\int_0^1 \int_{x^2}^{1} x^3 \sin\left(y^3\right)dy\,dx = \frac{1 - \cos 1}{12}`,
+      takeaway: R`İç integral ilkelsizse sırayı değiştir ve dış değişkenin polinom çarpanının integralinin, yerine koyma için gereken türevi verip vermediğine bak.`,
+      followUpCheck: {
+        prompt: R`Aynı fikirle aşağıdaki integralin değeri nedir?`,
+        math: R`\int_0^1 \int_{\sqrt[3]{y}}^{1} e^{x^4}\,dx\,dy`,
+        options: [
+          R`$\dfrac{e - 1}{4}$`,
+          R`$e - 1$`,
+          R`$\dfrac{e - 1}{3}$`,
+          R`$\dfrac{e}{4}$`
+        ],
+        correctIndex: 0,
+        explanation: R`Bölge: $0 \le x \le 1$, $0 \le y \le x^3$. İntegral $\int_0^1 x^3 e^{x^4}\,dx = \frac{1}{4}\bigl[e^{x^4}\bigr]_0^1 = \frac{e - 1}{4}$. $\frac{e}{4}$ seçeneği alt sınırdaki $e^0 = 1$ terimini unutur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 9. hafta'
+    },
+
+    {
+      id: 'dbl-21',
+      moduleId: 'double-integrals',
+      order: 21,
+      sectionRef: {
+        moduleId: 'double-integrals',
+        sectionIndex: 4,
+        sectionTitle: 'Fonksiyonel determinant (Jakobiyen) kavramı'
+      },
+      title: R`Bileşke Dönüşümde Jakobiyen Zincir Kuralı ve İşaretin Anlamı`,
+      difficulty: 'zor',
+      estimatedMinutes: 10,
+      prerequisiteConcept: R`Kısmi türev, $2 \times 2$ determinant ve bileşke fonksiyonlar için zincir kuralı.`,
+      conceptSummary: R`Jakobiyenler zincir kuralına uyar: $\frac{\partial(u,v)}{\partial(x,y)} = \frac{\partial(u,v)}{\partial(s,t)} \cdot \frac{\partial(s,t)}{\partial(x,y)}$. Bu derste bir bileşke dönüşümün Jakobiyenini iki yoldan bulacak ve **negatif** işaretin yönelimin ters döndüğü anlamına geldiğini göreceksin.`,
+      prompt: R`$u = s^2 - t^2$, $v = st$ ve $s = x + y$, $t = x - y$ olsun. $\frac{\partial(u,v)}{\partial(x,y)}$ Jakobiyenini zincir kuralıyla bulunuz, doğrudan hesapla doğrulayınız ve $(x,y) = (2,1)$ noktasındaki değerini veriniz.`,
+      promptLatex: R`u = s^2 - t^2,\quad v = st, \qquad s = x + y,\quad t = x - y \qquad \implies \frac{\partial(u,v)}{\partial(x,y)}\Bigg|_{(2,1)} = \;?`,
+      strategyCheck: {
+        prompt: R`Zincir kuralı için hangi iki Jakobiyeni çarparsın?`,
+        options: [
+          R`$\frac{\partial(u,v)}{\partial(s,t)} = 2s^2 + 2t^2$ ve $\frac{\partial(s,t)}{\partial(x,y)} = -2$`,
+          R`$\frac{\partial(u,v)}{\partial(s,t)} = 2s^2 - 2t^2$ ve $\frac{\partial(s,t)}{\partial(x,y)} = 2$`,
+          R`$\frac{\partial(u,v)}{\partial(s,t)} = 2s^2 + 2t^2$ ve $\frac{\partial(s,t)}{\partial(x,y)} = -\frac{1}{2}$`,
+          R`$\frac{\partial(u,v)}{\partial(s,t)} = 4st$ ve $\frac{\partial(s,t)}{\partial(x,y)} = -2$`
+        ],
+        correctIndex: 0,
+        explanation: R`$\begin{vmatrix} 2s & -2t \\ t & s \end{vmatrix} = 2s^2 + 2t^2$ ve $\begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -1 - 1 = -2$. İkinci seçenek determinantta çapraz terimin işaretini yanlış alır, üçüncüsü gereksiz yere ters Jakobiyen kullanır, dördüncüsü determinant yerine köşegen dışı çarpımı yazar.`
+      },
+      steps: [
+        {
+          title: R`1. Dış dönüşümün Jakobiyeni: $(s,t) \to (u,v)$`,
+          math: R`\frac{\partial(u,v)}{\partial(s,t)} = \begin{vmatrix} u_s & u_t \\ v_s & v_t \end{vmatrix} = \begin{vmatrix} 2s & -2t \\ t & s \end{vmatrix} = 2s^2 - (-2t)(t) = 2s^2 + 2t^2`,
+          why: R`Satırlar fonksiyonlar ($u$, $v$), sütunlar değişkenler ($s$, $t$) olacak biçimde matrisi kur ve $ad - bc$ ile hesapla.`,
+          rule: R`$\frac{\partial(u,v)}{\partial(s,t)} = u_s v_t - u_t v_s$.`,
+          pitfall: R`$-(-2t)(t)$ teriminde iki eksinin artı verdiğini kaçırıp $2s^2 - 2t^2$ yazmak sık bir işaret hatasıdır.`
+        },
+        {
+          title: R`2. İç dönüşümün Jakobiyeni ve zincir kuralı`,
+          math: R`\frac{\partial(s,t)}{\partial(x,y)} = \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2 \implies \frac{\partial(u,v)}{\partial(x,y)} = (2s^2 + 2t^2)(-2) = -4\left(s^2 + t^2\right)`,
+          why: R`Jakobiyen matrisleri çarpılır, determinantlar da çarpılır. $s^2 + t^2 = (x+y)^2 + (x-y)^2 = 2(x^2 + y^2)$ olduğundan sonuç $-8(x^2 + y^2)$'dir.`,
+          rule: R`Bileşke için $\frac{\partial(u,v)}{\partial(x,y)} = \frac{\partial(u,v)}{\partial(s,t)} \cdot \frac{\partial(s,t)}{\partial(x,y)}$ (determinantların çarpımı).`,
+          pitfall: R`Jakobiyenleri toplamak ya da birini ters çevirmek zincir kuralına uymaz; doğru işlem **çarpmadır**.`
+        },
+        {
+          title: '3. Doğrudan hesapla doğrula',
+          math: R`u = (x+y)^2 - (x-y)^2 = 4xy,\quad v = x^2 - y^2: \quad \begin{vmatrix} 4y & 4x \\ 2x & -2y \end{vmatrix} = -8y^2 - 8x^2 = -8\left(x^2 + y^2\right)`,
+          why: R`$u$ ve $v$'yi önce $x, y$ cinsinden sadeleştirirsek tek bir $2 \times 2$ determinantla aynı sonuca ulaşırız. İki yolun uyuşması zincir kuralını doğrular.`,
+          rule: R`Zincir kuralının sonucu, bileşkeyi açıp doğrudan hesaplanan Jakobiyenle **birebir** aynı olmalıdır.`
+        },
+        {
+          title: R`4. $(2,1)$ noktasında değer ve işaretin anlamı`,
+          math: R`\frac{\partial(u,v)}{\partial(x,y)}\Bigg|_{(2,1)} = -8\left(4 + 1\right) = -40, \qquad \left|\frac{\partial(u,v)}{\partial(x,y)}\right| = 40`,
+          why: R`Negatif işaret, dönüşümün o noktanın yakınında yönelimi tersine çevirdiğini (saat yönü ↔ saat yönünün tersi) gösterir. Alan ölçeği ise mutlak değer olan $40$'tır.`,
+          rule: R`Jakobiyenin işareti yönelim, mutlak değeri yerel alan büyütme oranı bilgisini taşır; integralde yalnızca $|J|$ kullanılır.`,
+          pitfall: R`Sonuç negatif çıktı diye hesapta hata olduğunu düşünüp işareti atmak; soru Jakobiyenin kendisini sorduğu için $-40$ doğru cevaptır.`
+        }
+      ],
+      answerLatex: R`\frac{\partial(u,v)}{\partial(x,y)} = -8\left(x^2 + y^2\right), \qquad \frac{\partial(u,v)}{\partial(x,y)}\Bigg|_{(2,1)} = -40`,
+      takeaway: R`Bileşke dönüşümde Jakobiyenleri çarp; şüphede kalırsan bileşkeyi açıp doğrudan hesapla. İşaret yönelimi, mutlak değer alan ölçeğini söyler.`,
+      followUpCheck: {
+        prompt: R`Bir noktada $\frac{\partial(u,v)}{\partial(x,y)} = -40$ ise aynı noktada $\frac{\partial(x,y)}{\partial(u,v)}$ kaçtır?`,
+        options: [
+          R`$\dfrac{1}{40}$`,
+          R`$-40$`,
+          R`$-\dfrac{1}{40}$`,
+          R`$40$`
+        ],
+        correctIndex: 2,
+        explanation: R`Ters dönüşümün Jakobiyeni, ileri Jakobiyenin çarpımsal tersidir ve işareti korur: $\frac{1}{-40} = -\frac{1}{40}$. Mutlak değer ancak integral içinde alan elemanı yazılırken alınır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
     }
   );
 })();

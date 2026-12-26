@@ -254,3 +254,149 @@
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+.critical-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+}
+
+.critical-module-link {
+  color: #355e3d;
+  font-size: .8rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-exam-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #faeee3;
+  color: #a35d38;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  vertical-align: 2px;
+}
+
+.critical-points li.is-exam-critical {
+  border-top-color: #e3b892;
+}
+
+.critical-legend {
+  margin: -12px 0 22px;
+  color: #6f7a6a;
+  font-size: .8rem;
+}
+
+.critical-mini-example {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-left: 2px solid #97aa91;
+  border-radius: 4px;
+  background: #f8faf4;
+}
+
+.critical-mini-example strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #355e3d;
+  font-size: .75rem;
+  letter-spacing: .2px;
+}
+
+.critical-module .critical-mini-example p {
+  font-size: .82rem;
+  line-height: 1.65;
+  color: #3a473e;
+}
+
+.critical-mini-example .critical-formula {
+  margin-top: 6px;
+  background: #eef2e6;
+}
+
+.critical-sheet {
+  margin: 4px 0 18px;
+  padding: 12px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbf6;
+}
+
+.critical-sheet > summary {
+  cursor: pointer;
+  padding: 2px 0 8px;
+  color: #29472d;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.critical-sheet > summary span {
+  margin-left: 6px;
+  color: #7d827a;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.critical-sheet-group {
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.critical-sheet-group h3 {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  letter-spacing: -.2px;
+}
+
+.critical-sheet-group h3 a {
+  color: #355e3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 8px 18px;
+}
+
+.critical-sheet-item {
+  min-width: 0;
+}
+
+.critical-module .critical-sheet-label {
+  margin: 0;
+  color: #435b48;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.critical-sheet-item .critical-formula {
+  margin-top: 4px;
+}
+
+/* Uzun formüllü modüller: iki sütunda formüller kesildiği için tek sütun. */
+.critical-module.is-detailed .critical-points,
+.critical-module.is-detailed .critical-sheet-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.critical-module.is-detailed .critical-sheet-grid {
+  gap: 14px;
+}
+
+.critical-module .critical-sheet-note {
+  margin: 4px 0 0;
+  color: #6f7a6a;
+  font-size: .78rem;
+  line-height: 1.6;
+}

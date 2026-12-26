@@ -365,30 +365,32 @@
     </li>`;
   }
 
-  function renderRoadmapList(items, progress, activeId) {
-    const hasCore = items.some(it => {
-      const ord = Number(it.order);
-      return Number.isFinite(ord) && ord <= 7;
-    });
-    const hasDeep = items.some(it => {
-      const ord = Number(it.order);
-      return Number.isFinite(ord) && ord >= 8;
-    });
-    const showSeries = hasCore && hasDeep;
+  const ROADMAP_SERIES = [
+    { min: 1, max: 7, cls: 'sio-road-series', label: 'Temel Seri (1–7)' },
+    { min: 8, max: 14, cls: 'sio-road-series sio-road-series-deep', label: 'Derinleştirme Serisi (8–14)' },
+    { min: 15, max: Infinity, cls: 'sio-road-series sio-road-series-exam', label: 'Sınav Provası Serisi (15–21)' }
+  ];
 
-    let coreShown = false;
-    let deepShown = false;
+  function seriesIndexOf(it) {
+    const ord = Number(it.order);
+    if (!Number.isFinite(ord)) return -1;
+    return ROADMAP_SERIES.findIndex(sr => ord >= sr.min && ord <= sr.max);
+  }
+
+  function renderRoadmapList(items, progress, activeId) {
+    const present = new Set(items.map(seriesIndexOf).filter(i => i >= 0));
+    const showSeries = present.size > 1;
+
+    const shown = new Set();
     const rows = [];
 
     for (const it of items) {
       if (showSeries) {
-        const ord = Number(it.order);
-        if (!coreShown && Number.isFinite(ord) && ord <= 7) {
-          coreShown = true;
-          rows.push('<li class="sio-road-series" role="presentation"><span class="sio-road-series-label">Temel Seri (1–7)</span></li>');
-        } else if (!deepShown && Number.isFinite(ord) && ord >= 8) {
-          deepShown = true;
-          rows.push('<li class="sio-road-series sio-road-series-deep" role="presentation"><span class="sio-road-series-label">Derinleştirme Serisi (8–14)</span></li>');
+        const si = seriesIndexOf(it);
+        if (si >= 0 && !shown.has(si)) {
+          shown.add(si);
+          const sr = ROADMAP_SERIES[si];
+          rows.push(`<li class="${sr.cls}" role="presentation"><span class="sio-road-series-label">${sr.label}</span></li>`);
         }
       }
       rows.push(renderRoadmapItem(it, lessonState(progress, it), it.id === activeId));

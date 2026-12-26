@@ -1081,6 +1081,514 @@ P(X + Y \le 2,\ Y \le X) &= \left(\int_0^2 u\,e^{-u}\,du\right)\left(\int_0^1 \f
         explanation: R`$x > 0$ iken $Y > 3X \iff V = \frac{Y}{X} > 3$ olayı yalnızca $V$’ye bağlıdır ($U \in (0,\infty)$ serbesttir). $U$ ve $V$ bağımsız ve $\int_0^\infty u e^{-u}\,du = 1$ olduğundan $P(V > 3) = \int_3^\infty \frac{dv}{(1+v)^2} = \left[-\frac{1}{1+v}\right]_3^\infty = 0 - \left(-\frac{1}{4}\right) = \frac{1}{4}$ bulunur! İlk seçenek paydadaki $+1$’i unutur ($\int_3^\infty v^{-2}\,dv = \frac{1}{3}$), üçüncü seçenek tümleyen $P(Y \le 3X) = \frac{3}{4}$’ü verir, son seçenek ise $V$’yi yanlışlıkla üstel dağılımlı sanır.`
       },
       sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 11. hafta'
+    },
+
+    {
+      id: 'plr-15',
+      moduleId: 'polar-jacobian',
+      order: 15,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 0,
+        sectionTitle: 'Kutupsal koordinatlarda alan elemanı: dA = r dr dθ'
+      },
+      title: R`Çeyrek Diskte $e^{-(x^2+y^2)}$: $r$ Çarpanının Yerine Koymayı Açması`,
+      difficulty: 'kolay',
+      estimatedMinutes: 5,
+      prerequisiteConcept: R`$x^2 + y^2 = r^2$, $dA = r\,dr\,d\theta$ ve $u = r^2$ yerine koyması.`,
+      conceptSummary: R`Kartezyende $\int e^{-x^2}\,dx$ elementer ilkele sahip değildir. Kutupsala geçince alan elemanındaki $r$ çarpanı, $e^{-r^2}$'nin türev kalıbını tamamlar ve integral tek satırda biter.`,
+      prompt: R`$D = \{(x,y) : x^2 + y^2 \le 4,\ x \ge 0,\ y \ge 0\}$ çeyrek diski üzerinde aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\iint_D e^{-(x^2 + y^2)}\,dA, \qquad D = \left\{(x,y) : x^2 + y^2 \le 4,\ x \ge 0,\ y \ge 0\right\}`,
+      strategyCheck: {
+        prompt: R`Doğru kutupsal kurulum hangisidir?`,
+        options: [
+          R`$\int_0^{\pi}\int_0^2 e^{-r^2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{\pi/2}\int_0^2 e^{-r^2}\,dr\,d\theta$`,
+          R`$\int_0^{\pi/2}\int_0^2 e^{-r^2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{\pi/2}\int_0^4 e^{-r^2}\,r\,dr\,d\theta$`
+        ],
+        correctIndex: 2,
+        explanation: R`$x, y \ge 0$ birinci bölge, yani $0 \le \theta \le \frac{\pi}{2}$; $r^2 \le 4$ ise $0 \le r \le 2$. Alan elemanı $r\,dr\,d\theta$'dır. İlk seçenek üst yarı düzlemi alır, ikincisi $r$ çarpanını unutur, sonuncusu $r^2 = 4$ yerine $r = 4$ yazar.`
+      },
+      steps: [
+        {
+          title: '1. Bölgeyi kutupsal sınırlarla yaz',
+          math: R`0 \le r \le 2, \qquad 0 \le \theta \le \frac{\pi}{2}`,
+          why: R`Orijin merkezli $2$ yarıçaplı diskin birinci bölgedeki parçası kutupsalda sabit sınırlı bir dikdörtgendir.`,
+          rule: R`Orijin merkezli disk parçalarında $r$ ve $\theta$ sınırları sabit sayılardır.`,
+          pitfall: R`$x^2 + y^2 \le 4$ koşulundan $r \le 4$ yazmak (karekök almayı unutmak) çok yaygın bir hatadır.`
+        },
+        {
+          title: R`2. İntegrandı ve $dA$'yı dönüştür`,
+          math: R`\iint_D e^{-(x^2+y^2)}\,dA = \int_0^{\pi/2}\int_0^2 e^{-r^2}\,r\,dr\,d\theta`,
+          why: R`$x^2 + y^2 = r^2$ ve $dA = r\,dr\,d\theta$. Ek $r$ çarpanı, $\frac{d}{dr}e^{-r^2} = -2r\,e^{-r^2}$ türevinin tam ihtiyaç duyduğu çarpandır.`,
+          rule: R`Kutupsala geçişte $dA = r\,dr\,d\theta$ yazmak zorunludur; $r$ hem geometriden gelir hem de çoğu zaman yerine koymayı mümkün kılar.`,
+          pitfall: R`$r$ çarpanı unutulursa $\int_0^2 e^{-r^2}\,dr$ kalır ve bu integralin elementer ilkeli yoktur; bu bir uyarı işaretidir.`
+        },
+        {
+          title: R`3. $r$-integralini $u = r^2$ ile al`,
+          math: R`\int_0^2 e^{-r^2}\,r\,dr = \left[-\frac{1}{2}e^{-r^2}\right]_0^2 = \frac{1}{2}\left(1 - e^{-4}\right)`,
+          why: R`$u = r^2$, $du = 2r\,dr$ dersek integral $\frac{1}{2}\int_0^4 e^{-u}\,du$ olur.`,
+          rule: R`$\int e^{-r^2}\,r\,dr = -\frac{1}{2}e^{-r^2} + C$.`
+        },
+        {
+          title: R`4. $\theta$-integrali ile çarp`,
+          math: R`\iint_D e^{-(x^2+y^2)}\,dA = \frac{\pi}{2}\cdot\frac{1}{2}\left(1 - e^{-4}\right) = \frac{\pi\left(1 - e^{-4}\right)}{4}`,
+          why: R`Sınırlar sabit ve integrand $\theta$'ya bağlı olmadığından $\theta$-integrali sadece açı genişliği $\frac{\pi}{2}$ ile çarpar.`,
+          rule: R`Sabit sınırlı ve ayrılabilir kutupsal integralde $\theta$-katkısı açı aralığının uzunluğudur.`,
+          pitfall: R`Tam disk için geçerli $2\pi$ çarpanını kullanmak sonucu $4$ kat büyütür.`
+        }
+      ],
+      answerLatex: R`\iint_D e^{-(x^2 + y^2)}\,dA = \frac{\pi\left(1 - e^{-4}\right)}{4}`,
+      takeaway: R`İntegrandda $x^2 + y^2$ ve bölgede çember gördüğünde kutupsala geç; $dA = r\,dr\,d\theta$'daki $r$, $e^{-r^2}$ gibi ifadelerin kilidini açar.`,
+      followUpCheck: {
+        prompt: R`Birim disk ($x^2 + y^2 \le 1$) üzerinde $\iint (x^2 + y^2)\,dA$ kaçtır?`,
+        options: [
+          R`$\dfrac{\pi}{4}$`,
+          R`$\dfrac{\pi}{2}$`,
+          R`$\pi$`,
+          R`$2\pi$`
+        ],
+        correctIndex: 1,
+        explanation: R`$\int_0^{2\pi}\int_0^1 r^2\cdot r\,dr\,d\theta = 2\pi\cdot\frac{1}{4} = \frac{\pi}{2}$. $\frac{2\pi}{3}$ gibi sonuçlar $r$ çarpanı unutulunca çıkar; $\pi$ ise integrandı $1$ alıp alanı hesaplamaktır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
+    },
+
+    {
+      id: 'plr-16',
+      moduleId: 'polar-jacobian',
+      order: 16,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 1,
+        sectionTitle: 'Genel kutupsal bölgeler ve eksen dışı çemberler'
+      },
+      relatedSections: [0],
+      title: R`Kaydırılmış Çemberde ($r \le 2\cos\theta$) $x$'in İntegrali ve Ağırlık Merkezi Sağlaması`,
+      difficulty: 'kolay',
+      estimatedMinutes: 6,
+      prerequisiteConcept: R`Tam kareye tamamlama, $r = 2a\cos\theta$ çemberleri ve $\int \cos^4\theta\,d\theta$.`,
+      conceptSummary: R`Merkezi orijinde olmayan bir çember kutupsalda $r = 2\cos\theta$ biçiminde değişken bir üst sınır verir. Bu derste $\theta$ aralığını doğru seçecek ve sonucu bölgenin ağırlık merkezi bilgisiyle saniyeler içinde doğrulayacaksın.`,
+      prompt: R`$D = \{(x,y) : x^2 + y^2 \le 2x\}$ diski üzerinde aşağıdaki integrali kutupsal koordinatlarla hesaplayınız.`,
+      promptLatex: R`\iint_D x\,dA, \qquad D = \left\{(x,y) : x^2 + y^2 \le 2x\right\}`,
+      strategyCheck: {
+        prompt: R`$D$ bölgesinin kutupsal sınırları hangisidir?`,
+        options: [
+          R`$-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, $0 \le r \le 2\cos\theta$`,
+          R`$0 \le \theta \le 2\pi$, $0 \le r \le 2\cos\theta$`,
+          R`$0 \le \theta \le \pi$, $0 \le r \le 2\cos\theta$`,
+          R`$-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, $0 \le r \le 2$`
+        ],
+        correctIndex: 0,
+        explanation: R`$r^2 \le 2r\cos\theta \implies r \le 2\cos\theta$; $r \ge 0$ olabilmesi için $\cos\theta \ge 0$, yani $\theta \in [-\frac{\pi}{2}, \frac{\pi}{2}]$. $[0, 2\pi]$ aralığı çemberi iki kez tarar ve negatif $r$ verir; $[0,\pi]$ yarım çemberi atlar; sabit $r \le 2$ ise orijin merkezli büyük diski tarar.`
+      },
+      steps: [
+        {
+          title: '1. Çemberi tanı ve kutupsala çevir',
+          math: R`x^2 + y^2 \le 2x \iff (x - 1)^2 + y^2 \le 1; \qquad r^2 \le 2r\cos\theta \implies 0 \le r \le 2\cos\theta`,
+          why: R`Tam kareye tamamlayınca merkezi $(1,0)$, yarıçapı $1$ olan diski görürüz. Orijinden geçtiği için kutupsalda $r = 2\cos\theta$ olur.`,
+          rule: R`$x^2 + y^2 = 2ax \iff r = 2a\cos\theta$ ve $x^2 + y^2 = 2ay \iff r = 2a\sin\theta$.`,
+          pitfall: R`$r^2 \le 2r\cos\theta$ eşitsizliğinden $r \le 2\cos\theta$'ya geçerken $r = 0$ durumunu kaybetmekten korkup bölgeyi bölmek gerekmez; $r \ge 0$ için bölme güvenlidir.`
+        },
+        {
+          title: R`2. $\theta$ aralığını seç`,
+          math: R`2\cos\theta \ge 0 \iff -\frac{\pi}{2} \le \theta \le \frac{\pi}{2}`,
+          why: R`Çember tamamen $x \ge 0$ yarı düzlemindedir; orijinden çıkan ışınlar ancak bu açılarda çembere ulaşır.`,
+          rule: R`Değişken sınır $r = g(\theta)$ olduğunda $\theta$ aralığı $g(\theta) \ge 0$ koşulundan bulunur.`,
+          pitfall: R`$0 \le \theta \le 2\pi$ almak $\cos\theta < 0$ olan açılarda negatif yarıçap üretir; integral bu durumda yanlış sonuç verir.`
+        },
+        {
+          title: '3. İntegrali kur ve hesapla',
+          math: R`\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\theta} r\cos\theta\cdot r\,dr\,d\theta = \int_{-\pi/2}^{\pi/2} \cos\theta\cdot\frac{8\cos^3\theta}{3}\,d\theta = \frac{8}{3}\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta = \frac{8}{3}\cdot\frac{3\pi}{8} = \pi`,
+          why: R`$x = r\cos\theta$ ve $dA = r\,dr\,d\theta$ ile içte $r^2\cos\theta$ kalır. $\int_{-\pi/2}^{\pi/2}\cos^4\theta\,d\theta = \frac{3\pi}{8}$ (yarım açı formülüyle).`,
+          rule: R`$\cos^4\theta = \frac{3}{8} + \frac{1}{2}\cos 2\theta + \frac{1}{8}\cos 4\theta$.`
+        },
+        {
+          title: '4. Ağırlık merkezi ile sağla',
+          math: R`\iint_D x\,dA = \bar{x}\cdot A(D) = 1\cdot\pi = \pi`,
+          why: R`Simetrik diskin ağırlık merkezi kendi merkezi $(1,0)$'dır; alanı $\pi\cdot 1^2 = \pi$'dir. $\iint x\,dA = \bar{x}\,A$ tanımından sonuç hemen doğrulanır.`,
+          rule: R`$\bar{x} = \frac{1}{A}\iint_D x\,dA$; simetrik bölgelerde bu, sonucu kontrol etmenin en hızlı yoludur.`,
+          pitfall: R`Merkez orijinde değilken $\iint x\,dA = 0$ beklemek; simetri ancak bölge $y$-eksenine göre simetrikse sıfır verir.`
+        }
+      ],
+      answerLatex: R`\iint_D x\,dA = \pi`,
+      takeaway: R`Kaydırılmış çemberlerde önce tam kareye tamamla, sonra $r = 2a\cos\theta$ veya $r = 2a\sin\theta$ yaz ve $\theta$ aralığını $r \ge 0$ koşulundan seç.`,
+      followUpCheck: {
+        prompt: R`$x^2 + y^2 \le 2y$ diskinin kutupsal sınırları hangisidir?`,
+        options: [
+          R`$-\frac{\pi}{2} \le \theta \le \frac{\pi}{2}$, $0 \le r \le 2\sin\theta$`,
+          R`$0 \le \theta \le 2\pi$, $0 \le r \le 2\sin\theta$`,
+          R`$0 \le \theta \le \pi$, $0 \le r \le 2$`,
+          R`$0 \le \theta \le \pi$, $0 \le r \le 2\sin\theta$`
+        ],
+        correctIndex: 3,
+        explanation: R`$r \le 2\sin\theta$ ve $\sin\theta \ge 0 \iff 0 \le \theta \le \pi$. Disk üst yarı düzlemde, merkezi $(0,1)$'dir. İlk seçenek $\cos$ ile $\sin$ durumunu karıştırır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
+    },
+
+    {
+      id: 'plr-17',
+      moduleId: 'polar-jacobian',
+      order: 17,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 2,
+        sectionTitle: 'Kutupsal dönüşümle hacim ve Gauss olasılık integrali'
+      },
+      title: R`Küreden Silindirle Delinen Çekirdek: Simetrik Hacim`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`İki yüzey arası hacim, $z = \pm\sqrt{4 - r^2}$ küre yarıları ve $u = 4 - r^2$ yerine koyması.`,
+      conceptSummary: R`Bir küre, eksenine oturan bir silindirle delindiğinde silindirin içinde kalan "çekirdek" parçasının hacmi, üst ve alt küre yarıları arasındaki yükseklikle hesaplanır. Simetri sayesinde üst yarıyı bulup ikiyle çarpmak yeterlidir.`,
+      prompt: R`$x^2 + y^2 + z^2 = 4$ küresinin içinde ve $x^2 + y^2 = 1$ silindirinin içinde kalan cismin hacmini kutupsal iki katlı integral ile hesaplayınız.`,
+      promptLatex: R`V = \iint_{x^2 + y^2 \le 1} \Bigl(\sqrt{4 - x^2 - y^2} - \bigl(-\sqrt{4 - x^2 - y^2}\bigr)\Bigr)\,dA`,
+      strategyCheck: {
+        prompt: R`Hacim integralinin doğru kutupsal kurulumu hangisidir?`,
+        options: [
+          R`$\int_0^{2\pi}\int_0^2 2\sqrt{4 - r^2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^1 \sqrt{4 - r^2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_1^2 2\sqrt{4 - r^2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^1 2\sqrt{4 - r^2}\,r\,dr\,d\theta$`
+        ],
+        correctIndex: 3,
+        explanation: R`Gölge silindirin tabanı ($r \le 1$), yükseklik üst küre yarısı eksi alt küre yarısı $= 2\sqrt{4 - r^2}$. İlk seçenek tüm küreyi, üçüncüsü silindirin **dışında** kalan kısmı (peçete halkası), ikincisi yalnızca üst yarıyı hesaplar.`
+      },
+      steps: [
+        {
+          title: '1. Gölgeyi ve yüksekliği belirle',
+          math: R`D:\ 0 \le r \le 1,\ 0 \le \theta \le 2\pi; \qquad h(r) = \sqrt{4 - r^2} - \left(-\sqrt{4 - r^2}\right) = 2\sqrt{4 - r^2}`,
+          why: R`Silindirin içindeki her dikey sütun küreyi altta ve üstte keser. Silindir yarıçapı $1 < 2$ olduğundan sütunlar kürenin her iki yarısına da ulaşır.`,
+          rule: R`$V = \iint_D (z_{\text{üst}} - z_{\text{alt}})\,dA$; gölge burada silindirin tabanıdır.`,
+          pitfall: R`Yalnızca üst yarıyı ($\sqrt{4 - r^2}$) alıp ikiyle çarpmayı unutmak hacmi yarıya düşürür.`
+        },
+        {
+          title: '2. Kutupsal integrali kur',
+          math: R`V = \int_0^{2\pi}\int_0^1 2\sqrt{4 - r^2}\,r\,dr\,d\theta = 4\pi\int_0^1 \sqrt{4 - r^2}\,r\,dr`,
+          why: R`İntegrand $\theta$'ya bağlı olmadığından $\theta$-integrali $2\pi$ verir; $2\cdot 2\pi = 4\pi$.`,
+          rule: R`$dA = r\,dr\,d\theta$ unutulmaz; buradaki $r$, $u = 4 - r^2$ yerine koyması için gereklidir.`
+        },
+        {
+          title: R`3. $u = 4 - r^2$ ile hesapla`,
+          math: R`\int_0^1 \sqrt{4 - r^2}\,r\,dr = \left[-\frac{1}{3}\left(4 - r^2\right)^{3/2}\right]_0^1 = \frac{1}{3}\left(8 - 3\sqrt{3}\right)`,
+          why: R`$du = -2r\,dr$; $r = 0 \to u = 4$, $r = 1 \to u = 3$. $4^{3/2} = 8$ ve $3^{3/2} = 3\sqrt{3}$.`,
+          rule: R`$\int \sqrt{a^2 - r^2}\,r\,dr = -\frac{1}{3}(a^2 - r^2)^{3/2} + C$.`,
+          pitfall: R`$3^{3/2}$ değerini $\sqrt{3}$ veya $9$ sanmak; doğrusu $3\sqrt{3} \approx 5{,}196$'dır.`
+        },
+        {
+          title: '4. Sonucu topla ve kontrol et',
+          math: R`V = 4\pi\cdot\frac{8 - 3\sqrt{3}}{3} = \frac{4\pi}{3}\left(8 - 3\sqrt{3}\right) \approx 11{,}74 < \frac{32\pi}{3} \approx 33{,}51`,
+          why: R`Çekirdek kürenin bir parçasıdır; hacmi kürenin hacminden küçük, yarıçapı $1$ ve yüksekliği $4$ olan silindirin hacminden ($4\pi \approx 12{,}57$) de küçük olmalıdır.`,
+          rule: R`Parça hacmi, onu içeren basit cisimlerin hacimleriyle sınırlanarak kontrol edilir.`,
+          pitfall: R`Sonuç silindir hacmi $4\pi$'den büyük çıkarsa yükseklikte ya da sınırda hata vardır.`
+        }
+      ],
+      answerLatex: R`V = \frac{4\pi}{3}\left(8 - 3\sqrt{3}\right)`,
+      takeaway: R`Küre–silindir sorularında önce "hangi parça?" sorusunu cevapla: silindirin içi mi (çekirdek) dışı mı (peçete halkası)? Gölgeyi buna göre seç, yüksekliği üst–alt farkı olarak yaz.`,
+      followUpCheck: {
+        prompt: R`Kutupsal fikirle hesaplanan $\int_0^\infty e^{-x^2}\,dx$ integralinin değeri nedir?`,
+        options: [
+          R`$\sqrt{\pi}$`,
+          R`$\dfrac{\pi}{2}$`,
+          R`$\dfrac{\sqrt{\pi}}{2}$`,
+          R`$\sqrt{2\pi}$`
+        ],
+        correctIndex: 2,
+        explanation: R`$\left(\int_{-\infty}^{\infty} e^{-x^2}\,dx\right)^2 = \int_0^{2\pi}\int_0^\infty e^{-r^2}r\,dr\,d\theta = \pi$ olduğundan tüm doğru üzerindeki integral $\sqrt{\pi}$'dir. Fonksiyon çift olduğu için yarısı $\frac{\sqrt{\pi}}{2}$'dir. $\sqrt{2\pi}$ ise $e^{-x^2/2}$ için geçerlidir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
+    },
+
+    {
+      id: 'plr-18',
+      moduleId: 'polar-jacobian',
+      order: 18,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 3,
+        sectionTitle: 'İki katlı integralde genel değişken dönüşümü'
+      },
+      relatedSections: [4],
+      title: R`Üçgende $e^{(x - y)/(x + y)}$: Toplam–Fark Dönüşümü ve Değişken Sınır`,
+      difficulty: 'orta',
+      estimatedMinutes: 9,
+      prerequisiteConcept: R`Doğrusal dönüşüm, Jakobiyen ve bölgenin köşe/kenar eşlemesi.`,
+      conceptSummary: R`İntegrandın üssü $\frac{x - y}{x + y}$ olduğunda $u = x - y$, $v = x + y$ seçimi integrandı $e^{u/v}$'ye indirger. Üçgenin kenarlarını eşleyince $uv$-düzleminde $-v \le u \le v$ biçiminde **değişken** sınırlı bir üçgen elde edilir.`,
+      prompt: R`$T$, $x = 0$, $y = 0$ ve $x + y = 1$ doğrularıyla sınırlanan üçgen olmak üzere aşağıdaki integrali $u = x - y$, $v = x + y$ dönüşümüyle hesaplayınız.`,
+      promptLatex: R`\iint_T e^{\frac{x - y}{x + y}}\,dA, \qquad T:\ x \ge 0,\ y \ge 0,\ x + y \le 1`,
+      strategyCheck: {
+        prompt: R`$u = x - y$, $v = x + y$ dönüşümünde $T$ bölgesinin görüntüsü hangisidir?`,
+        options: [
+          R`$0 \le v \le 1,\quad 0 \le u \le v$`,
+          R`$-1 \le u \le 1,\quad 0 \le v \le 1$`,
+          R`$0 \le u \le 1,\quad -u \le v \le u$`,
+          R`$0 \le v \le 1,\quad -v \le u \le v$`
+        ],
+        correctIndex: 3,
+        explanation: R`$x = \frac{u + v}{2} \ge 0 \iff u \ge -v$; $y = \frac{v - u}{2} \ge 0 \iff u \le v$; $x + y = v \le 1$. Böylece $0 \le v \le 1$, $-v \le u \le v$. İkinci seçenek kare çizer (üçgenin dışına taşar), ilki $y = 0$ kenarını unutur, üçüncüsü $u$ ile $v$'nin rolünü karıştırır.`
+      },
+      steps: [
+        {
+          title: R`1. Ters dönüşümü ve Jakobiyeni bul`,
+          math: R`x = \frac{u + v}{2},\quad y = \frac{v - u}{2}, \qquad \frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} \frac{1}{2} & \frac{1}{2} \\ -\frac{1}{2} & \frac{1}{2} \end{vmatrix} = \frac{1}{2}`,
+          why: R`Kenar koşullarını ($x \ge 0$, $y \ge 0$) $u, v$ cinsinden yazmak için ters dönüşüm gerekir; Jakobiyen de aynı hesaptan gelir.`,
+          rule: R`$dA = \left|\frac{\partial(x,y)}{\partial(u,v)}\right| du\,dv = \frac{1}{2}\,du\,dv$.`,
+          pitfall: R`$\frac{\partial(u,v)}{\partial(x,y)} = 2$'yi doğrudan $|J|$ olarak kullanmak sonucu $4$ kat büyütür.`
+        },
+        {
+          title: '2. Üçgenin kenarlarını eşle',
+          math: R`x = 0 \to u = -v,\qquad y = 0 \to u = v,\qquad x + y = 1 \to v = 1 \implies T' = \{0 \le v \le 1,\ -v \le u \le v\}`,
+          why: R`Üç kenar $uv$-düzleminde üç doğruya gider; köşeler $(0,0)\to(0,0)$, $(1,0)\to(1,1)$, $(0,1)\to(-1,1)$ olur.`,
+          rule: R`Doğrusal dönüşüm doğruları doğrulara, üçgeni üçgene götürür; kenarları tek tek eşle.`,
+          pitfall: R`$u$ için sabit sınır $[-1, 1]$ yazmak $T'$ üçgenini kareye büyütür ve integrali yanlış yapar.`
+        },
+        {
+          title: R`3. Önce $u$'ya göre integre et`,
+          math: R`\iint_T e^{\frac{x-y}{x+y}}\,dA = \frac{1}{2}\int_0^1\int_{-v}^{v} e^{u/v}\,du\,dv = \frac{1}{2}\int_0^1 \Bigl[v\,e^{u/v}\Bigr]_{u=-v}^{u=v} dv = \frac{1}{2}\int_0^1 v\left(e - e^{-1}\right)dv`,
+          why: R`$v$ sabitken $\int e^{u/v}\,du = v\,e^{u/v}$. Sınırlar $u = \pm v$ olduğundan üs $\pm 1$ olur ve $v$'den bağımsız sabitler kalır.`,
+          rule: R`Sıra seçimi önemlidir: $e^{u/v}$'yi önce $v$'ye göre integre etmek elementer değildir, önce $u$'ya göre almak kolaydır.`
+        },
+        {
+          title: '4. Son integral',
+          math: R`\frac{e - e^{-1}}{2}\int_0^1 v\,dv = \frac{e - e^{-1}}{4} \approx 0{,}588`,
+          why: R`$\int_0^1 v\,dv = \frac{1}{2}$. Sonuç pozitif ve üçgen alanı $\frac{1}{2}$ ile integrandın $[e^{-1}, e]$ aralığındaki değerleri arasında makul bir değerdir.`,
+          rule: R`$e - e^{-1} = 2\sinh 1$; yani sonuç $\frac{\sinh 1}{2}$ olarak da yazılabilir.`,
+          pitfall: R`Orijinde integrand tanımsız görünse de $|u/v| \le 1$ olduğundan sınırlıdır; bu yüzden integral yakınsaktır, ayrıca bir limit gerekmez.`
+        }
+      ],
+      answerLatex: R`\iint_T e^{\frac{x - y}{x + y}}\,dA = \frac{e - e^{-1}}{4}`,
+      takeaway: R`İntegrandda tekrar eden kombinasyonları ($x - y$, $x + y$) yeni değişken yap; bölgeyi kenar kenar eşle ve integrandı en kolay hâle getiren sırayı seç.`,
+      followUpCheck: {
+        prompt: R`$u = x + y$, $v = x - y$ dönüşümü için $\left|\frac{\partial(x,y)}{\partial(u,v)}\right|$ kaçtır?`,
+        options: [
+          R`$2$`,
+          R`$-\dfrac{1}{2}$`,
+          R`$\dfrac{1}{2}$`,
+          R`$1$`
+        ],
+        correctIndex: 2,
+        explanation: R`$\frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2$, tersi $-\frac{1}{2}$, mutlak değeri $\frac{1}{2}$. $2$ seçeneği tersini almayı, $-\frac{1}{2}$ mutlak değeri unutur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 11. hafta'
+    },
+
+    {
+      id: 'plr-19',
+      moduleId: 'polar-jacobian',
+      order: 19,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 4,
+        sectionTitle: 'Doğrusal, eliptik ve hiperbolik dönüşümler'
+      },
+      title: R`Elips Üzerinde $x^2$ İntegrali: Eliptik Kutupsal Dönüşüm ($|J| = abr$)`,
+      difficulty: 'orta',
+      estimatedMinutes: 7,
+      prerequisiteConcept: R`$x = ar\cos\theta$, $y = br\sin\theta$ dönüşümü, Jakobiyen ve $\int_0^{2\pi}\cos^2\theta\,d\theta = \pi$.`,
+      conceptSummary: R`Elips sınırlarını kutupsalda yazmak karmaşıktır. Eliptik kutupsal dönüşüm elipsi birim diske ($0 \le r \le 1$) çevirir; bedeli ise Jakobiyenin $abr$ olmasıdır.`,
+      prompt: R`$E = \left\{(x,y) : \frac{x^2}{4} + \frac{y^2}{9} \le 1\right\}$ elipsi üzerinde aşağıdaki integrali hesaplayınız.`,
+      promptLatex: R`\iint_E x^2\,dA, \qquad E = \left\{(x,y) : \frac{x^2}{4} + \frac{y^2}{9} \le 1\right\}`,
+      strategyCheck: {
+        prompt: R`$x = 2r\cos\theta$, $y = 3r\sin\theta$ dönüşümünde $E$ ve $dA$ neye dönüşür?`,
+        options: [
+          R`$0 \le r \le 1$, $0 \le \theta \le 2\pi$, $dA = r\,dr\,d\theta$`,
+          R`$0 \le r \le 1$, $0 \le \theta \le 2\pi$, $dA = 6r\,dr\,d\theta$`,
+          R`$0 \le r \le 6$, $0 \le \theta \le 2\pi$, $dA = r\,dr\,d\theta$`,
+          R`$0 \le r \le 1$, $0 \le \theta \le 2\pi$, $dA = 6\,dr\,d\theta$`
+        ],
+        correctIndex: 1,
+        explanation: R`$\frac{x^2}{4} + \frac{y^2}{9} = r^2 \le 1$ olduğundan $0 \le r \le 1$. Jakobiyen $\begin{vmatrix} 2\cos\theta & -2r\sin\theta \\ 3\sin\theta & 3r\cos\theta \end{vmatrix} = 6r$. İlk seçenek $ab = 6$ çarpanını, son seçenek $r$ çarpanını unutur; üçüncüsü elipsi birim diske indirgeyemez.`
+      },
+      steps: [
+        {
+          title: '1. Dönüşümü seç ve bölgeyi birim diske indir',
+          math: R`x = 2r\cos\theta,\quad y = 3r\sin\theta \implies \frac{x^2}{4} + \frac{y^2}{9} = r^2 \le 1`,
+          why: R`Yarı eksenler $a = 2$, $b = 3$. Bu ölçekleme elipsi birim çembere götürür; sınırlar $0 \le r \le 1$, $0 \le \theta \le 2\pi$ olur.`,
+          rule: R`$\frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1$ için $x = ar\cos\theta$, $y = br\sin\theta$ kullan.`,
+          pitfall: R`$a$ ve $b$'yi karıştırıp $x = 3r\cos\theta$ yazmak bölgeyi yanlış elipse götürür.`
+        },
+        {
+          title: '2. Jakobiyeni hesapla',
+          math: R`\frac{\partial(x,y)}{\partial(r,\theta)} = \begin{vmatrix} 2\cos\theta & -2r\sin\theta \\ 3\sin\theta & 3r\cos\theta \end{vmatrix} = 6r\cos^2\theta + 6r\sin^2\theta = 6r`,
+          why: R`Sıradan kutupsal Jakobiyen $r$'dir; eksenleri $a$ ve $b$ ile ölçeklemek alanı $ab$ kat büyütür.`,
+          rule: R`Eliptik kutupsal dönüşümde $|J| = abr$.`,
+          pitfall: R`Alışkanlıkla $dA = r\,dr\,d\theta$ yazmak sonucu $6$ kat küçük çıkarır.`
+        },
+        {
+          title: '3. İntegrali kur ve ayır',
+          math: R`\iint_E x^2\,dA = \int_0^{2\pi}\int_0^1 4r^2\cos^2\theta\cdot 6r\,dr\,d\theta = 24\left(\int_0^1 r^3\,dr\right)\left(\int_0^{2\pi}\cos^2\theta\,d\theta\right)`,
+          why: R`$x^2 = 4r^2\cos^2\theta$; sınırlar sabit ve integrand $r$ ile $\theta$ çarpanlarına ayrıldığı için iki ayrı integral olarak yazılabilir.`,
+          rule: R`Sabit sınırlı, $g(r)h(\theta)$ biçimli integrallerde iki tek katlı integralin çarpımını al.`
+        },
+        {
+          title: '4. Hesapla',
+          math: R`24\cdot\frac{1}{4}\cdot\pi = 6\pi`,
+          why: R`$\int_0^1 r^3\,dr = \frac{1}{4}$ ve $\int_0^{2\pi}\cos^2\theta\,d\theta = \pi$.`,
+          rule: R`$\int_0^{2\pi}\cos^2\theta\,d\theta = \int_0^{2\pi}\sin^2\theta\,d\theta = \pi$.`,
+          pitfall: R`$\int_0^{2\pi}\cos^2\theta\,d\theta$'yı $2\pi$ ya da $0$ almak; ortalama değer $\frac{1}{2}$ olduğundan sonuç $\pi$'dir.`
+        }
+      ],
+      answerLatex: R`\iint_E x^2\,dA = 6\pi`,
+      takeaway: R`Elips gördüğünde $x = ar\cos\theta$, $y = br\sin\theta$ yaz; bölge birim disk olur ve $dA = ab\,r\,dr\,d\theta$.`,
+      followUpCheck: {
+        prompt: R`$\frac{x^2}{25} + \frac{y^2}{4} \le 1$ elipsinin alanı kaçtır?`,
+        options: [
+          R`$10\pi$`,
+          R`$100\pi$`,
+          R`$7\pi$`,
+          R`$\dfrac{29\pi}{2}$`
+        ],
+        correctIndex: 0,
+        explanation: R`$a = 5$, $b = 2$: $A = \int_0^{2\pi}\int_0^1 10r\,dr\,d\theta = 10\cdot\frac{1}{2}\cdot 2\pi = 10\pi = \pi ab$. $100\pi$ seçeneği $a^2 b^2$, $7\pi$ ise $a + b$ kullanır.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 11. hafta'
+    },
+
+    {
+      id: 'plr-20',
+      moduleId: 'polar-jacobian',
+      order: 20,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 1,
+        sectionTitle: 'Genel kutupsal bölgeler ve eksen dışı çemberler'
+      },
+      relatedSections: [0],
+      title: R`İki Çember Arasında Ay Biçimli Alan: $r = 2\sin\theta$ İçi, $r = 1$ Dışı`,
+      difficulty: 'zor',
+      estimatedMinutes: 10,
+      prerequisiteConcept: R`Kutupsal eğrilerin kesişimi, $A = \iint_D r\,dr\,d\theta$ ve $\sin^2\theta = \frac{1 - \cos 2\theta}{2}$.`,
+      conceptSummary: R`İki kutupsal eğri arasındaki alanda $\theta$ aralığı kesişim açılarından gelir; $r$ ise iç eğriden dış eğriye gider. Bu derste ay biçimli bölgeyi doğru açılarla kuracak ve yarım açı formülüyle hesaplayacaksın.`,
+      prompt: R`$r = 2\sin\theta$ çemberinin içinde ve $r = 1$ çemberinin dışında kalan bölgenin alanını iki katlı integral ile bulunuz.`,
+      promptLatex: R`A = \iint_D dA, \qquad D = \left\{(r,\theta) : 1 \le r \le 2\sin\theta\right\}`,
+      strategyCheck: {
+        prompt: R`Alan integralinin doğru kurulumu hangisidir?`,
+        options: [
+          R`$\int_0^{\pi}\int_1^{2\sin\theta} r\,dr\,d\theta$`,
+          R`$\int_{\pi/6}^{5\pi/6}\int_0^{2\sin\theta} r\,dr\,d\theta$`,
+          R`$\int_{\pi/6}^{5\pi/6}\int_1^{2\sin\theta} r\,dr\,d\theta$`,
+          R`$\int_{\pi/3}^{2\pi/3}\int_1^{2\sin\theta} r\,dr\,d\theta$`
+        ],
+        correctIndex: 2,
+        explanation: R`Kesişim: $2\sin\theta = 1 \implies \theta = \frac{\pi}{6}, \frac{5\pi}{6}$. Bu açılar arasında $2\sin\theta \ge 1$, yani dış eğri $r = 2\sin\theta$. $[0,\pi]$ alınırsa $2\sin\theta < 1$ olan yerlerde negatif katkı gelir; alt sınırı $0$ almak $r = 1$ diskini çıkarmaz; $\frac{\pi}{3}$ ise $\cos\theta = \frac{1}{2}$ ile karıştırmaktır.`
+      },
+      steps: [
+        {
+          title: '1. Kesişim açılarını bul',
+          math: R`2\sin\theta = 1 \implies \sin\theta = \frac{1}{2} \implies \theta = \frac{\pi}{6},\ \frac{5\pi}{6}`,
+          why: R`Bölgenin açısal sınırları iki çemberin kesiştiği ışınlardır. Bu açılar arasında $2\sin\theta \ge 1$ olduğundan $r = 2\sin\theta$ dışarıdadır.`,
+          rule: R`İki kutupsal eğri arasındaki bölgede $\theta$ sınırları $r_1(\theta) = r_2(\theta)$ denkleminden gelir.`,
+          pitfall: R`$\sin\theta = \frac{1}{2}$'nin yalnızca $\frac{\pi}{6}$ çözümünü alıp ikinci çözüm $\frac{5\pi}{6}$'yı kaçırmak.`
+        },
+        {
+          title: R`2. $r$-integrali`,
+          math: R`A = \int_{\pi/6}^{5\pi/6}\int_1^{2\sin\theta} r\,dr\,d\theta = \int_{\pi/6}^{5\pi/6} \frac{4\sin^2\theta - 1}{2}\,d\theta`,
+          why: R`Her ışın boyunca $r$, iç çember $r = 1$'den dış çember $r = 2\sin\theta$'ya gider; $\int r\,dr = \frac{r^2}{2}$.`,
+          rule: R`Kutupsal alan: $A = \frac{1}{2}\int_\alpha^\beta \left(r_{\text{dış}}^2 - r_{\text{iç}}^2\right)d\theta$.`,
+          pitfall: R`$\frac{1}{2}(r_{\text{dış}} - r_{\text{iç}})^2$ yazmak; doğrusu karelerin farkıdır, farkın karesi değil.`
+        },
+        {
+          title: '3. Yarım açı formülüyle sadeleştir',
+          math: R`\frac{4\sin^2\theta - 1}{2} = \frac{2(1 - \cos 2\theta) - 1}{2} = \frac{1}{2} - \cos 2\theta`,
+          why: R`$\sin^2\theta = \frac{1 - \cos 2\theta}{2}$ ile integrand sabit ve kosinüs terimine ayrılır.`,
+          rule: R`$\sin^2\theta = \frac{1 - \cos 2\theta}{2}$, $\cos^2\theta = \frac{1 + \cos 2\theta}{2}$.`
+        },
+        {
+          title: '4. Hesapla',
+          math: R`A = \left[\frac{\theta}{2} - \frac{\sin 2\theta}{2}\right]_{\pi/6}^{5\pi/6} = \frac{1}{2}\cdot\frac{2\pi}{3} - \frac{1}{2}\left(\sin\frac{5\pi}{3} - \sin\frac{\pi}{3}\right) = \frac{\pi}{3} + \frac{\sqrt{3}}{2}`,
+          why: R`$\sin\frac{5\pi}{3} = -\frac{\sqrt{3}}{2}$, $\sin\frac{\pi}{3} = \frac{\sqrt{3}}{2}$; farkları $-\sqrt{3}$, eksiyle çarpılınca $+\frac{\sqrt{3}}{2}$ gelir. Sonuç $\approx 1{,}913$, büyük çemberin alanı $\pi$'den küçüktür.`,
+          rule: R`Alan sonucu pozitif olmalı ve bölgeyi içeren en küçük bilinen şeklin alanını aşmamalıdır.`,
+          pitfall: R`$\sin\frac{5\pi}{3}$'ü pozitif almak sonucu $\frac{\pi}{3} - \frac{\sqrt{3}}{2} \approx 0{,}18$ gibi çok küçük bir değere düşürür.`
+        }
+      ],
+      answerLatex: R`A = \frac{\pi}{3} + \frac{\sqrt{3}}{2}`,
+      takeaway: R`İki kutupsal eğri arasındaki alanda: kesişim açılarını bul, hangi eğrinin dışarıda olduğunu test et, $\frac{1}{2}\int (r_{\text{dış}}^2 - r_{\text{iç}}^2)\,d\theta$ yaz.`,
+      followUpCheck: {
+        prompt: R`$r = 1$ ve $r = 2\cos\theta$ çemberleri hangi açılarda kesişir?`,
+        options: [
+          R`$\theta = \pm\dfrac{\pi}{6}$`,
+          R`$\theta = \dfrac{\pi}{3}$ ve $\dfrac{2\pi}{3}$`,
+          R`$\theta = 0$ ve $\pi$`,
+          R`$\theta = \pm\dfrac{\pi}{3}$`
+        ],
+        correctIndex: 3,
+        explanation: R`$2\cos\theta = 1 \implies \cos\theta = \frac{1}{2} \implies \theta = \pm\frac{\pi}{3}$. $\pm\frac{\pi}{6}$ sinüs ile kosinüsü karıştırır; $\frac{2\pi}{3}$'te $\cos\theta < 0$ olduğundan $r = 2\cos\theta$ negatif olur.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
+    },
+
+    {
+      id: 'plr-21',
+      moduleId: 'polar-jacobian',
+      order: 21,
+      sectionRef: {
+        moduleId: 'polar-jacobian',
+        sectionIndex: 2,
+        sectionTitle: 'Kutupsal dönüşümle hacim ve Gauss olasılık integrali'
+      },
+      relatedSections: [0],
+      title: R`İki Bağımsız Standart Normalde Disk Olasılığı ve Medyan Yarıçap`,
+      difficulty: 'zor',
+      estimatedMinutes: 10,
+      prerequisiteConcept: R`Standart normal yoğunluk $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$, bağımsızlıkta ortak yoğunluk çarpımı ve kutupsal integral.`,
+      conceptSummary: R`İki bağımsız standart normal değişkenin ortak yoğunluğu yalnızca $x^2 + y^2$'ye bağlıdır; bu yüzden orijin merkezli diskler için olasılık kutupsal koordinatlarda kapalı formda hesaplanır. Bu derste $P(X^2 + Y^2 \le R^2)$ formülünü çıkarıp bir eşik değeri bulacaksın.`,
+      prompt: R`$X$ ve $Y$ bağımsız standart normal değişkenler olsun. (a) $P(X^2 + Y^2 \le 1)$ olasılığını, (b) $P(X^2 + Y^2 \le R^2) = \frac{1}{2}$ olacak şekildeki $R$ yarıçapını bulunuz.`,
+      promptLatex: R`f_{X,Y}(x,y) = \frac{1}{2\pi}e^{-(x^2 + y^2)/2}, \qquad P\left(X^2 + Y^2 \le 1\right) = \;?, \qquad P\left(X^2 + Y^2 \le R^2\right) = \frac{1}{2} \implies R = \;?`,
+      strategyCheck: {
+        prompt: R`$P(X^2 + Y^2 \le R^2)$ için doğru kutupsal integral hangisidir?`,
+        options: [
+          R`$\int_0^{2\pi}\int_0^R \frac{1}{\sqrt{2\pi}}e^{-r^2/2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^R \frac{1}{2\pi}e^{-r^2/2}\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^{R^2} \frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta$`,
+          R`$\int_0^{2\pi}\int_0^R \frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta$`
+        ],
+        correctIndex: 3,
+        explanation: R`Bağımsızlıktan $f_{X,Y} = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\cdot\frac{1}{\sqrt{2\pi}}e^{-y^2/2} = \frac{1}{2\pi}e^{-r^2/2}$; alan elemanı $r\,dr\,d\theta$, yarıçap $0$'dan $R$'ye. İlk seçenek katsayıyı tek değişkenli yoğunluktan alır, ikincisi $r$ çarpanını, üçüncüsü $r \le R$ yerine $r \le R^2$ yazar.`
+      },
+      steps: [
+        {
+          title: '1. Ortak yoğunluğu kutupsala çevir',
+          math: R`f_{X,Y}(x,y) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}\cdot\frac{1}{\sqrt{2\pi}}e^{-y^2/2} = \frac{1}{2\pi}e^{-r^2/2}`,
+          why: R`Bağımsız değişkenlerin ortak yoğunluğu marjinal yoğunlukların çarpımıdır; üsler toplanınca $-\frac{x^2 + y^2}{2} = -\frac{r^2}{2}$ olur.`,
+          rule: R`Bağımsızlık: $f_{X,Y}(x,y) = f_X(x)f_Y(y)$.`,
+          pitfall: R`Katsayıyı $\frac{1}{\sqrt{2\pi}}$ bırakmak (iki çarpanı birleştirmemek) toplam olasılığı $1$ yerine $\sqrt{2\pi}$ yapar.`
+        },
+        {
+          title: R`2. Genel formül: $P(X^2 + Y^2 \le R^2)$`,
+          math: R`\int_0^{2\pi}\int_0^R \frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\theta = \Bigl[-e^{-r^2/2}\Bigr]_0^R = 1 - e^{-R^2/2}`,
+          why: R`$\theta$-integrali $2\pi$ verir ve katsayıdaki $\frac{1}{2\pi}$ ile sadeleşir. $r$-integralinde $u = \frac{r^2}{2}$, $du = r\,dr$.`,
+          rule: R`$R \to \infty$ için sonuç $1$'e gider; bu, yoğunluğun doğru normalize edildiğinin kontrolüdür.`,
+          pitfall: R`$dA$'daki $r$ unutulursa $\int_0^R e^{-r^2/2}\,dr$ elementer değildir; bu, $r$'nin unutulduğunun işaretidir.`
+        },
+        {
+          title: R`3. (a) $R = 1$ için olasılık`,
+          math: R`P\left(X^2 + Y^2 \le 1\right) = 1 - e^{-1/2} \approx 1 - 0{,}6065 = 0{,}3935`,
+          why: R`Genel formülde $R = 1$ koymak yeterlidir. Noktaların yaklaşık $\%39$'u birim diskin içine düşer.`,
+          rule: R`Olasılık sonucu her zaman $[0, 1]$ aralığında olmalıdır.`
+        },
+        {
+          title: R`4. (b) Medyan yarıçap: olasılığı $\frac{1}{2}$ yapan $R$`,
+          math: R`1 - e^{-R^2/2} = \frac{1}{2} \implies e^{-R^2/2} = \frac{1}{2} \implies \frac{R^2}{2} = \ln 2 \implies R = \sqrt{2\ln 2} \approx 1{,}177`,
+          why: R`Her iki tarafın doğal logaritmasını alıp $R > 0$ kökünü seçeriz. Bu, rastgele noktaların yarısını içeren diskin yarıçapıdır.`,
+          rule: R`$e^{-a} = b \iff a = -\ln b$; $-\ln\frac{1}{2} = \ln 2$.`,
+          pitfall: R`$R^2 = 2\ln 2$ sonucunda karekök almayı unutup $R = 2\ln 2 \approx 1{,}386$ yazmak.`
+        }
+      ],
+      answerLatex: R`P\left(X^2 + Y^2 \le 1\right) = 1 - e^{-1/2}, \qquad R = \sqrt{2\ln 2}`,
+      takeaway: R`Dairesel simetrik yoğunluklarda ($x^2 + y^2$'ye bağlı) disk olasılıkları kutupsal koordinatlarda kapalı formda çıkar: standart normal için $P(X^2 + Y^2 \le R^2) = 1 - e^{-R^2/2}$.`,
+      followUpCheck: {
+        prompt: R`Aynı $X, Y$ için $P(X > 0,\ Y > 0,\ X^2 + Y^2 \le 1)$ kaçtır?`,
+        options: [
+          R`$1 - e^{-1/2}$`,
+          R`$\dfrac{1 - e^{-1/2}}{2}$`,
+          R`$\dfrac{1}{4}$`,
+          R`$\dfrac{1 - e^{-1/2}}{4}$`
+        ],
+        correctIndex: 3,
+        explanation: R`Yoğunluk dairesel simetrik olduğundan olasılık dört bölgeye eşit dağılır: $\theta \in [0, \frac{\pi}{2}]$ alınınca açı çarpanı $\frac{1}{4}$ olur. $\frac{1}{4}$ seçeneği disk koşulunu unutup yalnızca $P(X > 0, Y > 0)$'ı verir.`
+      },
+      sourceTag: 'Özgün öğretici örnek · YTÜ MAT2001 10. hafta'
     }
   );
 })();

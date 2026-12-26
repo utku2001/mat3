@@ -284,13 +284,15 @@ main.addEventListener('change',event=>{
 function solutionCards(problems, headingTag = 'h2') {
  return problems.map(problem => {
   const module = modules.find(item => item.id === problem.module);
+  const topicLabel = problem.topicLabel || module?.title || '';
   const plots = (problem.plots || []).map(plot => `
    <figure class="teacher-plot">
     <canvas width="560" height="340" data-teacher-plot="${esc(plot.id)}" role="img" aria-label="${esc(plot.caption)}"></canvas>
     <figcaption>${esc(plot.caption)}</figcaption>
    </figure>`).join('');
   return `<section class="lesson-section teacher-problem">
-   <${headingTag}>${esc(problem.number)} · ${esc(problem.title)}${diffBadge(problem.difficulty)}</${headingTag}>
+   <${headingTag}>${esc(problem.number)} · ${esc(problem.title)}${topicLabel ? `<span class="topic-chip">Konu: ${esc(topicLabel)}</span>` : ''}${diffBadge(problem.difficulty)}</${headingTag}>
+   ${problem.origin ? `<div class="ai-question-origin"><span class="teacher-origin-badge">Hoca çözümü</span><span>${esc(problem.origin)}</span></div>` : ''}
    ${problem.generated ? `<div class="ai-question-origin"><span class="ai-question-badge">AI ile yapıldı</span>${problem.sourceQuestion ? `<span>${problem.prediction ? 'Dayanak' : 'Esinlenilen soru'}: ${esc(problem.sourceQuestion)}</span>` : ''}</div>` : ''}
    ${problem.prediction ? `<div class="prediction-reason"><strong>Sınav tahmini · Neden çalışmalı?</strong><p>${esc(problem.prediction)}</p></div>` : ''}
    <div class="teacher-question">${problem.question.map(line => `<div>${guideText(line)}</div>`).join('')}</div>
@@ -316,12 +318,13 @@ function solutionCards(problems, headingTag = 'h2') {
  }).join('');
 }
 
-function teacherSolutions(showUniversityProblems, showAIProblems = false, showNotebook2 = false) {
+function teacherSolutions(showUniversityProblems, showAIProblems = false, showNotebook2 = false, showVize2 = false, showClaudeExam = false, examId = '') {
  const problems = window.MAT3_TEACHER_SOLUTIONS?.problems || [];
  const groups = window.MAT3_UNIVERSITY_PROBLEMS || [];
  const links = `<nav class="plan-links solution-navigation" aria-label="Soru çözümleri">
-  <a href="#hoca-cozumu" ${showUniversityProblems || showAIProblems || showNotebook2 ? '' : 'aria-current="page"'}>Defter soruları</a>
-  <a href="#hoca-cozumu/defter-2" ${showNotebook2 ? 'aria-current="page"' : ''}>Defter soruları 2</a>
+  <a href="#hoca-cozumu" ${showUniversityProblems || showAIProblems || showNotebook2 || showVize2 || showClaudeExam ? '' : 'aria-current="page"'}>Defter soruları</a>
+  <a href="#hoca-cozumu/vize-2" ${showVize2 || showNotebook2 ? 'aria-current="page"' : ''}>Vize 2</a>
+  <a href="#hoca-cozumu/claude-tahmin" ${showClaudeExam ? 'aria-current="page"' : ''}>Claude sınav tahmini</a>
   <a href="#hoca-cozumu/universiteler" ${showUniversityProblems ? 'aria-current="page"' : ''}>Üniversite soruları</a>
   <a href="#hoca-cozumu/ai" ${showAIProblems ? 'aria-current="page"' : ''}>AI alıştırmaları</a>
  </nav>`;
@@ -358,15 +361,90 @@ function teacherSolutions(showUniversityProblems, showAIProblems = false, showNo
    ${groups.map(group => `<section class="university-question-group" ${group.id ? `id="${esc(group.id)}"` : ''}><h2>${esc(group.title)}</h2>
     ${solutionCards(group.problems, 'h3')}</section>`).join('') || '<p class="empty-state">Soru dosyası yüklenemedi.</p>'}`;
  }
- const notebook = problems.filter(problem => !problem.board);
- if (showNotebook2) {
-  const board = problems.filter(problem => problem.board);
-  return `${heading('Defter soruları 2',`Hocanın 11 Aralık dersinde tahtada çözdüğü ${board.length} soru, konu anlatımı ve adım adım çözümleri.`)}
+ const notebook = problems.filter(problem => !problem.board && !problem.vize2);
+ if (showClaudeExam) {
+  const exams = window.MAT3_TEACHER_SOLUTIONS?.claudeExams || [];
+  const examIndex = Math.min(Math.max(Number(examId) || 1, 1), exams.length || 1) - 1;
+  const current = exams[examIndex];
+  const exam = current?.questions || [];
+  const total = exam.reduce((sum, q) => sum + q.points, 0);
+  const minutes = exam.reduce((sum, q) => sum + q.minutes, 0);
+  const cards = exam.map(q => ({...q, number: `${q.number}. soru (${q.points} p)`}));
+  const examHref = index => `#hoca-cozumu/claude-tahmin${index ? `/${index + 1}` : ''}`;
+  return `${heading(`Claude sınav tahmini · ${esc(current?.title || '')}`,`Vize 2 · ${exam.length} soru · 60 dakika · ${total} puan. Alan, hacim, ortalama değer ve ekstremum/uzaklık; kutupsal ve sıra değiştirme yok.`)}
+   ${links}
+   <nav class="plan-links claude-exam-switch" aria-label="Tahmin sınavları">
+    ${exams.map((item, index) => `<a href="${examHref(index)}" ${index === examIndex ? 'aria-current="page"' : ''}>${esc(item.title)}</a>`).join('')}
+   </nav>
+   <section class="scope-intro">
+    <h2>Bu tahmin neye dayanıyor?</h2>
+    <ul>
+     <li>Hocanın tahtaya yazdığı 2. vize başlıkları: alan, hacim, ortalama değer, integrasyon sırasını değiştirme. Alan, hacim ve ortalama değer için birer soru var.</li>
+     <li>Hoca <strong>kutupsal koordinatların bu sınavda çıkmayacağını</strong> söyledi. Bu yüzden bütün sorular kartezyen.</li>
+     <li><strong>Son duyum: integrasyon sırasını değiştirme de çıkmayabilir</strong> (kesin değil; hoca bu başlığı tahtadaki listeye yazmıştı). Bu yüzden tahminlerde sıra değiştirme sorusu yok; 1. sorular, hocanın listeyi yazmadan hemen önce tahtada çözdüğü <strong>ekstremum/uzaklık</strong> tipinden. 4. sorularda yine sıra seçiyorsun, ama orada hazır bir integralin sırası değiştirilmiyor, integral bölgeden doğru sırayla kuruluyor.</li>
+     <li>Sıra değiştirme yine de çıkarsa: Vize 2 sayfasındaki <a href="#hoca-cozumu/vize-2">İntegrasyon sırasını değiştirme</a> grubunda tahtadaki 3 soru ve 10 alıştırma var (tahminlerden çıkarılan iki soru da orada).</li>
+     <li>Soru tipleri hocanın tahtada çözdüğü kalıplardan: orijinin yüzeye uzaklığı, kritik nokta sınıflandırma, y / ln y sorusundaki yatay dilim, üçgen sorusundaki “veya” ile iki kurulum.</li>
+     <li>İki tahmin birbirini tamamlar: aynı dört başlık, farklı kalıplar. İkisini de çözersen başlıkların bilinen bütün tiplerini görmüş olursun.</li>
+     <li>Sınav 5 soru olursa beşinci soru büyük ihtimalle ikinci bir alan ya da hacim sorusu olur; hoca listeden vazgeçmediyse sıra değiştirme de olabilir.</li>
+    </ul>
+    <p>Bu bir <strong>tahmindir</strong>; çıkmış ya da kesin sınav sorusu değildir. Hocanın güncel duyurusu her zaman önceliklidir.</p>
+   </section>
+   <section class="university-question-group" id="claude-sinav-kagidi"><h2>Sınav kâğıdı</h2>
+    <p class="prediction-group-description">Önce çözümlere bakmadan 60 dakika tut ve kâğıt üzerinde çöz. Önerilen süreler toplamı ${minutes} dk; kalan ${60 - minutes} dk kontrol için.</p>
+    <ol class="claude-exam-paper">
+     ${exam.map(q => `<li><div class="claude-exam-meta"><strong>${esc(q.number)}. Soru</strong><span>${q.points} puan</span><span>önerilen süre ${q.minutes} dk</span><span class="topic-chip">Konu: ${esc(q.topicLabel)}</span></div>
+      <div class="teacher-question">${q.question.map(line => `<div>${guideText(line)}</div>`).join('')}</div></li>`).join('')}
+    </ol>
+   </section>
+   <section class="university-question-group" id="claude-cevap-anahtari"><h2>Cevap anahtarı</h2>
+    <ol class="claude-answer-key">${exam.map(q => `<li><details><summary>${esc(q.number)}. soru cevabını göster</summary><div>${guideText(q.answer)}</div></details></li>`).join('')}</ol>
+   </section>
+   <section class="university-question-group" id="claude-cozumler"><h2>Çözümler ve puanlama</h2>
+    <p class="prediction-group-description">Her çözümde tahminin gerekçesi, adım adım çözüm, puanlama ve sık yapılan hata var.</p>
+    ${solutionCards(cards, 'h3')}</section>
+   ${examIndex + 1 < exams.length ? `<div class="plan-links"><a href="${examHref(examIndex + 1)}">${esc(exams[examIndex + 1].title)} →</a></div>` : ''}`;
+ }
+ if (showVize2 || showNotebook2) {
+  const vize2Groups = [
+   {id: 'vize2-sira', key: 'sira', title: 'İntegrasyon sırasını değiştirme', note: 'Son duyuma göre 2. vizede çıkmayabilir (kesin değil). Hocanın listesindeki 4. başlık ve tahtada en çok çözülen tip. Kalıp: integrandın verilen sırada ilkeli yok; bölgeyi çizip sırayı değiştirince dışarı çıkan uzunluk ya zincir kuralı çarpanını verir ya da paydayı sadeleştirir.'},
+   {id: 'vize2-alan', key: 'alan', title: 'Alan', note: 'Hocanın listesindeki 1. başlık. Alan = ∬ 1 dA; iç integral her zaman "üst eğri − alt eğri" verir. Kutupsal bölgeler için aşağıdaki kutupsal gruba da bak.'},
+   {id: 'vize2-hacim', key: 'hacim', title: 'Hacim', note: 'Hocanın listesindeki 2. başlık. Hacim = ∬ (üst yüzey) dA; asıl iş tabanı, yani tavanın z = 0 olduğu çizgiyi bulmaktır.'},
+   {id: 'vize2-ortalama', key: 'ortalama', title: 'Ortalama değer', note: 'Hocanın listesindeki 3. başlık. f_ort = (1 / Alan) · ∬ f dA; iki integral hesaplanır, sonunda alana bölünür.'},
+   {id: 'vize2-bolge', key: 'bolge', title: 'Bölge sınırlarını kurma (üçgen bölgeler)', note: 'Köşeleri verilen bölgede kenar doğrularını yazıp dilim yönünü seçme. Alan, hacim ve ortalama değer sorularının hepsi bu adımla başlar.'},
+   {id: 'vize2-kutupsal', key: 'kutupsal', title: 'Kutupsal koordinatlarla iki katlı integral', note: 'Hoca kutupsalın 2. vizede çıkmayacağını söyledi; bu grup final için. Kural: integrandda x² + y² ya da bölgede çember varsa kutupsala geç; dA = r dr dθ.'},
+   {id: 'vize2-jakobiyen', key: 'jakobiyen', title: 'Değişken dönüşümü ve Jakobiyen', note: 'u–v dönüşümüyle bölgeyi dikdörtgen ya da basit üçgene çevirme ve |J| alan çarpanı; fonksiyonel bağımlılık testi de burada.'},
+   {id: 'vize2-ekstremum', key: 'ekstremum', title: 'Ekstremum ve uzaklık', note: 'Kritik nokta bulma, ikinci türev testi ve "bir noktanın yüzeye uzaklığı" problemleri.'}
+  ];
+  const originOf = problem => problem.board ? '11 Aralık tahtası (Defter 2)' : problem.practice ? '' : '12. hafta tahtası';
+  const order = problem => problem.board ? 1 : problem.practice ? 2 : 0;
+  let counter = 0;
+  const grouped = vize2Groups.map(group => ({...group, problems: problems
+   .filter(problem => problem.vize2Group === group.key)
+   .sort((a, b) => order(a) - order(b))
+   .map(problem => ({...problem, number: String(++counter), origin: originOf(problem), topicLabel: group.title}))})).filter(group => group.problems.length);
+  const all = grouped.flatMap(group => group.problems);
+  const boardCount = all.filter(problem => problem.origin).length;
+  const practiceCount = all.length - boardCount;
+  return `${heading('Vize 2',`2. vize konuları tek sayfada: hocanın iki derste tahtada çözdüğü ${boardCount} soru ve aynı tarzda ${practiceCount} örnek soru, konulara göre gruplu ve adım adım çözümlü.`)}
    ${links}
    <section class="scope-intro">
-    <p>Çözümler tahtadaki yolu izler. Her soruda önce yöntemin neden seçildiği, sonra adımlar, sezgi ve sık yapılan hata anlatılır. Aynı sorular Örnek sınav soruları bölümünde de var.</p>
+    <h2>Hocanın tahtaya yazdığı 2. vize başlıkları</h2>
+    <ol>
+     <li>Alan</li>
+     <li>Hacim</li>
+     <li>Ortalama değer</li>
+     <li>İntegrasyon sırasını değiştirme</li>
+    </ol>
+    <p class="tip"><strong>Hoca kutupsal koordinatların 2. vizede çıkmayacağını söyledi.</strong> Kutupsal grubunu ve alan, hacim, ortalama değer gruplarındaki kutupsal örnekleri (disk, kardioid, paraboloid) finale bırakabilirsin. <strong>Son duyuma göre integrasyon sırasını değiştirme de çıkmayabilir</strong>; kesin değil, hoca bu başlığı tahtadaki listeye yazmıştı, o yüzden en azından kalıbı bil. Dört başlığa göre hazırlanmış iki ayrı 4 soruluk tahmin için <a href="#hoca-cozumu/claude-tahmin">Claude sınav tahmini</a> sekmesine bak.</p>
+    <p>Bu sayfada 12. hafta tahtasındaki sorular, 11 Aralık tahtasındaki (eski “Defter soruları 2”) kutupsal, Jakobiyen ve ekstremum soruları ve benzer örnek sorular birlikte. Her kartın üstünde sorunun nereden geldiği yazar; “AI ile yapıldı” etiketliler özgün alıştırmadır, çıkmış veya kesin sınav sorusu değildir.</p>
+    <p>Tahta çözümleri tahtadaki yolu izler; tahtada yazılmayan kontrol adımları eklendi. Hoca e^(x²) sorusunu yıldızladı. 12. hafta tahtasının köşesinde yarım kalan bir kritik nokta sorusu ((0, −2) ve (2, 2) noktaları) fotoğraflarda tam görünmediği için eklenmedi. 11 Aralık soruları Örnek sınav soruları bölümünde de var.</p>
+    <nav class="plan-links" aria-label="Vize 2 konuları">
+     ${grouped.map(group => `<a href="#hoca-cozumu/vize-2" data-section="${esc(group.id)}">${esc(group.title)} (${group.problems.length}) ↓</a>`).join('')}
+    </nav>
    </section>
-   ${solutionCards(board) || '<p class="empty-state">Soru dosyası yüklenemedi.</p>'}`;
+   ${grouped.map(group => `<section class="university-question-group" id="${esc(group.id)}"><h2>${esc(group.title)}</h2>
+    <p class="prediction-group-description">${esc(group.note)}</p>
+    ${solutionCards(group.problems, 'h3')}</section>`).join('') || '<p class="empty-state">Soru dosyası yüklenemedi.</p>'}`;
  }
  return `${heading('Hoca Çözümü Mat 3','Defterden aktarılan yedi soru ve adım adım çözümleri.')}
   ${links}
@@ -386,11 +464,13 @@ function route(keepScroll=false){
  const showUniversityProblems=page==='hoca-cozumu' && id==='universiteler';
  const showAIProblems=page==='hoca-cozumu' && id==='ai';
  const showNotebook2=page==='hoca-cozumu' && id==='defter-2';
- const titles={dashboard:'Genel bakış',topics:'Konu anlatımları',module:'Konu anlatımları',questions:'Soru bankası',plan:'Çalışma planı',sources:'Kaynaklar',notes:'Bilmen gerekenler',scope:'Sınav kapsamı',mindmap:'Zihin haritası',youtube:'YouTube rehberi','ornek-sinav':'Örnek sınav soruları','critical-summary':'Kritik Özet','soru-ile-ogren':'Soru ile Öğren','hoca-cozumu':showNotebook2?'Defter soruları 2':showAIProblems?'AI alıştırmaları':showUniversityProblems?'Üniversite Soruları':'Hoca Çözümü Mat 3'};
+ const showVize2=page==='hoca-cozumu' && id==='vize-2';
+ const showClaudeExam=page==='hoca-cozumu' && id==='claude-tahmin';
+ const titles={dashboard:'Genel bakış',topics:'Konu anlatımları',module:'Konu anlatımları',questions:'Soru bankası',plan:'Çalışma planı',sources:'Kaynaklar',notes:'Bilmen gerekenler',scope:'Sınav kapsamı',mindmap:'Zihin haritası',youtube:'YouTube rehberi','ornek-sinav':'Örnek sınav soruları','critical-summary':'Kritik Özet','soru-ile-ogren':'Soru ile Öğren','hoca-cozumu':showClaudeExam?'Claude sınav tahmini':showVize2||showNotebook2?'Vize 2':showAIProblems?'AI alıştırmaları':showUniversityProblems?'Üniversite Soruları':'Hoca Çözümü Mat 3'};
  if(!titles[page])page='dashboard';
  updateNav(page);
  document.getElementById('breadcrumb').textContent=page==='module'?(modules.find(m=>m.id===id)?.shortTitle||'Konu anlatımı'):titles[page];
- main.innerHTML=page==='dashboard'?dashboard():page==='topics'?topics():page==='module'?lesson(id):page==='questions'?questions():page==='hoca-cozumu'?teacherSolutions(showUniversityProblems,showAIProblems,showNotebook2):page==='plan'?plan():page==='youtube'?youtubeGuide():page==='notes'?quickNotes(id):page==='scope'?examScope():page==='mindmap'?mindMap(id):page==='ornek-sinav'?ornekSinav(id):page==='critical-summary'?criticalSummary(id):page==='soru-ile-ogren'?soruIleOgren(id,sectionIndex):sources();
+ main.innerHTML=page==='dashboard'?dashboard():page==='topics'?topics():page==='module'?lesson(id):page==='questions'?questions():page==='hoca-cozumu'?teacherSolutions(showUniversityProblems,showAIProblems,showNotebook2,showVize2,showClaudeExam,sectionIndex):page==='plan'?plan():page==='youtube'?youtubeGuide():page==='notes'?quickNotes(id):page==='scope'?examScope():page==='mindmap'?mindMap(id):page==='ornek-sinav'?ornekSinav(id):page==='critical-summary'?criticalSummary(id):page==='soru-ile-ogren'?soruIleOgren(id,sectionIndex):sources();
  document.title=`${page==='module'?(modules.find(m=>m.id===id)?.title||'Konu'):titles[page]} · mat3`;
  if(page==='youtube')updateGuideProgress();
  if(page==='hoca-cozumu')window.MAT3_TEACHER_SOLUTIONS?.drawPlots(main);
