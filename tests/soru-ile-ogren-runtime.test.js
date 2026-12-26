@@ -903,7 +903,7 @@ let inlineMathTotal = 0;
   assert.ok(readme.includes('node tests/soru-ile-ogren-content.test.js'), 'README must reference content test');
   assert.ok(readme.includes('node tests/soru-ile-ogren-runtime.test.js'), 'README must reference runtime test');
   assert.ok(readme.includes('soru-ile-ogren-{double,polar,triple,line}.js'), 'README must list all SIO data files');
-  assert.ok(readme.includes('Obsidian kasasındaki 212 soru (MAT3 60, MAT1 152'), 'README must document current 212-question count');
+  assert.ok(readme.includes('Obsidian kasasındaki 257 soru (MAT3 83, MAT1 174'), 'README must document current 257-question count');
   assert.ok(readme.includes('7 tahta örneği'), 'README must preserve pre-existing 7 tahta örneği edit');
 }
 

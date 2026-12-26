@@ -12,7 +12,12 @@ const dataScripts = [
   'data.js',
   'content.js',
   'detailed-explanations.js',
+  'curriculum-foundations.js',
+  'curriculum-limits-continuity.js',
+  'curriculum-derivatives.js',
+  'curriculum-transcendentals-analysis.js',
   'question-bank.js',
+  'question-bank-ytumat1001.js',
   'mind-map.js',
   'notes.js',
   'youtube-guide.js',
@@ -31,7 +36,17 @@ const mindMap = context.window.MAT1_MIND_MAP;
 const quickNotes = context.window.MAT1_QUICK_NOTES;
 assert.equal(content.modules.length, 10);
 
-// Tüm MAT1 bölümleri ayrıntılı konu anlatımı ölçütünü sağlamalıdır (eski 9 yeni + 54 derinleştirilmiş + 6 müfredat ekleri).
+const NEW_MAT1_TITLES = new Set([
+  'İkinci derece ve rasyonel eşitsizliklerde işaret tablosu',
+  'Dizilerde Sıkıştırma Teoremi ve alt diziler',
+  'Temel özel dizi limitleri ve köklü eşlenik',
+  'Ölçekleme, yansıma ve temel trigonometrik özdeşlikler',
+  'Limit kuralları ve (1 − cos u)/u limiti',
+  'Bir fonksiyon olarak türev: f ve f′ grafik ilişkisi',
+  'Bir aralık üzerinde türev ve artan–azalan fonksiyonlara giriş',
+  'Ters trigonometrik türevlerin tamamı: arccot, arcsec ve arccsc',
+  'Hiperbolik özdeşlikler ve tüm ters hiperbolik türevler'
+]);
 
 let sections = 0;
 let newSectionCount = 0;
@@ -91,18 +106,16 @@ for (const m of content.modules) {
       if (st.latex) renderLatex(st.latex);
     }
 
-    {
-      assert.ok(s.body.length >= 360, `MAT1 bölüm body kısa (${s.body.length}): ${s.title}`);
-      assert.ok(Array.isArray(s.formulaLatex) && s.formulaLatex.length >= 2, `MAT1 formulaLatex < 2: ${s.title}`);
-      assert.ok(s.guide.steps.length >= 3, `MAT1 guide.steps < 3: ${s.title}`);
-      assert.ok(s.guide.steps.filter(st => st.latex).length >= 2, `MAT1 guide latex < 2: ${s.title}`);
-      assert.ok(Boolean(s.guide.check.latex), `MAT1 guide check latex eksik: ${s.title}`);
-      assert.ok(s.deepDive.why.length >= 3, `MAT1 deepDive.why < 3: ${s.title}`);
-      assert.ok(s.deepDive.reading.length >= 4, `MAT1 deepDive.reading < 4: ${s.title}`);
-      assert.ok(s.deepDive.worked.steps.length >= 4, `MAT1 worked.steps < 4: ${s.title}`);
-      assert.ok(s.deepDive.worked.steps.filter(wst => wst.latex).length >= 3, `MAT1 worked latex < 3: ${s.title}`);
-      newSectionCount++;
-    }
+    assert.ok(s.body.length >= 360, `MAT1 bölüm body kısa (${s.body.length}): ${s.title}`);
+    assert.ok(Array.isArray(s.formulaLatex) && s.formulaLatex.length >= 2, `MAT1 formulaLatex < 2: ${s.title}`);
+    assert.ok(s.guide.steps.length >= 3, `MAT1 guide.steps < 3: ${s.title}`);
+    assert.ok(s.guide.steps.filter(st => st.latex).length >= 2, `MAT1 guide latex < 2: ${s.title}`);
+    assert.ok(Boolean(s.guide.check.latex), `MAT1 guide check latex eksik: ${s.title}`);
+    assert.ok(s.deepDive.why.length >= 3, `MAT1 deepDive.why < 3: ${s.title}`);
+    assert.ok(s.deepDive.reading.length >= 4, `MAT1 deepDive.reading < 4: ${s.title}`);
+    assert.ok(s.deepDive.worked.steps.length >= 4, `MAT1 worked.steps < 4: ${s.title}`);
+    assert.ok(s.deepDive.worked.steps.filter(wst => wst.latex).length >= 3, `MAT1 worked latex < 3: ${s.title}`);
+    if (NEW_MAT1_TITLES.has(s.title)) newSectionCount++;
     sections++;
   }
   assert.ok(m.examples.length >= 5, `MAT1 modülünde < 5 örnek: ${m.id} (${m.examples.length})`);
@@ -125,13 +138,13 @@ for (const m of content.modules) {
     qids.add(q.id);
     assert.ok(['kolay', 'orta', 'zor'].includes(q.difficulty), `MAT1 zorluk etiketi eksik: ${m.id}:${q.id}`);
     diffCounts[q.difficulty]++;
-    assert.ok(q.question && Array.isArray(q.options) && q.options.length === 4 && q.explanation, `MAT1 soru eksik: ${m.id}:${q.id}`);
+    assert.ok(q.question && Array.isArray(q.options) && q.options.length === 4 && new Set(q.options).size === 4 && q.explanation, `MAT1 soru eksik veya tekrarlı şık: ${m.id}:${q.id}`);
     assert.ok(Number.isInteger(q.correctIndex) && q.correctIndex >= 0 && q.correctIndex < 4, `MAT1 correctIndex hatası: ${m.id}:${q.id}`);
     assertNoDelimitedMath(q.question, `${m.id}:${q.id}:q`);
     q.options.forEach(o => assertNoDelimitedMath(o, `${m.id}:${q.id}:opt`));
     assertNoDelimitedMath(q.explanation, `${m.id}:${q.id}:exp`);
   }
-  assert.ok(diffCounts.kolay >= 3 && diffCounts.orta >= 3 && diffCounts.zor >= 3, `MAT1 dengesiz zorluk (${m.id}): ${JSON.stringify(diffCounts)}`);
+  assert.ok(diffCounts.kolay >= 5 && diffCounts.orta >= 5 && diffCounts.zor >= 5, `MAT1 dengesiz zorluk (${m.id}): ${JSON.stringify(diffCounts)}`);
   examples += m.examples.length;
   questions += m.questions.length;
 
@@ -149,11 +162,11 @@ for (const m of content.modules) {
   assert.equal(covered.size, m.sections.length, `Zihin haritası eksik bölüm: ${m.id}`);
 }
 
-assert.equal(sections, 69);
-assert.equal(newSectionCount, 69);
-assert.equal(examples, 62);
-assert.ok(exampleFormulaCount >= 33, `Beklenen en az 33 formüllü MAT1 örneği, bulunan ${exampleFormulaCount}`);
-assert.equal(questions, 114);
+assert.equal(sections, 77);
+assert.equal(newSectionCount, 9);
+assert.equal(examples, 82);
+assert.ok(exampleFormulaCount >= 53, `Beklenen en az 53 formüllü MAT1 örneği, bulunan ${exampleFormulaCount}`);
+assert.equal(questions, 184);
 assert.ok(quickNotes && quickNotes.groups.length === 3);
 let quickNoteCards = 0;
 for (const g of quickNotes.groups) {
@@ -193,9 +206,11 @@ for (const topic of context.window.MAT1_EXAM_PREP) {
 }
 assert.equal(examPrepCount, 91, `MAT1_EXAM_PREP 91 soru bekleniyor, bulunan ${examPrepCount}`);
 const critCovered = new Set();
+const afterWeek3Mods = new Set(['functions', 'limits', 'continuity', 'derivative-basics', 'derivative-rules', 'transcendentals', 'lhopital-extrema', 'curve-analysis']);
 for (const c of [...context.window.MAT1_CRITICAL_FIRST, ...context.window.MAT1_CRITICAL_LATER]) {
   const mod = content.modules.find(m => m.id === c.id);
   assert.ok(mod, `Kritik özet modülü yok: ${c.id}`);
+  assertNoDelimitedMath(c.takeaway, `crit:${c.id}:takeaway`);
   for (const pt of c.points) {
     assert.ok(Number.isInteger(pt.section) && pt.section >= 0 && pt.section < mod.sections.length, `Geçersiz kritik özet section indeksi: ${c.id}:${pt.section}`);
     assertNoDelimitedMath(pt.body, `crit:${c.id}:${pt.title}`);
@@ -204,9 +219,39 @@ for (const c of [...context.window.MAT1_CRITICAL_FIRST, ...context.window.MAT1_C
     if (pt.exampleFormula) renderLatex(pt.exampleFormula, true);
     critCovered.add(`${c.id}:${pt.section}`);
   }
+  if (afterWeek3Mods.has(c.id)) {
+    assert.ok(c.week && Array.isArray(c.overview) && c.overview.length >= 2, `4+ hafta kritik özet overview eksik: ${c.id}`);
+    c.overview.forEach(p => assertNoDelimitedMath(p, `crit:${c.id}:overview`));
+    assert.equal(c.points.length, mod.sections.length, `4+ hafta kritik özet tüm bölümleri kapsamalı: ${c.id}`);
+    assert.ok(Array.isArray(c.formulaSheet) && c.formulaSheet.length >= 2, `formulaSheet eksik: ${c.id}`);
+    for (const sh of c.formulaSheet) {
+      assertNoDelimitedMath(sh.body, `crit-sheet:${c.id}:${sh.title}`);
+      assert.ok(Array.isArray(sh.formulas) && sh.formulas.length >= 1);
+      sh.formulas.forEach(f => renderLatex(f, true));
+    }
+    assert.ok(Array.isArray(c.examPatterns) && c.examPatterns.length >= 2, `examPatterns eksik: ${c.id}`);
+    for (const pat of c.examPatterns) {
+      assertNoDelimitedMath(pat.when, `crit-pat:${c.id}:${pat.title}:when`);
+      pat.steps.forEach(st => assertNoDelimitedMath(st, `crit-pat:${c.id}:${pat.title}:step`));
+      renderLatex(pat.formula, true);
+    }
+    assert.ok(Array.isArray(c.traps) && c.traps.length >= 3, `traps eksik: ${c.id}`);
+    c.traps.forEach(t => assertNoDelimitedMath(t, `crit-trap:${c.id}`));
+  }
 }
-for (const req of ['numbers:4','sequences:4','sequences:5','functions:4','limits:9','derivative-basics:4','derivative-basics:5','transcendentals:4','transcendentals:6','transcendentals:7','lhopital-extrema:5','curve-analysis:5']) {
-  assert.ok(critCovered.has(req), `MAT1 bölümü kritik özette eksik: ${req}`);
+for (const req of [
+  'numbers:4','numbers:5','numbers:6',
+  'sequences:4','sequences:5','sequences:6','sequences:7',
+  'functions:4','functions:5','functions:6',
+  'limits:9','limits:10','limits:11',
+  'continuity:5',
+  'derivative-basics:4','derivative-basics:5','derivative-basics:6',
+  'derivative-rules:6',
+  'transcendentals:4','transcendentals:6','transcendentals:7','transcendentals:8',
+  'lhopital-extrema:5','lhopital-extrema:6',
+  'curve-analysis:5','curve-analysis:6'
+]) {
+  assert.ok(critCovered.has(req), `Yeni MAT1 bölümü kritik özette eksik: ${req}`);
 }
 for (const [modId, items] of Object.entries(context.window.MAT1_CRITICAL_FORMULAS || {})) {
   const mod = content.modules.find(m => m.id === modId);
@@ -255,10 +300,14 @@ for (const m of content.modules) {
   go('#mindmap/' + m.id);
   assert.ok(elements.main.innerHTML.includes(mindMap[m.id].label));
 }
-for (const r of ['#dashboard', '#scope', '#topics', '#critical-summary', '#critical-summary/vize2-final', '#questions', '#exam-prep', '#plan', '#youtube', '#notes', '#sources']) {
+for (const r of ['#dashboard', '#scope', '#topics', '#critical-summary', '#critical-summary/odak', '#critical-summary/vize2-final', '#critical-summary/derivative-rules', '#critical-summary/transcendentals', '#questions', '#exam-prep', '#plan', '#youtube', '#notes', '#sources']) {
   go(r);
   assert.ok(elements.main.innerHTML.length > 200, `Boş rota: ${r}`);
 }
+go('#critical-summary/odak');
+assert.match(elements.main.innerHTML, /Türev, ln ve Trigonometri Kritik Not Paketi/);
+assert.match(elements.main.innerHTML, /Sorularda Çıkan Kalıplar/);
+assert.ok(!elements.main.innerHTML.includes('Reel ve kompleks sayılar'));
 go('#notes');
 assert.match(elements.main.innerHTML, /Özel açı tablosu/);
 assert.match(elements.main.innerHTML, /Cebir, mutlak değer ve trigonometri/);
@@ -279,4 +328,4 @@ assert.match(elements.main.innerHTML, /href="#exam-prep"/);
 go('#scope');
 assert.match(elements.main.innerHTML, /Konuyu çalış/);
 
-console.log(`MAT1 deep: 10 modules, ${sections} sections (${newSectionCount} deep), ${examples} examples (${exampleFormulaCount} with KaTeX), ${questions} questions, ${formulas} KaTeX checks, full DOM: OK`);
+console.log(`MAT1 deep: 10 modules, ${sections} sections (${newSectionCount} deep new), ${examples} examples (${exampleFormulaCount} with KaTeX), ${questions} questions, ${formulas} KaTeX checks, full DOM: OK`);

@@ -162,10 +162,18 @@ function criticalFormulaSheet(id,sections){
 }
 function criticalModule(module){
   const {id,title}=module;
-  const {takeaway,points,trap}=criticalNotes.get(id);
-  return `<section class="critical-module${criticalFormulas[id]?.length?' is-detailed':''}" aria-labelledby="critical-${esc(id)}">
-    <div class="critical-heading-row"><h2 id="critical-${esc(id)}">${esc(title)}</h2><a class="critical-module-link" href="#module/${encodeURIComponent(id)}">Konu anlatımına git →</a>${vize2FinalIds.has(id)?`<a class="critical-module-link" href="#ornek-sinav/${id==='curve-analysis'?'final':'v2'}">Örnek sınav soruları →</a>`:''}</div>
+  const {week,takeaway,overview,points,formulaSheet,examPatterns,trap,traps}=criticalNotes.get(id);
+  const detailed=!!criticalFormulas[id]?.length;
+  const trapList=traps||[];
+  return `<section class="critical-module${detailed?' is-detailed':''}" aria-labelledby="critical-${esc(id)}">
+    <div class="critical-module-head">
+      ${week?`<span class="critical-week-pill">${esc(week)}</span>`:'<span></span>'}
+      <div class="critical-head-links"><a href="#module/${encodeURIComponent(id)}">Konu anlatımına git →</a><a href="#questions/${encodeURIComponent(id)}">Soru bankası →</a>${vize2FinalIds.has(id)?`<a href="#ornek-sinav/${id==='curve-analysis'?'final':'v2'}">Örnek sınav soruları →</a>`:''}</div>
+    </div>
+    <h2 id="critical-${esc(id)}">${esc(title)}</h2>
     <p class="critical-takeaway">${math(takeaway)}</p>
+    ${overview?.length?`<div class="critical-overview"><span class="critical-overview-label">Konu Özeti ve Yol Haritası</span>${overview.map(par=>`<p>${math(par)}</p>`).join('')}</div>`:''}
+    <h3 class="critical-subhead">Alt Konu Özetleri (${points.length} başlık)</h3>
     <ul class="critical-points">
       ${points.map(point=>`<li${point.examCritical?' class="is-exam-critical"':''}>
         <h3><a href="#module/${encodeURIComponent(id)}/${Number(point.section)}">${esc(point.title)}</a>${point.examCritical?'<span class="critical-exam-badge">Sınavda kritik</span>':''}</h3>
@@ -175,7 +183,9 @@ function criticalModule(module){
       </li>`).join('')}
     </ul>
     ${criticalFormulaSheet(id,module.sections||[])}
-    <div class="critical-trap"><strong>Sık yapılan hata</strong><p>${math(trap)}</p></div>
+    ${formulaSheet?.length?`<h3 class="critical-subhead">Türev, ln ve Trigonometri Kritik Not Paketi</h3><div class="critical-sheets">${formulaSheet.map(sheet=>`<article class="critical-sheet-card">${sheet.badge?`<span class="critical-sheet-badge">${esc(sheet.badge)}</span>`:''}<h4>${esc(sheet.title)}</h4><p>${math(sheet.body)}</p>${(sheet.formulas||[]).map(f=>`<div class="critical-formula">${latex(f)}</div>`).join('')}</article>`).join('')}</div>`:''}
+    ${examPatterns?.length?`<h3 class="critical-subhead">Sorularda Çıkan Kalıplar ve Çözüm Hamleleri</h3><div class="critical-patterns">${examPatterns.map(pat=>`<article class="critical-pattern-card"><h4>${esc(pat.title)}</h4>${pat.when?`<p class="critical-pattern-when">${math(pat.when)}</p>`:''}<ol class="critical-pattern-steps">${(pat.steps||[]).map(st=>`<li>${math(st)}</li>`).join('')}</ol>${pat.formula?`<div class="critical-formula">${latex(pat.formula)}</div>`:''}</article>`).join('')}</div>`:''}
+    <div class="critical-trap"><strong>Kritik Tuzaklar ve İşaret Kontrolü</strong>${detailed||!trapList.length?`<p>${math(trap)}</p>`:''}${trapList.length?`<ul class="critical-trap-list">${trapList.map(t=>`<li>${math(t)}</li>`).join('')}</ul>`:''}</div>
     ${criticalStudentNote(criticalStudentNotes[id])}
   </section>`;
 }
@@ -190,14 +200,21 @@ const vize2FinalIds=new Set(['transcendentals','lhopital-extrema','curve-analysi
 function criticalSummary(id){
   const available=modules.filter(module=>criticalNotes.has(module.id));
   if(!available.length)return heading('Kritik Özet','Özetler yüklenemedi.');
-  const isLater=id==='vize2-final';
-  const selected=isLater?null:available.find(module=>module.id===id);
-  const shown=isLater?available.filter(module=>vize2FinalIds.has(module.id)):(selected?[selected]:available);
-  return `${heading('Kritik Özet','Temel kurallar, 2. vize ve final için ayrıntılı formül hatırlatıcı, hızlı örnekler, sık yapılan hatalar ve öğrenci notlarından uyarlanan çözümlü örnekler.')}
+  const isLater=id==='vize2-final',isFocus=id==='odak';
+  const selected=available.find(module=>module.id===id);
+  const shown=isLater?available.filter(module=>vize2FinalIds.has(module.id)):isFocus?available.filter(module=>!['numbers','sequences'].includes(module.id)):selected?[selected]:available;
+  const current=on=>on?' aria-current="page"':'';
+  return `${heading('Kritik Konu Özeti ve Sınav Notları','Konu özetleri, formül hatırlatıcı, hızlı örnekler, sorularda çıkan kalıplar ve kritik tuzaklar.')}
+    <section class="critical-intro-banner">
+      <span class="eyebrow">KAPSAMLI KONU ÖZETİ · 4–15. HAFTA ODAKLI</span>
+      <h2>Tanım, teorem şartı, türev–ln–trigonometri tabloları ve soru kalıpları bir arada.</h2>
+      <p>3. hafta sonrası konular alt başlıklarıyla baştan sona özetlendi; 2. vize ve final modüllerinde ayrıca formül hatırlatıcı ve her alt konu için hızlı örnek var. <strong>4–15. Haftalar (Odak)</strong> ya da <strong>2. Vize &amp; Final</strong> filtresiyle listeyi daraltabilirsin.</p>
+    </section>
     <nav class="plan-links critical-topics" aria-label="Kritik özet konuları">
-      <a href="#critical-summary"${!selected&&!isLater?' aria-current="page"':''}>Tümü</a>
-      <a href="#critical-summary/vize2-final"${isLater?' aria-current="page"':''}>2. Vize &amp; Final</a>
-      ${available.map(module=>`<a href="#critical-summary/${encodeURIComponent(module.id)}"${module===selected?' aria-current="page"':''}>${esc(module.shortTitle||module.title)}</a>`).join('')}
+      <a href="#critical-summary"${current(!selected&&!isLater&&!isFocus)}>Tümü</a>
+      <a href="#critical-summary/odak"${current(isFocus)}>4–15. Haftalar (Odak)</a>
+      <a href="#critical-summary/vize2-final"${current(isLater)}>2. Vize &amp; Final</a>
+      ${available.map(module=>`<a href="#critical-summary/${encodeURIComponent(module.id)}"${current(module===selected)}>${esc(module.shortTitle||module.title)}</a>`).join('')}
     </nav>
     <p class="critical-legend"><span class="critical-exam-badge" style="margin-left:0">Sınavda kritik</span> etiketli maddeler sınavda sık sorulan ya da sık puan kaybettiren kurallardır. Madde başlığına tıklayınca ilgili konu anlatımı açılır.</p>
     ${shown.map(criticalModule).join('')}`;

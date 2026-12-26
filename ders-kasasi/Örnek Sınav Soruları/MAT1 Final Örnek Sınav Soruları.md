@@ -10,8 +10,8 @@ olusturma: 2026-12-01
 > Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
 > Önce kendin dene; çözümler katlı. Çözdüğün soruları [[Çözülen Sorular]] tablosuna ekle. Tüm liste: [[Örnek Sınav Soruları]]
 
-**Toplam 34 soru**
-- [[MAT1-10 Türev testleri ve eğri çizimi]]: 34 soru
+**Toplam 45 soru**
+- [[MAT1-10 Türev testleri ve eğri çizimi]]: 45 soru
 
 ## 10 Türev testleri ve eğri çizimi
 
@@ -425,7 +425,236 @@ $y=f(x)$ fonksiyonunun türevi $y'=(x-1)^2(x-2)(x-4)$ olsun. $f$'nin grafiği ha
 
 ---
 
-### S19. Koni içine çizilen en büyük hacimli silindir
+### S19. 1. ve 2. Türev Tablosundan Tam Eğri Çizimi
+_Konu: Artan/azalan, 1. ve 2. türev testi, konkavlık-büküm, tam eğri çizimi · Zorluk: Orta_  
+Türkiye · Çıkmış bütünleme · [İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme, Soru 4(a)](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf#page=4)
+
+İki kere-türevli bir $y = f(x)$ fonksiyonunun verilen özelliklerini kullanarak grafiğini çiziniz. Bütün önemli noktaları belirtiniz.
+
+| $x$ | $y$ | Türevler |
+| :--- | :---: | :--- |
+| $x < -4$ | | $y' > 0,\; y'' < 0$ |
+| $-4$ | $-3$ | $y' = 0,\; y'' = 0$ |
+| $-4 < x < 0$ | | $y' > 0,\; y'' > 0$ |
+| $0$ | $0$ | $y' > 0,\; y'' = 0$ |
+| $0 < x < 3$ | | $y' > 0,\; y'' < 0$ |
+| $3$ | $2$ | $y' = 0,\; y'' < 0$ |
+| $x > 3$ | | $y' < 0,\; y'' < 0$ |
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **Artanlık ve azalanlık:** $x \in (-\infty, 3)$ üzerinde $y' \ge 0$ (yalnızca $x = -4$'te $0$) olduğundan $f$ fonksiyonu $(-\infty, 3]$ aralığında artan, $(3, \infty)$ aralığında $y' < 0$ olduğundan azalandır.
+> 2. **Ekstremumlar:** $x = -4$'te $y' = 0$ olmasına karşın $y'$ işaret değiştirmediği ($+$'dan $+$'a) için burada ekstremum yoktur (yatay teğet). $x = 3$'te $y' = 0$ ve $y'' < 0$ (ayrıca $y'$ işareti $+$'dan $-$'ye geçer) olduğundan $(3, 2)$ noktası yerel maksimumdur.
+> 3. **Konkavlık ve büküm noktaları:**
+>    - $(-\infty, -4)$ üzerinde $y'' < 0$ (aşağı bükük / konkav aşağı),
+>    - $(-4, 0)$ üzerinde $y'' > 0$ (yukarı bükük / konkav yukarı),
+>    - $(0, \infty)$ üzerinde $y'' < 0$ (aşağı bükük / konkav aşağı).
+>    Dolayısıyla $(-4, -3)$ (yatay teğetli) ve $(0, 0)$ (pozitif eğimli) noktaları büküm (dönüm) noktalarıdır.
+> 4. **Grafiğin çizimi:** İki kez türevli olduğundan eğri köşesiz ve süreklidir; $(-4, -3)$ noktasına kadar artarak ve aşağı bükük gelip yataylaşır, $(-4, -3)$'ten $(0, 0)$'a kadar yukarı bükük olarak artar, $(0, 0)$'da büküm değiştirip $(3, 2)$ yerel maksimumuna kadar aşağı bükük biçimde yükselir ve $x > 3$ için aşağı bükük olarak azalır. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $(-\infty, 3]$'te artan, $[3, \infty)$'da azalan; $(-4,-3)$ yatay büküm noktası, $(0,0)$ büküm noktası ve $(3,2)$ yerel maksimum noktası olan pürüzsüz eğri.
+
+---
+
+### S20. Tam Eğri Çizimi (Kesenler, Asimptotlar, Ekstremum, Konkavlık ve Büküm)
+_Konu: Tam eğri çizimi, artan/azalan, konkavlık-büküm, asimptotlar · Zorluk: Zor_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 12](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2)
+
+$f(x) = x\sqrt[3]{x + 4}$, $f'(x) = \frac{4(x+3)}{3(x+4)^{2/3}}$ ve $f''(x) = \frac{4(x+6)}{9(x+4)^{5/3}}$ verildiğine göre aşağıdakilerin tümünü bulunuz:  
+(a) $x$ ve $y$ eksenlerini kestiği noktalar.  
+(b) Düşey ve yatay asimptotlar.  
+(c) $f(x)$'in artan ve azalan olduğu aralıklar.  
+(d) Yerel (bağıl) ekstremumlar.  
+(e) Yukarı ve aşağı konkavlık aralıkları.  
+(f) Büküm noktası / noktaları.  
+(g) $f(x)$'in grafiğini çiziniz. Tüm eksen kesim noktalarını, asimptotları, ekstremumları ve büküm noktalarını işaretleyiniz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a) Eksen kesimleri:** $f$ tüm $\mathbb{R}$'de tanımlıdır. $y$-kesimi: $f(0) = 0 \implies (0,0)$. $x$-kesimleri: $x\sqrt[3]{x+4} = 0 \implies x = 0$ veya $x = -4$, yani $(0,0)$ ve $(-4,0)$.
+> 2. **(b) Asimptotlar:** $f$ her yerde sürekli olduğundan düşey asimptot yoktur ($x = -4$'te $f'$ tanımsızdır, yani düşey teğet vardır). $\lim_{x\to\infty} x\sqrt[3]{x+4} = \infty$ ve $\lim_{x\to -\infty} x\sqrt[3]{x+4} = \infty$ olduğundan yatay asimptot da yoktur.
+> 3. **(c) Artan/azalan:** $x \ne -4$ için $(x+4)^{2/3} > 0$ olduğundan $f'(x)$'in işareti $x + 3$'e bağlıdır. $x < -4$ ve $-4 < x < -3$ için $f'(x) < 0$, $x > -3$ için $f'(x) > 0$'dır. $f$ sürekli olduğundan $(-\infty, -3)$ aralığında azalan, $(-3, \infty)$ aralığında artandır.
+> 4. **(d) Yerel ekstremumlar:** $x = -4$'te işaret değişimi yoktur. $x = -3$'te $f'$ negatiften pozitife geçtiğinden yerel minimum vardır: $f(-3) = -3\sqrt[3]{1} = -3$. Yani $(-3, -3)$ yerel minimumdur; yerel maksimum yoktur.
+> 5. **(e)–(f) Konkavlık ve büküm noktaları:** $(x+4)^{5/3}$ ifadesi $x < -4$ için negatif, $x > -4$ için pozitiftir:
+>    - $(-\infty, -6)$'da $x+6 < 0$ ve $(x+4)^{5/3} < 0 \implies f''(x) > 0$ (yukarı bükük / konkav yukarı),
+>    - $(-6, -4)$'te $x+6 > 0$ ve $(x+4)^{5/3} < 0 \implies f''(x) < 0$ (aşağı bükük / konkav aşağı),
+>    - $(-4, \infty)$'da $x+6 > 0$ ve $(x+4)^{5/3} > 0 \implies f''(x) > 0$ (yukarı bükük / konkav yukarı).
+>    İşaret değişimi $x = -6$ ve $x = -4$ noktalarında gerçekleşir; $f(-6) = -6\sqrt[3]{-2} = 6\sqrt[3]{2}$ ve $f(-4) = 0$ olduğundan büküm noktaları $(-6, 6\sqrt[3]{2})$ ve $(-4, 0)$'dır.
+> 6. **(g) Grafik:** Eğri sol uçta $+\infty$'dan azalıp yukarı bükük gelir, $(-6, 6\sqrt[3]{2})$'de aşağı bükük olur, $(-4, 0)$'da düşey teğetle büküm değiştirip yukarı bükük olarak $(-3, -3)$ yerel minimumuna iner, ardından $(0,0)$'dan geçerek $+\infty$'a yükselir. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** (a) $(0,0), (-4,0)$; (b) Asimptot yok; (c) $(-\infty, -3)$'te azalan, $(-3, \infty)$'da artan; (d) Yerel min $(-3,-3)$; (e) Yukarı konkav $(-\infty,-6)\cup(-4,\infty)$, aşağı konkav $(-6,-4)$; (f) Büküm noktaları $(-6, 6\sqrt[3]{2})$ ve $(-4,0)$.
+
+---
+
+### S21. Renkli Yarım Daireli Pencere Optimizasyonu
+_Konu: Optimizasyon ve 2. türev testi · Zorluk: Zor_  
+Türkiye · Çıkmış bütünleme · [İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme, Soru 3(b)](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf#page=3)
+
+Şekildeki pencerenin toplam çevresi $P$ birim olup dikdörtgen kısmına düz cam takılmıştır. Yarım daire kısmın camı da renklidir. Renkli camın birim alanda ışık geçirgenliği düz camın yarısıdır. En fazla ışık geçirecek şekilde pencerenin oranlarını bulunuz. *(Şekilde dikdörtgenin tabanı $2r$, yüksekliği $h$ ve üstteki yarım dairenin yarıçapı $r$ olarak verilmiştir.)*
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Toplam çevre koşulundan $P = 2r + 2h + \pi r \implies 2h = P - 2r - \pi r$ elde edilir ($0 < r < \frac{P}{2+\pi}$).
+> 2. Düz camın birim alan geçirgenliği $1$ alınırsa renkli camınki $\frac{1}{2}$ olur; iletilen ışık miktarıyla orantılı $A$ fonksiyonu:
+> $$A(r) = 2rh + \frac{1}{2}\left(\frac{1}{2}\pi r^2\right) = r(P - 2r - \pi r) + \frac{1}{4}\pi r^2 = Pr - 2r^2 - \frac{3}{4}\pi r^2.$$
+> 3. Birinci türev sıfıra eşitlenir:
+> $$\frac{dA}{dr} = P - 4r - \frac{3}{2}\pi r = 0 \implies r\left(\frac{8 + 3\pi}{2}\right) = P \implies r = \frac{2P}{8 + 3\pi}.$$
+> 4. İkinci türev $\frac{d^2A}{dr^2} = -4 - \frac{3}{2}\pi < 0$ olduğundan bu kritik nokta mutlak maksimumu verir.
+> 5. $2h$ ve genişlik/yükseklik oranı hesaplanır:
+> $$2h = P - \frac{4P}{8+3\pi} - \frac{2\pi P}{8+3\pi} = \frac{(4+\pi)P}{8+3\pi} \implies \frac{2r}{h} = \frac{\frac{4P}{8+3\pi}}{\frac{(4+\pi)P}{2(8+3\pi)}} = \frac{8}{4 + \pi}.$$
+> Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\frac{2r}{h} = \frac{8}{4 + \pi}$
+
+---
+
+### S22. Dikdörtgen Alanı Optimizasyonu
+_Konu: Optimizasyon ve 1. türev testi / kapalı aralık · Zorluk: Orta_  
+Yabancı · Çıkmış final · [University of Georgia · MATH 2250, 2019 Bahar Final, Soru 15](https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=16)
+
+Tabanı $x$ birim olan bir dikdörtgende, bir köşeyi karşı kenarın orta noktası $M$'ye birleştiren $4\text{ cm}$ uzunluğunda bir doğru parçası bulunmaktadır. Dikdörtgenin alanı $A(x) = 2x\sqrt{16 - x^2}$ fonksiyonu ile verilmektedir.  
+(a) $A(x)$ fonksiyonu için uygun bir tanım kümesi belirleyiniz ve cevabınızı kısaca açıklayınız.  
+(b) Dikdörtgenin mümkün olan maksimum alanını bulunuz. Cevabınızı türev (kalkülüs) kullanarak gerekçelendiriniz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a)** $x$ uzunluk olduğundan $x > 0$ (dejenere "düz" dikdörtgenlere izin verilirse $x \ge 0$) ve karekökün içi için $16 - x^2 \ge 0 \implies x \le 4$ olmalıdır. Dolayısıyla uygun tanım kümesi $(0, 4)$ veya $[0, 4]$'tür.
+> 2. **(b)** $A(x) = 2x(16 - x^2)^{1/2}$ fonksiyonunun türevi alınır:
+> $$A'(x) = 2\sqrt{16 - x^2} + 2x \cdot \frac{-2x}{2\sqrt{16 - x^2}} = \frac{2(16 - x^2) - 2x^2}{\sqrt{16 - x^2}} = \frac{32 - 4x^2}{\sqrt{16 - x^2}} = \frac{4(8 - x^2)}{\sqrt{16 - x^2}}.$$
+> 3. $(0, 4)$ aralığında $A'(x)$ her yerde tanımlıdır; $A'(x) = 0 \implies 8 - x^2 = 0 \implies x = \sqrt{8}$ ($-\sqrt{8}$ tanım kümesinde değildir).
+> 4. **Gerekçelendirme:** $(0, \sqrt{8})$ üzerinde $A'(x) > 0$ ve $(\sqrt{8}, 4)$ üzerinde $A'(x) < 0$ olduğundan (1. türev testi ve tek kritik nokta olması nedeniyle) $x = \sqrt{8}$'de mutlak maksimum vardır (kapalı aralık $[0,4]$ alınırsa $A(0)=A(4)=0$ ve $A(\sqrt{8})=16$ bulunur).
+> 5. Maksimum alan $A(\sqrt{8}) = 2\sqrt{8}\sqrt{16 - 8} = 2\sqrt{8}\sqrt{8} = 16\text{ cm}^2$ olur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** (a) $[0, 4]$ veya $(0, 4)$; (b) Maksimum alan $16\text{ cm}^2$
+
+---
+
+### S23. Nehir Boyunca Boru Hattı Maliyet Optimizasyonu
+_Konu: Optimizasyon · Zorluk: Zor_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 14](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2)
+
+Bir petrol şirketinin $1\text{ km}$ genişliğinde düz bir nehrin kıyısındaki $A$ noktasında bir rafinerisi vardır. Şirket, $A$ noktasından karşı kıyıdaki bir $P$ noktasına su altından, ardından nehir kıyısı boyunca $A$'nın $3\text{ km}$ akıntı aşağısındaki bir $T$ tankına düz bir boru hattı döşeyecektir. Boruyu su altından döşemenin maliyeti kilometre başına $15$ bin dolar, kıyı boyunca döşemenin maliyeti ise kilometre başına $9$ bin dolardır. Boru hattının toplam maliyetini en aza indirmek için $P$ ile $T$ arasındaki uzaklık ne olmalıdır?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $A$'nın tam karşısındaki kıyı noktasından $P$'ye olan uzaklık $u$ km olsun ($0 \le u \le 3$). Bu durumda su altındaki boru uzunluğu $\sqrt{1 + u^2}$ km, kıyıdaki $PT$ uzunluğu ise $3 - u$ km olur.
+> 2. Toplam maliyet fonksiyonu (bin dolar cinsinden):
+> $$C(u) = 15\sqrt{1 + u^2} + 9(3 - u), \quad u \in [0, 3].$$
+> 3. Türev alınıp sıfıra eşitlenir:
+> $$C'(u) = \frac{15u}{\sqrt{1 + u^2}} - 9 = 0 \implies 15u = 9\sqrt{1 + u^2} \implies 5u = 3\sqrt{1 + u^2}.$$
+> $u \ge 0$ olduğundan her iki tarafın karesi alınır:
+> $$25u^2 = 9 + 9u^2 \implies 16u^2 = 9 \implies u = \frac{3}{4}\text{ km} \in [0, 3].$$
+> 4. Kapalı aralık $[0, 3]$ üzerinde uç ve kritik nokta değerleri kontrol edilir: $C(0) = 15 + 27 = 42$, $C\!\left(\frac{3}{4}\right) = 15\cdot\frac{5}{4} + 9\cdot\frac{9}{4} = \frac{156}{4} = 39$, $C(3) = 15\sqrt{10} \approx 47{,}43$. Dolayısıyla minimum maliyet $u = \frac{3}{4}\text{ km}$ değerinde sağlanır.
+> 5. İstenen $P$ ile $T$ arasındaki uzaklık $3 - u = 3 - \frac{3}{4} = \frac{9}{4}\text{ km}$ olarak bulunur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\frac{9}{4}\text{ km}$
+
+---
+
+### S24. Trigonometrik Köklü Fonksiyonda Konkavlık ve Büküm Noktaları
+_Konu: Konkavlık ve Büküm Noktaları · Zorluk: Zor_  
+Yabancı · Çıkmış final · [McGill University · 201-NYA-05, Kış 2016 Final, Soru 11](https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1)
+
+$$f(x) = (1 + \sin(x))^{2/3}, \qquad f''(x) = \frac{-2(1 + 2\sin(x))}{9\sqrt[3]{1 + \sin(x)}}$$
+verildiğine göre, $f(x)$ fonksiyonunun $[0, 2\pi]$ aralığındaki konkavlık aralıklarını ve büküm noktalarını bulunuz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $f(x) = (1 + \sin(x))^{2/3}$ fonksiyonu $[0, 2\pi]$ aralığının her noktasında tanımlı ve süreklidir. İkinci türevin işaret değiştirebileceği aday noktalar $f''(x) = 0$ ve $f''(x)$'in tanımsız olduğu yerlerdir.
+> 2. Payın sıfır olması için $1 + 2\sin(x) = 0 \implies \sin(x) = -\frac{1}{2}$ olmalıdır; $[0, 2\pi]$ aralığında bu değerler $x = \frac{7\pi}{6}$ ve $x = \frac{11\pi}{6}$'dır. Paydanın sıfır olması için $1 + \sin(x) = 0 \implies \sin(x) = -1$ olmalıdır; bu da $x = \frac{3\pi}{2}$ noktasını verir.
+> 3. Her $x \in [0, 2\pi]$ için $1 + \sin(x) \ge 0$ olduğundan $x \neq \frac{3\pi}{2}$ iken payda $9\sqrt[3]{1 + \sin(x)} > 0$'dır. Bu nedenle $f''(x)$'in işaretini yalnızca $-2(1 + 2\sin(x))$ payı belirler.
+> 4. Alt aralıklarda $f''(x)$'in işaretini inceleyelim: $\left(0, \frac{7\pi}{6}\right)$ aralığında $\sin(x) > -\frac{1}{2}$ olduğundan $f''(x) < 0$ (aşağı konkav); $\left(\frac{7\pi}{6}, \frac{3\pi}{2}\right)$ ve $\left(\frac{3\pi}{2}, \frac{11\pi}{6}\right)$ aralıklarında $-1 < \sin(x) < -\frac{1}{2}$ olduğundan her iki aralıkta da $f''(x) > 0$ (yukarı konkav); $\left(\frac{11\pi}{6}, 2\pi\right)$ aralığında $\sin(x) > -\frac{1}{2}$ olduğundan $f''(x) < 0$ (aşağı konkav) olur.
+> 5. $x = \frac{3\pi}{2}$ noktasının her iki yanında da $f''(x) > 0$ kaldığından ve $f$ burada sürekli olduğundan büküm noktası değildir; yukarı konkavlık aralığı $\left[\frac{7\pi}{6}, \frac{11\pi}{6}\right]$ olarak birleşir. Konkavlığın değiştiği büküm noktaları $x = \frac{7\pi}{6}$ ve $x = \frac{11\pi}{6}$'dadır.
+> 6. Fonksiyon değerleri $f\left(\frac{7\pi}{6}\right) = \left(1 - \frac{1}{2}\right)^{2/3} = \left(\frac{1}{2}\right)^{2/3} = \frac{1}{\sqrt[3]{4}}$ ve $f\left(\frac{11\pi}{6}\right) = \left(1 - \frac{1}{2}\right)^{2/3} = \frac{1}{\sqrt[3]{4}}$ olur.
+> 7. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** Yukarı konkav: $\left[\frac{7\pi}{6}, \frac{11\pi}{6}\right]$; aşağı konkav: $\left[0, \frac{7\pi}{6}\right], \left[\frac{11\pi}{6}, 2\pi\right]$; büküm noktaları: $\left(\frac{7\pi}{6}, \frac{1}{\sqrt[3]{4}}\right)$ ve $\left(\frac{11\pi}{6}, \frac{1}{\sqrt[3]{4}}\right)$.
+
+---
+
+### S25. Kesirli Üslü Fonksiyonda Artanlık-Azalanlık ve Ekstremum
+_Konu: Artan-Azalan Aralıklar ve Yerel Ekstremum · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill University · 201-NYA-05, Kış 2016 Final, Soru 10](https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1)
+
+$f(x) = 9x^{2/3}(x - 20)$ fonksiyonunun artan/azalan olduğu aralıkları ve tüm yerel ekstremum noktalarının koordinatlarını bulunuz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Fonksiyonun tanım kümesi $\mathbb{R}$'dir. Parantezi açarak $f(x) = 9x^{5/3} - 180x^{2/3}$ biçiminde yazalım.
+> 2. Birinci türevi hesaplayalım: $f'(x) = 9 \cdot \frac{5}{3}x^{2/3} - 180 \cdot \frac{2}{3}x^{-1/3} = 15x^{2/3} - 120x^{-1/3} = \frac{15(x - 8)}{x^{1/3}}$.
+> 3. Kritik noktalar $f'(x) = 0$ veren $x = 8$ ve $f'(x)$'in tanımsız olduğu (ancak $f$'nin tanımlı olduğu) $x = 0$ noktalarıdır.
+> 4. İşaret incelemesi yapalım: $x \in (-\infty, 0)$ için $x - 8 < 0$ ve $x^{1/3} < 0$ olduğundan $f'(x) > 0$ ($f$ artan); $x \in (0, 8)$ için $x - 8 < 0$ ve $x^{1/3} > 0$ olduğundan $f'(x) < 0$ ($f$ azalan); $x \in (8, \infty)$ için $x - 8 > 0$ ve $x^{1/3} > 0$ olduğundan $f'(x) > 0$ ($f$ artan).
+> 5. Birinci türev testine göre $x = 0$'da yerel maksimum vardır ve $f(0) = 0$ olduğundan koordinatı $(0, 0)$'dır. $x = 8$'de yerel minimum vardır ve $f(8) = 9 \cdot 8^{2/3}(8 - 20) = 9 \cdot 4 \cdot (-12) = -432$ olduğundan koordinatı $(8, -432)$'dir.
+> 6. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** Artan: $(-\infty, 0)$ ve $(8, \infty)$; azalan: $(0, 8)$; yerel maksimum: $(0, 0)$; yerel minimum: $(8, -432)$.
+
+---
+
+### S26. Üstel Fonksiyonun Yatay ve Dikey Asimptotları
+_Konu: Yatay ve Dikey Asimptotlar (Üstel Fonksiyon) · Zorluk: Orta_  
+Yabancı · Çıkmış final · [Rutgers University · Math 135, Güz 2005 Final, Soru 13](https://ow3.math.rutgers.edu/courses/135/resources/f05finalasolns.pdf#page=7)
+
+$$\frac{4e^{-x} + 3}{7e^{-x} - 2}$$
+fonksiyonunun tüm yatay ve dikey asimptotlarının denklemlerini bulunuz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Fonksiyona $f(x) = \frac{4e^{-x} + 3}{7e^{-x} - 2}$ diyelim. Yatay asimptotları bulmak için $x \to \infty$ ve $x \to -\infty$ limitlerini ayrı ayrı hesaplamalıyız.
+> 2. $x \to \infty$ iken $e^{-x} \to 0$ olduğundan $\lim_{x \to \infty} f(x) = \frac{4 \cdot 0 + 3}{7 \cdot 0 - 2} = -\frac{3}{2}$ elde edilir; yani $y = -\frac{3}{2}$ bir yatay asimptottur.
+> 3. $x \to -\infty$ iken pay ve paydayı $e^x$ ile çarpalım: $\lim_{x \to -\infty} f(x) = \lim_{x \to -\infty} \frac{4 + 3e^x}{7 - 2e^x} = \frac{4 + 3 \cdot 0}{7 - 2 \cdot 0} = \frac{4}{7}$ olur; dolayısıyla $y = \frac{4}{7}$ ikinci bir yatay asimptottur.
+> 4. Pay her yerde tanımlı ve sürekli olduğundan dikey asimptot yalnızca paydanın sıfır olduğu yerde oluşabilir: $7e^{-x} - 2 = 0 \implies e^{-x} = \frac{2}{7} \implies -x = \ln\left(\frac{2}{7}\right) \implies x = -\ln\left(\frac{2}{7}\right) = \ln\left(\frac{7}{2}\right)$. Bu noktada pay $4\left(\frac{2}{7}\right) + 3 = \frac{29}{7} \neq 0$ olduğundan $x = \ln\left(\frac{7}{2}\right)$ tek dikey asimptottur.
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** Yatay asimptotlar: $y = -\frac{3}{2}$ ve $y = \frac{4}{7}$; dikey asimptot: $x = \ln\left(\frac{7}{2}\right)$.
+
+---
+
+### S27. Optimizasyon: Parkta En Büyük Alanlı Oyun Alanı
+_Konu: Optimizasyon · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill University · 201-NYA-05, Kış 2016 Final, Soru 13](https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1)
+
+$600\text{ m}$'ye $800\text{ m}$ boyutlarında dikdörtgen biçimindeki bir parkı köşegen boyunca kesen bir bisiklet yolu vardır (şekilde parkın sol üst köşesinden sağ alt köşesine uzanan köşegenin altındaki dik üçgen bölgede, kenarları park kenarlarına paralel ve bir köşesi köşegen üzerinde olan dikdörtgen oyun alanı gösterilmektedir). Bisiklet yolunun altındaki alanda dikdörtgen bir oyun alanı çitle çevrilecektir. Oyun alanının mümkün olan en büyük alana sahip olması için boyutları ne olmalıdır?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Parkın yatay kenarını $800\text{ m}$, dikey kenarını $600\text{ m}$ alalım ve sol alt köşeyi orijin $(0, 0)$ seçelim (kenarların yeri değiştirilse de sonuç simetrik olarak aynı boyutları verir). Bisiklet yolu $(0, 600)$ ve $(800, 0)$ noktalarını birleştirdiğinden denklemi $\frac{x}{800} + \frac{y}{600} = 1$, yani $y = 600 - \frac{3}{4}x$ olur.
+> 2. Oyun alanının boyutları $x$ ve $y$ olmak üzere ($0 \le x \le 800$), alan fonksiyonu $A(x) = xy = x\left(600 - \frac{3}{4}x\right) = 600x - \frac{3}{4}x^2$ biçimindedir.
+> 3. Türevi alıp sıfıra eşitleyelim: $A'(x) = 600 - \frac{3}{2}x = 0 \implies \frac{3}{2}x = 600 \implies x = 400\text{ m}$.
+> 4. $A''(x) = -\frac{3}{2} < 0$ olduğundan (ve uç noktalarda $A(0) = A(800) = 0$ olduğundan) $x = 400\text{ m}$ mutlak maksimum verir. Bu değer için $y = 600 - \frac{3}{4}(400) = 600 - 300 = 300\text{ m}$ bulunur.
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** Oyun alanının boyutları $300\text{ m} \times 400\text{ m}$ olmalıdır.
+
+---
+
+### S28. Optimizasyon: Eğri Üzerindeki En Yakın Nokta
+_Konu: Optimizasyon · Zorluk: Kolay_  
+Yabancı · Çıkmış final · [Rutgers University · Math 135, Güz 2005 Final, Soru 12](https://ow3.math.rutgers.edu/courses/135/resources/f05finalasolns.pdf#page=6)
+
+$y = \sqrt{x}$ grafiği üzerindeki hangi nokta $(3, 0)$ noktasına en yakındır?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Grafik üzerindeki genel bir nokta $x \ge 0$ olmak üzere $P = (x, \sqrt{x})$ şeklindedir. Uzaklığı en aza indirmek için uzaklığın karesini en aza indirmek yeterlidir.
+> 2. $P$ ile $(3, 0)$ arasındaki uzaklığın karesi $f(x) = (x - 3)^2 + (\sqrt{x})^2 = x^2 - 6x + 9 + x = x^2 - 5x + 9$ ($x \ge 0$) olur.
+> 3. Türevi alıp kritik noktayı bulalım: $f'(x) = 2x - 5 = 0 \implies x = \frac{5}{2}$.
+> 4. $0 \le x < \frac{5}{2}$ için $f'(x) < 0$ ve $x > \frac{5}{2}$ için $f'(x) > 0$ olduğundan birinci türev testine göre $x = \frac{5}{2}$ noktasında yerel minimum vardır; uç nokta $x = 0$'da $f(0) = 9 > 2{,}75 = f\left(\frac{5}{2}\right)$ olduğu için bu nokta mutlak minimumdur.
+> 5. $x = \frac{5}{2}$ için $y = \sqrt{\frac{5}{2}}$ olduğundan aranan nokta $\left(\frac{5}{2}, \sqrt{\frac{5}{2}}\right)$'dir.
+> 6. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\left(\frac{5}{2}, \sqrt{\frac{5}{2}}\right)$
+
+---
+
+### S29. Optimizasyon: Çarpımı Sabit Pozitif İki Sayı
+_Konu: Optimizasyon · Zorluk: Kolay_  
+Yabancı · Çıkmış final · [University of Kentucky · MA 113, Güz 2010 Final, Soru 7](https://www.ms.uky.edu/~MA113/exams/t4.f.10-sol.pdf#page=8)
+
+$a$ ve $b$, çarpımları $8$ olan pozitif sayılar olsun. $a^2 + 2b$ ifadesinin alabileceği en küçük değeri bulunuz. Bu en küçük değerin hangi $a$ ve $b$ değerleri için elde edildiğini belirleyiniz (her zamanki gibi yanıtınızı gerekçelendiriniz).
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $a > 0$, $b > 0$ ve $ab = 8$ olduğundan $b = \frac{8}{a}$ yazabiliriz. Buna göre en aza indirmek istediğimiz ifade tek değişkene bağlı olarak $F(a) = a^2 + 2b = a^2 + \frac{16}{a}$ ($a > 0$) olur.
+> 2. $a$'ya göre türev alıp sıfıra eşitleyelim: $F'(a) = 2a - \frac{16}{a^2} = 0 \implies 2a = \frac{16}{a^2} \implies a^3 = 8 \implies a = 2$.
+> 3. İşaret tablosuna göre $0 < a < 2$ için $F'(a) < 0$ ($F$ azalan) ve $a > 2$ için $F'(a) > 0$ ($F$ artan) olduğundan $F(a)$'nın mutlak minimumu $a = 2$ noktasında elde edilir.
+> 4. Bu durumda $b = \frac{8}{2} = 4$ ve en küçük değer $F(2) = 2^2 + \frac{16}{2} = 4 + 8 = 12$ olarak bulunur.
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** En küçük değer $12$'dir; $a = 2$ ve $b = 4$ için elde edilir.
+
+---
+
+### S30. Koni içine çizilen en büyük hacimli silindir
 _Konu: Optimizasyon, benzer üçgen · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 4](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=3)
 
@@ -447,7 +676,7 @@ Taban yarıçapı $3$ ve yüksekliği $15$ olan bir koni içerisine dairesel dik
 
 ---
 
-### S20. 150 cm tel: kare ve çember alanları toplamının minimumu
+### S31. 150 cm tel: kare ve çember alanları toplamının minimumu
 _Konu: Optimizasyon, uç nokta karşılaştırması · Zorluk: Orta_  
 Türkiye · Çıkmış final · [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014), Soru 2](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf#page=2)
 
@@ -469,7 +698,7 @@ Uzunluğu $150$ cm olan bir tel iki parçaya ayrılıyor. Birinci parçadan bir 
 
 ---
 
-### S21. $y=\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tam grafik incelemesi
+### S32. $y=\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tam grafik incelemesi
 _Konu: Tam eğri çizimi, asimptotlar · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 5](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=4)
 
@@ -494,7 +723,7 @@ $y=\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tanım kümesini, artan–azalan olduğu 
 
 ---
 
-### S22. Verilen özelliklerden $f(x)=\dfrac{ax^3+b}{|x|^3+c}$ için $a,b,c$ bulma
+### S33. Verilen özelliklerden $f(x)=\dfrac{ax^3+b}{|x|^3+c}$ için $a,b,c$ bulma
 _Konu: Grafik özelliklerinden parametre belirleme · Zorluk: Zor_  
 Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 101, 2021 Güz Midterm, Soru 5 (Sertöz derlemesi)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=12)
 
@@ -527,7 +756,7 @@ b) $f(x)=\dfrac{ax^3+b}{|x|^3+c}$ bu koşulları sağlıyorsa $a,b,c$ kaçtır?
 
 ---
 
-### S23. $a+\dfrac{b}{x^2}+\dfrac{c}{x^5}$: asimptot, kök ve bükümden katsayı bulma
+### S34. $a+\dfrac{b}{x^2}+\dfrac{c}{x^5}$: asimptot, kök ve bükümden katsayı bulma
 _Konu: Grafik özelliklerinden parametre belirleme · Zorluk: Zor_  
 Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 101, 2026 Güz Midterm 2, Soru 1 (Sertöz derlemesi)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=26)
 
@@ -559,7 +788,7 @@ b) $f(x)=a+\dfrac{b}{x^2}+\dfrac{c}{x^5}$ bu koşulları sağlıyorsa $a,b,c$ ka
 
 ---
 
-### S24. $\frac{P(x)}{P'(x)}$ grafiğinin eğik asimptotundan $P$'yi bulma
+### S35. $\frac{P(x)}{P'(x)}$ grafiğinin eğik asimptotundan $P$'yi bulma
 _Konu: Eğik asimptot, kritik nokta ve kök sayısı · Zorluk: Zor_  
 Türkiye · Çıkmış final · [Bilkent Üniversitesi · Math 101, 2025 Güz Final, Soru 4(a–d) (Sertöz derlemesi)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=24)
 
@@ -591,7 +820,7 @@ d) $P$'nin tam üç kritik noktası ve tam iki reel kökü vardır.
 
 ---
 
-### S25. Yerel maksimumu $(0,0)$, yerel minimumu $(1,-1)$ olan kübik
+### S36. Yerel maksimumu $(0,0)$, yerel minimumu $(1,-1)$ olan kübik
 _Konu: Ekstremumdan katsayı bulma, ikinci türev testi · Zorluk: Kolay_  
 Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 1](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=1)
 
@@ -610,7 +839,7 @@ $f(x)=ax^3+bx^2+cx+d$ fonksiyonunun $(0,0)$'da yerel maksimumu ve $(1,-1)$'de ye
 
 ---
 
-### S26. $\frac xa+\frac yb=1$ doğrusunun orijine en yakın noktası
+### S37. $\frac xa+\frac yb=1$ doğrusunun orijine en yakın noktası
 _Konu: Parametreli optimizasyon, uzaklığın karesi · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2019 Yaz İkinci Arasınav (16 Temmuz 2019), Soru 2(a)](https://users.okan.edu.tr/sezgin.sezer/Fall2019/Mat113f19/pastexams/113t2u19.pdf#page=2)
 
@@ -632,7 +861,7 @@ $\dfrac xa+\dfrac yb=1$ doğrusu üzerindeki orijine en yakın noktayı optimiza
 
 ---
 
-### S27. $y=27-x^2$ parabolü altında tepesi orijinde ikizkenar üçgen
+### S38. $y=27-x^2$ parabolü altında tepesi orijinde ikizkenar üçgen
 _Konu: Optimizasyon, alan · Zorluk: Kolay_  
 Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 3](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=3)
 
@@ -653,7 +882,7 @@ Bir ikizkenar üçgenin tepesi orijinde, tabanı $x$-eksenine paralel ve taban k
 
 ---
 
-### S28. Kenar boşluklu posterde en büyük baskı alanı
+### S39. Kenar boşluklu posterde en büyük baskı alanı
 _Konu: Açık aralıkta optimizasyon · Zorluk: Orta_  
 Türkiye · Çıkmış final · [Marmara Üniversitesi · Calculus I, 2019 Güz Final (9 Ocak 2020), Soru 2](https://taylansengul.github.io/home/files/calc1%2019%20final.pdf#page=1)
 
@@ -674,7 +903,7 @@ Toplam alanı $200$ inç² olan bir poster tasarlanacak. Yanlarda $1$'er inç, �
 
 ---
 
-### S29. Dikdörtgenin tabanındaki noktadan görülen en büyük açı
+### S40. Dikdörtgenin tabanındaki noktadan görülen en büyük açı
 _Konu: Ters trigonometrik fonksiyonla optimizasyon · Zorluk: Zor_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 8](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=9)
 
@@ -698,7 +927,7 @@ Genişliği $4$, yüksekliği $3$ olan bir dikdörtgenin alt kenarı üzerinde, 
 
 ---
 
-### S30. $f(x)=\dfrac{30\ln x}{x^2}$ grafiği
+### S41. $f(x)=\dfrac{30\ln x}{x^2}$ grafiği
 _Konu: Logaritmalı eğri çizimi · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=3)
 
@@ -722,7 +951,7 @@ $f(x)=\dfrac{30\ln x}{x^2}$ için $f$'nin arttığı/azaldığı aralıkları, k
 
 ---
 
-### S31. $f(x)=\sqrt[3]{x^3+9x^2}-x$: sivri uç, düşey teğet ve yatay asimptot
+### S42. $f(x)=\sqrt[3]{x^3+9x^2}-x$: sivri uç, düşey teğet ve yatay asimptot
 _Konu: Türevsiz kritik noktalar, tam eğri çizimi · Zorluk: Zor_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 2](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=3)
 
@@ -751,7 +980,7 @@ d) $f$'nin mutlak maksimum ve minimum değerleri nedir?
 
 ---
 
-### S32. İçine sığan en büyük dikdörtgenin alanı 18 olan yarım daire
+### S43. İçine sığan en büyük dikdörtgenin alanı 18 olan yarım daire
 _Konu: Parametreli (ters) optimizasyon · Zorluk: Zor_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 7](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=9)
 
@@ -776,7 +1005,7 @@ Bir yarım dairenin içine, bir kenarı çap üzerinde olan dikdörtgenler çizi
 
 ---
 
-### S33. $f'(x)=(x-4)^3(x+2)^{2/3}$ verilen $f$ için ekstremum ve büküm
+### S44. $f'(x)=(x-4)^3(x+2)^{2/3}$ verilen $f$ için ekstremum ve büküm
 _Konu: Türev bilgisinden ekstremum ve büküm · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [University of Michigan · Math 115, 2015 Güz Exam 2 (17 Kasım 2015), Soru 2](https://dhsp.math.lsa.umich.edu/exams/115/f15e2.pdf#page=3)
 
@@ -805,7 +1034,7 @@ Yanıtlarınızı gerekçelendirin.
 
 ---
 
-### S34. $x+y^2=4$ kısıtı altında $x+6y$'nin en büyük değeri
+### S45. $x+y^2=4$ kısıtı altında $x+6y$'nin en büyük değeri
 _Konu: Kısıtlı optimizasyon, uç noktada maksimum · Zorluk: Orta_  
 Yabancı · Örnek sınav · [UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2, Soru 5](https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf#page=7)
 
@@ -843,6 +1072,12 @@ $x$ ve $y$ negatif olmayan reel sayılar ve $x+y^2=4$ olmak üzere $x+6y$ ifades
 - [UT Austin · Albert A. Bennett Calculus Prize Exam, Mayıs 2017 (cevaplı)](https://www.ma.utexas.edu/users/rusin/Bennett/Ben-Spr17-ans.pdf)
 - [University of Michigan · Math 115, 2017 Güz Final, Soru 10 (çözümlü)](https://dhsp.math.lsa.umich.edu/exams/115exam3/f17/s10.pdf)
 - [Okan Üniversitesi · MAT 113, 2017 Güz Final (çözümlü)](https://users.okan.edu.tr/sezgin.sezer/Fall2017/Mat113/pastexams/113fxf17.pdf)
+- [İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf)
+- [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf)
+- [University of Georgia · MATH 2250, 2019 Bahar Final](https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf)
+- [McGill University · 201-NYA-05, Kış 2016 Final](https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf)
+- [Rutgers University · Math 135, Güz 2005 Final](https://ow3.math.rutgers.edu/courses/135/resources/f05finalasolns.pdf)
+- [University of Kentucky · MA 113, Güz 2010 Final](https://www.ms.uky.edu/~MA113/exams/t4.f.10-sol.pdf)
 - [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf)
 - [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf)
 - [Bilkent Üniversitesi · Math 101 sınav soruları derlemesi, 2017–2026 (Sertöz, çözümlü)](https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf)

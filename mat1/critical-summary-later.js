@@ -5,7 +5,12 @@
   window.MAT1_CRITICAL_LATER = [
   {
     "id": "transcendentals",
+    "week": "9–10. Hafta · Transandantlar",
     "takeaway": "Bu modülde her soru iki kontrolle başlar: önce tanım kümesini (ln içi > 0, ters fonksiyonun esas dalı) ve taban–üs yapısını belirle, sonra zincir kuralıyla iç türevi ekle. eˣ, aˣ, ln x, logₐx, logaritmik türev ve tüm ters trigonometrik/hiperbolik türevlerde işaret ve mutlak değer (özellikle arcsec ve arcsch’ta |u|) tam puanın anahtarıdır.",
+    "overview": [
+      "2. vizenin kalbi olan bu modülde üstel, logaritmik, altı ters trigonometrik, altı hiperbolik ve altı ters hiperbolik fonksiyonların hem cebirsel sadeleştirmeleri hem türevleri bir araya gelir.",
+      "Sınav sorularının en büyük zaman tuzağı, ln içinde verilen köklü–kesirli ifadelerde veya ters trigonometrik/hiperbolik bileşkelerde doğrudan ham zincir kuralına dalmaktır. Türevden önce logaritma özelliklerini, dik üçgen dönüşümünü veya hiperbolik özdeşlikleri kullanmak 10 satırlık işlemi 2 satıra indirir."
+    ],
     "points": [
       {
         "section": 0,
@@ -78,13 +83,74 @@
         "formula": "\\begin{gathered}\\cosh^2x-\\sinh^2x=1,\\quad 1-\\tanh^2x=\\operatorname{sech}^2x,\\quad \\coth^2x-1=\\operatorname{csch}^2x\\\\ (\\coth u)'=-\\operatorname{csch}^2u\\cdot u',\\quad (\\operatorname{sech}u)'=-\\operatorname{sech}u\\tanh u\\cdot u',\\quad (\\operatorname{csch}u)'=-\\operatorname{csch}u\\coth u\\cdot u'\\\\ (\\operatorname{arcoth}u)'=\\frac{u'}{1-u^2}\\ (|u|>1),\\quad (\\operatorname{arsech}u)'=-\\frac{u'}{u\\sqrt{1-u^2}}\\ (0<u<1),\\quad (\\operatorname{arcsch}u)'=-\\frac{u'}{|u|\\sqrt{1+u^2}}\\ (u\\ne0)\\end{gathered}",
         "example": "y = artanh(sin x) (−π/2 < x < π/2) için |sin x| < 1 sağlanır; ayrıca z = arsech(x) için x = 3/5 ∈ (0, 1) noktasındaki türev hesaplanır.",
         "exampleFormula": "\\bigl(\\operatorname{artanh}(\\sin x)\\bigr)'=\\frac{\\cos x}{1-\\sin^2x}=\\sec x,\\qquad z'\\!\\left(\\frac35\\right)=-\\frac{1}{\\frac35\\sqrt{1-\\frac{9}{25}}}=-\\frac{25}{12}"
+      },
+      {
+        "section": 8,
+        "title": "Ters trigonometrik cebirsel sadeleştirmeler ve (f⁻¹)″",
+        "body": "cos(arcsin x), tan(arccos x) gibi ifadelerde iç açıya θ deyip dik üçgen çiz ve sonucu köklü cebirsel ifadeye çevir; işareti esas dal belirler. Tümleyen toplamlar arcsin u + arccos u = π/2 (−1 ≤ u ≤ 1) ve arctan u + arccot u = π/2 sabit olduğundan türevleri doğrudan 0’dır. Ters fonksiyonun ikinci türevinde (f⁻¹)′(y) = 1/f′(f⁻¹(y)) eşitliği y’ye göre zincir kuralıyla bir kez daha türevlenir; f(a) = b ve f′(a) ≠ 0 için sonuç −f″(a)/[f′(a)]³ olur. Paydadaki küpü ve baştaki eksiyi unutma; f″ değeri b’de değil a’da hesaplanır.",
+        "formula": "\\begin{gathered}\\cos(\\arcsin x)=\\sin(\\arccos x)=\\sqrt{1-x^2},\\qquad \\tan(\\arccos x)=\\frac{\\sqrt{1-x^2}}{x}\\ (x\\ne 0)\\\\ f(a)=b,\\ f'(a)\\ne 0\\ \\Longrightarrow\\ (f^{-1})''(b)=-\\frac{f''(a)}{[f'(a)]^3}\\end{gathered}",
+        "example": "f(x) = x³ + x için f(1) = 2, f′(1) = 4 ve f″(1) = 6’dır; ters fonksiyonun 2’deki ikinci türevi bu üç değerden bulunur.",
+        "exampleFormula": "(f^{-1})''(2)=-\\frac{f''(1)}{[f'(1)]^3}=-\\frac{6}{4^3}=-\\frac{3}{32}"
       }
     ],
-    "trap": "En sık 5 sınav tuzağı: (1) Ters fonksiyon (f⁻¹)′(b) hesabında f′(b) değil f(a) = b sağlayan a noktasında 1/f′(a) alınır ve f⁻¹ simgesi 1/f demek değildir (arcsin x ≠ 1/sin x = csc x). (2) (aˣ)′ türevinde ln a çarpanını atlamak, ln(u + v)’yi ln u + ln v diye ayırmak ya da ln(x²) yerine 2 ln|x| yazmayıp negatif x’leri kaybetmek puan götürür. (3) xˣ gibi değişken taban–üs ifadelerine kuvvet kuralı (x·x^(x−1)) ya da tek başına üstel kural (xˣ ln x) uygulamak yanlıştır; logaritmik türev sonunda y′/y’yi özgün y ile çarpmayı unutma. (4) arcsec u ve arcsch u türevlerinde paydadaki |u| mutlak değerini atlamak u < 0 bölgesinde işareti ters çevirir; ayrıca arcsin(sin x) = x yalnız [−π/2, π/2] içinde doğrudur. (5) Hiperbolik tarafta (cosh x)′ = +sinh x ve cosh²x − sinh²x = 1 işaretlerini trigonometrik −sin x ve +1 ile karıştırma; artanh (|u| < 1) ile arcoth (|u| > 1) aralıklarını ayır."
+    "formulaSheet": [
+      {
+        "badge": "LN TÜREV KISAYOLU",
+        "title": "Sorularda çıkan ln ifadelerini türevden önce parçalama",
+        "body": "ln içinde çarpım, bölüm veya kök gördüğünde sakın doğrudan u′/u içinde bölüm kuralı uygulama! Önce logaritmayı toplam–farka aç; ayrıca integral ve türev sorularında çok çıkan üç özel ln türevini tanı.",
+        "formulas": [
+          "\\frac{d}{dx}\\ln\\!\\left(\\frac{x^3\\sqrt{3x+1}}{(x+2)^4}\\right)=\\frac{d}{dx}\\left(3\\ln x+\\frac12\\ln(3x+1)-4\\ln(x+2)\\right)=\\frac{3}{x}+\\frac{3}{2(3x+1)}-\\frac{4}{x+2}",
+          "\\bigl(\\ln|\\sec x+\\tan x|\\bigr)'=\\sec x,\\qquad \\bigl(\\ln|\\csc x-\\cot x|\\bigr)'=\\csc x,\\qquad \\bigl(x\\ln x-x\\bigr)'=\\ln x"
+        ]
+      },
+      {
+        "badge": "BİLEŞKE SADELEŞMELERİ",
+        "title": "Sorularda kök ve mutlak değer çıkaran özel bileşke türevleri",
+        "body": "x arcsin x + √(1 − x²), arcosh(eˣ) ve arsinh(cot x) gibi klasik sınav sorularında terimler birbirini sadeleştirir; kök dışına çıkarken aralığın işaretini (eˣ − e⁻ˣ = 2 sinh x, 0 < x < π’de sin x > 0) kontrol et.",
+        "formulas": [
+          "\\bigl(x\\arcsin x+\\sqrt{1-x^2}\\bigr)'=\\arcsin x+\\frac{x}{\\sqrt{1-x^2}}-\\frac{x}{\\sqrt{1-x^2}}=\\arcsin x\\quad(|x|<1)",
+          "x>0:\\ \\bigl(\\operatorname{arcosh}(e^x)\\bigr)'=\\frac{e^x}{\\sqrt{e^{2x}-1}};\\qquad 0<x<\\pi:\\ \\bigl(\\operatorname{arsinh}(\\cot x)\\bigr)'=\\frac{-\\csc^2 x}{\\sqrt{1+\\cot^2 x}}=-\\csc x"
+        ]
+      }
+    ],
+    "examPatterns": [
+      {
+        "title": "Üs kulesi y = x^(x⁸) ile (xˣ)⁸ ayrımı ve logaritmik türev",
+        "when": "Parantezsiz üs kulesi y = x^(x⁸) (x > 0) türevi istendiğinde:",
+        "steps": [
+          "Üs sağdan sola okunur: y = x^(u(x)) olup u(x) = x⁸’dir (sakın x^(8x) yazma!).",
+          "Doğal logaritma al: ln y = x⁸ · ln x.",
+          "Çarpım kuralıyla türevle: y′/y = 8x⁷ ln x + x⁸·(1/x) = x⁷(8 ln x + 1); y ile çarp."
+        ],
+        "formula": "\\ln y=x^8\\ln x\\ \\Longrightarrow\\ \\frac{y'}{y}=8x^7\\ln x+x^7\\ \\Longrightarrow\\ y'=x^{x^8+7}(8\\ln x+1)"
+      },
+      {
+        "title": "Negatif noktada arcsec türevi ve ters hiperbolik tanım kesişimi",
+        "when": "f(x) = arcsec(2x) için f′(−1) veya h(x) = arcosh(2x) − artanh(x/2) tanım aralığı sorulduğunda:",
+        "steps": [
+          "arcsec(2x) için u = 2x, u′ = 2: f′(x) = 2 / (|2x|√(4x² − 1)) = 1 / (|x|√(4x² − 1)); x = −1’de |−1| = +1 olduğundan f′(−1) = 1/√3.",
+          "h(x) tanım kümesi için arcosh(2x) ⇒ 2x ≥ 1 ⇒ x ≥ 1/2 ve artanh(x/2) ⇒ |x/2| < 1 ⇒ −2 < x < 2 kesiştirilir: D_h = [1/2, 2).",
+          "x = 1/2 ucunda arcosh türevi paydası sıfırlandığı için türevlenebilirlik aralığı açık (1/2, 2) olur."
+        ],
+        "formula": "D_h=\\left[\\frac12,\\,2\\right),\\qquad D_{h'}=\\left(\\frac12,\\,2\\right),\\qquad h'(x)=\\frac{2}{\\sqrt{4x^2-1}}-\\frac{2}{4-x^2}"
+      }
+    ],
+    "trap": "En sık 5 sınav tuzağı: (1) Ters fonksiyon (f⁻¹)′(b) hesabında f′(b) değil f(a) = b sağlayan a noktasında 1/f′(a) alınır ve f⁻¹ simgesi 1/f demek değildir (arcsin x ≠ 1/sin x = csc x). (2) (aˣ)′ türevinde ln a çarpanını atlamak, ln(u + v)’yi ln u + ln v diye ayırmak ya da ln(x²) yerine 2 ln|x| yazmayıp negatif x’leri kaybetmek puan götürür. (3) xˣ gibi değişken taban–üs ifadelerine kuvvet kuralı (x·x^(x−1)) ya da tek başına üstel kural (xˣ ln x) uygulamak yanlıştır; logaritmik türev sonunda y′/y’yi özgün y ile çarpmayı unutma. (4) arcsec u ve arcsch u türevlerinde paydadaki |u| mutlak değerini atlamak u < 0 bölgesinde işareti ters çevirir; ayrıca arcsin(sin x) = x yalnız [−π/2, π/2] içinde doğrudur. (5) Hiperbolik tarafta (cosh x)′ = +sinh x ve cosh²x − sinh²x = 1 işaretlerini trigonometrik −sin x ve +1 ile karıştırma; artanh (|u| < 1) ile arcoth (|u| > 1) aralıklarını ayır.",
+    "traps": [
+      "(f⁻¹)′(b) hesabında b sayısını doğrudan f′(b) içine yazmak en sık yapılan hatadır; önce f(a) = b denklemini çözüp f′(a) hesaplanmalıdır!",
+      "(x² + 1)^(sin x) ifadesine sin x · (x² + 1)^(sin x − 1) yazmak tamamen yanlıştır; hem taban hem üs değişkense logaritmik türev zorunludur.",
+      "arcsec u ve arccsc u türevlerinde paydadaki |u| mutlak değerini unutmak negatif x değerlerinde işareti tersine çevirir.",
+      "(cosh x)′ = −sinh x sanma: trigonometrik cos’un aksine hiperbolik cosh’un türevi +sinh x’tir; eksili olanlar coth, sech ve csch’dir."
+    ]
   },
   {
     "id": "lhopital-extrema",
+    "week": "11–12. Hafta · L’Hôpital, Ekstremum ve ODT",
     "takeaway": "Limitte önce belirsizlik biçimini doğrula: yalnız 0/0 ve ∞/∞ bölümlerinde pay ile paydayı ayrı türevle, kuvvet belirsizliklerinde ln y üzerinden ℓ’yi bulup e^ℓ ile geri dön, döngü veya salınımda yöntem değiştir. Mutlak ekstremumda Ekstremum Değer Teoremi’nin kapalı [a, b] koşulunu kontrol et; iç kritik noktalar (c ∈ D_f olup f′(c) = 0 veya tanımsız) ile uç değerleri, açık/sonsuz aralıkta ise uç limitlerini karşılaştır. Rolle, Lagrange ve Cauchy Ortalama Değer Teoremleri’nde süreklilik ve türevlenebilirlik şartlarını açıkça yazarak eşitsizlik, sabitlik ve ADT + Rolle tek kök kanıtlarını kur.",
+    "overview": [
+      "Bu modül belirsiz limitlerin genel çözümü olan L’Hôpital kuralı ile diferansiyel hesabın en derin teorik direği olan Rolle / Ortalama Değer Teoremini (ODT) ve kapalı aralık / uygulamalı optimizasyon problemlerini kapsar.",
+      "Sorularda L’Hôpital genellikle ln, eˣ ve trigonometrik fonksiyonların fark/kuvvet kombinasyonlarıyla (1^∞, 0⁰, ∞⁰, 1/ln x − 1/(x−1)) gelir; ODT ise “denklemin tam 1 reel kökü olduğunu gösterin” ve “ln / sin eşitsizliğini kanıtlayın” klasik ispat sorularının anahtarıdır."
+    ],
     "points": [
       {
         "section": 0,
@@ -106,9 +172,9 @@
       },
       {
         "section": 2,
-        "title": "Kritik noktalar (c ∈ D_f) ve Kapalı Aralık Yöntemi",
+        "title": "Kritik noktalar (c ∈ D_f), Kapalı Aralık Yöntemi ve Ekstremum Değer Teoremi",
         "examCritical": false,
-        "body": "Fermat Teoremi’ne göre f, iç bir c noktasında yerel ekstremuma sahipse ve orada türevlenebilirse f′(c) = 0 olmak zorundadır; ancak tersi doğru değildir (f(x) = x³ için f′(0) = 0 ama 0 ekstremum değildir). Kritik nokta, f’nin tanım kümesinde bulunup (c ∈ D_f) f′(c) = 0 yapan veya f′(c)’nin tanımsız olduğu noktadır: |x|’in köşesi ve x^(2/3)’ün sivri ucu kritik sayıdır, fakat 1/x için x = 0 gibi tanım dışı payda kökleri kritik nokta DEĞİLDİR. Kapalı ve sınırlı [a, b] aralığında sürekli bir fonksiyonun mutlak maksimum ve minimumu, (a, b) içindeki tüm kritik noktalar ile uç noktalar {a, b} birleştirilip f değerleri doğrudan karşılaştırılarak bulunur. Yerel ekstremum yalnız yakın çevreyle kıyaslanırken mutlak ekstremum tüm tanım aralığındaki en büyük ve en küçük değerdir; aralık dışındaki kritik noktalar listeye alınmaz.",
+        "body": "Fermat Teoremi’ne göre f, iç bir c noktasında yerel ekstremuma sahipse ve orada türevlenebilirse f′(c) = 0 olmak zorundadır; ancak tersi doğru değildir (f(x) = x³ için f′(0) = 0 ama 0 ekstremum değildir). Kritik nokta, f’nin tanım kümesinde bulunup (c ∈ D_f) f′(c) = 0 yapan veya f′(c)’nin tanımsız olduğu noktadır: |x|’in köşesi ve x^(2/3)’ün sivri ucu kritik sayıdır, fakat 1/x için x = 0 gibi tanım dışı payda kökleri kritik nokta DEĞİLDİR. Kapalı ve sınırlı [a, b] aralığında sürekli bir fonksiyonun mutlak maksimum ve minimumu, (a, b) içindeki tüm kritik noktalar ile uç noktalar {a, b} birleştirilip f değerleri doğrudan karşılaştırılarak bulunur. Yerel ekstremum yalnız yakın çevreyle kıyaslanırken mutlak ekstremum tüm tanım aralığındaki en büyük ve en küçük değerdir; aralık dışındaki kritik noktalar listeye alınmaz. Ekstremum Değer Teoremi (EDT), kapalı ve sınırlı [a, b] aralığında sürekli her fonksiyonun mutlak maksimum ve minimumunu aldığını garanti eder; koşullardan biri bozulursa garanti kalkar (açık (0, 1) aralığında f(x) = x ekstremum almaz). Açık veya sonsuz aralıkta kritik değerleri uçlardaki limitlerle karşılaştır; yalnız limitle yaklaşılan, hiçbir noktada alınmayan değer mutlak ekstremum sayılmaz.",
         "formula": "\\begin{gathered}c\\in D_f\\ \\text{kritik}\\iff f'(c)=0\\ \\text{veya}\\ f'(c)\\ \\text{tanımsız}\\\\ A=\\{a,b\\}\\cup\\{c\\in(a,b):c\\text{ kritik}\\},\\qquad \\max_{[a,b]}f=\\max_{x\\in A}f(x),\\quad \\min_{[a,b]}f=\\min_{x\\in A}f(x)\\end{gathered}",
         "example": "f(x) = x^(2/3)(x − 5) = x^(5/3) − 5x^(2/3) için [−1, 4] aralığında f′(x) = 5(x − 2)/(3∛x) olur; hem f′ = 0 veren x = 2 hem de türevin tanımsız ama f’nin tanımlı olduğu x = 0 kritik sayıdır.",
         "exampleFormula": "f(-1)=-6,\\quad f(0)=0,\\quad f(2)=-3\\sqrt[3]{4},\\quad f(4)=-\\sqrt[3]{16}\\ \\Longrightarrow\\ \\max=f(0)=0,\\ \\min=f(-1)=-6"
@@ -142,28 +208,72 @@
       },
       {
         "section": 6,
-        "title": "Ekstremum Değer Teoremi (Weierstrass) ve açık/sonsuz aralıklar",
-        "examCritical": false,
-        "body": "Ekstremum Değer Teoremi’ne (EDT) göre f fonksiyonu kapalı ve sınırlı bir [a, b] aralığında sürekli ise bu aralıkta hem mutlak maksimumunu hem de mutlak minimumunu en az birer noktada kesinlikle alır. Kapalılık, sınırlılık ve süreklilik koşullarının her biri gereklidir: açık (0, 1) aralığında f(x) = x ekstremum almaz, sınırsız [0, ∞) aralığında f(x) = eˣ maksimumsuzdur, [0, 1]’de f(x) = 1/x (x > 0) ve f(0) = 0 süreksiz olduğundan maksimumsuzdur. Hipotezler sağlanmadığında ekstremum yine de var olabilir; bu durumda tüm iç kritik değerler f(cᵢ), kapalı uç değerleri ve açık/sonsuz uçlardaki limitlerle karşılaştırılır. Yalnız limitle yaklaşılan ama hiçbir noktada alınmayan supremum veya infimum değeri mutlak ekstremum sayılmaz.",
-        "formula": "\\begin{gathered}f\\in C[a,b]\\ \\Longrightarrow\\ \\exists\\,c,d\\in[a,b]:\\ f(c)\\le f(x)\\le f(d)\\quad(\\forall x\\in[a,b])\\\\ (a,b)\\ \\text{veya}\\ [a,\\infty):\\ f(c_i)\\ \\text{değerlerini}\\ \\lim_{x\\to a^+}f(x),\\ \\lim_{x\\to b^-}f(x)\\ \\text{ile karşılaştır}\\end{gathered}",
-        "example": "f(x) = x e⁻ˣ fonksiyonu [0, ∞) sınırsız aralığında olduğundan EDT doğrudan uygulanmaz; tek kritik nokta x = 1 değeri, kapalı uç f(0) ve sonsuz uç limiti karşılaştırılır.",
-        "exampleFormula": "f'(x)=(1-x)e^{-x}=0\\Rightarrow x=1;\\quad f(0)=0,\\ f(1)=\\frac1e,\\ \\lim_{x\\to\\infty}\\frac{x}{e^x}=0\\ \\Rightarrow\\ \\max=\\frac1e,\\ \\min=0"
-      },
-      {
-        "section": 7,
-        "title": "ODT sonuçları, klasik eşitsizlikler ve ADT + Rolle tek kök şablonu",
+        "title": "Cauchy ODT, ODT sonuçları, klasik eşitsizlikler ve ADT + Rolle tek kök şablonu",
         "examCritical": true,
-        "body": "Bağlantılı bir I aralığında ODT dört temel sonuç verir: f′ ≡ 0 ise f sabittir (x ≠ 0 gibi bağlantısız kümede her parçada farklı sabit olabilir), f′ = g′ ise f = g + C (özdeşlik kanıtında C bir noktada bulunur), f′ > 0 ise f kesin artandır ve m ≤ f′ ≤ M ise m(b − a) ≤ f(b) − f(a) ≤ M(b − a) (Lipschitz sınırı) sağlanır. Eşitsizlik ispatlarında f(b) − f(a) = f′(c)(b − a) yazılıp c’yi hesaplamaya çalışmadan c ∈ (a, b) üzerinden f′(c) alttan ve üstten sınırlanır. Bu fikirle eˣ > 1 + x (x ≠ 0), x/(1 + x) < ln(1 + x) < x (x > 0), √(1 + x) < 1 + x/2 (x > 0), |sin b − sin a| ≤ |b − a| ve |arctan b − arctan a| ≤ |b − a| birkaç satırda kanıtlanır. “Tam olarak 1 reel kök vardır” sorularında önce Ara Değer Teoremi (ADT) ile işaret değişimi bulup varlığı, sonra iki kök varsayıp Rolle + f′ ≠ 0 çelişkisiyle tekliği kanıtla.",
+        "body": "Cauchy ODT, g′ ≠ 0 iken iki fonksiyonun artış oranını [f(b) − f(a)]/[g(b) − g(a)] = f′(c)/g′(c) biçiminde tek bir c ile verir; g(x) = x alınırsa Lagrange ODT’ye döner. Bağlantılı bir I aralığında ODT dört temel sonuç verir: f′ ≡ 0 ise f sabittir (x ≠ 0 gibi bağlantısız kümede her parçada farklı sabit olabilir), f′ = g′ ise f = g + C (özdeşlik kanıtında C bir noktada bulunur), f′ > 0 ise f kesin artandır ve m ≤ f′ ≤ M ise m(b − a) ≤ f(b) − f(a) ≤ M(b − a) (Lipschitz sınırı) sağlanır. Eşitsizlik ispatlarında f(b) − f(a) = f′(c)(b − a) yazılıp c’yi hesaplamaya çalışmadan c ∈ (a, b) üzerinden f′(c) alttan ve üstten sınırlanır. Bu fikirle eˣ > 1 + x (x ≠ 0), x/(1 + x) < ln(1 + x) < x (x > 0), √(1 + x) < 1 + x/2 (x > 0), |sin b − sin a| ≤ |b − a| ve |arctan b − arctan a| ≤ |b − a| birkaç satırda kanıtlanır. “Tam olarak 1 reel kök vardır” sorularında önce Ara Değer Teoremi (ADT) ile işaret değişimi bulup varlığı, sonra iki kök varsayıp Rolle + f′ ≠ 0 çelişkisiyle tekliği kanıtla.",
         "formula": "\\begin{gathered}m\\le f'(x)\\le M\\ \\Longrightarrow\\ m(b-a)\\le f(b)-f(a)\\le M(b-a)\\\\ \\frac{x}{1+x}<\\ln(1+x)<x\\ (x>0),\\qquad e^x>1+x\\ (x\\ne 0),\\qquad |\\sin b-\\sin a|\\le|b-a|\\end{gathered}",
         "example": "x > 0 için f(t) = ln(1 + t) fonksiyonuna [0, x] üzerinde ODT uygulanınca 0 < c < x olmak üzere ln(1 + x) = x/(1 + c) elde edilir; 1 < 1 + c < 1 + x sınırı iki yönlü eşitsizliği verir.",
         "exampleFormula": "\\frac{\\ln(1+x)-\\ln 1}{x-0}=\\frac{1}{1+c}\\ (0<c<x)\\ \\Longrightarrow\\ \\frac{1}{1+x}<\\frac{\\ln(1+x)}{x}<1\\ \\Longrightarrow\\ \\frac{x}{1+x}<\\ln(1+x)<x"
       }
     ],
-    "trap": "L’Hôpital’de pay ve paydayı ayrı türevlemek yerine bölüm türevi (f/g)′ almak, biçim belirli (1/2 veya c/0) olduktan sonra kurala devam etmek ya da türev oranı salınıp döngüye girince “limit yoktur” demek en sık puan kaybıdır. Kuvvet belirsizliklerinde 1^∞ = 1 sanma, 0^∞ = 0 gibi belirsiz olmayan biçimlere L’Hôpital uygulama ve ln y = v ln u limiti ℓ bulunduktan sonra en sonda e^ℓ ile geri dönmeyi asla unutma. Ekstremumda 1/x için x = 0 gibi tanım dışı noktaları kritik sayı yazma, kapalı [a, b]’de türevsiz iç noktalar ile uçları atlama, açık/sonsuz aralıkta ise yaklaşılan ama alınmayan uç limitini ekstremum sayma. Rolle/ODT sorularında [a, b] süreklilik ve (a, b) türevlenebilirlik şartlarını kontrol etmeden (|x| veya 1/x gibi) işlem yapma, f′ ≡ 0 ⇒ sabit sonucunu x ≠ 0 gibi bağlantısız kümelerde kullanma ve tek kök ispatında ADT’nin yanına Rolle teklik adımını mutlaka ekle."
+    "formulaSheet": [
+      {
+        "badge": "BÜYÜME HIZI & L’HÔPİTAL",
+        "title": "Sorularda çıkan ln – polinom – üstel büyüme sırası ve hazır limitler",
+        "body": "x → +∞ iken her üstel fonksiyon (a > 1) her polinomu, her pozitif dereceli polinom da ln x’in her kuvvetini ezer. x → 0 civarında ise Taylor/L’Hôpital fark dereceleri şık kontrolünde büyük hız sağlar.",
+        "formulas": [
+          "p,k>0,\\ a>1:\\quad \\lim_{x\\to+\\infty}\\frac{(\\ln x)^k}{x^p}=0,\\qquad \\lim_{x\\to+\\infty}\\frac{x^p}{a^x}=0,\\qquad \\lim_{x\\to 0^+}x^p\\ln x=0,\\qquad \\lim_{x\\to 0^+}x^x=1",
+          "\\lim_{x\\to 0}\\frac{x-\\sin x}{x^3}=\\frac16,\\qquad \\lim_{x\\to 0}\\frac{\\tan x-x}{x^3}=\\frac13,\\qquad \\lim_{x\\to 0}\\frac{\\ln(1+x)-\\sin x}{x^2}=-\\frac12"
+        ]
+      },
+      {
+        "badge": "1^∞ KALIP FORMÜLÜ",
+        "title": "1^∞ belirsizliklerinde hem tam çözüm hem 3 saniyelik kontrol",
+        "body": "u(x) → 1 ve v(x) → ±∞ iken ln(u) = ln(1 + (u − 1)) ≈ u − 1 olduğundan v · ln u limiti doğrudan v · (u − 1) limitiyle aynı sonucu verir; klasik sınavda ln y adımlarını yazıp bu kuralla sağlamasını yap.",
+        "formulas": [
+          "u(x)\\to 1,\\ v(x)\\to\\pm\\infty:\\quad \\lim u(x)^{v(x)}=\\exp\\!\\Bigl(\\lim v(x)\\ln u(x)\\Bigr)=\\exp\\!\\Bigl(\\lim v(x)\\bigl(u(x)-1\\bigr)\\Bigr)",
+          "\\lim_{x\\to 0^+}(\\cos x+2x)^{1/x}=\\exp\\!\\left(\\lim_{x\\to 0^+}\\frac{\\ln(\\cos x+2x)}{x}\\right)=\\exp\\!\\left(\\lim_{x\\to 0^+}\\frac{-\\sin x+2}{\\cos x+2x}\\right)=e^2"
+        ]
+      }
+    ],
+    "examPatterns": [
+      {
+        "title": "Logaritmalı ∞ − ∞ farkı: lim[x→1] [1/ln x − 1/(x − 1)]",
+        "when": "İki kesrin farkı aynı noktada ∞ − ∞ üretiyorsa:",
+        "steps": [
+          "Ortak paydada birleştir: [x − 1 − ln x] / [(x − 1) ln x] kesri x → 1’de 0/0 olur.",
+          "1. L’Hôpital: pay 1 − 1/x = (x − 1)/x, payda ln x + (x − 1)/x = (x ln x + x − 1)/x ⇒ (x − 1)/(x ln x + x − 1) yine 0/0!",
+          "2. L’Hôpital: pay türevi 1, payda türevi ln x + 1 + 1 = ln x + 2 → 0 + 2 = 2; sonuç 1/2."
+        ],
+        "formula": "\\lim_{x\\to 1}\\frac{x-1-\\ln x}{(x-1)\\ln x}=\\lim_{x\\to 1}\\frac{x-1}{x\\ln x+x-1}\\stackrel{\\text{L’H}}{=}\\lim_{x\\to 1}\\frac{1}{\\ln x+2}=\\frac12"
+      },
+      {
+        "title": "Türevsiz kritik nokta içeren mutlak ekstremum: f(x) = 3x^(2/3) − 2x, [−1, 2]",
+        "when": "Kesirli üs veya mutlak değer içeren fonksiyonun kapalı aralıkta mutlak uçları sorulduğunda:",
+        "steps": [
+          "Türevi al: f′(x) = 2x^(−1/3) − 2 = 2(1 − x^(1/3)) / x^(1/3).",
+          "İç kritik noktaların İKİ türünü de yaz: f′(x) = 0 ⇒ x = 1 VE f′ tanımsız ⇒ x = 0 (sivri uç, f(0) tanımlı!).",
+          "Tüm adaylarda f değerini karşılaştır: f(−1) = 5 (mutlak max), f(0) = 0 (mutlak min), f(1) = 1, f(2) = 3∛4 − 4 ≈ 0,76."
+        ],
+        "formula": "A=\\{-1,\\,0,\\,1,\\,2\\}:\\quad f(-1)=5\\ (\\text{max}),\\quad f(0)=0\\ (\\text{min}),\\quad f(1)=1,\\quad f(2)=3\\sqrt[3]{4}-4"
+      }
+    ],
+    "trap": "L’Hôpital’de pay ve paydayı ayrı türevlemek yerine bölüm türevi (f/g)′ almak, biçim belirli (1/2 veya c/0) olduktan sonra kurala devam etmek ya da türev oranı salınıp döngüye girince “limit yoktur” demek en sık puan kaybıdır. Kuvvet belirsizliklerinde 1^∞ = 1 sanma, 0^∞ = 0 gibi belirsiz olmayan biçimlere L’Hôpital uygulama ve ln y = v ln u limiti ℓ bulunduktan sonra en sonda e^ℓ ile geri dönmeyi asla unutma. Ekstremumda 1/x için x = 0 gibi tanım dışı noktaları kritik sayı yazma, kapalı [a, b]’de türevsiz iç noktalar ile uçları atlama, açık/sonsuz aralıkta ise yaklaşılan ama alınmayan uç limitini ekstremum sayma. Rolle/ODT sorularında [a, b] süreklilik ve (a, b) türevlenebilirlik şartlarını kontrol etmeden (|x| veya 1/x gibi) işlem yapma, f′ ≡ 0 ⇒ sabit sonucunu x ≠ 0 gibi bağlantısız kümelerde kullanma ve tek kök ispatında ADT’nin yanına Rolle teklik adımını mutlaka ekle.",
+    "traps": [
+      "0/0 veya ∞/∞ olmadığını kontrol etmeden L’Hôpital uygulamak (ör. x → 0’da cos x / x kesrine (−sin x)/1 = 0 yazmak) soruyu tamamen sıfırlar!",
+      "ln y = v ln u dönüşümüyle ℓ limitini bulduktan sonra heyecanla cevabı ℓ bırakma; aranan limit ln y değil y = e^ℓ değeridir!",
+      "f(x) = 1 − x^(2/3) için [−1, 1] aralığında f(−1) = f(1) = 0 olmasına rağmen Rolle uygulanamaz; çünkü x = 0 iç noktasında türev yoktur.",
+      "0 · ∞ biçimindeki x ln x limitinde x’i bırakıp ln x’i 1/(1/ln x) diye paydaya indirmek ifadeyi daha da karmaşıklaştırır; her zaman cebirsel çarpanı paydaya indir."
+    ]
   },
   {
     "id": "curve-analysis",
+    "week": "13–15. Hafta · Eğri Çizimi ve Asimptotlar",
     "takeaway": "Eğri çizimi bir yapbozdur: önce tanım kümesini, simetriyi, eksen kesişimlerini ve asimptotları (düşey, yatay, eğik — sağ ve sol sonsuz ayrı) kurarak iskeleti sabitle. Ardından f′ işaret tablosuyla artış–azalış ve yerel ekstremumları, f″ işaret tablosuyla konkavlık (∪/∩) ve gerçek büküm noktalarını belirle; tüm nokta ordinatlarını türevden değil özgün f(x)’ten hesapla. Üstel, logaritmik ve köklü fonksiyonlarda eˣ > 0, (e⁻ˣ)′ = −e⁻ˣ, √(x²) = |x| kurallarını ve tanım dışı noktaların ne ekstremum ne de büküm olamayacağını her adımda koru.",
+    "overview": [
+      "Dönemin final sentez modülü olan Eğri Çizimi; tanım kümesi, limit/asimptotlar, birinci türev (monotonluk ve yerel ekstremumlar) ile ikinci türev (konkavlık ve büküm noktaları) bilgilerini tek bir kusursuz grafikte birleştirir.",
+      "Final sınavında polinom ve rasyonel eğrilerin (özellikle eğik asimptotlu P(x)/Q(x) kesirlerinin) yanında ln x / x, ln x / √x, x e^(1/x), e^(−x²/2) ve kesirli üslü x − 3x^(1/3) eğrilerinin tam analizi klasik çok puanlı soru tipidir."
+    ],
     "points": [
       {
         "section": 0,
@@ -218,9 +328,64 @@
         "formula": "\\begin{gathered}f(x)=(mx+b)+\\frac{R(x)}{Q(x)}\\ (\\deg R<\\deg Q),\\qquad \\Delta(x)=f(x)-(mx+b)\\\\ \\Delta(x)>0\\Rightarrow\\text{üstte},\\qquad \\Delta(x)<0\\Rightarrow\\text{altta},\\qquad \\Delta(x)=0\\Rightarrow\\text{asimptotu keser}\\\\ \\sqrt{x^2+1}-x=\\frac{1}{\\sqrt{x^2+1}+x}>0\\ (\\text{üstte}),\\qquad (x+e^{-x})-x=e^{-x}>0\\ (\\text{üstte})\\end{gathered}",
         "example": "f(x) = x³/(x + 1)² eğrisinin eğik asimptotunu ve konumunu bul. Polinom bölmesiyle f(x) = (x − 2) + (3x + 2)/(x + 1)² çıkar; payda (x + 1)² > 0 olduğundan işaret yalnız 3x + 2’ye bağlıdır ve grafik y = x − 2 asimptotunu (−2/3, −8/3) noktasında keser.",
         "exampleFormula": "\\Delta(x)=\\frac{3x+2}{(x+1)^2}:\\quad x<-\\frac{2}{3}\\ (x\\ne -1)\\Rightarrow\\text{altta},\\quad x=-\\frac{2}{3}\\Rightarrow\\text{keser},\\quad x>-\\frac{2}{3}\\Rightarrow\\text{üstte}"
+      },
+      {
+        "section": 6,
+        "title": "Rasyonel dışı eğik asimptotlar ve özel eğriler (köklü, üstel, sivri uç)",
+        "body": "√(ax² + bx + c) (a > 0) köklü eğrileri √(x²) = |x| nedeniyle +∞ ve −∞ uçlarında zıt eğimli iki farklı eğik asimptot üretir; iki uç ayrı ayrı hesaplanır. f(x) = x e^(1/x) gibi üstel çarpımlarda eğim lim f(x)/x = 1, sabit terim lim x(e^(1/x) − 1) = 1 olduğundan her iki uçta y = x + 1 bulunur; ayrıca x → 0⁺ iken f → ∞, x → 0⁻ iken f → 0’dır. Köklü örneklerde ∛x orijinde düşey teğetli büküm, ∛(x²) ise türevsiz sivri uç ve yerel minimum verir.",
+        "formula": "\\begin{gathered}f(x)=x\\,e^{1/x}:\\ m=\\lim_{x\\to\\pm\\infty}e^{1/x}=1,\\quad b=\\lim_{x\\to\\pm\\infty}x\\bigl(e^{1/x}-1\\bigr)=1\\ \\Longrightarrow\\ y=x+1\\\\ \\sqrt{ax^2+bx+c}\\ (a>0):\\quad y=\\pm\\sqrt a\\left(x+\\frac{b}{2a}\\right)\\quad(x\\to\\pm\\infty)\\end{gathered}",
+        "example": "f(x) = √(x² + 4x) için a = 1, b = 4’tür; x → +∞ ucunda + işaretli, x → −∞ ucunda − işaretli asimptot geçerlidir.",
+        "exampleFormula": "x\\to+\\infty:\\ y=x+2,\\qquad x\\to-\\infty:\\ y=-x-2"
       }
     ],
-    "trap": "Tanım dışı noktada f′ veya f″ işaret değiştirse bile orada ne ekstremum ne de büküm noktası oluşur; ayrıca rasyonel ifadede sadeleşen çarpan düşey asimptot değil giderilebilir deliktir. f′(c) = 0 olmak tek başına ekstremum, f″(c) = 0 olmak tek başına büküm vermez; ikinci türev testinde f″(c) = 0 kararsızlık demektir (“ekstremum yok” değildir) ve f′(c) tanımsız noktalar (köşe, sivri uç, düşey teğet) mutlaka birinci türev testiyle ayrılmalıdır. Yatay ve eğik asimptotlarda yalnız x → +∞ yönüne bakma: eˣ, x e⁻ˣ, arctan x ve √(x²) = |x| içeren köklü fonksiyonlarda x → −∞ ucu bambaşka bir asimptot verebilir. Son olarak tüm ekstremum ve büküm noktalarının y değerlerini türevden değil özgün f(x)’ten hesapla, yatay veya eğik asimptotun sonlu noktalarda kesilebileceğini unutma ve düşey asimptotla bölünmüş monoton aralıkları tek parça gibi birleştirme."
+    "formulaSheet": [
+      {
+        "badge": "LN & ÜSTEL EĞRİ KARTI",
+        "title": "Sınavlarda en çok çıkan 3 klasik ln / üstel eğrinin hazır özeti",
+        "body": "f(x) = (ln x)/x, g(x) = x ln x ve h(x) = e^(−x²/2) eğrileri hem test hem klasik sınavlarda doğrudan sorulur; türev yapılarını ve özel e noktalarını bilmek işlem kontrolünde büyük avantaj sağlar.",
+        "formulas": [
+          "f(x)=\\frac{\\ln x}{x}\\ (x>0):\\quad f'(x)=\\frac{1-\\ln x}{x^2}\\ \\bigl(\\text{max }x=e,\\ f(e)=\\tfrac1e\\bigr),\\qquad f''(x)=\\frac{2\\ln x-3}{x^3}\\ \\bigl(\\text{büküm }x=e^{3/2}\\bigr)",
+          "g(x)=x\\ln x\\ (x>0):\\quad g'(x)=\\ln x+1\\ \\bigl(\\text{min }x=e^{-1},\\ g(e^{-1})=-e^{-1}\\bigr);\\qquad h(x)=e^{-x^2/2}:\\ \\text{max }x=0,\\ \\text{büküm }x=\\pm 1"
+        ]
+      },
+      {
+        "badge": "İKİNCİ TÜREV SADELEŞTİRME",
+        "title": "Bölüm türevinde f″(x) alırken paydayı şişirmeme kuralı",
+        "body": "f(x) = P(x)/[Q(x)]ᵏ tipi rasyonel fonksiyonlarda f′(x) aldıktan sonra ikinci türevde paydada [Q(x)]²ᵏ yazıp açma; payda türevinden gelen Q(x)ᵏ⁻¹ ortak çarpanını hemen sadeleştir!",
+        "formulas": [
+          "f(x)=\\frac{x^2-2}{(x-2)^2}\\ \\Longrightarrow\\ f'(x)=\\frac{-4x+4}{(x-2)^3},\\qquad f''(x)=\\frac{-4(x-2)^3-(-4x+4)\\cdot 3(x-2)^2}{(x-2)^6}=\\frac{8x-4}{(x-2)^4}"
+        ]
+      }
+    ],
+    "examPatterns": [
+      {
+        "title": "Logaritmik–köklü eğride konkavlık ve büküm: f(x) = (ln x) / √x",
+        "when": "x > 0 üzerinde f(x) = x^(−1/2) ln x fonksiyonunun konkavlığı ve büküm koordinatları sorulduğunda:",
+        "steps": [
+          "Bölüm veya çarpımla 1. türevi tek kesirde yaz: f′(x) = (2 − ln x) / (2 x^(3/2)).",
+          "2. türevi alıp sadeleştir: f″(x) = (3 ln x − 8) / (4 x^(5/2)); x > 0 için 4 x^(5/2) > 0 olduğundan işareti yalnızca 3 ln x − 8 belirler!",
+          "3 ln x − 8 = 0 ⇒ ln x = 8/3 ⇒ x = e^(8/3): (0, e^(8/3)) aşağı konkav, (e^(8/3), ∞) yukarı konkav ve büküm noktası (e^(8/3), (8/3)e^(−4/3))."
+        ],
+        "formula": "f'(x)=\\frac{2-\\ln x}{2x^{3/2}},\\qquad f''(x)=\\frac{3\\ln x-8}{4x^{5/2}}=0\\iff x=e^{8/3},\\quad B\\!\\left(e^{8/3},\\,\\frac{8}{3}e^{-4/3}\\right)"
+      },
+      {
+        "title": "Köklü kesirde iki zıt eğik asimptot: f(x) = √(4x² + 2x + 1)",
+        "when": "Rasyonel olmayan köklü ifadede hem +∞ hem −∞ eğik asimptotları sorulduğunda:",
+        "steps": [
+          "m_+ = lim[x→+∞] f(x)/x = +2, m_− = lim[x→−∞] f(x)/x = −2 (√(x²)/x = |x|/x nedeniyle!).",
+          "b_+ = lim[x→+∞] (√(4x² + 2x + 1) − 2x) farkına eşlenik uygula: (2x + 1)/(√(4x²+2x+1) + 2x) → 2/4 = 1/2 ⇒ y = 2x + 1/2.",
+          "b_− = lim[x→−∞] (√(4x² + 2x + 1) + 2x) farkına eşlenik uygula: (2x + 1)/(√(4x²+2x+1) − 2x) → 2/(−4) = −1/2 ⇒ y = −2x − 1/2."
+        ],
+        "formula": "x\\to+\\infty:\\ y=2x+\\frac12;\\qquad x\\to-\\infty:\\ y=-2x-\\frac12"
+      }
+    ],
+    "trap": "Tanım dışı noktada f′ veya f″ işaret değiştirse bile orada ne ekstremum ne de büküm noktası oluşur; ayrıca rasyonel ifadede sadeleşen çarpan düşey asimptot değil giderilebilir deliktir. f′(c) = 0 olmak tek başına ekstremum, f″(c) = 0 olmak tek başına büküm vermez; ikinci türev testinde f″(c) = 0 kararsızlık demektir (“ekstremum yok” değildir) ve f′(c) tanımsız noktalar (köşe, sivri uç, düşey teğet) mutlaka birinci türev testiyle ayrılmalıdır. Yatay ve eğik asimptotlarda yalnız x → +∞ yönüne bakma: eˣ, x e⁻ˣ, arctan x ve √(x²) = |x| içeren köklü fonksiyonlarda x → −∞ ucu bambaşka bir asimptot verebilir. Son olarak tüm ekstremum ve büküm noktalarının y değerlerini türevden değil özgün f(x)’ten hesapla, yatay veya eğik asimptotun sonlu noktalarda kesilebileceğini unutma ve düşey asimptotla bölünmüş monoton aralıkları tek parça gibi birleştirme.",
+    "traps": [
+      "Büküm veya ekstremum noktasının y koordinatını bulurken c sayısını yanlışlıkla f′(c) veya f″(c) içine koyup 0 yazma; ordinat her zaman özgün f(c) fonksiyonundan hesaplanır!",
+      "Düşey asimptot x = a noktasında f′ veya f″ işaret değiştirse bile x = a tanım kümesinde olmadığı için ASLA yerel ekstremum veya büküm noktası olamaz!",
+      "“Grafik asimptotu kesemez” yanılgısına düşme: düşey asimptot kesilemez ama yatay ve eğik asimptotlar sonlu bölgede kesilebilir (ör. x/(x²+1) eğrisi y = 0 yatay asimptotunu x = 0’da keser).",
+      "f(x) = ln x / x gibi tanım kümesi (0, ∞) olan fonksiyonlarda tabloyu (−∞, ∞) üzerinden başlatma; 0’ın solunu tabloda kapat ve x → 0⁺ düşey asimptotunu kontrol et."
+    ]
   }
 ];
 })();

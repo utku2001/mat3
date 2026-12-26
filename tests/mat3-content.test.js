@@ -25,7 +25,8 @@ const scripts = [
   'hoca-cozumu.js',
   'universite-sorulari.js',
   'ai-sorulari.js',
-  'sinav-tahminleri.js'
+  'sinav-tahminleri.js',
+  'mat3-critical-summary.js'
 ];
 for (const file of scripts) {
   vm.runInNewContext(fs.readFileSync(path.join(root, file), 'utf8'), context, { filename: file });
@@ -221,7 +222,7 @@ inspectGuideText(context.window.MAT3_AI_PROBLEMS, 'ai');
 
 // Tüm uygulama entegrasyon kontrolleri (hızlı notlar, AI 2. vize/final tahminleri, YouTube/açık kaynak rehberi, 12 günlük kısa rota)
 const qn = content.quickNotes;
-assert.ok(qn && Array.isArray(qn.multivariable) && qn.multivariable.length >= 10, `quickNotes.multivariable < 10 (${qn?.multivariable?.length})`);
+assert.ok(qn && Array.isArray(qn.multivariable) && qn.multivariable.length >= 12, `quickNotes.multivariable < 12 (${qn?.multivariable?.length})`);
 for (const card of qn.multivariable) {
   assert.ok(card.title && card.body && card.formulaLatex, `quickNotes kart eksik: ${card.title}`);
   assertNoDelimitedMath(card.title, `qn:${card.title}`);
@@ -229,7 +230,7 @@ for (const card of qn.multivariable) {
   assertNoDelimitedMath(card.tip, `qn:${card.title}:tip`);
   (Array.isArray(card.formulaLatex) ? card.formulaLatex : [card.formulaLatex]).forEach((f, idx) => renderLatex(f, `qn:${card.title}[${idx}]`));
 }
-assert.ok(Array.isArray(qn.examples) && qn.examples.length >= 6, `quickNotes.examples < 6 (${qn?.examples?.length})`);
+assert.ok(Array.isArray(qn.examples) && qn.examples.length >= 8, `quickNotes.examples < 8 (${qn?.examples?.length})`);
 for (const ex of qn.examples) {
   assert.ok(ex.title && ex.question && ex.steps?.length >= 4 && ex.answer && ex.formulaLatex, `quickNotes örnek eksik: ${ex.title}`);
   assertNoDelimitedMath(ex.question, `qn-ex:${ex.title}:q`);
@@ -277,4 +278,41 @@ assert.equal(deepNewSectionCount, 28, `Beklenen 28 yeni detaylı bölüm, buluna
 assert.ok(exampleCount >= 57, `Beklenen en az 57 örnek, bulunan ${exampleCount}`);
 assert.ok(exampleFormulaCount >= 40, `Beklenen en az 40 formüllü örnek, bulunan ${exampleFormulaCount}`);
 assert.ok(questionCount >= 122, `Beklenen en az 122 soru, bulunan ${questionCount}`);
-console.log(`MAT3 content: ${content.modules.length} modules, ${sectionCount} sections (${deepNewSectionCount} deep new), ${exampleCount} examples (${exampleFormulaCount} with KaTeX), ${questionCount} tiered questions, ${univTotal} university problems, ${formulaCount} KaTeX checks: OK`);
+
+// 4–15. hafta kapsamlı Kritik Konu Özeti kontrolü
+const crit3 = context.window.MAT3_CRITICAL_SUMMARY;
+assert.ok(Array.isArray(crit3) && crit3.length === 7, `MAT3_CRITICAL_SUMMARY 7 modül bekleniyor, bulunan ${crit3?.length}`);
+for (const c of crit3) {
+  const mod = content.modules.find(m => m.id === c.id);
+  assert.ok(mod, `Geçersiz MAT3 kritik özet modülü: ${c.id}`);
+  assert.ok(c.week && c.takeaway && Array.isArray(c.overview) && c.overview.length >= 2, `MAT3 kritik özet üst bilgi eksik: ${c.id}`);
+  assertNoDelimitedMath(c.takeaway, `mat3-crit:${c.id}:takeaway`);
+  c.overview.forEach(p => assertNoDelimitedMath(p, `mat3-crit:${c.id}:overview`));
+  assert.equal(c.points.length, mod.sections.length, `MAT3 kritik özet tüm bölümleri kapsamalı: ${c.id}`);
+  const seenSec = new Set();
+  for (const pt of c.points) {
+    assert.ok(Number.isInteger(pt.section) && pt.section >= 0 && pt.section < mod.sections.length && !seenSec.has(pt.section), `Geçersiz/tekrarlı MAT3 kritik section: ${c.id}:${pt.section}`);
+    seenSec.add(pt.section);
+    assertNoDelimitedMath(pt.body, `mat3-crit:${c.id}:${pt.title}`);
+    renderLatex(pt.formula, `mat3-crit:${c.id}:${pt.title}`);
+  }
+  assert.ok(Array.isArray(c.formulaSheet) && c.formulaSheet.length >= 2, `MAT3 formulaSheet eksik: ${c.id}`);
+  for (const sh of c.formulaSheet) {
+    assertNoDelimitedMath(sh.body, `mat3-sheet:${c.id}:${sh.title}`);
+    sh.formulas.forEach((f, idx) => renderLatex(f, `mat3-sheet:${c.id}[${idx}]`));
+  }
+  assert.ok(Array.isArray(c.examPatterns) && c.examPatterns.length >= 2, `MAT3 examPatterns eksik: ${c.id}`);
+  for (const pat of c.examPatterns) {
+    assertNoDelimitedMath(pat.when, `mat3-pat:${c.id}:${pat.title}:when`);
+    pat.steps.forEach(st => assertNoDelimitedMath(st, `mat3-pat:${c.id}:${pat.title}:step`));
+    renderLatex(pat.formula, `mat3-pat:${c.id}:${pat.title}`);
+  }
+  assert.ok(Array.isArray(c.traps) && c.traps.length >= 3, `MAT3 traps eksik: ${c.id}`);
+  c.traps.forEach(t => assertNoDelimitedMath(t, `mat3-trap:${c.id}`));
+  assert.ok(c.studentNote?.title && c.studentNote?.prompt && c.studentNote?.answer && c.studentNote?.formula, `MAT3 studentNote eksik: ${c.id}`);
+  assertNoDelimitedMath(c.studentNote.body, `mat3-sn:${c.id}:body`);
+  assertNoDelimitedMath(c.studentNote.prompt, `mat3-sn:${c.id}:prompt`);
+  assertNoDelimitedMath(c.studentNote.answer, `mat3-sn:${c.id}:answer`);
+  renderLatex(c.studentNote.formula, `mat3-sn:${c.id}`);
+}
+console.log(`MAT3 content: ${content.modules.length} modules, ${sectionCount} sections (${deepNewSectionCount} deep new), ${exampleCount} examples (${exampleFormulaCount} with KaTeX), ${questionCount} tiered questions, ${univTotal} university problems, ${crit3.length} critical module summaries, ${formulaCount} KaTeX checks: OK`);

@@ -8,8 +8,8 @@ tags: [sorular, ornek-sinav]
 | Ders | Sınav | Not | Soru |
 |---|---|---|---|
 | MAT1 | 1. Vize | [[MAT1 1. Vize Örnek Sınav Soruları]] | 59 |
-| MAT1 | 2. Vize | [[MAT1 2. Vize Örnek Sınav Soruları]] | 59 |
-| MAT1 | Final | [[MAT1 Final Örnek Sınav Soruları]] | 34 |
+| MAT1 | 2. Vize | [[MAT1 2. Vize Örnek Sınav Soruları]] | 70 |
+| MAT1 | Final | [[MAT1 Final Örnek Sınav Soruları]] | 45 |
 | MAT3 | 1. Vize | [[MAT3 1. Vize Örnek Sınav Soruları]] | 30 |
-| MAT3 | 2. Vize | [[MAT3 2. Vize Örnek Sınav Soruları]] | 17 |
-| MAT3 | Final | [[MAT3 Final Örnek Sınav Soruları]] | 13 |
+| MAT3 | 2. Vize | [[MAT3 2. Vize Örnek Sınav Soruları]] | 21 |
+| MAT3 | Final | [[MAT3 Final Örnek Sınav Soruları]] | 32 |

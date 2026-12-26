@@ -10,9 +10,9 @@ olusturma: 2026-12-01
 > Türk ve yabancı üniversitelerin çıkmış vize/final, quiz ve örnek sınavlarından seçildi ve Türkçeye çevrildi. **Hiçbiri YTÜ çıkmış sorusu değildir.** Her sorunun altında kaynak PDF bağlantısı var. Çözümler bu not için yazıldı; kaynakta resmî cevap varsa karşılaştırıldı. Sınav kapsamı için hocanın duyurusu esastır.
 > Önce kendin dene; çözümler katlı. Çözdüğün soruları [[Çözülen Sorular]] tablosuna ekle. Tüm liste: [[Örnek Sınav Soruları]]
 
-**Toplam 59 soru**
+**Toplam 70 soru**
 - [[MAT1-08 Üstel, logaritmik ve ters fonksiyonlar]]: 25 soru
-- [[MAT1-09 Belirsizlikler, ekstremum ve teoremler]]: 34 soru
+- [[MAT1-09 Belirsizlikler, ekstremum ve teoremler]]: 45 soru
 
 ## 08 Üstel, logaritmik ve ters fonksiyonlar
 
@@ -371,7 +371,7 @@ $\dfrac{du}{dt}=-3(u-5),\; u(0)=1$ koşulunu sağlayan $u(t)$ fonksiyonunu bulun
 
 ---
 
-### S39. $(1+x+\sin 2x)^{x^2+1}$ ve $\arcsin(3x-1)$: noktada türev
+### S50. $(1+x+\sin 2x)^{x^2+1}$ ve $\arcsin(3x-1)$: noktada türev
 _Konu: Logaritmik türev, arcsin türevi · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 1(a,b)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=1)
 
@@ -395,7 +395,7 @@ b) $y=\arcsin(3x-1)$ olmak üzere $\left.\dfrac{dy}{dx}\right|_{x=1/2}$ değerin
 
 ---
 
-### S40. $x^x+(\ln x)^{\cosh x}$ fonksiyonunun türevi
+### S51. $x^x+(\ln x)^{\cosh x}$ fonksiyonunun türevi
 _Konu: Değişken taban–değişken üs, hiperbolik fonksiyon · Zorluk: Zor_  
 Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 1(a)](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=1)
 
@@ -417,7 +417,7 @@ $f(x)=x^x+(\ln x)^{\cosh x}$ fonksiyonunun türevini bulun. (Sonucu sadeleştirm
 
 ---
 
-### S41. $g(x)=x^3-3x^2+5$ fonksiyonunun tersinin $(3,1)$ noktasındaki eğimi
+### S52. $g(x)=x^3-3x^2+5$ fonksiyonunun tersinin $(3,1)$ noktasındaki eğimi
 _Konu: Ters fonksiyonun türevi, doğru dalı seçme · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 1(d)](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=1)
 
@@ -436,7 +436,7 @@ $g(x)=x^3-3x^2+5$ olmak üzere $1\le x\le 5$ için $f(x)=g^{-1}(x)$ olsun. $y=f(
 
 ---
 
-### S42. $\ln(x^2y)=y^2+x$ eğrisinde kapalı türev
+### S53. $\ln(x^2y)=y^2+x$ eğrisinde kapalı türev
 _Konu: Logaritmalı kapalı türev · Zorluk: Orta_  
 Türkiye · Çıkmış final · [TOBB ETÜ · MAT 103 Genel Matematik I, 2016 Güz Dönem Sonu Sınavı (29 Aralık 2016), Soru 1(a)](https://matservis.etu.edu.tr/mat103/calismasorular/eskisinavlar/1617guz/1617guz-final.pdf#page=1)
 
@@ -460,7 +460,7 @@ $\ln(x^2y)=y^2+x$ denklemiyle kapalı olarak verilen $y=f(x)$ fonksiyonunun tür
 
 ---
 
-### S43. $\frac54+\arctan x=\cosh(\ln 2)$ denklemi
+### S54. $\frac54+\arctan x=\cosh(\ln 2)$ denklemi
 _Konu: Hiperbolik fonksiyonun üstel tanımı, arctan · Zorluk: Kolay_  
 Türkiye · Çıkmış bütünleme · [Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024), Soru 4](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf#page=1)
 
@@ -479,7 +479,7 @@ $\dfrac54+\arctan x=\operatorname{ch}(\ln 2)$ eşitliğini sağlayan $x$ değerl
 
 ---
 
-### S44. $y=(4\arctan x)^x$ fonksiyonunun $(1,\pi)$ noktasındaki türevi
+### S55. $y=(4\arctan x)^x$ fonksiyonunun $(1,\pi)$ noktasındaki türevi
 _Konu: Logaritmik türev, arctan · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 3(b)](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=4)
 
@@ -501,7 +501,7 @@ $y=(4\arctan x)^x$ eğrisi için $(x,y)=(1,\pi)$ noktasında $\dfrac{dy}{dx}$ de
 
 ---
 
-### S45. $e^{2y}+x=y$: kapalı fonksiyonda $y'$ ve $y''$
+### S56. $e^{2y}+x=y$: kapalı fonksiyonda $y'$ ve $y''$
 _Konu: Üstel kapalı türev, ikinci türev · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2016 Güz Term Test 2, Soru 4](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov16.pdf#page=5)
 
@@ -526,7 +526,7 @@ b) $\dfrac{d^2y}{dx^2}$ değerini bulun.
 
 ---
 
-### S46. $f(x)=xe^x$ için $(f^{-1})'(e)$
+### S57. $f(x)=xe^x$ için $(f^{-1})'(e)$
 _Konu: Ters fonksiyonun türevi · Zorluk: Kolay_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 1(c)](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=2)
 
@@ -544,7 +544,7 @@ $x\ge0$ için $f(x)=xe^x$ olsun. $(f^{-1})'(e)$ değerini bulun.
 
 ---
 
-### S47. Soğuyan cisim: sıcaklık ne zaman $50^\circ$C idi?
+### S58. Soğuyan cisim: sıcaklık ne zaman $50^\circ$C idi?
 _Konu: Üstel azalma, Newton soğuma yasası · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002), Soru 2](https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf#page=4)
 
@@ -1016,7 +1016,210 @@ $f$, $a\le x\le b$ aralığında sürekli olsun ve $a<x<b$ aralığının her no
 
 ---
 
-### S48. $\frac{5x}{3^{\sqrt x}}$ ve $(x+1)^{101/(e^x-1)}$ limitleri
+### S39. Polinom Oranında İki Adımlı L'Hôpital Belirsizliği
+_Konu: L'Hôpital belirsizlikleri (0/0) · Zorluk: Kolay_  
+Türkiye · Çıkmış bütünleme · [İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme, Soru 1(b)](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf#page=1)
+
+Mevcutsa, L'Hôpital kuralı kullanarak $\lim_{x\to 1} \frac{7x^3 - 17x^2 + 13x - 3}{3x^3 - 7x^2 + 5x - 1}$ limitini bulunuz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $x = 1$ yerine konulduğunda pay $7(1)^3 - 17(1)^2 + 13(1) - 3 = 0$ ve payda $3(1)^3 - 7(1)^2 + 5(1) - 1 = 0$ olduğundan $\frac{0}{0}$ belirsizliği vardır; pay ve payda polinom olduğu için her yerde türevlenebilirdir.
+> 2. İlk kez L'Hôpital kuralı uygulanırsa:
+> $$\lim_{x\to 1} \frac{21x^2 - 34x + 13}{9x^2 - 14x + 5}$$
+> elde edilir. $x = 1$ için pay $21 - 34 + 13 = 0$ ve payda $9 - 14 + 5 = 0$ olduğundan yeniden $\frac{0}{0}$ belirsizliği oluşur.
+> 3. İkinci kez L'Hôpital kuralı uygulanırsa:
+> $$\lim_{x\to 1} \frac{42x - 34}{18x - 14} = \frac{42(1) - 34}{18(1) - 14} = \frac{8}{4} = 2$$
+> bulunur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $2$
+
+---
+
+### S40. Trigonometrik Paylı $0/0$ Belirsizliği
+_Konu: L'Hôpital belirsizlikleri (0/0) · Zorluk: Kolay_  
+Yabancı · Çıkmış final · [University of Georgia · MATH 2250, 2019 Bahar Final, Soru 1(c)](https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=2)
+
+Aşağıdaki limiti hesaplayınız; her adımda düşüncenizi kısaca açıklayınız. L'Hôpital kuralı uygularsanız nerede ve neden uygulayabildiğinizi belirtiniz:
+$$\lim_{x\to \pi/2} \frac{\cos(x)}{x - \frac{\pi}{2}}$$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $x \to \pi/2$ iken $\cos(\pi/2) = 0$ ve $\frac{\pi}{2} - \frac{\pi}{2} = 0$ olduğundan $\frac{0}{0}$ belirsizliği vardır.
+> 2. Pay ve payda $x = \pi/2$ civarında türevlenebilir ve paydanın türevi $1 \ne 0$ olduğundan L'Hôpital kuralı uygulanabilir:
+> $$\lim_{x\to \pi/2} \frac{\cos(x)}{x - \frac{\pi}{2}} = \lim_{x\to \pi/2} \frac{-\sin(x)}{1} = -\sin\!\left(\frac{\pi}{2}\right) = -1.$$
+> 3. Limit değeri $-1$ olarak bulunur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $-1$
+
+---
+
+### S41. Tanjant Paydalı $0/0$ Belirsizliği
+_Konu: L'Hôpital belirsizlikleri (0/0) · Zorluk: Kolay_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 2(b)](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=1)
+
+Aşağıdaki limiti hesaplayınız (uygun olan yerlerde $\infty$, $-\infty$ veya "mevcut değil" ifadelerini kullanınız):
+$$\lim_{\theta\to 0} \frac{\theta^2 - \theta}{\tan(4\theta)}$$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $\theta \to 0$ iken $\theta^2 - \theta \to 0$ ve $\tan(0) = 0$ olduğundan $\frac{0}{0}$ belirsizliği vardır; pay ve payda $\theta = 0$ civarında türevlenebilirdir.
+> 2. L'Hôpital kuralı uygulandığında payın türevi $2\theta - 1$, paydanın türevi $4\sec^2(4\theta)$ olur:
+> $$\lim_{\theta\to 0} \frac{\theta^2 - \theta}{\tan(4\theta)} = \lim_{\theta\to 0} \frac{2\theta - 1}{4\sec^2(4\theta)}.$$
+> 3. $\theta = 0$ yerine konulduğunda $\frac{2(0) - 1}{4\sec^2(0)} = \frac{-1}{4\cdot 1^2} = -\frac{1}{4}$ bulunur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $-\frac{1}{4}$
+
+---
+
+### S42. Sonsuzda $\infty/\infty$ Belirsizliği
+_Konu: L'Hôpital belirsizlikleri ($\infty/\infty$) · Zorluk: Kolay_  
+Yabancı · Çıkmış final · [University of Georgia · MATH 2250, 2019 Bahar Final, Soru 1(d)](https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=2)
+
+Aşağıdaki limiti hesaplayınız; düşüncenizi kısaca açıklayınız. L'Hôpital kuralı uygularsanız nerede ve neden uygulayabildiğinizi belirtiniz. Sonuç $\infty$, $-\infty$ veya "mevcut değil" ise cevabınızı kısaca açıklayınız:
+$$\lim_{x\to \infty} \frac{3x^2(x - 1)}{x^2 - 2}$$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $x \to \infty$ iken $3x^2(x-1) = 3x^3 - 3x^2 \to \infty$ ve $x^2 - 2 \to \infty$ olduğundan $\frac{\infty}{\infty}$ belirsizliği vardır. Pay ve payda polinomdur.
+> 2. İlk kez L'Hôpital kuralı uygulanırsa:
+> $$\lim_{x\to \infty} \frac{9x^2 - 6x}{2x}$$
+> elde edilir; $9x^2 - 6x = x(9x - 6) \to \infty$ ve $2x \to \infty$ olduğundan yeniden $\frac{\infty}{\infty}$ belirsizliği vardır.
+> 3. İkinci kez L'Hôpital kuralı uygulanırsa:
+> $$\lim_{x\to \infty} \frac{18x - 6}{2} = \lim_{x\to \infty} (9x - 3) = \infty$$
+> bulunur (pay ve payda $x^2$'ye bölünerek de $\lim_{x\to\infty}\frac{3(x-1)}{1-2/x^2}=\infty$ görülür). Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\infty$
+
+---
+
+### S43. Köklü İfadelerde $\infty - \infty$ Belirsizliği
+_Konu: L'Hôpital belirsizlikleri ($\infty - \infty$) · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 2(c)](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=1)
+
+Aşağıdaki limiti hesaplayınız (uygun olan yerlerde $\infty$, $-\infty$ veya "mevcut değil" ifadelerini kullanınız):
+$$\lim_{x\to \infty} \left(\sqrt{x^2 + 5x} - \sqrt{x^2 + 2x}\right)$$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $x \to \infty$ iken her iki karekök de $\infty$'a gittiğinden $\infty - \infty$ belirsizliği oluşur. $t = \frac{1}{x}$ dönüşümü yapılırsa $x \to \infty$ iken $t \to 0^+$ olur:
+> $$\sqrt{\frac{1}{t^2} + \frac{5}{t}} - \sqrt{\frac{1}{t^2} + \frac{2}{t}} = \frac{\sqrt{1 + 5t} - \sqrt{1 + 2t}}{t}.$$
+> 2. $t \to 0^+$ iken pay $1 - 1 = 0$ ve payda $0$ olduğundan $\frac{0}{0}$ belirsizliği elde edilir. L'Hôpital kuralı uygulanırsa:
+> $$\lim_{t\to 0^+} \frac{\frac{5}{2\sqrt{1+5t}} - \frac{2}{2\sqrt{1+2t}}}{1} = \frac{5}{2} - \frac{2}{2} = \frac{3}{2}.$$
+> 3. Aynı sonuç eşlenikle çarpma yoluyla $\lim_{x\to\infty}\frac{3x}{\sqrt{x^2+5x}+\sqrt{x^2+2x}} = \frac{3}{1+1} = \frac{3}{2}$ şeklinde de doğrulanır. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\frac{3}{2}$
+
+---
+
+### S44. Çarpım Fonksiyonunda Yatay Teğet (Kritik Noktalar)
+_Konu: Kritik nokta · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 9](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2)
+
+$y = (x - 5)^4(2x - 1)^5$ eğrisine çizilen teğet doğrusunun hangi $x$ değerleri için yatay olduğunu bulunuz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Teğet doğrusunun yatay olması için eğimin sıfır, yani $\frac{dy}{dx} = 0$ olması gerekir. Çarpım ve zincir kuralı ile türev alınır:
+> $$\frac{dy}{dx} = 4(x-5)^3(2x-1)^5 + (x-5)^4 \cdot 5(2x-1)^4 \cdot 2 = 4(x-5)^3(2x-1)^5 + 10(x-5)^4(2x-1)^4.$$
+> 2. Ortak çarpan olan $2(x-5)^3(2x-1)^4$ parantezine alınır:
+> $$\frac{dy}{dx} = 2(x-5)^3(2x-1)^4 \big[2(2x-1) + 5(x-5)\big] = 2(x-5)^3(2x-1)^4 (9x - 27) = 18(x-5)^3(2x-1)^4(x-3).$$
+> 3. $\frac{dy}{dx} = 0$ denkleminin kökleri $x = 5$, $x = \frac{1}{2}$ ve $x = 3$ olarak bulunur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $x = 5,\; x = \frac{1}{2},\; x = 3$
+
+---
+
+### S45. Kapalı Aralıkta Rasyonel Fonksiyonun Mutlak Ekstremumu
+_Konu: Kapalı aralıkta mutlak ekstremum · Zorluk: Orta_  
+Yabancı · Çıkmış final · [University of Georgia · MATH 2250, 2019 Bahar Final, Soru 8](https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf#page=9)
+
+$[-10, 1]$ aralığı üzerinde aşağıdaki fonksiyonun mutlak maksimum ve mutlak minimum değerlerini türev kullanarak bulunuz:
+$$f(x) = \frac{x}{x^2 + 9}$$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. Payda $x^2 + 9 \ge 9 > 0$ olduğundan $f$ tüm gerçel sayılarda, dolayısıyla $[-10, 1]$ kapalı aralığında sürekli ve türevlenebilirdir. Bölüm kuralıyla türev:
+> $$f'(x) = \frac{(x^2 + 9)(1) - x(2x)}{(x^2 + 9)^2} = \frac{9 - x^2}{(x^2 + 9)^2}.$$
+> 2. Kritik noktalar için $f'(x) = 0 \implies 9 - x^2 = 0 \implies x = \pm 3$ bulunur. Bunlardan yalnızca $x = -3$, $[-10, 1]$ aralığının içindedir ($x = 3$ aralık dışındadır).
+> 3. Uç noktalar ve aralıktaki kritik noktada fonksiyon değerleri hesaplanır:
+> $$f(-10) = \frac{-10}{100 + 9} = -\frac{10}{109}, \qquad f(-3) = \frac{-3}{9 + 9} = -\frac{1}{6}, \qquad f(1) = \frac{1}{1 + 9} = \frac{1}{10}.$$
+> 4. $-\frac{1}{6} < -\frac{10}{109} < \frac{1}{10}$ olduğundan mutlak minimum değer $-\frac{1}{6}$ ($x = -3$'te) ve mutlak maksimum değer $\frac{1}{10}$ ($x = 1$'de) olur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** Mutlak maksimum $\frac{1}{10}$ ($x = 1$), mutlak minimum $-\frac{1}{6}$ ($x = -3$)
+
+---
+
+### S46. Köşeli Kritik Noktalı Fonksiyonun Mutlak Ekstremumu
+_Konu: Kapalı aralıkta mutlak ekstremum · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 13](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=2)
+
+$f(x) = (2x - 1)\sqrt[3]{x}$ fonksiyonunun $[-1, 1]$ aralığındaki mutlak ekstremumlarını bulunuz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $f(x) = 2x^{4/3} - x^{1/3}$ fonksiyonu $[-1, 1]$ kapalı aralığında süreklidir. Türevi:
+> $$f'(x) = \frac{8}{3}x^{1/3} - \frac{1}{3}x^{-2/3} = \frac{8x - 1}{3x^{2/3}}.$$
+> 2. Kritik noktalar: $f'(x) = 0 \implies x = \frac{1}{8}$ ve $f'(x)$'in tanımsız olduğu $x = 0$ noktalarının ikisi de $(-1, 1)$ aralığındadır.
+> 3. Uç noktalarda ve kritik noktalarda $f$ değerleri hesaplanır:
+> $$f(-1) = (2(-1) - 1)\sqrt[3]{-1} = (-3)(-1) = 3, \qquad f(0) = 0,$$
+> $$f\!\left(\frac{1}{8}\right) = \left(2\cdot\frac{1}{8} - 1\right)\sqrt[3]{\frac{1}{8}} = \left(-\frac{3}{4}\right)\left(\frac{1}{2}\right) = -\frac{3}{8}, \qquad f(1) = (2 - 1)\sqrt[3]{1} = 1.$$
+> 4. Değerler karşılaştırıldığında en büyük değer $(-1, 3)$ noktasında $3$, en küçük değer $(\frac{1}{8}, -\frac{3}{8})$ noktasında $-\frac{3}{8}$ bulunur. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** Mutlak maksimum $(-1, 3)$, mutlak minimum $\left(\frac{1}{8}, -\frac{3}{8}\right)$
+
+---
+
+### S47. Ortalama Değer Teoremi ve Hipotez İhlali
+_Konu: Ortalama Değer Teoremi · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final, Soru 5](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf#page=1)
+
+$f(x) = \frac{4}{x - 1}$ olsun.  
+(a) $[2, 5]$ aralığında bu $f$ fonksiyonu için Ortalama Değer Teoremi'nin sonucunu sağlayan tüm $c$ sayılarını bulunuz.  
+(b) $[0, 2]$ aralığında bu $f$ fonksiyonu için Ortalama Değer Teoremi'nin sonucunu sağlayan hiçbir $c$ değeri olmadığını gösteriniz. Bu durum Ortalama Değer Teoremi ile neden çelişmez?
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $f'(x) = -\frac{4}{(x-1)^2}$ olur.
+> 2. **(a)** $f$, $[2, 5]$ üzerinde sürekli ve $(2, 5)$ üzerinde türevlenebilir olduğundan Ortalama Değer Teoremi uygulanır. Ortalama değişim hızı:
+> $$\frac{f(5) - f(2)}{5 - 2} = \frac{\frac{4}{4} - \frac{4}{1}}{3} = \frac{1 - 4}{3} = -1.$$
+> $f'(c) = -1$ eşitliğinden $-\frac{4}{(c-1)^2} = -1 \implies (c-1)^2 = 4 \implies c - 1 = \pm 2$, yani $c = 3$ veya $c = -1$ bulunur. $(2, 5)$ açık aralığında yer alan tek değer $c = 3$'tür.
+> 3. **(b)** $[0, 2]$ aralığında ortalama değişim hızı $\frac{f(2) - f(0)}{2 - 0} = \frac{4 - (-4)}{2} = 4$'tür. $f'(c) = 4$ için $-\frac{4}{(c-1)^2} = 4 \implies (c-1)^2 = -1$ gerekir; ancak her $c \in (0, 2)\setminus\{1\}$ için $-\frac{4}{(c-1)^2} < 0 \ne 4$ olduğundan sağlayan bir $c$ değeri yoktur.
+> 4. Bu durum Ortalama Değer Teoremi ile çelişmez; çünkü $f$ fonksiyonu $x = 1 \in [0, 2]$ noktasında süreksizdir (teoremin $[0, 2]$ üzerinde süreklilik hipotezi sağlanmaz). Kaynaktaki cevapla aynı.
+>
+> **Cevap:** (a) $c = 3$; (b) Tüm $c \in (0,2)$ için $f'(c) < 0 \ne 4$ olduğundan $c$ yoktur; $f$, $x=1$'de süreksiz olduğu için teoremle çelişmez.
+
+---
+
+### S48. L'Hôpital ile $\infty \cdot 0$ Belirsizliği
+_Konu: L'Hôpital Kuralı ($\infty \cdot 0$ Belirsizliği) · Zorluk: Kolay_  
+Yabancı · Çıkmış final · [University of Kentucky · MA 113, Güz 2010 Final, Soru 1(b)](https://www.ms.uky.edu/~MA113/exams/t4.f.10-sol.pdf#page=2)
+
+Aşağıdaki limiti hesaplayınız:
+$$\lim_{x \to \infty} x \sin\left(\frac{\pi}{x}\right)$$
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. $x \to \infty$ iken $x \to \infty$ ve $\frac{\pi}{x} \to 0$ olduğundan $\sin\left(\frac{\pi}{x}\right) \to 0$ olur; yani ifade $\infty \cdot 0$ belirsizliği biçimindedir.
+> 2. L'Hôpital kuralını uygulayabilmek için ifadeyi $\frac{0}{0}$ kesrine dönüştürelim: $\lim_{x \to \infty} x \sin\left(\frac{\pi}{x}\right) = \lim_{x \to \infty} \frac{\sin\left(\frac{\pi}{x}\right)}{\frac{1}{x}}$.
+> 3. Pay ve paydanın $x$'e göre türevlerini alarak L'Hôpital kuralını uygulayalım: $\lim_{x \to \infty} \frac{-\frac{\pi}{x^2}\cos\left(\frac{\pi}{x}\right)}{-\frac{1}{x^2}} = \lim_{x \to \infty} \pi \cos\left(\frac{\pi}{x}\right)$.
+> 4. $x \to \infty$ iken $\frac{\pi}{x} \to 0$ ve kosinüs fonksiyonu $0$'da sürekli olduğundan $\lim_{x \to \infty} \pi \cos\left(\frac{\pi}{x}\right) = \pi \cos(0) = \pi$ elde edilir.
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** $\pi$
+
+---
+
+### S49. Ortalama Değer ve Rolle Teoremi ile İkinci Türev Kökü
+_Konu: Ortalama Değer Teoremi ve Rolle Teoremi · Zorluk: Orta_  
+Yabancı · Çıkmış final · [McGill University · 201-NYA-05, Kış 2016 Final, Soru 9](https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf#page=1)
+
+(a) Ortalama Değer Teoremi'ni ifade ediniz (veya açıklayınız).
+
+(b) $f(x)$ iki kez türevlenebilir bir fonksiyon olsun ve $f(x)$'in en az iki kritik değeri bulunsun. $f''(x)$'in en az bir kökü olduğunu gösteriniz.
+
+> [!example]- Çözüm (önce kendin dene)
+> 1. **(a) Ortalama Değer Teoremi:** Eğer $f$ fonksiyonu $[a, b]$ kapalı aralığında sürekli ve $(a, b)$ açık aralığında türevlenebilir ise, $(a, b)$ aralığında $f(b) - f(a) = f'(c)(b - a)$ (yani $f'(c) = \frac{f(b) - f(a)}{b - a}$) eşitliğini sağlayan en az bir $c \in (a, b)$ sayısı vardır.
+> 2. **(b)** $f$ fonksiyonu iki kez türevlenebilir olduğu için $f'$ her noktada tanımlıdır; dolayısıyla $f$'nin kritik değerleri yalnızca $f'(x) = 0$ denkleminin kökleri olabilir.
+> 3. $f$'nin en az iki kritik değeri bulunduğundan $x_1 < x_2$ olmak üzere $f'(x_1) = 0$ ve $f'(x_2) = 0$ sağlayan iki nokta vardır.
+> 4. $f''$ her yerde mevcut olduğundan $f'$ fonksiyonu $[x_1, x_2]$ aralığında sürekli ve $(x_1, x_2)$ aralığında türevlenebilirdir; ayrıca $f'(x_1) = f'(x_2) = 0$'dır. Rolle Teoremi gereğince $(x_1, x_2)$ aralığında $f''(c) = 0$ sağlayan en az bir $c \in (x_1, x_2)$ noktası vardır.
+> 5. Kaynaktaki cevapla aynı.
+>
+> **Cevap:** (a) $[a, b]$'de sürekli, $(a, b)$'de türevlenebilir $f$ için $f(b) - f(a) = f'(c)(b - a)$ sağlayan $c \in (a, b)$ vardır. (b) Kritik noktalarda $f'(x_1) = f'(x_2) = 0$ olduğundan, $f'$'ye $[x_1, x_2]$ üzerinde Rolle Teoremi uygulanarak $f''(c) = 0$ sağlayan $c \in (x_1, x_2)$ elde edilir.
+
+---
+
+### S59. $\frac{5x}{3^{\sqrt x}}$ ve $(x+1)^{101/(e^x-1)}$ limitleri
 _Konu: Büyüme hızı, $1^\infty$ belirsizliği · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 3](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=3)
 
@@ -1043,7 +1246,7 @@ b) $\displaystyle\lim_{x\to0}(x+1)^{\frac{101}{e^x-1}}$
 
 ---
 
-### S49. $\displaystyle\lim_{x\to\infty}(e^{6x}+11x)^{17/x}$
+### S60. $\displaystyle\lim_{x\to\infty}(e^{6x}+11x)^{17/x}$
 _Konu: $\infty^0$ belirsizliği, baskın terim · Zorluk: Orta_  
 Türkiye · Çıkmış final · [TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014), Soru 5(b)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf#page=4)
 
@@ -1065,7 +1268,7 @@ $\displaystyle\lim_{x\to\infty}\left(e^{6x}+11x\right)^{\frac{17}{x}}$ limitini 
 
 ---
 
-### S50. $\displaystyle\lim_{x\to0^+}\left(\frac{3x+1}{\sin x}-\frac1x\right)$
+### S61. $\displaystyle\lim_{x\to0^+}\left(\frac{3x+1}{\sin x}-\frac1x\right)$
 _Konu: $\infty-\infty$ belirsizliği · Zorluk: Orta_  
 Türkiye · Çıkmış final · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz Final (19 Aralık 2013), Soru 5](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/final.pdf#page=4)
 
@@ -1086,7 +1289,7 @@ $\displaystyle\lim_{x\to0^+}\left(\frac{3x+1}{\sin x}-\frac1x\right)$ limitini b
 
 ---
 
-### S51. $4x^4-2x-3$ polinomunun tam iki reel kökü olduğunu gösterme
+### S62. $4x^4-2x-3$ polinomunun tam iki reel kökü olduğunu gösterme
 _Konu: Ara Değer Teoremi + Rolle, kök sayısı · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 2(b)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=2)
 
@@ -1107,7 +1310,7 @@ $P(x)=4x^4-2x-3$ polinomunun tam olarak iki reel kökü olduğunu gösterin.
 
 ---
 
-### S52. $\displaystyle\lim_{x\to0}\frac{e^{-1/x^2}}{x^3}$
+### S63. $\displaystyle\lim_{x\to0}\frac{e^{-1/x^2}}{x^3}$
 _Konu: Değişken değiştirip L'Hôpital uygulama · Zorluk: Zor_  
 Türkiye · Çıkmış final · [Bilkent Üniversitesi · Math 113, 2005 Güz Final (28 Aralık 2005), Soru 2(a)](https://sertoz.bilkent.edu.tr/courses/math113/2005/final-sol.pdf#page=1)
 
@@ -1129,7 +1332,7 @@ $\displaystyle\lim_{x\to0}\frac{e^{-1/x^2}}{x^3}$ limitini hesaplayın.
 
 ---
 
-### S53. Parçalı fonksiyonun $[0,8]$ üzerindeki mutlak ekstremumları
+### S64. Parçalı fonksiyonun $[0,8]$ üzerindeki mutlak ekstremumları
 _Konu: Kapalı aralık yöntemi, birleşme noktası · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 3](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=2)
 
@@ -1151,7 +1354,7 @@ fonksiyonunun $[0,8]$ üzerindeki en küçük ve en büyük değerlerini bulun.
 
 ---
 
-### S54. Parçalı fonksiyonda Ortalama Değer Teoremi
+### S65. Parçalı fonksiyonda Ortalama Değer Teoremi
 _Konu: ODT koşulları ve $c$ değerleri · Zorluk: Orta_  
 Türkiye · Çıkmış vize · [Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 7](https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=5)
 
@@ -1178,7 +1381,7 @@ c) Teoremin sonucundaki $\dfrac{g(b)-g(a)}{b-a}=g'(c)$ eşitliğini sağlayan b�
 
 ---
 
-### S55. $\ln\cos x$ ve $\cot^2 2x$ içeren parçalı fonksiyonun sürekliliği
+### S66. $\ln\cos x$ ve $\cot^2 2x$ içeren parçalı fonksiyonun sürekliliği
 _Konu: Belirsizlikle süreklilik inceleme · Zorluk: Orta_  
 Türkiye · Çıkmış bütünleme · [Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024), Soru 9](https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf#page=1)
 
@@ -1201,7 +1404,7 @@ fonksiyonunun $x=0$ noktasındaki sürekliliğini inceleyin.
 
 ---
 
-### S56. $(e^{-x}+3x)^{2/x}$ ve arcsec–arctan limiti
+### S67. $(e^{-x}+3x)^{2/x}$ ve arcsec–arctan limiti
 _Konu: $1^\infty$ ve sonsuzda $0/0$ · Zorluk: Zor_  
 Yabancı · Çıkmış vize · [University of Toronto · MAT186H1F Calculus I, 2015 Güz Term Test 2, Soru 5](https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov15.pdf#page=6)
 
@@ -1231,7 +1434,7 @@ b) $\displaystyle\lim_{x\to-\infty}\frac{\pi-2\operatorname{arcsec}(2x)}{\pi+2\a
 
 ---
 
-### S57. $\frac{x}{\ln x}=4$ denkleminin kaç çözümü var?
+### S68. $\frac{x}{\ln x}=4$ denkleminin kaç çözümü var?
 _Konu: Monotonlukla kök sayısı, parametreye genelleme · Zorluk: Zor_  
 Yabancı · Çıkmış final · [UBC · MATH 100, Aralık 2019 Final, Soru 12](https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2019/Question_12)
 
@@ -1253,7 +1456,7 @@ $\dfrac{x}{\ln x}=4$ denkleminin kaç çözümü vardır? Cevabınızı gerekçe
 
 ---
 
-### S58. $2<f'(x)<5$ ve $f(4)=2$ ise $f(1)$ hangi değerleri alabilir?
+### S69. $2<f'(x)<5$ ve $f(4)=2$ ise $f(1)$ hangi değerleri alabilir?
 _Konu: ODT ile değer aralığı bulma · Zorluk: Orta_  
 Yabancı · Çıkmış vize · [UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002), Soru 3](https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf#page=5)
 
@@ -1274,7 +1477,7 @@ $f$, $\mathbb R$ üzerinde türevlenebilir ve her $x$ için $2<f'(x)<5$ olsun. $
 
 ---
 
-### S59. $\arctan x=2+7x$ denkleminin tam bir reel çözümü olduğunu gösterme
+### S70. $\arctan x=2+7x$ denkleminin tam bir reel çözümü olduğunu gösterme
 _Konu: Ara Değer Teoremi + ODT, teklik · Zorluk: Orta_  
 Yabancı · Örnek sınav · [UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2, Soru 4](https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf#page=6)
 
@@ -1322,6 +1525,11 @@ $\arctan x=2+7x$ denkleminin tam olarak bir reel çözümü olduğunu gösterin.
 - [McGill · MATH 201-NYA-05 · 20 Mayıs 2015 Final](https://www.math.mcgill.ca/rags/jacarc/exam15/201-NYA-05-may2015.pdf)
 - [McGill · MATH 201-NYA-05 · 2014 Aralık Final](https://www.math.mcgill.ca/rags/jacarc/exam14/201-NYA-05-dec2014.pdf)
 - [University of Toronto · Math 157 (Analysis I), 2001 Güz Exam 2 (çözümsüz)](https://www.math.utoronto.ca/drorbn/classes/0203/157AnalysisI/TermExam2/LastYear.pdf)
+- [İstanbul Okan Üniv. · MAT 113, 2018 Bütünleme](https://users.okan.edu.tr/sezgin.sezer/Fall2018/Mat113/pastexams/113buts18.pdf)
+- [University of Georgia · MATH 2250, 2019 Bahar Final](https://math.uga.edu/sites/default/files/inline-files/final_S19_solutions.pdf)
+- [McGill Üniv. (201-NYA-05 arşivi) · Math 201-NYA-05, Güz 2011 Final](https://www.math.mcgill.ca/rags/jacarc/exam11/201-NYA-05-dec2011.pdf)
+- [University of Kentucky · MA 113, Güz 2010 Final](https://www.ms.uky.edu/~MA113/exams/t4.f.10-sol.pdf)
+- [McGill University · 201-NYA-05, Kış 2016 Final](https://www.math.mcgill.ca/rags/jacarc/exam16/NYA-Winter2016-short.pdf)
 - [TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013)](https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf)
 - [Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005)](https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf)
 - [TOBB ETÜ · MAT 103 Genel Matematik I, 2016 Güz Dönem Sonu Sınavı (29 Aralık 2016)](https://matservis.etu.edu.tr/mat103/calismasorular/eskisinavlar/1617guz/1617guz-final.pdf)
