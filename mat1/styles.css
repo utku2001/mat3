@@ -570,3 +570,63 @@
   font-size: .78rem;
   line-height: 1.6;
 }
+
+/* Hoca ders notları */
+.class-note-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.class-note-form {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.class-note-form h3 {
+  font-size: .95rem;
+}
+
+.class-note-form .katex-display {
+  margin: .6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+}
+
+.class-note-how {
+  border-radius: 6px;
+  background: #edf2e7;
+  font-size: .9rem;
+}
+
+.class-note-form p {
+  margin: 8px 0 0;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+.class-note-mark {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: #fbebe3;
+  color: #8a503b;
+  font-size: .7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.class-note-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.class-note-photos .exam-figure {
+  margin: 0;
+}
