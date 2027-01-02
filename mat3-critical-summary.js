@@ -351,7 +351,7 @@
           body: 'İç integralde aşağıdaki altı ifadeden birini gördüğünde temel fonksiyonlarla ilkel aramayı hemen bırak; sıra değiştiğinde ilk adım bu ifadeyi sabit sayıp yanına tam aradığın u′ çarpanını getirir!',
           formulas: [
             R`\int e^{\pm x^2}\,dx,\quad \int e^{\pm x^3}\,dx,\quad \int\sin(x^2)\,dx,\quad \int\cos(x^2)\,dx,\quad \int\frac{1}{\ln y}\,dy,\quad \int\sqrt{x^3+1}\,dx`,
-            R`\text{Örnek: }\int_0^1\!\!\int_x^1\frac{1}{\ln y}\,dy\,dx\ (\text{veya }e^{x/y}\,dy\,dx)\ \xrightarrow{\text{sıra değişimi}}\ \int_0^1\!\!\int_0^y e^{x/y}\,dx\,dy=\int_0^1 y(e-1)\,dy=\frac{e-1}{2}`
+            R`\text{Örnek: }\int_0^1\!\!\int_x^1 e^{x/y}\,dy\,dx\ \xrightarrow{\text{sıra değişimi}}\ \int_0^1\!\!\int_0^y e^{x/y}\,dx\,dy=\int_0^1 y(e-1)\,dy=\frac{e-1}{2}`
           ]
         },
         {

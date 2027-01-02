@@ -1867,6 +1867,228 @@ window.MAT1_ORNEK_SINAV = {
    "answer": "$u(t)=5-4e^{-3t}$, $u(\\ln2)=\\dfrac92$."
   },
   {
+   "id": "MAT1-V2-S50",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 50,
+   "title": "$(1+x+\\sin 2x)^{x^2+1}$ ve $\\arcsin(3x-1)$: noktada türev",
+   "topic": "Logaritmik türev, arcsin türevi",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 1(a,b)",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=1"
+   },
+   "prompt": "a) $y=(1+x+\\sin(2x))^{x^2+1}$ olmak üzere $\\left.\\dfrac{dy}{dx}\\right|_{x=0}$ değerini bulun.\nb) $y=\\arcsin(3x-1)$ olmak üzere $\\left.\\dfrac{dy}{dx}\\right|_{x=1/2}$ değerini bulun.",
+   "steps": [
+    "**(a) Yöntem seçimi:** Hem taban hem üs $x$'e bağlı. Kuvvet kuralı ($nx^{n-1}$) üs sabitken, üstel kural ($a^x\\ln a$) taban sabitken geçerlidir; ikisi de tek başına çalışmaz. Bu yüzden logaritma alınır.",
+    "$u=1+x+\\sin 2x$ diyelim. $x=0$'da $u=1>0$ ve $u$ sürekli olduğundan $0$'ın yakınında $\\ln u$ tanımlıdır:\n$$\\ln y=(x^2+1)\\ln u\\ \\Longrightarrow\\ \\frac{y'}{y}=2x\\ln u+(x^2+1)\\frac{u'}{u},\\qquad u'=1+2\\cos 2x.$$",
+    "$x=0$ koy: $u(0)=1$, $\\ln u(0)=0$, $u'(0)=1+2=3$, $y(0)=1^1=1$. Genel türevi sadeleştirmeye gerek yok, değerleri doğrudan yerleştirmek daha hızlıdır:\n$$y'(0)=1\\cdot\\left(0+1\\cdot\\frac31\\right)=3.$$",
+    "**(b)** Zincir kuralı, iç fonksiyon $u=3x-1$:\n$$y'=\\frac{3}{\\sqrt{1-(3x-1)^2}}.$$",
+    "$x=\\frac12$ için $u=\\frac12$ (yani $|u|<1$, türev var):\n$$y'\\!\\left(\\tfrac12\\right)=\\frac{3}{\\sqrt{1-\\frac14}}=\\frac{3}{\\sqrt3/2}=2\\sqrt3.$$\n\n**Tuzak:** (a)'da $\\frac{y'}{y}$ bulunca $y(0)$ ile çarpmayı unutmak. Burada $y(0)=1$ olduğu için hata gizlenir, başka noktada sonucu bozar. (b)'de ise içteki $3$ çarpanı sık atlanır."
+   ],
+   "answer": "(a) $3$; (b) $2\\sqrt3$."
+  },
+  {
+   "id": "MAT1-V2-S51",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 51,
+   "title": "$x^x+(\\ln x)^{\\cosh x}$ fonksiyonunun türevi",
+   "topic": "Değişken taban–değişken üs, hiperbolik fonksiyon",
+   "difficulty": "Zor",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 1(a)",
+    "url": "https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=1"
+   },
+   "prompt": "$f(x)=x^x+(\\ln x)^{\\cosh x}$ fonksiyonunun türevini bulun. (Sonucu sadeleştirmeniz gerekmez.)",
+   "steps": [
+    "**Tanım kümesi:** $(\\ln x)^{\\cosh x}$ için taban pozitif olmalı: $\\ln x>0\\Rightarrow x>1$. Bu aralıkta $x^x$ de tanımlıdır.",
+    "**Toplam tuzağı:** $\\ln\\big(x^x+(\\ln x)^{\\cosh x}\\big)$ ayrılamaz. Bu yüzden iki terimin türevi **ayrı ayrı** alınır. Her terimi $e^{v\\ln u}$ biçiminde yazmak en güvenli yoldur:\n$$x^x=e^{x\\ln x},\\qquad (\\ln x)^{\\cosh x}=e^{\\cosh x\\,\\ln(\\ln x)}.$$",
+    "**Birinci terim:** $(x\\ln x)'=\\ln x+1$ olduğundan $(x^x)'=x^x(\\ln x+1)$.",
+    "**İkinci terim:** Üssün türevinde çarpım kuralı, $\\ln(\\ln x)$ için zincir kuralı gerekir:\n$$\\big(\\cosh x\\,\\ln(\\ln x)\\big)'=\\sinh x\\,\\ln(\\ln x)+\\cosh x\\cdot\\frac{1}{\\ln x}\\cdot\\frac1x.$$",
+    "İki parçayı topla:\n$$f'(x)=x^x(\\ln x+1)+(\\ln x)^{\\cosh x}\\left(\\sinh x\\,\\ln(\\ln x)+\\frac{\\cosh x}{x\\ln x}\\right),\\qquad x>1.$$\n\n**Tuzak:** $(\\cosh x)'=+\\sinh x$ olur; $\\cos x$'e benzetip eksi yazma. Ayrıca toplamın logaritmasını toplamların logaritması gibi açma."
+   ],
+   "answer": "$f'(x)=x^x(\\ln x+1)+(\\ln x)^{\\cosh x}\\left(\\sinh x\\,\\ln\\ln x+\\dfrac{\\cosh x}{x\\ln x}\\right)$, $x>1$."
+  },
+  {
+   "id": "MAT1-V2-S52",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 52,
+   "title": "$g(x)=x^3-3x^2+5$ fonksiyonunun tersinin $(3,1)$ noktasındaki eğimi",
+   "topic": "Ters fonksiyonun türevi, doğru dalı seçme",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 1(d)",
+    "url": "https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=1"
+   },
+   "prompt": "$g(x)=x^3-3x^2+5$ olmak üzere $1\\le x\\le 5$ için $f(x)=g^{-1}(x)$ olsun. $y=f(x)$ eğrisine $(3,1)$ noktasında çizilen teğetin eğimini bulun.",
+   "steps": [
+    "**Ters hangi dalda?** $g'(x)=3x^2-6x=3x(x-2)$. $g$ tüm $\\mathbb R$'de bire bir değildir, ama $(0,2)$'de $g'<0$ olduğundan $[0,2]$ üzerinde kesin azalandır. $g(0)=5$ ve $g(2)=1$, yani $g:[0,2]\\to[1,5]$ bire bir ve örtendir. Soruda $f$'nin tanım kümesinin $[1,5]$ verilmesinin sebebi budur.",
+    "**Noktayı kontrol et:** $g(1)=1-3+5=3$ ve $1\\in[0,2]$. Demek ki $f(3)=1$; $(3,1)$ gerçekten grafiğin üstündedir.",
+    "$g(f(x))=x$ eşitliğinin türevi $g'(f(x))\\,f'(x)=1$ verir. Buradan:\n$$f'(3)=\\frac{1}{g'(f(3))}=\\frac{1}{g'(1)}=\\frac{1}{3-6}=-\\frac13.$$",
+    "**Kontrol:** Azalan bir fonksiyonun tersi de azalandır; eğimin negatif çıkması tutarlıdır.\n\n**Tuzak:** $\\dfrac{1}{g'(3)}=\\dfrac19$ yazmak. $g'$ fonksiyonu $3$'te değil, $f(3)=1$'de hesaplanır."
+   ],
+   "answer": "Eğim $-\\dfrac13$."
+  },
+  {
+   "id": "MAT1-V2-S53",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 53,
+   "title": "$\\ln(x^2y)=y^2+x$ eğrisinde kapalı türev",
+   "topic": "Logaritmalı kapalı türev",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "TOBB ETÜ · MAT 103 Genel Matematik I, 2016 Güz Dönem Sonu Sınavı (29 Aralık 2016), Soru 1(a)",
+    "url": "https://matservis.etu.edu.tr/mat103/calismasorular/eskisinavlar/1617guz/1617guz-final.pdf#page=1"
+   },
+   "prompt": "$\\ln(x^2y)=y^2+x$ denklemiyle kapalı olarak verilen $y=f(x)$ fonksiyonunun türevini bulun.",
+   "steps": [
+    "**Tanım:** $x^2y>0$ olmalı, yani $x\\ne0$ ve $y>0$.",
+    "**Önce logaritmayı aç, sonra türev al.** $y>0$ olduğundan\n$$\\ln(x^2)+\\ln y=2\\ln|x|+\\ln y=y^2+x.$$\nBu adım, $\\frac{(x^2y)'}{x^2y}$ kesriyle uğraşmaktan kurtarır.",
+    "Her iki yanın $x$'e göre türevi ($y$'li her terim $y'$ üretir):\n$$\\frac2x+\\frac{y'}{y}=2y\\,y'+1.$$",
+    "$y'$ içeren terimleri bir yanda topla:\n$$y'\\left(\\frac1y-2y\\right)=1-\\frac2x\\ \\Longrightarrow\\ y'\\cdot\\frac{1-2y^2}{y}=\\frac{x-2}{x}.$$",
+    "Sonuç:\n$$y'=\\frac{y(x-2)}{x(1-2y^2)},\\qquad y\\ne\\frac1{\\sqrt2}.$$\n\n**Tuzak:** $\\ln(x^2)=2\\ln x$ yazmak negatif $x$'leri kaybettirir; doğrusu $2\\ln|x|$'tir (türevi yine $2/x$). Sağdaki $y^2$'nin türevinde $y'$ çarpanını unutma."
+   ],
+   "answer": "$y'=\\dfrac{y(x-2)}{x(1-2y^2)}$."
+  },
+  {
+   "id": "MAT1-V2-S54",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 54,
+   "title": "$\\frac54+\\arctan x=\\cosh(\\ln 2)$ denklemi",
+   "topic": "Hiperbolik fonksiyonun üstel tanımı, arctan",
+   "difficulty": "Kolay",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024), Soru 4",
+    "url": "https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf#page=1"
+   },
+   "prompt": "$\\dfrac54+\\arctan x=\\operatorname{ch}(\\ln 2)$ eşitliğini sağlayan $x$ değerlerini varsa bulun. ($\\operatorname{ch}$, $\\cosh$ fonksiyonunun diğer yazılışıdır.)",
+   "steps": [
+    "$\\cosh$ değerini üstel tanımdan hesapla:\n$$\\cosh(\\ln2)=\\frac{e^{\\ln2}+e^{-\\ln2}}{2}=\\frac{2+\\frac12}{2}=\\frac54.$$\nBurada $e^{-\\ln 2}=(e^{\\ln2})^{-1}=\\frac12$ kullanıldı.",
+    "Denklem $\\arctan x=0$ hâline gelir.",
+    "$\\arctan$ kesin artandır (türevi $\\frac1{1+x^2}>0$), yani bire birdir. $\\arctan 0=0$ olduğundan **tek** çözüm $x=0$'dır.\n\n**Tuzak:** $e^{-\\ln2}=-2$ yazmak. Eksi işareti üstte olduğundan sonuç $\\frac12$'dir. Ayrıca $\\tan$ periyodik diye $x=k\\pi$ gibi çözümler ekleme; $\\arctan$ periyodik değildir."
+   ],
+   "answer": "Yalnız $x=0$."
+  },
+  {
+   "id": "MAT1-V2-S55",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 55,
+   "title": "$y=(4\\arctan x)^x$ fonksiyonunun $(1,\\pi)$ noktasındaki türevi",
+   "topic": "Logaritmik türev, arctan",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 3(b)",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=4"
+   },
+   "prompt": "$y=(4\\arctan x)^x$ eğrisi için $(x,y)=(1,\\pi)$ noktasında $\\dfrac{dy}{dx}$ değerini bulun ve sadeleştirin.",
+   "steps": [
+    "**Nokta kontrolü:** $\\arctan1=\\frac\\pi4$, dolayısıyla $y(1)=(4\\cdot\\frac\\pi4)^1=\\pi$. ✓",
+    "Taban ve üs birlikte değiştiği için logaritma al ($x>0$ iken $4\\arctan x>0$):\n$$\\ln y=x\\ln(4\\arctan x).$$",
+    "Çarpım ve zincir kuralıyla türev al:\n$$\\frac{y'}{y}=\\ln(4\\arctan x)+x\\cdot\\frac{1}{4\\arctan x}\\cdot\\frac{4}{1+x^2}.$$",
+    "$x=1$ koy: $4\\arctan1=\\pi$ ve $\\dfrac{4}{1+1}=2$:\n$$\\frac{y'}{\\pi}=\\ln\\pi+\\frac{2}{\\pi}.$$",
+    "$y=\\pi$ ile çarp: $y'=\\pi\\ln\\pi+2$.\n\n**Tuzak:** $\\pi$ ile yalnız ilk terimi çarpmak. Parantezin tamamı çarpılır: $\\pi\\cdot\\frac2\\pi=2$."
+   ],
+   "answer": "$\\left.\\dfrac{dy}{dx}\\right|_{(1,\\pi)}=\\pi\\ln\\pi+2$."
+  },
+  {
+   "id": "MAT1-V2-S56",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 56,
+   "title": "$e^{2y}+x=y$: kapalı fonksiyonda $y'$ ve $y''$",
+   "topic": "Üstel kapalı türev, ikinci türev",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2016 Güz Term Test 2, Soru 4",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov16.pdf#page=5"
+   },
+   "prompt": "$e^{2y}+x=y$ olsun. $(x,y)=(-1,0)$ noktasında\n\na) $\\dfrac{dy}{dx}$ değerini,\nb) $\\dfrac{d^2y}{dx^2}$ değerini bulun.",
+   "steps": [
+    "Nokta kontrolü: $e^0+(-1)=0$ ✓.",
+    "**(a)** Kapalı türev ($y=y(x)$):\n$$2e^{2y}y'+1=y'.\\qquad(*)$$",
+    "$y=0$ koy: $2y'+1=y'\\Rightarrow y'=-1$.",
+    "**(b)** $(*)$ eşitliğini **sayı koymadan önce** bir kez daha türevle. $2e^{2y}y'$ terimi, ikisi de $x$'e bağlı iki çarpandan oluşur:\n$$\\underbrace{4e^{2y}(y')^2}_{(2e^{2y})'\\,\\cdot\\,y'}+2e^{2y}y''=y''.$$",
+    "$y=0$, $y'=-1$ koy: $4+2y''=y''\\Rightarrow y''=-4$.",
+    "**Kontrol (açık formül):** $(*)$'dan $y'=\\dfrac{1}{1-2e^{2y}}$. Bunun türevi $y''=\\dfrac{4e^{2y}y'}{(1-2e^{2y})^2}$ olur ve noktada $\\dfrac{4\\cdot(-1)}{1}=-4$ verir. ✓\n\n**Tuzak:** $y'=-1$ sayısını bulup onun türevini almak ($0$ çıkar). İkinci türev için $(*)$ denklemi, değişkenler dururken türevlenmelidir. $(y')^2$ terimini unutmak da sık görülür."
+   ],
+   "answer": "(a) $-1$; (b) $-4$."
+  },
+  {
+   "id": "MAT1-V2-S57",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 57,
+   "title": "$f(x)=xe^x$ için $(f^{-1})'(e)$",
+   "topic": "Ters fonksiyonun türevi",
+   "difficulty": "Kolay",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 1(c)",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=2"
+   },
+   "prompt": "$x\\ge0$ için $f(x)=xe^x$ olsun. $(f^{-1})'(e)$ değerini bulun.",
+   "steps": [
+    "**Ters var mı?** $f'(x)=e^x+xe^x=(1+x)e^x>0$ ($x\\ge0$). $f$ kesin artandır, dolayısıyla tersi vardır.",
+    "**$f^{-1}(e)$'yi bul:** $xe^x=e$ denklemini $x=1$ sağlar; $f$ bire bir olduğu için başka çözüm yoktur. $f^{-1}(e)=1$. Ters fonksiyonun formülünü bulmaya gerek yoktur (temel fonksiyonlarla yazılamaz zaten).",
+    "Formül:\n$$(f^{-1})'(e)=\\frac{1}{f'(f^{-1}(e))}=\\frac{1}{f'(1)}=\\frac{1}{2e}.$$\n\n**Tuzak:** $\\dfrac1{f'(e)}$ hesaplamak. $e$, $f$'nin **çıktısıdır**; $f'$ ise girdi olan $1$'de alınır."
+   ],
+   "answer": "$\\dfrac{1}{2e}$."
+  },
+  {
+   "id": "MAT1-V2-S58",
+   "exam": "2. Vize",
+   "moduleId": "08",
+   "module": "Üstel, logaritmik ve ters fonksiyonlar",
+   "number": 58,
+   "title": "Soğuyan cisim: sıcaklık ne zaman $50^\\circ$C idi?",
+   "topic": "Üstel azalma, Newton soğuma yasası",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002), Soru 2",
+    "url": "https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf#page=4"
+   },
+   "prompt": "Sıcak bir cisim $10^\\circ$C'lik serin bir odaya konuyor. Saat 14.00'te cismin sıcaklığı $30^\\circ$C, 15.00'te $15^\\circ$C'dir. Cismin sıcaklığı saat kaçta $50^\\circ$C idi?",
+   "steps": [
+    "**Model:** Newton soğuma yasası, soğuma hızının oda ile sıcaklık **farkıyla** orantılı olduğunu söyler: $T'=k(T-10)$. $u=T-10$ dersek $u'=ku$, yani $u=u_0e^{kt}$.",
+    "$t$ saat, $t=0$ saat 14.00 olsun. $u(0)=30-10=20$:\n$$T(t)=10+20e^{kt}.$$",
+    "$T(1)=15$'ten $20e^{k}=5\\Rightarrow e^k=\\frac14$. $k$'yi ondalığa çevirmeye gerek yok: $e^{kt}=\\left(\\frac14\\right)^t$.\n$$T(t)=10+20\\cdot4^{-t}.$$",
+    "$T(t)=50$: $20\\cdot4^{-t}=40\\Rightarrow4^{-t}=2\\Rightarrow2^{-2t}=2^1\\Rightarrow t=-\\frac12$.",
+    "**Yorum:** $t=-\\frac12$, 14.00'ten yarım saat **öncesi**, yani 13.30'dur.",
+    "**Kontrol:** Fark her yarım saatte yarıya iner: $40\\to20\\to10\\to5$. Bunlar 13.30, 14.00, 14.30 ve 15.00'e karşılık gelir ve $50,30,20,15$ derece verir. ✓\n\n**Tuzak:** $T=30e^{kt}$ yazmak. Üstel azalan şey sıcaklığın kendisi değil, oda ile **farkıdır**. Negatif $t$ çıkması da hata değildir; geçmiş bir anı gösterir."
+   ],
+   "answer": "Saat 13.30'da."
+  },
+  {
    "id": "MAT1-V2-S17",
    "exam": "2. Vize",
    "moduleId": "09",
@@ -2662,6 +2884,313 @@ window.MAT1_ORNEK_SINAV = {
    "answer": "(a) $[a, b]$'de sürekli, $(a, b)$'de türevlenebilir $f$ için $f(b) - f(a) = f'(c)(b - a)$ sağlayan $c \\in (a, b)$ vardır. (b) Kritik noktalarda $f'(x_1) = f'(x_2) = 0$ olduğundan, $f'$'ye $[x_1, x_2]$ üzerinde Rolle Teoremi uygulanarak $f''(c) = 0$ sağlayan $c \\in (x_1, x_2)$ elde edilir."
   },
   {
+   "id": "MAT1-V2-S59",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 59,
+   "title": "$\\frac{5x}{3^{\\sqrt x}}$ ve $(x+1)^{101/(e^x-1)}$ limitleri",
+   "topic": "Büyüme hızı, $1^\\infty$ belirsizliği",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 3",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=3"
+   },
+   "prompt": "Limitleri (varsa) hesaplayın.\n\na) $\\displaystyle\\lim_{x\\to\\infty}\\frac{5x}{3^{\\sqrt x}}$\nb) $\\displaystyle\\lim_{x\\to0}(x+1)^{\\frac{101}{e^x-1}}$",
+   "steps": [
+    "**(a)** Biçim $\\frac\\infty\\infty$. Doğrudan türev almak yerine $t=\\sqrt x$ ($x=t^2$, $t\\to\\infty$) koymak ifadeyi temizler:\n$$\\lim_{t\\to\\infty}\\frac{5t^2}{3^t}.$$",
+    "İki kez L'Hôpital uygula (her adımda biçim yine $\\frac\\infty\\infty$):\n$$\\lim_{t\\to\\infty}\\frac{10t}{3^t\\ln3}=\\lim_{t\\to\\infty}\\frac{10}{3^t(\\ln3)^2}=0.$$",
+    "**(b)** $x\\to0$ iken taban $\\to1$, üs $\\to\\pm\\infty$: biçim $1^\\infty$. $y$ ifadenin kendisi olsun:\n$$\\ln y=\\frac{101\\ln(1+x)}{e^x-1}\\qquad\\left(\\tfrac00\\right).$$",
+    "L'Hôpital:\n$$\\lim_{x\\to0}\\ln y=101\\lim_{x\\to0}\\frac{\\frac1{1+x}}{e^x}=101.$$",
+    "Üstele geri dön: $\\lim y=e^{101}$.",
+    "**Kısa yol kontrolü:** $1^\\infty$ biçiminde $\\lim u^v=e^{\\lim v(u-1)}$. Burada $v(u-1)=\\dfrac{101x}{e^x-1}\\to101$. ✓\n\n**Tuzak:** (b)'de \"$1$'in her kuvveti $1$'dir\" deyip $1$ yazmak. $1^\\infty$ belirsizdir. Diğer hata, $101$'i bulup $e^{101}$'e geri dönmemektir."
+   ],
+   "answer": "(a) $0$; (b) $e^{101}$."
+  },
+  {
+   "id": "MAT1-V2-S60",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 60,
+   "title": "$\\displaystyle\\lim_{x\\to\\infty}(e^{6x}+11x)^{17/x}$",
+   "topic": "$\\infty^0$ belirsizliği, baskın terim",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014), Soru 5(b)",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf#page=4"
+   },
+   "prompt": "$\\displaystyle\\lim_{x\\to\\infty}\\left(e^{6x}+11x\\right)^{\\frac{17}{x}}$ limitini hesaplayın.",
+   "steps": [
+    "Taban $\\to\\infty$, üs $\\to0$: biçim $\\infty^0$, belirsiz. Logaritma al:\n$$\\ln y=\\frac{17\\ln(e^{6x}+11x)}{x}\\qquad\\left(\\tfrac\\infty\\infty\\right).$$",
+    "**L'Hôpital yerine baskın terim:** Logaritmanın içinde $e^{6x}$'i paranteze al:\n$$\\ln(e^{6x}+11x)=\\ln\\!\\big(e^{6x}(1+11xe^{-6x})\\big)=6x+\\ln(1+11xe^{-6x}).$$",
+    "$xe^{-6x}\\to0$ olduğundan ikinci terim $\\ln1=0$'a gider. Buna göre\n$$\\ln y=17\\cdot\\frac{6x+\\ln(1+11xe^{-6x})}{x}\\to17\\cdot6=102.$$",
+    "$\\lim y=e^{102}$.",
+    "**L'Hôpital ile kontrol:** $17\\cdot\\dfrac{6e^{6x}+11}{e^{6x}+11x}$; pay ve paydayı $e^{6x}$'e böl: $17\\cdot\\dfrac{6+11e^{-6x}}{1+11xe^{-6x}}\\to102$ ✓.\n\n**Tuzak:** $\\ln(e^{6x}+11x)=6x+\\ln(11x)$ yazmak. Toplamın logaritması ayrılmaz; önce ortak çarpan parantezine al."
+   ],
+   "answer": "$e^{102}$."
+  },
+  {
+   "id": "MAT1-V2-S61",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 61,
+   "title": "$\\displaystyle\\lim_{x\\to0^+}\\left(\\frac{3x+1}{\\sin x}-\\frac1x\\right)$",
+   "topic": "$\\infty-\\infty$ belirsizliği",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2013 Güz Final (19 Aralık 2013), Soru 5",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/final.pdf#page=4"
+   },
+   "prompt": "$\\displaystyle\\lim_{x\\to0^+}\\left(\\frac{3x+1}{\\sin x}-\\frac1x\\right)$ limitini bulun.",
+   "steps": [
+    "İki terim de $+\\infty$'a gider: $\\infty-\\infty$. L'Hôpital yalnız bölüme uygulanır, bu yüzden payda eşitle:\n$$\\frac{(3x+1)x-\\sin x}{x\\sin x}=\\frac{3x^2+x-\\sin x}{x\\sin x}\\qquad\\left(\\tfrac00\\right).$$",
+    "Birinci L'Hôpital:\n$$\\lim_{x\\to0^+}\\frac{6x+1-\\cos x}{\\sin x+x\\cos x}\\qquad\\left(\\tfrac00\\right).$$",
+    "Biçim hâlâ $\\frac00$, ikinci L'Hôpital:\n$$\\lim_{x\\to0^+}\\frac{6+\\sin x}{2\\cos x-x\\sin x}=\\frac{6}{2}=3.$$",
+    "**Parçalayarak kontrol:** $\\dfrac{3x+1}{\\sin x}-\\dfrac1x=3\\cdot\\dfrac{x}{\\sin x}+\\dfrac{x-\\sin x}{x\\sin x}$. İlk terim $3$'e, ikincisi $\\dfrac{x^3/6}{x^2}\\to0$'a gider. Toplam $3$ ✓.\n\n**Tuzak:** \"$\\infty-\\infty=0$\" demek. Ayrıca paydadaki $x\\sin x$'in türevinde çarpım kuralı gerekir; $(x\\sin x)'=\\cos x$ değildir."
+   ],
+   "answer": "$3$."
+  },
+  {
+   "id": "MAT1-V2-S62",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 62,
+   "title": "$4x^4-2x-3$ polinomunun tam iki reel kökü olduğunu gösterme",
+   "topic": "Ara Değer Teoremi + Rolle, kök sayısı",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 2(b)",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=2"
+   },
+   "prompt": "$P(x)=4x^4-2x-3$ polinomunun tam olarak iki reel kökü olduğunu gösterin.",
+   "steps": [
+    "**İspat planı:** \"Tam iki\" iki ayrı iddiadır: *en az iki* (Ara Değer Teoremi) ve *en çok iki* (Rolle).",
+    "**En az iki kök:** $P$ polinom olduğu için her yerde süreklidir.\n$$P(-1)=4+2-3=3>0,\\quad P(0)=-3<0,\\quad P(1)=-1<0,\\quad P(2)=64-4-3=57>0.$$\nİşaret $(-1,0)$'da ve $(1,2)$'de değişir. Ara Değer Teoremi'ne göre bu iki **ayrık** aralığın her birinde en az bir kök vardır.",
+    "**En çok iki kök:** Çelişki için üç farklı kök $r_1<r_2<r_3$ olsun. $P$ her yerde türevlenebilir ve $P(r_1)=P(r_2)=P(r_3)=0$ olduğundan Rolle, $(r_1,r_2)$ ve $(r_2,r_3)$ aralıklarının her birinde $P'=0$ olan bir nokta verir. Yani $P'$'nin en az iki farklı kökü olmalıdır.",
+    "Oysa $P'(x)=16x^3-2=0\\iff x^3=\\frac18\\iff x=\\frac12$; tek reel kök. Çelişki.",
+    "Kök sayısı hem en az hem en çok $2$, yani tam $2$'dir. $\\blacksquare$\n\n**Tuzak:** Yalnız işaret değişimini gösterip bırakmak. Bu \"en az iki\" demektir; soru \"tam iki\" istiyor. Rolle'yi kullanırken türevlenebilirliği de yaz."
+   ],
+   "answer": "Kökler $(-1,0)$ ve $(1,2)$ aralıklarındadır; $P'$'nin tek kökü olduğundan üçüncü kök olamaz."
+  },
+  {
+   "id": "MAT1-V2-S63",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 63,
+   "title": "$\\displaystyle\\lim_{x\\to0}\\frac{e^{-1/x^2}}{x^3}$",
+   "topic": "Değişken değiştirip L'Hôpital uygulama",
+   "difficulty": "Zor",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 113, 2005 Güz Final (28 Aralık 2005), Soru 2(a)",
+    "url": "https://sertoz.bilkent.edu.tr/courses/math113/2005/final-sol.pdf#page=1"
+   },
+   "prompt": "$\\displaystyle\\lim_{x\\to0}\\frac{e^{-1/x^2}}{x^3}$ limitini hesaplayın.",
+   "steps": [
+    "$x\\to0$ iken $-\\frac1{x^2}\\to-\\infty$, pay $\\to0$; payda da $0$: biçim $\\frac00$.",
+    "**Neden doğrudan L'Hôpital olmaz?** Payın türevi $\\frac{2}{x^3}e^{-1/x^2}$ olur ve ifade $\\dfrac{2e^{-1/x^2}}{3x^5}$'e döner. Paydanın derecesi **artar**, ifade kötüleşir. Yöntemi değiştirmek gerekir.",
+    "$t=\\frac1x$ koy. $x\\to0^\\pm$ iken $t\\to\\pm\\infty$ olur:\n$$\\frac{e^{-1/x^2}}{x^3}=t^3e^{-t^2}=\\frac{t^3}{e^{t^2}}\\qquad\\left(\\tfrac{\\pm\\infty}{\\infty}\\right).$$",
+    "Şimdi L'Hôpital işe yarar:\n$$\\lim_{t\\to\\pm\\infty}\\frac{3t^2}{2te^{t^2}}=\\lim_{t\\to\\pm\\infty}\\frac{3t}{2e^{t^2}}=\\lim_{t\\to\\pm\\infty}\\frac{3}{4te^{t^2}}=0.$$",
+    "İki tek taraflı limit de $0$ olduğundan limit $0$'dır.",
+    "**Anlamı:** $e^{-1/x^2}$, $0$ yakınında $x$'in her kuvvetinden hızlı sıfıra gider. Aynı yöntem $\\frac{e^{-1/x^2}}{x^n}\\to0$ sonucunu her $n$ için verir.\n\n**Tuzak:** L'Hôpital'i kör biçimde tekrarlamak. İfade her adımda büyüyorsa dur, $t=\\frac1x$ dene. $t\\to-\\infty$ yönünü de kontrol etmeyi unutma."
+   ],
+   "answer": "$0$."
+  },
+  {
+   "id": "MAT1-V2-S64",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 64,
+   "title": "Parçalı fonksiyonun $[0,8]$ üzerindeki mutlak ekstremumları",
+   "topic": "Kapalı aralık yöntemi, birleşme noktası",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 113, 2005 Güz Second Midterm (2 Aralık 2005), Soru 3",
+    "url": "https://sertoz.bilkent.edu.tr/courses/math113/2005/midterm2-sol.pdf#page=2"
+   },
+   "prompt": "$$f(x)=\\begin{cases}x^3-4x^2-3x+8,&0\\le x\\le5\\\\ x^2-14x+63,&5\\le x\\le8\\end{cases}$$\nfonksiyonunun $[0,8]$ üzerindeki en küçük ve en büyük değerlerini bulun.",
+   "steps": [
+    "**Süreklilik:** $x=5$'te birinci parça $125-100-15+8=18$, ikinci parça $25-70+63=18$ verir. $f$ sürekli, aralık kapalı; Ekstremum Değer Teoremi'ne göre maksimum ve minimum **vardır**.",
+    "**$(0,5)$ içindeki kritik noktalar:** $f'(x)=3x^2-8x-3=(3x+1)(x-3)=0$. $x=-\\frac13$ aralık dışında, $x=3$ içeride.",
+    "**$(5,8)$ içindeki kritik noktalar:** $f'(x)=2x-14=0\\Rightarrow x=7$.",
+    "**Birleşme noktası:** $f'_-(5)=75-40-3=32$, $f'_+(5)=10-14=-4$. Eşit değiller, yani $f'(5)$ yok; $x=5$ de **kritik noktadır**.",
+    "Aday listesi (uçlar + kritik noktalar):\n$$f(0)=8,\\quad f(3)=27-36-9+8=-10,\\quad f(5)=18,\\quad f(7)=49-98+63=14,\\quad f(8)=64-112+63=15.$$",
+    "En küçük $-10$, en büyük $18$.\n\n**Tuzak:** $x=5$'i listeye almamak. Burada maksimum tam olarak o köşede oluşuyor; atlayan $15$ bulur."
+   ],
+   "answer": "Mutlak minimum $f(3)=-10$; mutlak maksimum $f(5)=18$."
+  },
+  {
+   "id": "MAT1-V2-S65",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 65,
+   "title": "Parçalı fonksiyonda Ortalama Değer Teoremi",
+   "topic": "ODT koşulları ve $c$ değerleri",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 7",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=5"
+   },
+   "prompt": "$$g(x)=\\begin{cases}x^3,&-2\\le x\\le0\\\\ x^2,&0<x\\le2\\end{cases}$$\n\na) $x=0$'daki sol ve sağ türevleri bulun.\nb) $g$ bu aralıkta Ortalama Değer Teoremi'nin koşullarını sağlar mı? Açıklayın.\nc) Teoremin sonucundaki $\\dfrac{g(b)-g(a)}{b-a}=g'(c)$ eşitliğini sağlayan bütün $c$ değerlerini bulun.",
+   "steps": [
+    "**(a)** $g(0)=0$. Tanımdan:\n$$g'_-(0)=\\lim_{h\\to0^-}\\frac{h^3-0}{h}=0,\\qquad g'_+(0)=\\lim_{h\\to0^+}\\frac{h^2-0}{h}=0.$$\nEşit olduklarından $g'(0)=0$ vardır.",
+    "**(b)** $x\\ne0$ noktalarında $g$ polinomdur, $0$'da (a)'ya göre türevlenebilir. Türevlenebilirlik sürekliliği gerektirir. Buna göre $g$, $[-2,2]$'de sürekli ve $(-2,2)$'de türevlenebilirdir; koşullar **sağlanır**.",
+    "**(c)** Kirişin eğimi:\n$$\\frac{g(2)-g(-2)}{2-(-2)}=\\frac{4-(-8)}{4}=3.$$",
+    "**Sol parça** ($-2<c<0$): $3c^2=3\\Rightarrow c=\\pm1$; yalnız $c=-1$ bu parçada.",
+    "**Sağ parça** ($0<c<2$): $2c=3\\Rightarrow c=\\frac32$, parçanın içinde.",
+    "$c=0$: $g'(0)=0\\ne3$. Sonuç: $c\\in\\{-1,\\frac32\\}$. Teorem \"en az bir\" der; burada iki tane var.\n\n**Tuzak:** Bulunan her kökü kabul etmek. $c=1$, $3c^2=3$'ü sağlar ama orada kural $x^3$ değil $x^2$'dir. Her kökü kendi parçasında kontrol et."
+   ],
+   "answer": "(a) ikisi de $0$; (b) evet; (c) $c=-1$ ve $c=\\dfrac32$."
+  },
+  {
+   "id": "MAT1-V2-S66",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 66,
+   "title": "$\\ln\\cos x$ ve $\\cot^2 2x$ içeren parçalı fonksiyonun sürekliliği",
+   "topic": "Belirsizlikle süreklilik inceleme",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış bütünleme",
+   "source": {
+    "label": "Ondokuz Mayıs Üniversitesi · Analiz I, Bütünleme Sınavı (3 Şubat 2024), Soru 9",
+    "url": "https://mat-fen.omu.edu.tr/en/degisken/odevler-quizler-calisma-sorulari-cevap-anahtarlari-2/analizI05022024.pdf#page=1"
+   },
+   "prompt": "$$f(x)=\\begin{cases}(x+2)^2+\\ln\\cos x,&x\\le0\\\\[4pt] \\dfrac{e^x}{x^2\\cot^2 2x},&x>0\\end{cases}$$\nfonksiyonunun $x=0$ noktasındaki sürekliliğini inceleyin.",
+   "steps": [
+    "**Süreklilik için üç şey gerekir:** $f(0)$ tanımlı, iki tek taraflı limit var ve üçü de eşit.",
+    "**Değer ve sol limit:** $x\\le0$ kuralı $0$'da süreklidir ($\\cos0=1>0$):\n$$f(0)=\\lim_{x\\to0^-}f(x)=(0+2)^2+\\ln1=4.$$",
+    "**Sağ limit:** $x^2\\cot^2 2x$ ifadesi $0\\cdot\\infty$ biçimindedir. $\\cot=\\frac1{\\tan}$ yazmak belirsizliği tanıdık hâle getirir:\n$$\\frac{e^x}{x^2\\cot^2 2x}=e^x\\cdot\\frac{\\tan^2 2x}{x^2}=e^x\\left(\\frac{\\tan 2x}{x}\\right)^2.$$",
+    "$\\displaystyle\\lim_{x\\to0}\\frac{\\tan2x}{x}=\\lim_{x\\to0}2\\cdot\\frac{\\tan 2x}{2x}=2$ (L'Hôpital ile de $\\frac{2\\sec^2 2x}{1}\\to2$). Böylece\n$$\\lim_{x\\to0^+}f(x)=1\\cdot2^2=4.$$",
+    "$f(0)=\\lim_{x\\to0^-}f=\\lim_{x\\to0^+}f=4$, yani $f$ $x=0$'da **süreklidir**.\n\n**Tuzak:** $\\left(\\frac{\\tan2x}{x}\\right)^2$ limitinde kareyi unutup $2$ yazmak; o zaman yanlışlıkla \"süreksiz\" denir."
+   ],
+   "answer": "Üç değer de $4$; $f$, $x=0$'da süreklidir."
+  },
+  {
+   "id": "MAT1-V2-S67",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 67,
+   "title": "$(e^{-x}+3x)^{2/x}$ ve arcsec–arctan limiti",
+   "topic": "$1^\\infty$ ve sonsuzda $0/0$",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2015 Güz Term Test 2, Soru 5",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov15.pdf#page=6"
+   },
+   "prompt": "Her limitin hangi belirsizlik türünde olduğunu belirtin, sonra hesaplayın.\n\na) $\\displaystyle\\lim_{x\\to0^+}\\left(e^{-x}+3x\\right)^{2/x}$\nb) $\\displaystyle\\lim_{x\\to-\\infty}\\frac{\\pi-2\\operatorname{arcsec}(2x)}{\\pi+2\\arctan(3x)}$",
+   "steps": [
+    "**(a)** Taban $\\to1$, üs $\\to\\infty$: biçim $1^\\infty$. Logaritma al, sonra L'Hôpital uygula:\n$$\\lim_{x\\to0^+}\\frac{2\\ln(e^{-x}+3x)}{x}=2\\lim_{x\\to0^+}\\frac{-e^{-x}+3}{e^{-x}+3x}=2\\cdot\\frac{-1+3}{1}=4.$$",
+    "Limit $e^4$'tür.",
+    "**(b)** $x\\to-\\infty$ iken $\\operatorname{arcsec}(2x)=\\arccos\\frac1{2x}\\to\\arccos0=\\frac\\pi2$ ve $\\arctan(3x)\\to-\\frac\\pi2$. Pay ve payda $0$'a gider: $\\frac00$.",
+    "**Türevler:** $\\operatorname{arcsec}(2x)=\\arccos\\frac{1}{2x}$ için zincir kuralı, $x<0$ iken\n$$\\frac{d}{dx}\\operatorname{arcsec}(2x)=\\frac{2}{|2x|\\sqrt{4x^2-1}}=\\frac{1}{|x|\\sqrt{4x^2-1}},\\qquad \\frac{d}{dx}\\arctan(3x)=\\frac{3}{1+9x^2}.$$",
+    "L'Hôpital:\n$$\\lim_{x\\to-\\infty}\\frac{-\\dfrac{2}{|x|\\sqrt{4x^2-1}}}{\\dfrac{6}{1+9x^2}}=-\\frac13\\lim_{x\\to-\\infty}\\frac{1+9x^2}{|x|\\sqrt{4x^2-1}}.$$",
+    "$\\sqrt{4x^2-1}=|x|\\sqrt{4-\\frac1{x^2}}$ olduğundan payda $x^2\\sqrt{4-\\frac1{x^2}}$ olur:\n$$-\\frac13\\cdot\\lim_{x\\to-\\infty}\\frac{\\frac1{x^2}+9}{\\sqrt{4-\\frac1{x^2}}}=-\\frac13\\cdot\\frac92=-\\frac32.$$",
+    "Burada ikinci kez L'Hôpital uygulamak ifadeyi karmaşıklaştırır; en yüksek kuvvete bölmek yeterlidir.\n\n**Tuzak:** arcsec türevindeki mutlak değeri düşürmek. $x\\to-\\infty$ olduğu için $|x|=-x$'tir; mutlak değer unutulursa işaret ters çıkar ve $+\\frac32$ bulunur."
+   ],
+   "answer": "(a) $1^\\infty$, $e^4$; (b) $\\frac00$, $-\\dfrac32$.",
+   "notes": [
+    "Not: Sınavın soru ortalaması 5,93/10 olarak verilmiş. $\\operatorname{arcsec}u=\\arccos\\frac1u$, $|u|\\ge1$."
+   ]
+  },
+  {
+   "id": "MAT1-V2-S68",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 68,
+   "title": "$\\frac{x}{\\ln x}=4$ denkleminin kaç çözümü var?",
+   "topic": "Monotonlukla kök sayısı, parametreye genelleme",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "UBC · MATH 100, Aralık 2019 Final, Soru 12",
+    "url": "https://wiki.ubc.ca/Science:Math_Exam_Resources/Courses/MATH100/December_2019/Question_12"
+   },
+   "prompt": "$\\dfrac{x}{\\ln x}=4$ denkleminin kaç çözümü vardır? Cevabınızı gerekçelendirin.",
+   "steps": [
+    "**Tanım:** $x>0$ ve $x\\ne1$. Payda sorununu kaldırmak için $x=4\\ln x$ yaz ve $f(x)=x-4\\ln x$ ($x>0$) tanımla. $f(1)=1\\ne0$ olduğundan bu dönüşüm yeni kök eklemez; iki denklemin çözümleri aynıdır.",
+    "**Monotonluk:** $f'(x)=1-\\frac4x$. $(0,4)$'te $f'<0$ (azalan), $(4,\\infty)$'da $f'>0$ (artan). $x=4$ mutlak minimumdur:\n$$f(4)=4-4\\ln4=4(1-\\ln4)<0\\qquad(4>e\\Rightarrow\\ln4>1).$$",
+    "**Her kolda bir kök:** $f(1)=1>0$ ve $f(4)<0$, dolayısıyla Ara Değer Teoremi $(1,4)$'te bir kök verir. $f(16)=16-16\\ln2=16(1-\\ln2)>0$, dolayısıyla $(4,16)$'da da bir kök vardır.",
+    "**Başka kök yok:** $f$, $(0,4)$ ve $(4,\\infty)$ üzerinde kesin monoton olduğundan her kolda en çok bir kök bulunur. Toplam **iki** çözüm (yaklaşık $1{,}43$ ve $8{,}61$).",
+    "**Genelleme ($\\frac{x}{\\ln x}=k$):** $h(x)=\\frac x{\\ln x}$ için $h'(x)=\\dfrac{\\ln x-1}{(\\ln x)^2}$. $(1,\\infty)$'da minimum $h(e)=e$; $(0,1)$'de ise $h$ azalır ve bütün negatif değerleri birer kez alır. Buna göre\n$$k<0:\\ 1\\text{ çözüm},\\qquad 0\\le k<e:\\ 0,\\qquad k=e:\\ 1,\\qquad k>e:\\ 2.$$\n$4>e$ olduğundan iki çözüm bulunması bu tabloyla uyumludur.\n\n**Tuzak:** Yalnız \"kritik nokta bir tane, demek ki bir kök var\" demek. Kök sayısını **minimum değerin işareti** ile uç davranış belirler."
+   ],
+   "answer": "Tam iki çözüm; biri $(1,4)$, diğeri $(4,16)$ aralığında."
+  },
+  {
+   "id": "MAT1-V2-S69",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 69,
+   "title": "$2<f'(x)<5$ ve $f(4)=2$ ise $f(1)$ hangi değerleri alabilir?",
+   "topic": "ODT ile değer aralığı bulma",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "UC Berkeley · Math 1A (Prof. Paulin), 2019 Güz Midterm 2 (002), Soru 3",
+    "url": "https://math.berkeley.edu/~apaulin/1AMidterm2%28002%29Fall2019sol.pdf#page=5"
+   },
+   "prompt": "$f$, $\\mathbb R$ üzerinde türevlenebilir ve her $x$ için $2<f'(x)<5$ olsun. $f(4)=2$ ise $f(1)$'in alabileceği değerler nelerdir?",
+   "steps": [
+    "$f$ her yerde türevlenebilir, dolayısıyla $[1,4]$'te sürekli ve $(1,4)$'te türevlenebilir. ODT uygulanabilir: bir $c\\in(1,4)$ için\n$$\\frac{f(4)-f(1)}{4-1}=f'(c).$$",
+    "$2<f'(c)<5$ olduğundan\n$$6<2-f(1)<15.$$",
+    "$2$ çıkar ve $-1$ ile çarp (eşitsizlik yön değiştirir): $4<-f(1)<13\\Rightarrow-13<f(1)<-4$.",
+    "**Hepsi gerçekten alınır mı?** \"Alabileceği değerler\" sorulduğu için bunu da göstermek gerekir. $2<m<5$ olan her $m$ için $f(x)=2+m(x-4)$ koşulları sağlar ve $f(1)=2-3m$ olur. $m$, $(2,5)$'i tararken $2-3m$ tam olarak $(-13,-4)$'ü tarar.",
+    "Bu yüzden cevap yalnız bir sınır değil, kümenin **tamamıdır**.\n\n**Tuzak:** $-1$ ile çarparken eşitsizlik yönünü çevirmemek ve uçları dahil etmek. $f'$ kesin eşitsizlik sağladığı için $-13$ ve $-4$ alınamaz."
+   ],
+   "answer": "$f(1)\\in(-13,-4)$."
+  },
+  {
+   "id": "MAT1-V2-S70",
+   "exam": "2. Vize",
+   "moduleId": "09",
+   "module": "Belirsizlikler, ekstremum ve teoremler",
+   "number": 70,
+   "title": "$\\arctan x=2+7x$ denkleminin tam bir reel çözümü olduğunu gösterme",
+   "topic": "Ara Değer Teoremi + ODT, teklik",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Örnek sınav",
+   "source": {
+    "label": "UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2, Soru 4",
+    "url": "https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf#page=6"
+   },
+   "prompt": "$\\arctan x=2+7x$ denkleminin tam olarak bir reel çözümü olduğunu gösterin. Kullandığınız teoremleri açıkça belirtin.",
+   "steps": [
+    "$h(x)=\\arctan x-7x-2$ tanımla; denklemin çözümleri $h$'nin kökleridir. $h$ her yerde sürekli ve türevlenebilirdir.",
+    "**Varlık (Ara Değer Teoremi):**\n$$h(0)=-2<0,\\qquad h(-1)=-\\frac\\pi4+7-2=5-\\frac\\pi4>0.$$\n$h$, $[-1,0]$'da sürekli olduğundan $(-1,0)$'da en az bir kök vardır.",
+    "**Teklik:** $a<b$ iki farklı kök olsaydı Rolle (ya da ODT) ile bir $c\\in(a,b)$ için $h'(c)=0$ olurdu. Oysa\n$$h'(x)=\\frac{1}{1+x^2}-7\\le1-7=-6<0\\qquad(\\forall x).$$\nÇelişki; ikinci kök olamaz.",
+    "Varlık ile teklik birlikte \"tam bir çözüm\" demektir. $\\blacksquare$\n\n**Tuzak:** $\\frac1{1+x^2}$ ifadesinin en büyük değerinin $1$ olduğunu yazmadan \"$h'$ açıkça negatif\" demek. Puan bu sınırlama adımındadır."
+   ],
+   "answer": "Kök $(-1,0)$ aralığındadır (yaklaşık $-0{,}33$) ve $h'\\le-6$ olduğu için tektir."
+  },
+  {
    "id": "MAT1-F-S1",
    "exam": "Final",
    "moduleId": "10",
@@ -3401,6 +3930,433 @@ window.MAT1_ORNEK_SINAV = {
     "Kaynaktaki cevapla aynı."
    ],
    "answer": "En küçük değer $12$'dir; $a = 2$ ve $b = 4$ için elde edilir."
+  },
+  {
+   "id": "MAT1-F-S30",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 30,
+   "title": "Koni içine çizilen en büyük hacimli silindir",
+   "topic": "Optimizasyon, benzer üçgen",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 4",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=3"
+   },
+   "prompt": "Taban yarıçapı $3$ ve yüksekliği $15$ olan bir koni içerisine dairesel dik bir silindir çiziliyor. Böyle bir silindirin sahip olabileceği en büyük hacmi bulun.",
+   "steps": [
+    "**Değişkenler:** Silindirin yarıçapı $r$, yüksekliği $h$. Amaç $V=\\pi r^2h$; iki değişken var, bir bağ gerekir.",
+    "**Bağ (benzer üçgen):** Silindirin üstünde kalan küçük koninin yarıçapı $r$, yüksekliği $15-h$'dir ve büyük koniye benzer:\n$$\\frac{15-h}{r}=\\frac{15}{3}=5\\ \\Longrightarrow\\ h=15-5r.$$",
+    "**Tek değişken ve aralık:** $0\\le r\\le3$ için\n$$V(r)=\\pi r^2(15-5r)=\\pi(15r^2-5r^3).$$",
+    "**Kritik nokta:** $V'(r)=\\pi(30r-15r^2)=15\\pi r(2-r)=0\\Rightarrow r=0$ veya $r=2$.",
+    "**Mutlak maksimum:** $V$ sürekli, aralık kapalı. $V(0)=0$, $V(3)=0$, $V(2)=\\pi\\cdot4\\cdot5=20\\pi$. En büyüğü $20\\pi$.",
+    "**Kontrol:** Genel sonuç $r=\\frac23R$, $h=\\frac13H$'dir; burada $r=2$, $h=5$ ✓.\n\n**Tuzak:** Benzerliği $\\frac hr=5$ diye kurmak. Benzer olan, silindirin **üstünde** kalan konidir; onun yüksekliği $15-h$'dir."
+   ],
+   "answer": "$r=2$, $h=5$ için $V_{\\max}=20\\pi$."
+  },
+  {
+   "id": "MAT1-F-S31",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 31,
+   "title": "150 cm tel: kare ve çember alanları toplamının minimumu",
+   "topic": "Optimizasyon, uç nokta karşılaştırması",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2014 Güz Final (8 Aralık 2014), Soru 2",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1415guz/final.pdf#page=2"
+   },
+   "prompt": "Uzunluğu $150$ cm olan bir tel iki parçaya ayrılıyor. Birinci parçadan bir kare, ikinci parçadan yarıçapı $r$ olan bir çember yapılıyor. Bu iki şeklin alanları toplamının minimum olması için parçaların uzunlukları ne olmalıdır? Türev yardımıyla bulun.",
+   "steps": [
+    "Kareye giden parça $x$ cm olsun, $0\\le x\\le150$. Karenin kenarı $\\frac x4$. Çembere kalan $150-x=2\\pi r$, yani $r=\\frac{150-x}{2\\pi}$.",
+    "**Toplam alan:**\n$$A(x)=\\frac{x^2}{16}+\\pi\\left(\\frac{150-x}{2\\pi}\\right)^2=\\frac{x^2}{16}+\\frac{(150-x)^2}{4\\pi}.$$",
+    "**Türev:**\n$$A'(x)=\\frac x8-\\frac{150-x}{2\\pi}=0\\ \\Longrightarrow\\ \\pi x=4(150-x)\\ \\Longrightarrow\\ x=\\frac{600}{\\pi+4}\\approx84{,}01.$$",
+    "$A''(x)=\\frac18+\\frac1{2\\pi}>0$ (her $x$): $A$ yukarı konkavdır ve tek kritik nokta **mutlak minimumdur**. Uçları ayrıca denemeye gerek kalmaz.",
+    "Çembere kalan: $150-\\dfrac{600}{\\pi+4}=\\dfrac{150\\pi}{\\pi+4}\\approx65{,}99$ cm.",
+    "**Kontrol:** Minimumda karenin kenarı $\\frac{150}{\\pi+4}$, çemberin yarıçapı $\\frac{75}{\\pi+4}$. Yani kenar $=2r$ (çemberin çapı) ✓; bu tür sorunun bilinen sonucudur.\n\n**Tuzak:** Soru **maksimumu** isteseydi kritik nokta cevap olmazdı. Yukarı konkav fonksiyonun maksimumu uçtadır ($x=0$, telin tamamı çember). Ne istendiğini oku."
+   ],
+   "answer": "Kare için $\\dfrac{600}{\\pi+4}\\approx84{,}0$ cm, çember için $\\dfrac{150\\pi}{\\pi+4}\\approx66{,}0$ cm."
+  },
+  {
+   "id": "MAT1-F-S32",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 32,
+   "title": "$y=\\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tam grafik incelemesi",
+   "topic": "Tam eğri çizimi, asimptotlar",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "TOBB ETÜ · MAT 101 Matematik I, 2013 Güz 2. Ara Sınav (20 Kasım 2013), Soru 5",
+    "url": "https://matservis.etu.edu.tr/mat101/calismasorular/eskisinavlar/1314guz/vize_2.pdf#page=4"
+   },
+   "prompt": "$y=\\dfrac{x^2-4}{x^2-1}$ fonksiyonunun tanım kümesini, artan–azalan olduğu aralıkları, varsa asimptotlarını, maksimum/minimum noktalarını ve bükeyliğini inceleyerek grafiğini çizin.",
+   "steps": [
+    "**Önce sadeleştir:** $y=\\dfrac{(x^2-1)-3}{x^2-1}=1-\\dfrac{3}{x^2-1}$. Türevler bu biçimde çok kısalır.",
+    "**Tanım, simetri, kesişim:** $D=\\mathbb R\\setminus\\{-1,1\\}$. $y(-x)=y(x)$, çift fonksiyon. $x$-kesişimleri $(\\pm2,0)$, $y$-kesişimi $(0,4)$.",
+    "**Asimptotlar:** $x\\to\\pm\\infty$ iken $y\\to1$: yatay asimptot $y=1$. $x\\to1^+$ iken $x^2-1\\to0^+$, $y\\to-\\infty$; $x\\to1^-$ iken $y\\to+\\infty$. Simetriden $x\\to-1^-$: $-\\infty$, $x\\to-1^+$: $+\\infty$. Düşey asimptotlar $x=\\pm1$.",
+    "**Birinci türev:**\n$$y'=\\frac{6x}{(x^2-1)^2}.$$\nPayda pozitif, işareti $x$ belirler: $(-\\infty,-1)$ ve $(-1,0)$'da azalan, $(0,1)$ ve $(1,\\infty)$'da artan. $x=0$'da **yerel minimum** $y(0)=4$.",
+    "**İkinci türev:**\n$$y''=\\frac{6(x^2-1)^2-6x\\cdot4x(x^2-1)}{(x^2-1)^4}=\\frac{-6(3x^2+1)}{(x^2-1)^3}.$$\n$3x^2+1>0$ olduğundan işareti payda belirler: $|x|<1$'de $y''>0$ (yukarı bükey), $|x|>1$'de $y''<0$ (aşağı bükey).",
+    "**Büküm yok:** Konkavlık $x=\\pm1$'de değişir ama bu noktalar tanım kümesinde değildir.",
+    "**Çizim:** Ortada, $x=\\pm1$ arasında tabanı $(0,4)$ olan U biçimli kol. Dışarıda $x=\\pm1$'de $-\\infty$'dan başlayıp $(\\pm2,0)$'dan geçerek $y=1$'e **alttan** yaklaşan iki kol ($1-\\frac3{x^2-1}<1$).\n\n**Tuzak:** $y(0)=4$ yerel minimumdur ama mutlak değildir; dış kollar $-\\infty$'a iner. Mutlak maksimum ve minimum yoktur."
+   ],
+   "answer": "DA: $x=\\pm1$; YA: $y=1$; yerel min $(0,4)$; $(-1,1)$'de yukarı, $|x|>1$'de aşağı bükey; büküm noktası yok."
+  },
+  {
+   "id": "MAT1-F-S33",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 33,
+   "title": "Verilen özelliklerden $f(x)=\\dfrac{ax^3+b}{|x|^3+c}$ için $a,b,c$ bulma",
+   "topic": "Grafik özelliklerinden parametre belirleme",
+   "difficulty": "Zor",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 101, 2021 Güz Midterm, Soru 5 (Sertöz derlemesi)",
+    "url": "https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=12"
+   },
+   "prompt": "$(-\\infty,\\infty)$'da iki kez türevlenebilen $f$ şu koşulları sağlıyor:\n\n1. koşul: $f(-5)=0,\\ f(-3)=A,\\ f(0)=B,\\ f(3)=C$ ve $2<A<C$.\n2. koşul: $\\displaystyle\\lim_{x\\to-\\infty}f(x)=-2,\\ \\lim_{x\\to\\infty}f(x)=2$.\n3. koşul: $x<0$ için $f'>0$; $x>0$ için $f'<0$.\n4. koşul: $f''(0)=0$; $x<-3$ ve $x>3$ için $f''>0$; $-3<x<0$ ve $0<x<3$ için $f''<0$.\n\na) $y=f(x)$ grafiğini kabaca çizin.\nb) $f(x)=\\dfrac{ax^3+b}{|x|^3+c}$ bu koşulları sağlıyorsa $a,b,c$ kaçtır?",
+   "steps": [
+    "**(a) Koşulları çevir:** $y=-2$ (solda) ve $y=2$ (sağda) yatay asimptot. $f$, $0$'a kadar artıp sonra azalır, dolayısıyla $x=0$'da mutlak maksimum $B$. $x=\\pm3$'te konkavlık değişir: $(-3,A)$ ve $(3,C)$ büküm noktaları. $f''(0)=0$ olduğu hâlde $0$'da işaret değişmez (iki yanda da $-$), büküm yoktur.",
+    "**Çizim:** Soldan $y=-2$'den yukarı konkav yükselir, $(-5,0)$'dan geçer, $(-3,A)$'da bükülür, aşağı konkav olarak $(0,B)$ tepesine çıkar, iner, $(3,C)$'de bükülür ve $y=2$'ye üstten yaklaşır.",
+    "**(b) $a$:** $x\\to\\infty$ iken $f\\to a$, buna göre $a=2$. ($x\\to-\\infty$'da $|x|^3=-x^3$ olur ve limit $-a=-2$ ✓.)",
+    "**$b$:** $f(-5)=0\\Rightarrow-125a+b=0\\Rightarrow b=250$.",
+    "**$c$ için büküm bilgisini kullan.** $x<0$'da $|x|^3=-x^3$:\n$$f=\\frac{2x^3+250}{c-x^3},\\qquad f'=\\frac{6x^2(c-x^3)+3x^2(2x^3+250)}{(c-x^3)^2}=\\frac{(6c+750)x^2}{(c-x^3)^2}.$$",
+    "Bir kez daha türev al ve ortak çarpanları topla:\n$$f''=(6c+750)\\,\\frac{2x(c-x^3)+6x^4}{(c-x^3)^3}=(6c+750)\\,\\frac{2x\\,(c+2x^3)}{(c-x^3)^3}.$$",
+    "$f''$, $x=-3$'te işaret değiştirdiği ve orada sürekli olduğu için $f''(-3)=0$: $c+2(-27)=0\\Rightarrow c=54$.",
+    "**Sağ tarafı doğrula:** $x>0$'da $f'=\\dfrac{(6c-750)x^2}{(x^3+c)^2}$. $c=54$ için $6c-750=-426<0$ ✓. $f''$'nün sıfırı $c-2x^3=0\\Rightarrow x=3$ ✓.",
+    "**Kalan koşul:** $A=f(-3)=\\frac{196}{81}\\approx2{,}42$ ve $C=f(3)=\\frac{304}{81}\\approx3{,}75$; $2<A<C$ ✓.\n\n**Tuzak:** $|x|^3$'ü iki yanda da $x^3$ almak. Sol limit $-2$ olmaz ve hesap çöker. Yalnız sağ taraftan gidilirse $c$ için ikinci dereceden denklem çıkar ($54$ veya $125$); $f'<0$ koşulu $c<125$ gerektirdiğinden $125$ elenir."
+   ],
+   "answer": "$a=2,\\ b=250,\\ c=54$."
+  },
+  {
+   "id": "MAT1-F-S34",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 34,
+   "title": "$a+\\dfrac{b}{x^2}+\\dfrac{c}{x^5}$: asimptot, kök ve bükümden katsayı bulma",
+   "topic": "Grafik özelliklerinden parametre belirleme",
+   "difficulty": "Zor",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 101, 2026 Güz Midterm 2, Soru 1 (Sertöz derlemesi)",
+    "url": "https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=26"
+   },
+   "prompt": "$(-\\infty,0)\\cup(0,\\infty)$'da iki kez türevlenebilen $f$ şu koşulları sağlıyor ($A,B,C$ pozitif sabitler):\n\n1. koşul: $f(-2)=0,\\ f(A)=B,\\ f(2)=C$.\n2. koşul: $\\displaystyle\\lim_{x\\to\\infty}f(x)=3,\\ \\lim_{x\\to-\\infty}f(x)=3$.\n3. koşul: $\\displaystyle\\lim_{x\\to0^+}f(x)=\\infty,\\ \\lim_{x\\to0^-}f(x)=-\\infty$.\n4. koşul: $x<0$ ve $0<x<A$ için $f'<0$; $x>A$ için $f'>0$.\n5. koşul: $x<0$ ve $x>2$ için $f''<0$; $0<x<2$ için $f''>0$.\n\na) $y=f(x)$ grafiğini kabaca çizin.\nb) $f(x)=a+\\dfrac{b}{x^2}+\\dfrac{c}{x^5}$ bu koşulları sağlıyorsa $a,b,c$ kaçtır?",
+   "steps": [
+    "**(a)** $y=3$ iki yönde yatay asimptot, $x=0$ düşey asimptot. **Sol kol:** $y=3$'ün altından başlar, hep azalır ve aşağı konkavdır, $(-2,0)$'dan geçip $-\\infty$'a iner. **Sağ kol:** $+\\infty$'dan iner, $(A,B)$'de yerel minimum yapar, artarken $(2,C)$'de bükülür ve $y=3$'e alttan yaklaşır.",
+    "**(b) $a$:** $x\\to\\pm\\infty$'da $\\frac b{x^2},\\frac c{x^5}\\to0$, dolayısıyla $a=3$.",
+    "**Kök koşulu:** $f(-2)=3+\\dfrac b4-\\dfrac c{32}=0$. Her iki yanı $32$ ile çarp: $8b-c=-96$.",
+    "**Büküm koşulu:** $f'=-\\dfrac{2b}{x^3}-\\dfrac{5c}{x^6}$ ve $f''=\\dfrac{6b}{x^4}+\\dfrac{30c}{x^7}$. $f''$, $x=2$'de sürekli ve işaret değiştiriyor, dolayısıyla $f''(2)=0$:\n$$\\frac{6b}{16}+\\frac{30c}{128}=0\\ \\Longrightarrow\\ 48b+30c=0\\ \\Longrightarrow\\ b=-\\frac58c.$$",
+    "Yerine koy: $-5c-c=-96\\Rightarrow c=16$, $b=-10$.",
+    "**Diğer koşulları doğrula:** $f(x)=3-\\dfrac{10}{x^2}+\\dfrac{16}{x^5}$ için\n$$f'(x)=\\frac{20}{x^3}-\\frac{80}{x^6}=\\frac{20(x^3-4)}{x^6}.$$\n$A=\\sqrt[3]4\\approx1{,}59$; $x<A$'da $f'<0$, $x>A$'da $f'>0$ ✓. $B=f(\\sqrt[3]4)\\approx0{,}62>0$ ve $C=f(2)=1>0$ ✓. $0$ yakınında $\\frac{16}{x^5}$ baskındır: sağda $+\\infty$, solda $-\\infty$ ✓.\n\n**Tuzak:** $(-2)^5=-32$ işaretini kaçırmak. Ayrıca bulunan katsayıları kullanılmayan koşullarla (burada $A,B,C>0$ ve $f'$ işareti) denetlemeden bırakma."
+   ],
+   "answer": "$a=3,\\ b=-10,\\ c=16$."
+  },
+  {
+   "id": "MAT1-F-S35",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 35,
+   "title": "$\\frac{P(x)}{P'(x)}$ grafiğinin eğik asimptotundan $P$'yi bulma",
+   "topic": "Eğik asimptot, kritik nokta ve kök sayısı",
+   "difficulty": "Zor",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "Bilkent Üniversitesi · Math 101, 2025 Güz Final, Soru 4(a–d) (Sertöz derlemesi)",
+    "url": "https://sertoz.bilkent.edu.tr/depo/BoxProblems.pdf#page=24"
+   },
+   "prompt": "Her şıkta, koşulu sağlayan **en küçük dereceli** bir $P(x)$ polinomu örneği verin; böyle bir polinom yoksa \"yoktur\" yazın.\n\na) $y=\\frac12x+\\frac34$ doğrusu $y=\\dfrac{P(x)}{P'(x)}$ grafiğinin eğik asimptotudur.\nb) $y=\\frac34x+\\frac12$ doğrusu $y=\\dfrac{P(x)}{P'(x)}$ grafiğinin eğik asimptotudur.\nc) $P$'nin tam iki kritik noktası vardır: $x=-2$ ve $x=1$.\nd) $P$'nin tam üç kritik noktası ve tam iki reel kökü vardır.",
+   "steps": [
+    "**Eğim neyi söyler?** $P(x)=a_nx^n+a_{n-1}x^{n-1}+\\cdots$ olsun. $P'$ baş katsayısı $na_n$'dir, buna göre\n$$\\lim_{x\\to\\infty}\\frac{P(x)}{xP'(x)}=\\frac{a_n}{na_n}=\\frac1n.$$\nDemek ki eğim **her zaman** $\\frac1n$ biçimindedir.",
+    "**(a)** $\\frac1n=\\frac12\\Rightarrow n=2$. $P=x^2+px+q$ al ve böl:\n$$\\frac{x^2+px+q}{2x+p}=\\frac x2+\\frac p4+\\frac{q-p^2/4}{2x+p}.$$\n$\\frac p4=\\frac34\\Rightarrow p=3$. $q$ asimptotu etkilemez; $q=0$ seç: $P(x)=x^2+3x$.",
+    "**(b)** $\\frac1n=\\frac34\\Rightarrow n=\\frac43$, tam sayı değil. Böyle bir polinom **yoktur**.",
+    "**(c)** $P'$ yalnız $-2$ ve $1$'de sıfırlanmalı; en küçük dereceli seçim $P'(x)=(x+2)(x-1)=x^2+x-2$. Buradan (türevi bu olan bir polinom)\n$$P(x)=\\frac{x^3}3+\\frac{x^2}2-2x.$$",
+    "**(d)** Üç kritik nokta $P'$'nin üç farklı kökü demektir; $P'$ en az $3$., $P$ en az $4$. derecedendir. $P'(x)=4x^3-4x=4x(x-1)(x+1)$ dersek $P(x)=x^4-2x^2+k$ olur. Yerel maksimum $P(0)=k$, yerel minimumlar $P(\\pm1)=k-1$.",
+    "Tam iki kök için yerel maksimum bile eksenin altında kalmalı: $k<0$. $k=-1$ seç: $P(x)=x^4-2x^2-1$. ($u=x^2$ ile $u=1\\pm\\sqrt2$; yalnız $1+\\sqrt2>0$, iki reel kök ✓.) Kaynağın örneği $x^4-x^2-1$ de aynı mantıkla doğrudur.\n\n**Tuzak:** (d)'de $k=1$ de iki kök verir ($x=\\pm1$, çift katlı), ama $0<k<1$ dört, $k=0$ üç kök verir. \"W biçimli grafiğin iki kökü vardır\" diye ezberleme; yerel uç **değerlerine** bak."
+   ],
+   "answer": "(a) $x^2+3x$; (b) yoktur; (c) $\\frac{x^3}3+\\frac{x^2}2-2x$; (d) örneğin $x^4-2x^2-1$.",
+   "notes": [
+    "Not: Sınavdaki e şıkkı genelleştirilmiş integral sorduğu için MAT1 kapsamı dışında kaldı, alınmadı."
+   ]
+  },
+  {
+   "id": "MAT1-F-S36",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 36,
+   "title": "Yerel maksimumu $(0,0)$, yerel minimumu $(1,-1)$ olan kübik",
+   "topic": "Ekstremumdan katsayı bulma, ikinci türev testi",
+   "difficulty": "Kolay",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 1",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=1"
+   },
+   "prompt": "$f(x)=ax^3+bx^2+cx+d$ fonksiyonunun $(0,0)$'da yerel maksimumu ve $(1,-1)$'de yerel minimumu olacak şekilde $a,b,c,d$ sabitlerini belirleyin.",
+   "steps": [
+    "Her ekstremum noktası **iki** bilgi verir: nokta grafiğin üstündedir ve (polinom türevlenebilir olduğu için) orada $f'=0$'dır. Dört bilinmeyene dört denklem.",
+    "$f(0)=0\\Rightarrow d=0$; $f'(x)=3ax^2+2bx+c$, $f'(0)=0\\Rightarrow c=0$.",
+    "$f(1)=-1\\Rightarrow a+b=-1$; $f'(1)=0\\Rightarrow3a+2b=0$.",
+    "$b=-\\frac32a$ yaz: $a-\\frac32a=-1\\Rightarrow a=2$, $b=-3$. Yani $f(x)=2x^3-3x^2$.",
+    "**Doğrulama şart:** $f'=0$ yalnız adaydır; tür istenen gibi mi bakılmalı. $f''(x)=12x-6$: $f''(0)=-6<0$ (yerel maks ✓), $f''(1)=6>0$ (yerel min ✓).\n\n**Tuzak:** Son adımı atlamak. Denklemler maksimum ile minimumu ayırt etmez; türlerin yer değiştirmediğini ikinci türev testi gösterir."
+   ],
+   "answer": "$a=2,\\ b=-3,\\ c=0,\\ d=0$."
+  },
+  {
+   "id": "MAT1-F-S37",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 37,
+   "title": "$\\frac xa+\\frac yb=1$ doğrusunun orijine en yakın noktası",
+   "topic": "Parametreli optimizasyon, uzaklığın karesi",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Okan Üniversitesi · MAT 113, 2019 Yaz İkinci Arasınav (16 Temmuz 2019), Soru 2(a)",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/Fall2019/Mat113f19/pastexams/113t2u19.pdf#page=2"
+   },
+   "prompt": "$\\dfrac xa+\\dfrac yb=1$ doğrusu üzerindeki orijine en yakın noktayı optimizasyon problemi olarak bulun ($a,b\\ne0$).",
+   "steps": [
+    "Doğru üzerindeki nokta: $y=b-\\frac bax$. Uzaklık $d=\\sqrt{x^2+y^2}$.",
+    "**Köktan kurtul:** $\\sqrt{\\cdot}$ kesin artan olduğundan $d$ ile $D=d^2$ aynı $x$'te minimum olur:\n$$D(x)=x^2+\\left(b-\\frac bax\\right)^2,\\qquad x\\in\\mathbb R.$$",
+    "**Türev** ($a,b$ sabit!):\n$$D'(x)=2x-\\frac{2b}{a}\\left(b-\\frac bax\\right)=0\\ \\Longrightarrow\\ x\\left(1+\\frac{b^2}{a^2}\\right)=\\frac{b^2}{a}\\ \\Longrightarrow\\ x=\\frac{ab^2}{a^2+b^2}.$$",
+    "$y=b-\\dfrac ba\\cdot\\dfrac{ab^2}{a^2+b^2}=\\dfrac{b(a^2+b^2)-b^3}{a^2+b^2}=\\dfrac{a^2b}{a^2+b^2}$.",
+    "$D''(x)=2+\\dfrac{2b^2}{a^2}>0$ (her $x$): tek kritik nokta mutlak minimumdur.",
+    "**Geometrik kontrol:** Bulunan noktanın orijine bağlantı eğimi $\\frac yx=\\frac ab$; doğrunun eğimi $-\\frac ba$. Çarpımları $-1$, yani dikme ayağı ✓. En kısa uzaklık $\\dfrac{|ab|}{\\sqrt{a^2+b^2}}$.\n\n**Tuzak:** $a$ ve $b$'yi değişken sanıp onlara göre de türev almak. Tek değişken $x$'tir."
+   ],
+   "answer": "$\\left(\\dfrac{ab^2}{a^2+b^2},\\ \\dfrac{a^2b}{a^2+b^2}\\right)$."
+  },
+  {
+   "id": "MAT1-F-S38",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 38,
+   "title": "$y=27-x^2$ parabolü altında tepesi orijinde ikizkenar üçgen",
+   "topic": "Optimizasyon, alan",
+   "difficulty": "Kolay",
+   "origin": "Türkiye",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "Okan Üniversitesi · MAT 113, 2014 Güz İkinci Arasınav (5 Aralık 2014), Soru 3",
+    "url": "https://users.okan.edu.tr/sezgin.sezer/summer2016/mat113/113t2f2014_sols.pdf#page=3"
+   },
+   "prompt": "Bir ikizkenar üçgenin tepesi orijinde, tabanı $x$-eksenine paralel ve taban köşeleri $x$-ekseninin üstünde, $y=27-x^2$ eğrisi üzerindedir. Bu üçgenin alanı en çok kaç olabilir?",
+   "steps": [
+    "Sağ taban köşesi $(x,27-x^2)$ olsun. Simetriden taban uzunluğu $2x$, yükseklik $27-x^2$.",
+    "Köşeler eksenin üstünde olmalı: $0<x<3\\sqrt3$.",
+    "**Alan:**\n$$A(x)=\\tfrac12(2x)(27-x^2)=27x-x^3.$$",
+    "$A'(x)=27-3x^2=0\\Rightarrow x=3$ ($x=-3$ aralık dışı).",
+    "$A''(x)=-6x<0$ (aralığın tamamında): tek kritik nokta mutlak maksimumdur. $A(3)=81-27=54$.",
+    "Uçlarda $A\\to0$ olması da sonucu destekler.\n\n**Tuzak:** Tabanı $x$ almak; taban $2x$'tir. Bu hata alanı yarıya indirir."
+   ],
+   "answer": "En büyük alan $54$ birimkare (taban $6$, yükseklik $18$)."
+  },
+  {
+   "id": "MAT1-F-S39",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 39,
+   "title": "Kenar boşluklu posterde en büyük baskı alanı",
+   "topic": "Açık aralıkta optimizasyon",
+   "difficulty": "Orta",
+   "origin": "Türkiye",
+   "kind": "Çıkmış final",
+   "source": {
+    "label": "Marmara Üniversitesi · Calculus I, 2019 Güz Final (9 Ocak 2020), Soru 2",
+    "url": "https://taylansengul.github.io/home/files/calc1%2019%20final.pdf#page=1"
+   },
+   "prompt": "Toplam alanı $200$ inç² olan bir poster tasarlanacak. Yanlarda $1$'er inç, üstte $2$ inç ve altta $1{,}5$ inç boşluk bırakılacak. Boşluklar dışında kalan alanın en büyük olması için posterin genişliği kaç inç olmalıdır? Sonucunuzu gerekçelendirin.",
+   "steps": [
+    "Genişlik $w$, yükseklik $h$; $wh=200\\Rightarrow h=\\frac{200}w$. Baskı alanının boyutları $w-2$ ve $h-3{,}5$'tir.",
+    "**Aralık:** $w>2$ ve $h>3{,}5\\Rightarrow w<\\frac{200}{3{,}5}=\\frac{400}7$. Yani $2<w<\\frac{400}7$.",
+    "**Amaç fonksiyonu:**\n$$A(w)=(w-2)\\left(\\frac{200}w-3{,}5\\right)=207-3{,}5w-\\frac{400}w.$$",
+    "**Türev:** $A'(w)=-3{,}5+\\dfrac{400}{w^2}=0\\Rightarrow w^2=\\dfrac{400}{3{,}5}=\\dfrac{800}7$, $w=\\sqrt{\\dfrac{800}7}\\approx10{,}69$. Aralığın içinde ✓.",
+    "**Neden mutlak maksimum?** Aralık açık olduğu için uç değer karşılaştırması yapılamaz. İşarete bakılır: $w$ bu değerden küçükken $A'>0$, büyükken $A'<0$. $A$ önce artıp sonra azaldığından tek kritik nokta mutlak maksimumdur. ($A''=-\\frac{800}{w^3}<0$ da aynı sonucu verir.)",
+    "Yükseklik $h=\\frac{200}w\\approx18{,}71$ inç.\n\n**Tuzak:** Yan boşlukları bir kez çıkarmak ($w-1$). Boşluk iki yandadır: $w-2$; dikeyde $2+1{,}5=3{,}5$."
+   ],
+   "answer": "$w=\\sqrt{800/7}\\approx10{,}69$ inç."
+  },
+  {
+   "id": "MAT1-F-S40",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 40,
+   "title": "Dikdörtgenin tabanındaki noktadan görülen en büyük açı",
+   "topic": "Ters trigonometrik fonksiyonla optimizasyon",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 8",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=9"
+   },
+   "prompt": "Genişliği $4$, yüksekliği $3$ olan bir dikdörtgenin alt kenarı üzerinde, sol alt köşeden $x$ uzaklıkta bir nokta alınıyor. Bu noktadan üst iki köşeye çizilen doğru parçaları arasındaki açı $\\theta$ olsun. $\\theta$'yı en büyük yapan $x$ değerini bulun ve çözümünüzü açıklayın.",
+   "steps": [
+    "**Açıyı parçala:** Noktanın solundaki eğik parçanın tabanla yaptığı açı $\\alpha$, sağındakinin $\\beta$ olsun. $\\alpha+\\theta+\\beta=\\pi$ olduğundan $\\theta$'yı büyütmek $\\alpha+\\beta$'yı küçültmektir.",
+    "Dik üçgenlerden $\\tan\\alpha=\\frac3x$, $\\tan\\beta=\\frac3{4-x}$. $0<x<4$ için\n$$\\theta(x)=\\pi-\\arctan\\frac3x-\\arctan\\frac3{4-x}.$$",
+    "**Türev** ($\\left(\\arctan\\frac3x\\right)'=\\frac{1}{1+9/x^2}\\cdot\\left(-\\frac3{x^2}\\right)=-\\frac{3}{x^2+9}$):\n$$\\theta'(x)=\\frac{3}{x^2+9}-\\frac{3}{(4-x)^2+9}.$$",
+    "$\\theta'=0\\iff x^2=(4-x)^2\\iff x=2$.",
+    "**İşaret:** $x<2$ iken $x^2<(4-x)^2$, ilk kesir büyüktür, $\\theta'>0$; $x>2$'de $\\theta'<0$. Tek kritik nokta, artandan azalana geçiş: **mutlak maksimum**.",
+    "En büyük açı: $\\theta(2)=\\pi-2\\arctan\\frac32\\approx1{,}176$ rad ($\\approx67{,}4^\\circ$). Uçlarda $\\theta\\to\\frac\\pi2-\\arctan\\frac34\\approx0{,}927$ rad, daha küçük ✓.\n\n**Tuzak:** \"Simetriden orta nokta\" demek doğru **adayı** verir ama maksimum olduğunu kanıtlamaz; simetri noktası minimum da olabilirdi. İşaret incelemesi gerekir. Ayrıca $\\arctan\\frac3x$'in türevinde iç türev $-\\frac3{x^2}$'yi unutma."
+   ],
+   "answer": "$x=2$.",
+   "notes": [
+    "Not: Kaynakta soru şekille verilmiş; şekil burada sözle anlatıldı."
+   ]
+  },
+  {
+   "id": "MAT1-F-S41",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 41,
+   "title": "$f(x)=\\dfrac{30\\ln x}{x^2}$ grafiği",
+   "topic": "Logaritmalı eğri çizimi",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2014 Güz Term Test 2, Soru 2",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov14.pdf#page=3"
+   },
+   "prompt": "$f(x)=\\dfrac{30\\ln x}{x^2}$ için $f$'nin arttığı/azaldığı aralıkları, konkavlığını ve $\\displaystyle\\lim_{x\\to\\infty}f(x)$ limitini bulun. Kritik noktayı, büküm noktasını ve asimptotları işaretleyerek grafiği çizin.",
+   "steps": [
+    "**Tanım:** $x>0$. $x$-kesişimi $\\ln x=0\\Rightarrow(1,0)$.",
+    "**Birinci türev** (bölüm kuralı, $x$ sadeleşir):\n$$f'(x)=30\\cdot\\frac{\\frac1x x^2-2x\\ln x}{x^4}=\\frac{30(1-2\\ln x)}{x^3}.$$\n$x^3>0$; işareti $1-2\\ln x$ belirler. $\\ln x<\\frac12$, yani $0<x<\\sqrt e$'de artan; $x>\\sqrt e$'de azalan.",
+    "**Maksimum:** $f(\\sqrt e)=\\dfrac{30\\cdot\\frac12}{e}=\\dfrac{15}e\\approx5{,}52$ (mutlak maksimum).",
+    "**İkinci türev:**\n$$f''(x)=30\\cdot\\frac{-\\frac2x x^3-3x^2(1-2\\ln x)}{x^6}=\\frac{30(6\\ln x-5)}{x^4}.$$\n$0<x<e^{5/6}$'da aşağı, $x>e^{5/6}$'da yukarı konkav. **Büküm:** $\\left(e^{5/6},\\dfrac{30\\cdot\\frac56}{e^{5/3}}\\right)=\\left(e^{5/6},\\dfrac{25}{e^{5/3}}\\right)\\approx(2{,}30;\\ 4{,}72)$.",
+    "**Asimptotlar:** $x\\to\\infty$'da L'Hôpital: $\\dfrac{30/x}{2x}=\\dfrac{15}{x^2}\\to0$, yatay asimptot $y=0$. $x\\to0^+$'da $\\ln x\\to-\\infty$ ve $\\frac1{x^2}\\to\\infty$, çarpım $-\\infty$; düşey asimptot $x=0$.",
+    "**Çizim:** $-\\infty$'dan yükselir, $(1,0)$'ı keser, $(\\sqrt e,\\frac{15}e)$'de tepe yapar, $e^{5/6}$'da bükülür, $y=0$'a üstten yaklaşır.\n\n**Tuzak:** $x\\to0^+$ limitinde L'Hôpital kullanmak. Biçim $\\frac{-\\infty}{0^+}$'dır, belirsiz değildir; sonuç doğrudan $-\\infty$'dur."
+   ],
+   "answer": "$(0,\\sqrt e)$'de artan, $(\\sqrt e,\\infty)$'da azalan; maks $(\\sqrt e,\\frac{15}e)$; büküm $(e^{5/6},\\frac{25}{e^{5/3}})$; $\\lim_{x\\to\\infty}f=0$; asimptotlar $x=0$, $y=0$."
+  },
+  {
+   "id": "MAT1-F-S42",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 42,
+   "title": "$f(x)=\\sqrt[3]{x^3+9x^2}-x$: sivri uç, düşey teğet ve yatay asimptot",
+   "topic": "Türevsiz kritik noktalar, tam eğri çizimi",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 2",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=3"
+   },
+   "prompt": "$f(x)=(x^3+9x^2)^{1/3}-x$ için şunlar veriliyor:\n$$f'(x)=\\frac{x+6}{x^{1/3}(x+9)^{2/3}}-1,\\qquad f''(x)=\\frac{-18}{x^{4/3}(x+9)^{5/3}}.$$\n\na) $f'(-8)=0$ olduğunu gösterin. $x=-8$'in $f'(x)=0$'ın tek çözümü olduğu bilindiğine göre bütün kritik noktaları bulun.\nb) $f'$ ve $f''$ işaret tablolarını yapın; büküm noktalarını bulun.\nc) $\\displaystyle\\lim_{x\\to\\pm\\infty}f(x)$ limitlerini bulun.\nd) $f$'nin mutlak maksimum ve minimum değerleri nedir?",
+   "steps": [
+    "**(a)** $f'(-8)=\\dfrac{-2}{(-8)^{1/3}\\cdot1^{2/3}}-1=\\dfrac{-2}{-2}-1=0$ ✓. $f'$, $x=0$ ve $x=-9$'da tanımsızdır ama $f$ bu noktalarda tanımlıdır; ikisi de **kritiktir**. Değerler:\n$$f(-9)=0+9=9,\\qquad f(-8)=\\sqrt[3]{64}+8=12,\\qquad f(0)=0.$$",
+    "**(b) $f'$ işareti:** Test noktalarıyla $(-\\infty,-9)$: $+$; $(-9,-8)$: $+$; $(-8,0)$: $-$; $(0,\\infty)$: $+$. ($0^+$'da kesir $+\\infty$, $0^-$'de $-\\infty$'dur.)",
+    "**$f''$ işareti:** $x^{4/3}\\ge0$; işareti $-(x+9)^{5/3}$ belirler. $x<-9$: $+$; $(-9,0)$ ve $(0,\\infty)$: $-$.",
+    "**Noktaların türü:** $x=-9$: $f'$ işaret değiştirmez, $f''$ değiştirir; $(-9,9)$ düşey teğetli **büküm**. $x=-8$: $+\\to-$, yerel maks. $x=0$: $-\\to+$ ve $f'\\to\\mp\\infty$, **sivri uçlu** yerel min. $x=0$'da $f''$ işaret değiştirmez, büküm değildir.",
+    "**(c)** $x\\ne0$ için $f(x)=x\\left[\\left(1+\\frac9x\\right)^{1/3}-1\\right]$, biçim $\\infty\\cdot0$. $s=\\frac1x\\to0$ koy:\n$$\\lim_{s\\to0}\\frac{(1+9s)^{1/3}-1}{s}=\\lim_{s\\to0}\\frac{\\frac13(1+9s)^{-2/3}\\cdot9}{1}=3.$$\n$s\\to0^+$ ve $s\\to0^-$ aynı sonucu verir; $y=3$ iki yönde yatay asimptottur.",
+    "**(d)** $f$ soldan $3$'ten başlayıp $12$'ye çıkar, $0$'a iner, tekrar $3$'e yükselir. Mutlak maksimum $f(-8)=12$, mutlak minimum $f(0)=0$.\n\n**Tuzak:** Yalnız $f'=0$'a bakıp $x=-9$ ve $x=0$'ı kaçırmak; mutlak minimum tam da türevin olmadığı $x=0$'dadır. $\\lim f=0$ sanmak da yaygındır: $\\sqrt[3]{x^3+9x^2}\\approx x$ demek farkı yok saymaktır."
+   ],
+   "answer": "Kritik $x=-9,-8,0$; tek büküm $(-9,9)$; iki limit de $3$; mutlak maks $12$, mutlak min $0$."
+  },
+  {
+   "id": "MAT1-F-S43",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 43,
+   "title": "İçine sığan en büyük dikdörtgenin alanı 18 olan yarım daire",
+   "topic": "Parametreli (ters) optimizasyon",
+   "difficulty": "Zor",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Toronto · MAT186H1F Calculus I, 2019 Güz Term Test 2, Soru 7",
+    "url": "https://www.math.utoronto.ca/burbulla/detailed/mat186testsandexams/mat186nov19.pdf#page=9"
+   },
+   "prompt": "Bir yarım dairenin içine, bir kenarı çap üzerinde olan dikdörtgenler çiziliyor. Bu dikdörtgenlerin **en büyüğünün** alanı $18$ olacak şekilde yarım dairenin $r$ yarıçapını belirleyin. Maksimumun gerçekten $18$ olduğunu gerekçelendirin.",
+   "steps": [
+    "**Soruyu ters çevir:** $r$ sabit bir parametre. Önce maksimum alanı $r$ cinsinden bul, sonra $18$'e eşitle.",
+    "Merkez orijinde, sağ üst köşe $(x,y)$, $y=\\sqrt{r^2-x^2}$. Taban $2x$:\n$$A(x)=2x\\sqrt{r^2-x^2},\\qquad0\\le x\\le r.$$",
+    "**Kareyle kolaylaştır:** $A\\ge0$ olduğundan $A$ ile $A^2$ aynı yerde maksimumdur.\n$$Q(x)=A^2=4x^2(r^2-x^2)=4r^2x^2-4x^4,\\qquad Q'(x)=8r^2x-16x^3=8x(r^2-2x^2).$$",
+    "$(0,r)$ içindeki tek kritik nokta $x=\\frac r{\\sqrt2}$. Uçlarda $Q(0)=Q(r)=0$, içeride $Q>0$; kapalı aralıkta sürekli olduğundan mutlak maksimum buradadır.",
+    "**Maksimum alan:**\n$$A_{\\max}=2\\cdot\\frac r{\\sqrt2}\\cdot\\sqrt{r^2-\\frac{r^2}2}=2\\cdot\\frac r{\\sqrt2}\\cdot\\frac r{\\sqrt2}=r^2.$$",
+    "$r^2=18\\Rightarrow r=3\\sqrt2$. Dikdörtgenin boyutları $2x=6$ ve $y=3$; alan $18$ ✓.\n\n**Tuzak:** $18$'i en başta yerine koyup $2x\\sqrt{r^2-x^2}=18$ denkleminden $r$'yi türevlemek. Bu, \"alanı $18$ olan bir dikdörtgen\" der; \"**en büyüğü** $18$\" demez. Türev $x$'e göre alınır, $r$ sabittir."
+   ],
+   "answer": "$r=3\\sqrt2$.",
+   "notes": [
+    "Not: Sınavın soru ortalaması 3,5/10 olarak verilmiş; testin en zorlanılan sorusu."
+   ]
+  },
+  {
+   "id": "MAT1-F-S44",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 44,
+   "title": "$f'(x)=(x-4)^3(x+2)^{2/3}$ verilen $f$ için ekstremum ve büküm",
+   "topic": "Türev bilgisinden ekstremum ve büküm",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Çıkmış vize",
+   "source": {
+    "label": "University of Michigan · Math 115, 2015 Güz Exam 2 (17 Kasım 2015), Soru 2",
+    "url": "https://dhsp.math.lsa.umich.edu/exams/115/f15e2.pdf#page=3"
+   },
+   "prompt": "Tüm reel sayılarda tanımlı $f$ için\n$$f'(x)=(x-4)^3(x+2)^{2/3},\\qquad f''(x)=\\frac{(11x+10)(x-4)^2}{3(x+2)^{1/3}}$$\nveriliyor.\n\na) $f$'nin bütün kritik noktalarını ve yerel ekstremumlarının $x$ değerlerini bulun.\nb) $f$'nin bütün büküm noktalarının $x$ değerlerini bulun.\n\nYanıtlarınızı gerekçelendirin.",
+   "steps": [
+    "**(a)** $f'$ her yerde tanımlı; $f'=0\\iff x=4$ veya $x=-2$. İki kritik nokta vardır.",
+    "**İşaret:** $(x+2)^{2/3}\\ge0$ (bir karenin küp kökü), işareti $(x-4)^3$ belirler:\n$$x<-2:\\ -,\\qquad -2<x<4:\\ -,\\qquad x>4:\\ +.$$",
+    "$x=-2$'de işaret değişmez: ekstremum **yok**. $x=4$'te $-\\to+$: **yerel minimum**. Yerel maksimum yoktur.",
+    "**(b) Adaylar:** $f''=0\\iff x=-\\frac{10}{11}$ veya $x=4$; $f''$ tanımsız: $x=-2$. $f$ üçünde de süreklidir.",
+    "**İşaret tablosu** ($(x-4)^2\\ge0$; işaret $\\frac{11x+10}{(x+2)^{1/3}}$'ten gelir):\n$$x<-2:\\ \\tfrac{-}{-}=+,\\qquad -2<x<-\\tfrac{10}{11}:\\ \\tfrac{-}{+}=-,\\qquad x>-\\tfrac{10}{11}:\\ +\\ (x=4\\text{'ün iki yanında da}).$$",
+    "$x=-2$ ve $x=-\\frac{10}{11}$'de işaret değişir: ikisi de **büküm**. $x=4$'te değişmez: büküm değil (zaten yerel minimum).\n\n**Tuzak:** $f''(-2)$ tanımsız diye $-2$'yi atlamak. $f$ orada tanımlı ve süreklidir, konkavlık değişir. Tersi de var: $f''(4)=0$ büküm garantisi değildir."
+   ],
+   "answer": "(a) Kritik $x=-2,4$; yerel min $x=4$; yerel maks yok. (b) Büküm $x=-2$ ve $x=-\\dfrac{10}{11}$."
+  },
+  {
+   "id": "MAT1-F-S45",
+   "exam": "Final",
+   "moduleId": "10",
+   "module": "Türev testleri ve eğri çizimi",
+   "number": 45,
+   "title": "$x+y^2=4$ kısıtı altında $x+6y$'nin en büyük değeri",
+   "topic": "Kısıtlı optimizasyon, uç noktada maksimum",
+   "difficulty": "Orta",
+   "origin": "Yabancı",
+   "kind": "Örnek sınav",
+   "source": {
+    "label": "UC Berkeley · Math 1A (Prof. Paulin), Midterm 2 Practice 2, Soru 5",
+    "url": "https://math.berkeley.edu/~apaulin/1AMidterm2%28Practice2%29sol.pdf#page=7"
+   },
+   "prompt": "$x$ ve $y$ negatif olmayan reel sayılar ve $x+y^2=4$ olmak üzere $x+6y$ ifadesinin alabileceği en büyük değer nedir?",
+   "steps": [
+    "**Hangi değişkeni yok etmeli?** $x=4-y^2$ kök içermez, onu seç:\n$$g(y)=4-y^2+6y.$$",
+    "**Aralık** (en kritik adım): $y\\ge0$ ve $x=4-y^2\\ge0\\Rightarrow0\\le y\\le2$.",
+    "$g'(y)=6-2y=0\\Rightarrow y=3$. Bu nokta $[0,2]$ **dışındadır**; aralıkta kritik nokta yoktur.",
+    "$[0,2]$'de $g'(y)\\ge2>0$, $g$ artandır. Maksimum sağ uçta:\n$$g(0)=4,\\qquad g(2)=4-4+12=12.$$",
+    "$y=2\\Rightarrow x=0$; kısıt sağlanır ✓.\n\n**Tuzak:** $y=3$'ü kabul edip $g(3)=13$ yazmak. O zaman $x=4-9=-5<0$ olur ve koşul bozulur. Aralığı yazmadan türev alma."
+   ],
+   "answer": "En büyük değer $12$; $(x,y)=(0,2)$'de alınır."
   }
  ]
 };

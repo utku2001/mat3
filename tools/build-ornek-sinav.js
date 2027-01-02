@@ -25,7 +25,9 @@ function parseQuestion(block, ctx) {
   const meta = (lines[i] || '').match(/^_Konu:\s*(.+?)\s*·\s*Zorluk:\s*(Kolay|Orta|Zor)_\s*$/);
   if (!meta) { warn(where, 'Konu/Zorluk satırı okunamadı'); return null; }
   i++;
-  const src = (lines[i] || '').match(/^(Türkiye|Yabancı)\s*·\s*(.+?)\s*·\s*\[(.+)\]\((\S+)\)\s*$/);
+  // Kaynak: "Köken · Tür · [etiket](url)". YTÜ ders içi örneklerinde bağlantı yok: "YTÜ · Tür · etiket".
+  const src = (lines[i] || '').match(/^(Türkiye|Yabancı)\s*·\s*(.+?)\s*·\s*\[(.+)\]\((\S+)\)\s*$/)
+    || (lines[i] || '').match(/^(YTÜ)\s*·\s*(.+?)\s*·\s*([^\[\]]+?)\s*$/);
   if (!src) { warn(where, 'kaynak satırı okunamadı'); return null; }
   i++;
   // Soru metni: çözüm callout'una kadar
@@ -67,8 +69,8 @@ function parseQuestion(block, ctx) {
   if (!answer) warn(where, 'cevap satırı yok');
   if ((prompt.match(/\$\$/g) || []).length % 2) warn(where, 'soru metninde kapanmamış $$');
   if (!prompt) warn(where, 'soru metni boş');
-  const url = src[4];
-  if (!/^https?:\/\//.test(url)) warn(where, 'URL http(s) değil');
+  const url = src[4] || null;
+  if (src[1] !== 'YTÜ' && !/^https?:\/\//.test(url)) warn(where, 'URL http(s) değil');
   const out = {
     id: `${ctx.course}-${ctx.examKey}-S${number}`,
     exam: ctx.exam,

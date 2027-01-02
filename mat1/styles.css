@@ -234,7 +234,7 @@
 
 .critical-points {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px 24px;
   margin: 14px 0 20px;
   padding: 0;
@@ -282,7 +282,7 @@
 
 .critical-sheets {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin: 12px 0 22px;
 }
@@ -317,7 +317,7 @@
 
 .critical-patterns {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin: 12px 0 22px;
 }
@@ -439,4 +439,194 @@
   color: #355e3d;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.critical-exam-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: #faeee3;
+  color: #a35d38;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .2px;
+  vertical-align: 2px;
+}
+
+.critical-points li.is-exam-critical {
+  border-color: #e3b892;
+}
+
+.critical-legend {
+  margin: -12px 0 22px;
+  color: #6f7a6a;
+  font-size: .8rem;
+}
+
+.critical-mini-example {
+  margin-top: 9px;
+  padding: 8px 11px;
+  border-left: 2px solid #97aa91;
+  border-radius: 4px;
+  background: #f8faf4;
+}
+
+.critical-mini-example strong {
+  display: block;
+  margin-bottom: 2px;
+  color: #355e3d;
+  font-size: .75rem;
+  letter-spacing: .2px;
+}
+
+.critical-module .critical-mini-example p {
+  font-size: .82rem;
+  line-height: 1.65;
+  color: #3a473e;
+}
+
+.critical-mini-example .critical-formula {
+  margin-top: 6px;
+  background: #eef2e6;
+}
+
+.critical-sheet {
+  margin: 4px 0 18px;
+  padding: 12px 16px 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fbfbf6;
+}
+
+.critical-sheet > summary {
+  cursor: pointer;
+  padding: 2px 0 8px;
+  color: #29472d;
+  font-family: 'Manrope', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.critical-sheet > summary span {
+  margin-left: 6px;
+  color: #7d827a;
+  font-family: 'DM Sans', Arial, sans-serif;
+  font-size: .75rem;
+  font-weight: 400;
+}
+
+.critical-sheet-group {
+  padding: 8px 0 10px;
+  border-top: 1px solid var(--line);
+}
+
+.critical-sheet-group h3 {
+  margin: 0 0 6px;
+  font-size: .85rem;
+  letter-spacing: -.2px;
+}
+
+.critical-sheet-group h3 a {
+  color: #355e3d;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.critical-sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 8px 18px;
+}
+
+.critical-sheet-item {
+  min-width: 0;
+}
+
+.critical-module .critical-sheet-label {
+  margin: 0;
+  color: #435b48;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.critical-sheet-item .critical-formula {
+  margin-top: 4px;
+}
+
+/* Uzun formüller iki sütunda kesildiği için tek sütun. */
+.critical-module.is-detailed .critical-sheet-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.critical-module.is-detailed .critical-sheet-grid {
+  gap: 14px;
+}
+
+.critical-module .critical-sheet-note {
+  margin: 4px 0 0;
+  color: #6f7a6a;
+  font-size: .78rem;
+  line-height: 1.6;
+}
+
+/* Hoca ders notları */
+.class-note-forms {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.class-note-form {
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.class-note-form h3 {
+  font-size: .95rem;
+}
+
+.class-note-form .katex-display {
+  margin: .6em 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 3px 0;
+}
+
+.class-note-how {
+  border-radius: 6px;
+  background: #edf2e7;
+  font-size: .9rem;
+}
+
+.class-note-form p {
+  margin: 8px 0 0;
+  font-size: .85rem;
+  line-height: 1.7;
+}
+
+.class-note-mark {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background: #fbebe3;
+  color: #8a503b;
+  font-size: .7rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.class-note-photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 16px;
+}
+
+.class-note-photos .exam-figure {
+  margin: 0;
 }
